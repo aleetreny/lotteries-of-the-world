@@ -197,11 +197,14 @@ def analyze_matrix_regime(
         # Special clean separation for dual-drum Spanish games: extract pure 0..9 Reintegro drum
         override_bounds: tuple[int, int] | None = None
         skip_non_drum = False
-        if game_id in {"es_la_primitiva", "es_bonoloto"} and b_len_mode == 2:
+        if game_id in {"es_la_primitiva", "es_bonoloto", "es_el_gordo_primitiva"} and b_len_mode == 2:
             b_clean = [[x[1]] for x in b_clean]
             b_len_mode = 1
             b_same_pool = False
             override_bounds = (0, 9)
+        elif game_id == "do_leidsa_loto_mas" and b_len_mode == 1:
+            # Single bonus column in W2 is Loto Mas (1..12), separate from Super Mas (1..15)
+            override_bounds = (1, 12)
         elif game_id == "es_lototurf":
             if b_len_mode == 2:
                 # Index 0 is a live horse race (non-uniform field sizes); index 1 is 0..9 Reintegro drum
@@ -411,8 +414,10 @@ def main() -> None:
     term_rows: list[dict[str, Any]] = []
 
     if not draws.empty:
-        # Matrix games grouped by (game_id, regime_id)
-        matrix_draws = draws[draws["main_numbers"].fillna("").str.strip() != ""]
+        # Matrix & digit games grouped by (game_id, regime_id) — exclude passive_raffle_ticket games
+        # whose ticket_number_str is analyzed separately below via ending-digit uniformity
+        passive_gids = set(games.loc[games["mechanic_family"] == "passive_raffle_ticket", "game_id"]) if not games.empty else set()
+        matrix_draws = draws[(draws["main_numbers"].fillna("").str.strip() != "") & (~draws["game_id"].isin(passive_gids))]
         for (gid, rid), grp in matrix_draws.groupby(["game_id", "regime_id"], dropna=False):
             rid_str = str(rid) if pd.notna(rid) and str(rid).strip() else f"{gid}_unassigned"
             gmeta = game_lookup.get(gid, {})

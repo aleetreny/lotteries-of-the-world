@@ -106,32 +106,36 @@ def main() -> None:
 
     # Country economics tables
     econ_sales = con.execute("""
-        SELECT iso2, country_name_en, accounting_basis, fiscal_year,
+        SELECT iso2, country_name_en, fiscal_year,
+               CASE WHEN includes_blended_casino_sports THEN 'Blended' ELSE 'Pure' END AS scope,
                ROUND(total_sales_usd / 1e9, 2) AS sales_usd_B,
                ROUND(total_prizes_usd / 1e9, 2) AS prizes_usd_B,
                ROUND(total_good_causes_usd / 1e9, 2) AS good_causes_usd_B,
                ROUND(weighted_rtp_pct, 1) AS rtp_pct,
                tax_rate_top_pct AS top_tax_pct,
                ROUND(post_tax_effective_rtp_top_pct, 1) AS post_tax_rtp_pct,
-               ROUND(sales_per_capita_usd, 1) AS sales_per_capita_usd,
-               ROUND(sales_pct_gdp, 3) AS sales_pct_gdp
+               ROUND(sales_per_capita_ppp, 1) AS sales_pc_ppp,
+               ROUND(sales_pct_gdp, 3) AS sales_pct_gdp,
+               ROUND(gini_index, 1) AS gini
         FROM v_country_economics
         WHERE total_sales_usd IS NOT NULL AND accounting_basis = 'GROSS_SALES'
         ORDER BY total_sales_usd DESC
-        LIMIT 25
+        LIMIT 30
     """).df()
 
     econ_pc = con.execute("""
         SELECT iso2, country_name_en, fiscal_year,
-               ROUND(sales_per_capita_usd, 1) AS sales_per_capita_usd,
+               CASE WHEN includes_blended_casino_sports THEN 'Blended' ELSE 'Pure' END AS scope,
+               ROUND(sales_per_capita_ppp, 1) AS sales_pc_ppp,
+               ROUND(sales_per_capita_usd, 1) AS sales_pc_usd,
                ROUND(sales_pct_gdp, 3) AS sales_pct_gdp,
-               ROUND(total_sales_usd / 1e9, 2) AS sales_usd_B,
+               ROUND(weighted_rtp_pct, 1) AS rtp_pct,
                tax_regime_type,
                tax_rate_top_pct AS top_tax_pct
         FROM v_country_economics
-        WHERE sales_per_capita_usd IS NOT NULL AND accounting_basis = 'GROSS_SALES'
-        ORDER BY sales_per_capita_usd DESC
-        LIMIT 20
+        WHERE sales_per_capita_ppp IS NOT NULL AND accounting_basis = 'GROSS_SALES'
+        ORDER BY sales_per_capita_ppp DESC
+        LIMIT 25
     """).df()
 
     # Mechanics by region
@@ -217,9 +221,9 @@ def main() -> None:
         "",
         "## 2. Forensic Deep Dive: Three Standout Empirical Cases",
         "",
-        "### Case 1 — China Sports Lottery Super Lotto (`cn_dlt`, Daletou 5/35): A Verified $14\\sigma$ Historical Rack-5 Anomaly (2007–2013)",
+        "### Case 1 — China Sports Lottery Super Lotto (`cn_dlt`, Daletou 5/35): Independent Planetary Confirmation of a $14\\sigma$ Historical Rack-5 Anomaly (2007–2013)",
         "",
-        "Out of all **283** worldwide game-regimes tested, **China's Super Lotto (`cn_dlt`)** stands completely apart ($p = 2.6 \\times 10^{-8}$, BH-FDR $q = 7.5 \\times 10^{-6}$). A temporal changepoint audit reveals a stark structural break right at **Draw `13100` (`2013-08-28`)** — **100% independently cross-verified across 962/962 draws (0 mismatches)** between `17500.cn` and `datachart.500.com`:",
+        "Out of all tested worldwide game-regimes, **China's Super Lotto (`cn_dlt`)** stands completely apart ($p = 2.6 \\times 10^{-8}$, BH-FDR $q < 10^{-5}$). This historical front-drum equipment bias was first deposited on Zenodo by **Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23553949`)**, who also proved its non-exploitability after takeout. Our independent cross-verification across **962/962 draws (0 mismatches)** between `17500.cn` and `datachart.500.com` sharpens the changepoint to **Draw `13100` (`2013-08-28`)**, isolates **Rack 5 (balls `29–35`)**, and places it in global context as the lone extreme physical outlier across the planet:",
         "",
         f"- **Pre-September 2013 (`2007-05-30` to `2013-08-31`, $n = {n_pre}$ draws):** Exact $\\chi^2_{{34}} = {chi_pre:.2f}$ (**$p = {p_pre:.2e}$**). Every single ball in the fifth 7-ball group (**Rack 5: balls `29–35`**) appeared roughly **+40% to +51% more often** than balls `01–28` (`1,342` appearances vs. `962.0` expected; Rack-5 hypergeometric **$z = +14.13$, $p = 2.5 \\times 10^{{-45}}$**), with ZERO overlap between the counts of `01–28` (max `157`) and `29–35` (min `171`, max `216` for ball 33) — and occurring uniformly across all 5 drawn positions (`25%–29%` vs. `20%`).",
         f"- **Post-September 2013 (`2013-09-02` to `2026-12-21`, $n = {n_post}$ draws):** Exact $\\chi^2_{{34}} = {chi_post:.2f}$ (**$p = {p_post:.4f}$ — completely uniform for 13 straight years**).",
@@ -233,9 +237,14 @@ def main() -> None:
 
     lines += [
         "",
-        "### Case 2 — Brazil Caixa Lotofácil (`br_lotofacil`, 15/25) & Mega-Sena (`br_mega_sena`, 6/60)",
+        "### Case 2 — Newly Discovered Wave-2 Time-Localized Anomalies (Official APIs & Multi-Decade Archives)",
         "",
-        "- Because **Lotofácil** draws 15 of 25 balls without replacement, naive multinomial $\\chi^2$ underestimates significance by a factor of $(25-1)/(25-15) = 2.40\\times$. Applying Joe's (1993) exact correction yields $\\chi^2_{24} = 55.03$ ($p = 0.00031$, borderline BH-FDR $q = 0.0438$ across 3,860 draws: ball `20` $z=+2.92$, ball `16` $z=-3.42$). Splitting cleanly in half shows `2003–2020` ($n=1,930$) was uniform ($p = 0.274$) while `2020–2026` ($n=1,930$) drives the deviation ($p = 0.0023$). Similarly, **Mega-Sena** ($n=3,099$) is uniform in `1996–2013` ($p = 0.308$) with a nominal dip in `2013–2026` ($p = 7.2 \\times 10^{-5}$, not significant globally at FDR $q=0.195$). Both warrant ongoing ball-set monitoring rather than claims of structural bias.",
+        "Expanding the planetary census from 283 to **440 regimes across 253 games (`1.194M` draws)** uncovered **four additional time-localized, non-duplicate departures** that survive global BH-FDR ($q < 0.05$) — each accompanied by clean internal controls:",
+        "",
+        "- **Ivory Coast LONACI `Loto Bonheur 5/90` (`ci_loto_bonheur_5_90`, official `lotobonheur.ci` JSON API, $n=16,243$):** LONACI's **8,885 classic named physical draws** (`2020–2026`) are **100% uniform** ($\\chi^2_{89} = 92.66, p = 0.374$), as are `Monday Special` ($p=0.979$) and `Special Weekend` ($p=0.418, 0.533$). By contrast, LONACI's **Digital draws** (`Digital 21h`, `Digital 23h`, `Digital Reveil 7h`, `2022–2026`, $n=7,358$) strongly reject uniformity ($\\chi^2_{89} = 333.47$, **$p = 5.96 \\times 10^{-30}$**), with the **exact same numbers (`88` and `19`)** ranking #1/#2 hottest across multiple independent daily digital draws.",
+        "- **Australia Official Lotterywest `Super 66` (`au_super_66`, official Lotterywest CSV API, $n=2,094$):** Uniform in `1986–1990` ($p=0.690$), then shows a **15-year excess on digits `1` & `2` vs. `0` & `8` during `1991–2005`** ($n=783$, $p = 4.4 \\times 10^{-10}$), before returning to textbook uniformity for **20 straight years (`2006–2026`, $n=1,094, p=0.260$)**.",
+        "- **Lithuania `Jėga 6/30` (`lt_jega`, $n=8,808$) & Latvia `Keno 20/62` (`lv_keno`, $n=24,957$):** Both pass uniformity cleanly in early years and recent years, but exhibit sharp multi-year spikes (`lt_jega` `2006–2009`: $p = 1.45 \\times 10^{-37}$; `lv_keno` `2011–2016`: $p = 3.70 \\times 10^{-43}$). Because both series were sourced from a single third-party archive (`LotteryExtreme`), we flag them explicitly as **pending secondary-source cross-verification** against official *Olifėja* / *Latvijas Loto* records before attributing physical causes.",
+        "- **Borderline BH-FDR Monitors — Brazil `Lotofácil` ($q=0.018$) & Netherlands `Lotto r02` ($q=0.018$):** Both sit near the FDR boundary (`br_lotofacil`: uniform `2003–2020` $p=0.274$, dip in `2020–2026` $p=0.0023$; `nl_lotto_r02`: `n=586`, $p=0.00033$) and warrant ongoing monitoring rather than claims of structural bias.",
         "",
         "### Case 3 — Spain's El Gordo de Navidad (`1812–2026`, 215 Draws) & Italy's 11 Ruote (`1939–2026`, 77,704 Draws)",
         "",

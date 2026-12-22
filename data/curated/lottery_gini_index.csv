@@ -1,0 +1,61 @@
+game_id,iso2,country_name_en,region,game_name,mechanic_family,n_tiers,calc_method,top_tier_odds,log10_top_odds,top_tier_pool_share_pct,overall_hit_rate_pct,winner_gini,all_ticket_gini,nominal_rtp_pct,tax_rate_top_pct,country_income_gini,gdp_per_capita_ppp_usd
+nl_staatsloterij,NL,Netherlands,Europe,Staatsloterij (Dutch State Lottery),passive_raffle_ticket,5,pool_share_exact,100000,5.0,1.72,51.111,0.1171,0.54873,65.0,34.2,25.7,86665.27
+es_el_nino,ES,Spain,Europe,El Nino (Epiphany Extraordinary Lottery),passive_raffle_ticket,17,pool_share_exact,100000,5.0,14.29,37.92,0.425,0.78196,70.0,20.0,33.4,59964.25
+eu_eurodreams,INTL,International / Supranational,Global,EuroDreams,annuity_matrix,6,pool_share_exact,19191900,7.283,42.38,21.4658,0.5765,0.90908,52.0,,,
+mx_sorteo_mayor,MX,Mexico,Americas,Sorteo Mayor,passive_raffle_ticket,10,fixed_table_exact,60000,4.778,35.9,20.9383,0.6092,0.91817,60.0,7.0,42.6,25902.33
+fr_loto,FR,France,Europe,FDJ Loto,matrix_plus_bonus,9,pool_share_exact,19068840,7.28,28.72,16.7077,0.5776,0.92943,53.0,0.0,31.8,63974.44
+br_lotofacil,BR,Brazil,Americas,Lotofacil,matrix_draw,5,pool_share_exact,3268760,6.514,34.97,10.5889,0.4927,0.94628,43.35,30.0,50.3,23433.29
+es_el_gordo_navidad,ES,Spain,Europe,El Gordo de Navidad (Spanish Christmas Lottery),passive_raffle_ticket,17,pool_share_exact,100000,5.0,28.57,15.304,0.6762,0.95044,70.0,20.0,33.4,59964.25
+gb_thunderball,GB,United Kingdom,Europe,UK National Lottery Thunderball,matrix_plus_bonus,9,pool_share_exact,8060598,6.906,11.73,8.0752,0.4057,0.95201,52.0,0.0,32.4,64693.12
+mx_melate,MX,Mexico,Americas,Melate,matrix_plus_bonus,9,pool_share_exact,32468436,7.511,43.66,11.9044,0.6075,0.95327,55.0,7.0,42.6,25902.33
+us_millionaire_for_life,US,United States,Americas,Millionaire For Life,annuity_matrix,9,pool_share_exact,22910580,7.36,29.71,11.8096,0.6321,0.95655,52.89,37.0,41.8,90026.52
+br_loteria_federal,BR,Brazil,Americas,Loteria Federal,passive_raffle_ticket,7,fixed_table_exact,100000,5.0,48.52,10.007,0.6114,0.96112,53.0,30.0,50.3,23433.29
+ae_lucky_day,AE,United Arab Emirates,Asia,The UAE Lottery — Lucky Day,matrix_plus_bonus,5,pool_share_exact,8835372,6.946,16.73,8.3521,0.5882,0.9656,40.59,0.0,26.4,84729.89
+es_la_primitiva,ES,Spain,Europe,La Primitiva,matrix_plus_bonus,7,pool_share_exact,139838160,8.146,11.23,11.8638,0.7461,0.96988,55.0,20.0,33.4,59964.25
+es_bonoloto,ES,Spain,Europe,BonoLoto,matrix_plus_bonus,6,pool_share_exact,13983816,7.146,25.27,11.8638,0.7462,0.96989,55.0,20.0,33.4,59964.25
+jp_nenmatsu_jumbo,JP,Japan,Asia,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),passive_raffle_ticket,9,pool_share_exact,20000000,7.301,23.33,11.3012,0.7432,0.97098,46.5,0.0,32.3,55421.88
+tw_super_lotto,TW,Taiwan,Asia,Taiwan Super Lotto (Power Lottery),matrix_plus_bonus,10,pool_share_exact,22085448,7.344,54.93,11.783,0.7681,0.97267,55.0,20.0,,
+ca_lotto_649,CA,Canada,Americas,Lotto 6/49,matrix_plus_bonus,8,pool_share_exact,5000000,6.699,36.98,15.1016,0.825,0.97357,47.0,0.0,31.5,66782.7
+eu_euromillions,INTL,International / Supranational,Global,EuroMillions,matrix_plus_bonus,13,pool_share_exact,139838160,8.146,55.56,7.708,0.6651,0.97418,50.0,,,
+gb_lotto,GB,United Kingdom,Europe,UK National Lottery Lotto,matrix_plus_bonus,6,pool_share_exact,45057474,7.654,32.41,10.8348,0.7666,0.97471,53.0,0.0,32.4,64693.12
+cn_dlt,CN,China,Asia,Super Lotto (Daletou / DLT),matrix_plus_bonus,9,pool_share_exact,21425712,7.331,34.3,6.6705,0.641,0.97606,51.0,20.0,36.0,29333.33
+it_superenalotto,IT,Italy,Europe,SuperEnalotto,matrix_plus_bonus,6,pool_share_exact,622614630,8.794,19.0,4.9631,0.5265,0.9765,60.0,20.0,34.3,62966.53
+cn_ssq,CN,China,Asia,Double Color Ball (Shuangseqiu / SSQ),matrix_plus_bonus,6,pool_share_exact,17721088,7.248,37.78,6.7095,0.652,0.97665,51.0,20.0,36.0,29333.33
+za_powerball,ZA,South Africa,Africa,South Africa PowerBall,matrix_plus_bonus,9,pool_share_exact,33900160,7.53,23.16,6.6981,0.6611,0.9773,48.0,0.0,54.1,16539.56
+it_lotto_ruote,IT,Italy,Europe,Italian Gioco del Lotto (11 Ruote),regional_wheels,5,fixed_table_exact,43949268,7.643,6.82,5.814,0.66,0.98023,53.0,20.0,34.3,62966.53
+at_lotto_6aus45,AT,Austria,Europe,Austrian Lotto 6aus45,matrix_plus_bonus,8,pool_share_exact,8145060,6.911,42.84,8.5459,0.7763,0.98088,48.8,0.0,31.2,77596.79
+in_kerala_state_lottery,IN,India,Asia,Kerala State Lottery (Weekly & Thiruvonam Bumper),passive_raffle_ticket,10,pool_share_exact,9000000,6.954,19.91,5.9408,0.6967,0.98198,60.0,30.0,23.0,11825.25
+tr_sayisal_loto,TR,Türkiye,Asia,Turkey Çılgın Sayısal Loto (formerly Sayısal Loto),matrix_plus_bonus,6,pool_share_exact,622614630,8.794,14.13,4.9631,0.6389,0.98208,55.0,20.0,43.7,45446.3
+cz_sportka,CZ,Czechia,Europe,Czech Sportka 6/49,matrix_plus_bonus,6,pool_share_exact,69919080,7.845,10.0,3.7275,0.5722,0.98406,50.0,15.0,25.7,60344.33
+tw_lotto_649,TW,Taiwan,Asia,Taiwan Big Lotto (Lotto 6/49),matrix_plus_bonus,8,pool_share_exact,13983816,7.146,39.33,3.0952,0.5532,0.98617,56.0,20.0,,
+de_lotto_6aus49,DE,Germany,Europe,German Lotto 6aus49,matrix_plus_bonus,9,pool_share_exact,139838160,8.146,13.01,3.1875,0.5765,0.9865,50.0,0.0,33.7,76387.25
+jp_loto_7,JP,Japan,Asia,Loto 7,matrix_plus_bonus,6,pool_share_exact,10295472,7.013,28.78,3.8269,0.6607,0.98702,45.0,0.0,32.3,55421.88
+co_baloto,CO,Colombia,Americas,Baloto,matrix_plus_bonus,8,pool_share_exact,15401568,7.188,73.49,6.9533,0.8297,0.98816,50.0,20.0,54.4,22624.85
+us_mega_millions,US,United States,Americas,Mega Millions,matrix_plus_bonus,9,pool_share_exact,290472336,8.463,55.26,4.3339,0.7267,0.98816,50.0,37.0,41.8,90026.52
+eu_eurojackpot,INTL,International / Supranational,Global,Eurojackpot,matrix_plus_bonus,12,pool_share_exact,139838160,8.146,39.56,3.1416,0.637,0.9886,50.0,,,
+au_saturday_lotto,AU,Australia,Oceania,Saturday Lotto (TattsLotto / X Lotto / Gold Lotto),matrix_plus_bonus,6,pool_share_exact,8145060,6.911,28.0,2.3834,0.5787,0.98996,60.0,0.0,33.8,72198.41
+au_oz_lotto,AU,Australia,Oceania,Oz Lotto,matrix_plus_bonus,7,pool_share_exact,62891499,7.799,40.0,1.9868,0.5294,0.99065,60.0,0.0,33.8,72198.41
+th_glo_lottery,TH,Thailand,Asia,Thai Government Lottery (Salak Kin Baeng Rattaban),passive_raffle_ticket,9,pool_share_exact,1000000,6.0,12.5,1.4168,0.3577,0.9909,60.0,0.5,33.3,26249.77
+au_powerball,AU,Australia,Oceania,Powerball Australia,matrix_plus_bonus,9,pool_share_exact,134490400,8.129,31.5,2.2737,0.6089,0.99111,60.0,0.0,33.8,72198.41
+ca_lotto_max,CA,Canada,Americas,Lotto Max,matrix_plus_bonus,9,pool_share_exact,133784560,8.126,53.0,4.2849,0.7983,0.99136,48.0,0.0,31.5,66782.7
+hu_otoslotto,HU,Hungary,Europe,Hungarian Otoslotto 5/90,matrix_draw,4,pool_share_exact,43949268,7.643,30.0,2.3296,0.6312,0.99141,48.0,0.0,30.6,49839.1
+jp_loto_6,JP,Japan,Asia,Loto 6,matrix_plus_bonus,5,pool_share_exact,6096454,6.785,36.46,2.7165,0.6913,0.99161,45.0,0.0,32.3,55421.88
+gh_national_weekly,GH,Ghana,Africa,Ghana National Weekly Lotto (5/90),matrix_draw,5,fixed_table_exact,43949268,7.643,0.08,1.3695,0.4767,0.99283,,0.0,43.5,8610.28
+ch_swiss_lotto,CH,Switzerland,Europe,Swiss Lotto,matrix_plus_bonus,8,pool_share_exact,31474716,7.498,38.64,2.9065,0.7667,0.99322,53.0,35.0,33.5,102567.23
+sg_toto,SG,Singapore,Asia,Singapore Pools TOTO,matrix_plus_bonus,7,pool_share_exact,13983816,7.146,38.32,1.8638,0.6419,0.99333,54.0,0.0,,163353.99
+za_lotto,ZA,South Africa,Africa,South Africa Lotto,matrix_plus_bonus,8,pool_share_exact,20358520,7.309,33.36,2.6144,0.7499,0.99346,48.0,0.0,54.1,16539.56
+us_powerball,US,United States,Americas,Powerball,matrix_plus_bonus,9,pool_share_exact,292201338,8.466,68.01,4.0214,0.8383,0.9935,50.0,37.0,41.8,90026.52
+ie_lotto,IE,Ireland,Europe,Irish Lotto,matrix_plus_bonus,8,pool_share_exact,10737573,7.031,59.32,3.4826,0.831,0.99411,54.0,0.0,29.0,146527.78
+kr_lotto_645,KR,South Korea,Asia,Lotto 6/45,matrix_plus_bonus,5,pool_share_exact,8145060,6.911,47.93,2.3834,0.7542,0.99414,50.0,33.0,32.9,63440.91
+pl_lotto,PL,Poland,Europe,Polish Lotto 6/49,matrix_draw,4,pool_share_exact,13983816,7.146,44.0,1.8638,0.6974,0.99436,51.0,10.0,28.5,54591.45
+ro_loto_6_49,RO,Romania,Europe,Romania Loto 6/49,matrix_draw,4,pool_share_exact,13983816,7.146,49.91,1.8638,0.8139,0.99653,45.0,40.0,29.8,51195.15
+hk_mark_six,HK,Hong Kong,Asia,Hong Kong Mark Six,matrix_plus_bonus,7,pool_share_exact,13983816,7.146,26.0,1.8638,0.8292,0.99682,54.0,0.0,,80523.5
+br_quina,BR,Brazil,Americas,Quina,matrix_draw,4,pool_share_exact,24040016,7.381,65.0,2.9259,0.8919,0.99684,43.35,30.0,50.3,23433.29
+gr_tzoker,GR,Greece,Europe,Greek Tzoker,matrix_plus_bonus,8,pool_share_exact,24435180,7.388,65.96,2.9293,0.9075,0.99729,50.0,20.0,33.4,45457.9
+pe_la_tinka,PE,Peru,Americas,La Tinka,matrix_plus_bonus,8,pool_share_exact,22957480,7.361,84.17,2.4763,0.9305,0.99828,50.0,10.0,40.1,18816.1
+vn_vietlott_power_655,VN,Vietnam,Asia,Vietlott Power 6/55,matrix_plus_bonus,5,pool_share_exact,28989675,7.462,68.12,1.3329,0.8764,0.99835,55.0,10.0,36.1,18088.49
+sg_4d,SG,Singapore,Asia,Singapore Pools 4D,digits_draw,5,pool_share_exact,10000,4.0,30.35,0.23,0.5444,0.99895,65.0,0.0,,163353.99
+nz_lotto_powerball,NZ,New Zealand,Oceania,Lotto NZ & Powerball,matrix_plus_bonus,8,pool_share_exact,53737320,7.73,82.04,0.3911,0.8658,0.99948,55.0,0.0,,57350.36
+br_mega_sena,BR,Brazil,Americas,Mega-Sena,matrix_draw,3,pool_share_exact,50063860,7.7,62.0,0.0435,0.8043,0.99991,43.35,30.0,50.3,23433.29
+ar_quini_6,AR,Argentina,Americas,Quini 6,matrix_draw,3,pool_share_exact,9366819,6.972,84.34,0.1275,0.9606,0.99995,45.0,31.0,42.4,32616.26
+pt_lotaria_classica,PT,Portugal,Europe,Lotaria Classica (Portuguese Classic Lottery),passive_raffle_ticket,6,fixed_table_exact,100000,5.0,74.18,0.009,0.7846,0.99998,65.0,20.0,33.9,50637.39

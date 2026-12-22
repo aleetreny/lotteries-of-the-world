@@ -1,4 +1,4 @@
-"""Unify all staged agent tables into data/db/lottery_atlas.duckdb and data/curated/."""
+"""Unify all Wave-1 + Wave-2 staged agent tables into data/db/lottery_atlas.duckdb and data/curated/."""
 
 from __future__ import annotations
 
@@ -129,8 +129,10 @@ AGGREGATE_OPERATORS = {
     "eu_allwyn_group",
     "it_adm_public_gaming",
     "co_coljuegos",
-    "vn_xo_so_kien_thiet",  # Vietnam 2023 total market rollup overlaps with vn_vietlott if summed naively
+    "vn_xo_so_kien_thiet",
 }
+
+BLENDED_CASINO_SPORTS_ISO2 = {"PL", "NL", "NO", "HU", "AR", "SG"}
 
 
 def _canon_op(val: Any) -> str:
@@ -209,18 +211,29 @@ def _coalesce_records(
     priority_agents: list[str] | None = None,
     pipe_union_cols: set[str] | None = None,
     comma_union_cols: set[str] | None = None,
+    authoritative_agents: set[str] | None = None,
+    authoritative_clear_cols: set[str] | None = None,
 ) -> pd.DataFrame:
+    """Coalesce records across agents respecting priority_agents (lower index = higher priority).
+
+    If an agent is in authoritative_agents (and processed first), its explicit blank values on
+    authoritative_clear_cols are locked so lower-priority stale Wave-1 values cannot backfill over them.
+    """
     if not dfs:
         return pd.DataFrame()
     pipe_union_cols = pipe_union_cols or set()
     comma_union_cols = comma_union_cols or set()
+    authoritative_agents = authoritative_agents or set()
+    authoritative_clear_cols = authoritative_clear_cols or set()
     priority_map = {name: i for i, name in enumerate(priority_agents or [])}
     ordered = sorted(dfs, key=lambda x: (priority_map.get(x[0], 999), x[0]))
 
     merged: dict[tuple[str, ...], dict[str, Any]] = {}
+    locked_keys: set[tuple[str, ...]] = set()
     all_cols = list(ordered[0][1].columns)
 
     for agent_name, df in ordered:
+        is_auth = agent_name in authoritative_agents
         for row in df.to_dict(orient="records"):
             key_parts = []
             valid_key = True
@@ -237,8 +250,11 @@ def _coalesce_records(
                 merged[key] = {c: ("" if _is_empty(row.get(c)) else row.get(c)) for c in all_cols}
                 for i, pk in enumerate(pk_cols):
                     merged[key][pk] = key_parts[i]
+                if is_auth:
+                    locked_keys.add(key)
             else:
                 existing = merged[key]
+                is_locked = key in locked_keys
                 for c in all_cols:
                     new_v = row.get(c)
                     old_v = existing.get(c)
@@ -251,15 +267,19 @@ def _coalesce_records(
                             str(old_v).strip().upper(), 0
                         ):
                             existing[c] = str(new_v).strip().upper()
+                    elif is_locked and c in authoritative_clear_cols:
+                        # Authoritative audit already decided this field (including intentional blanking!)
+                        continue
                     elif _is_empty(old_v) and not _is_empty(new_v):
                         existing[c] = new_v
                     elif (
-                        c in {"cultural_tradition_summary", "legal_status_summary", "tradition_and_context", "tax_notes", "beneficiary_notes"}
+                        not is_locked
+                        and c in {"cultural_tradition_summary", "legal_status_summary", "tradition_and_context", "tax_notes", "beneficiary_notes"}
                         and not _is_empty(new_v)
                         and len(str(new_v)) > len(str(old_v)) + 25
                     ):
                         existing[c] = new_v
-                    elif c == "has_national_lottery" and str(old_v) == "none_known" and str(new_v) not in {"", "none_known"}:
+                    elif not is_locked and c == "has_national_lottery" and str(old_v) == "none_known" and str(new_v) not in {"", "none_known"}:
                         existing[c] = new_v
 
     return pd.DataFrame(list(merged.values()), columns=all_cols)
@@ -326,8 +346,22 @@ def build_countries() -> pd.DataFrame:
     df = _coalesce_records(
         dfs,
         pk_cols=["iso2"],
-        priority_agents=["agent_global_registry", "agent_africa_mena_draws", "agent_history_culture"],
+        priority_agents=[
+            "agent_w2_tax_legal_world_audit",
+            "agent_global_registry",
+            "agent_africa_mena_draws",
+            "agent_history_culture",
+        ],
         pipe_union_cols={"source_urls"},
+        authoritative_agents={"agent_w2_tax_legal_world_audit"},
+        authoritative_clear_cols={
+            "has_national_lottery",
+            "state_monopoly_model",
+            "tax_regime_type",
+            "tax_rate_top_pct",
+            "tax_exempt_threshold_local",
+            "currency_code",
+        },
     )
     if df.empty:
         return pd.DataFrame(columns=SCHEMAS["countries"])
@@ -350,6 +384,7 @@ def build_operators() -> pd.DataFrame:
         dfs,
         pk_cols=["operator_id"],
         priority_agents=[
+            "agent_w2_global_financials_ppp",
             "agent_global_registry",
             "agent_north_america",
             "agent_apac_draws",
@@ -382,7 +417,9 @@ def build_operators() -> pd.DataFrame:
 
 def _infer_accounting_basis(notes: Any) -> str:
     s = str(notes or "").upper()
-    if "[BASIS: GGR_REVENUE]" in s or "GGR" in s or "NET GAMING REVENUE" in s:
+    if "[BASIS: GROSS_SALES]" in s:
+        return "GROSS_SALES"
+    if "[BASIS: GGR_REVENUE]" in s or re.search(r"\bGGR\b", s) or "NET GAMING REVENUE" in s:
         return "GGR_REVENUE"
     if "[BASIS: SURPLUS_ONLY]" in s or "SURPLUS ONLY" in s:
         return "SURPLUS_ONLY"
@@ -398,6 +435,7 @@ def build_operator_financials(countries_df: pd.DataFrame) -> pd.DataFrame:
         dfs,
         pk_cols=["operator_id", "fiscal_year"],
         priority_agents=[
+            "agent_w2_global_financials_ppp",
             "agent_global_registry",
             "agent_north_america",
             "agent_apac_draws",
@@ -405,6 +443,17 @@ def build_operator_financials(countries_df: pd.DataFrame) -> pd.DataFrame:
             "agent_africa_mena_draws",
             "agent_europe_draws",
         ],
+        authoritative_agents={"agent_w2_global_financials_ppp"},
+        authoritative_clear_cols={
+            "gross_sales_local",
+            "prizes_paid_local",
+            "good_causes_local",
+            "gross_sales_usd",
+            "prizes_paid_usd",
+            "good_causes_usd",
+            "payout_ratio_pct",
+            "notes",
+        },
     )
     if df.empty:
         return pd.DataFrame(columns=SCHEMAS["operator_financials"] + ["accounting_basis", "is_aggregate_entity"])
@@ -443,7 +492,6 @@ def build_operator_financials(countries_df: pd.DataFrame) -> pd.DataFrame:
     df["accounting_basis"] = df["notes"].map(_infer_accounting_basis)
     df["is_aggregate_entity"] = df["operator_id"].isin(AGGREGATE_OPERATORS)
 
-    # Compute RTP strictly on GROSS_SALES rows where both prizes and gross sales exist and prizes <= sales
     mask_rtp = (
         df["payout_ratio_pct"].isna()
         & (df["accounting_basis"] == "GROSS_SALES")
@@ -466,11 +514,15 @@ def build_games() -> pd.DataFrame:
         dfs,
         pk_cols=["game_id"],
         priority_agents=[
-            "agent_africa_mena_draws",  # owns ro_loto_6_49 with 2,497 draws!
+            "agent_africa_mena_draws",
             "agent_europe_draws",
             "agent_north_america",
             "agent_latam_draws",
             "agent_apac_draws",
+            "agent_w2_europe_draws_expansion",
+            "agent_w2_americas_draws_expansion",
+            "agent_w2_apac_africa_expansion",
+            "agent_w2_prize_structure_and_jackpots",
         ],
         pipe_union_cols={"source_urls"},
     )
@@ -517,6 +569,9 @@ def build_game_rule_regimes() -> pd.DataFrame:
             "agent_north_america",
             "agent_latam_draws",
             "agent_apac_draws",
+            "agent_w2_europe_draws_expansion",
+            "agent_w2_americas_draws_expansion",
+            "agent_w2_apac_africa_expansion",
         ],
     )
     if df.empty:
@@ -557,7 +612,6 @@ def build_historical_timeline() -> pd.DataFrame:
         return pd.DataFrame(columns=SCHEMAS["historical_timeline"])
     df["iso2"] = df["iso2"].astype(str).str.strip().str.upper()
     df = _to_numeric_cols(df, float_cols=[], int_cols=["year", "significance_score"])
-    # Deduplicate same exact_date + iso2 + game_id (keeping richest description)
     df["_desc_len"] = df["description"].fillna("").astype(str).str.len()
     df = df.sort_values(["year", "exact_date", "_desc_len"], ascending=[True, True, False])
     has_exact = (df["exact_date"].fillna("").str.strip() != "") & (df["game_id"].fillna("").str.strip() != "")
@@ -617,14 +671,47 @@ def build_draws(regimes_df: pd.DataFrame) -> pd.DataFrame:
         )
         has_outcome = (df["main_numbers"] != "") | (df["ticket_number_str"] != "") | (df["bonus_numbers"] != "")
         df = df[has_outcome]
+        # Prefer richer rows (e.g. Wave-2 jackpot_winners / jackpot_local enrichments) when deduplicating by draw_id
+        df["_richness"] = (
+            df["jackpot_winners"].notna().astype(int) * 4
+            + df["jackpot_local"].notna().astype(int) * 2
+            + (df["main_numbers_drawn_order"] != "").astype(int)
+            + (df["extra_label"] != "").astype(int)
+        )
         parts.append(df)
 
     all_draws = pd.concat(parts, ignore_index=True)
-    all_draws = all_draws.drop_duplicates(subset=["draw_id"], keep="first")
+
+    # Coalesce duplicate draw_ids so Wave-2 jackpot/winner enrichment merges cleanly into Wave-1 base rows!
+    dup_mask = all_draws.duplicated(subset=["draw_id"], keep=False)
+    if dup_mask.any():
+        non_dups = all_draws[~dup_mask].drop(columns=["_richness"])
+        dups = all_draws[dup_mask].sort_values(["draw_id", "_richness"], ascending=[True, False])
+        coalesced_rows = []
+        for did, grp in dups.groupby("draw_id", sort=False):
+            base = grp.iloc[0].to_dict()
+            for idx_row in range(1, len(grp)):
+                nxt = grp.iloc[idx_row]
+                for col in ["draw_number", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label", "jackpot_currency"]:
+                    if (not base.get(col)) and nxt[col]:
+                        base[col] = nxt[col]
+                for col in ["jackpot_local", "jackpot_winners", "total_prize_pool_local"]:
+                    if pd.isna(base.get(col)) and pd.notna(nxt[col]):
+                        base[col] = nxt[col]
+            base.pop("_richness", None)
+            coalesced_rows.append(base)
+        all_draws = pd.concat([non_dups, pd.DataFrame(coalesced_rows)], ignore_index=True)
+    else:
+        all_draws = all_draws.drop(columns=["_richness"])
+
+    # Secondary exact-outcome deduplication (keep richest first)
+    all_draws["_rich2"] = all_draws["jackpot_winners"].notna().astype(int) * 2 + all_draws["jackpot_local"].notna().astype(int)
+    all_draws = all_draws.sort_values(["game_id", "draw_date", "_rich2", "draw_id"], ascending=[True, True, False, True])
     all_draws = all_draws.drop_duplicates(
         subset=["game_id", "draw_date", "draw_number", "main_numbers", "bonus_numbers", "ticket_number_str", "extra_label"],
         keep="first",
-    )
+    ).drop(columns=["_rich2"])
+
     all_draws = all_draws.sort_values(["game_id", "draw_date", "draw_id"]).reset_index(drop=True)
     all_draws["regime_id"] = _assign_regimes(all_draws, regimes_df)
     return all_draws
@@ -646,11 +733,33 @@ def build_sources_manifest() -> pd.DataFrame:
     return df.sort_values(["agent_slug", "source_id"]).reset_index(drop=True)
 
 
+def build_simple_table(
+    table_name: str,
+    pk_cols: list[str],
+    float_cols: list[str] | None = None,
+    int_cols: list[str] | None = None,
+    sort_cols: list[str] | None = None,
+) -> pd.DataFrame:
+    dfs = _load_staged(table_name)
+    for _, df in dfs:
+        if "iso2" in df.columns:
+            df["iso2"] = df["iso2"].astype(str).str.strip().str.upper()
+        if "game_id" in df.columns:
+            df["game_id"] = df["game_id"].map(lambda x: "" if _is_empty(x) else _canon_game(x))
+    df = _coalesce_records(dfs, pk_cols=pk_cols)
+    if df.empty:
+        return pd.DataFrame(columns=SCHEMAS[table_name])
+    df = _to_numeric_cols(df, float_cols=float_cols or [], int_cols=int_cols or [])
+    if sort_cols:
+        df = df.sort_values(sort_cols, na_position="last").reset_index(drop=True)
+    return df
+
+
 def main() -> None:
     DATA_CURATED.mkdir(parents=True, exist_ok=True)
     DATA_DB.mkdir(parents=True, exist_ok=True)
 
-    print("Building unified tables from data/staged/* ...")
+    print("Building unified Wave 1 + Wave 2 tables from data/staged/* ...")
     countries = build_countries()
     operators = build_operators()
     operator_financials = build_operator_financials(countries)
@@ -659,6 +768,49 @@ def main() -> None:
     timeline = build_historical_timeline()
     draws = build_draws(regimes)
     sources = build_sources_manifest()
+
+    # Wave-2 rich extension tables
+    prize_tiers = build_simple_table(
+        "prize_tiers",
+        pk_cols=["tier_id"],
+        float_cols=["odds_denominator", "fixed_prize_local", "fixed_prize_usd", "pool_share_pct", "ticket_price_local"],
+        int_cols=["tier_rank"],
+        sort_cols=["game_id", "tier_rank"],
+    )
+    jackpot_records = build_simple_table(
+        "jackpot_records",
+        pk_cols=["record_id"],
+        float_cols=["advertised_jackpot_local", "advertised_jackpot_usd", "cash_value_usd", "tax_rate_applied_pct", "estimated_net_takehome_usd"],
+        int_cols=["n_winning_tickets"],
+        sort_cols=["advertised_jackpot_usd"],
+    )
+    if not jackpot_records.empty:
+        jackpot_records = jackpot_records.sort_values("advertised_jackpot_usd", ascending=False, na_position="last").reset_index(drop=True)
+
+    civic_projects = build_simple_table(
+        "civic_projects_funded",
+        pk_cols=["project_id"],
+        float_cols=["funding_amount_local", "funding_amount_usd", "lat", "lon"],
+        sort_cols=["iso2", "project_id"],
+    )
+    cultural_traditions = build_simple_table(
+        "cultural_traditions_catalog",
+        pk_cols=["tradition_id"],
+        sort_cols=["iso2", "tradition_id"],
+    )
+    archival_media = build_simple_table(
+        "archival_media_manifest",
+        pk_cols=["media_id"],
+        int_cols=["width_px", "height_px"],
+        sort_cols=["iso2", "media_id"],
+    )
+    macro_ppp = build_simple_table(
+        "macro_indicators_ppp",
+        pk_cols=["iso2"],
+        float_cols=["gdp_ppp_usd", "gdp_per_capita_ppp_usd", "ppp_conversion_factor", "gini_index", "adult_pop_15plus_pct", "urban_pop_pct"],
+        int_cols=["gini_year", "macro_ppp_year"],
+        sort_cols=["iso2"],
+    )
 
     tables = {
         "countries": countries,
@@ -669,6 +821,12 @@ def main() -> None:
         "historical_timeline": timeline,
         "draws": draws,
         "sources_manifest": sources,
+        "prize_tiers": prize_tiers,
+        "jackpot_records": jackpot_records,
+        "civic_projects_funded": civic_projects,
+        "cultural_traditions_catalog": cultural_traditions,
+        "archival_media_manifest": archival_media,
+        "macro_indicators_ppp": macro_ppp,
     }
 
     for name, df in tables.items():
@@ -679,7 +837,7 @@ def main() -> None:
             df.to_csv(csv_path, index=False)
         else:
             df.to_csv(DATA_CURATED / "draws.csv.gz", index=False, compression="gzip")
-        print(f"  {name:22s}: {len(df):>9,d} rows -> {pq_path.name}")
+        print(f"  {name:28s}: {len(df):>10,d} rows -> {pq_path.name}")
 
     db_path = DATA_DB / "lottery_atlas.duckdb"
     if db_path.exists():
@@ -707,6 +865,7 @@ def main() -> None:
             g.jackpot_odds_denominator,
             g.nominal_rtp_pct,
             COUNT(d.draw_id) AS n_draws,
+            SUM(CASE WHEN d.jackpot_winners IS NOT NULL THEN 1 ELSE 0 END) AS n_draws_with_winners,
             MIN(d.draw_date) AS first_draw_date,
             MAX(d.draw_date) AS last_draw_date,
             COUNT(DISTINCT NULLIF(d.regime_id, '')) AS n_regimes_covered
@@ -717,8 +876,9 @@ def main() -> None:
         ORDER BY n_draws DESC, g.iso2, g.game_id
     """)
 
-    # Double-count-free country economics view respecting GROSS_SALES vs GGR_REVENUE basis
-    con.execute("""
+    # Double-count-free country economics view with parallel GROSS_SALES, GGR_REVENUE, PPP & Gini
+    blended_sql = ", ".join(f"'{x}'" for x in sorted(BLENDED_CASINO_SPORTS_ISO2))
+    con.execute(f"""
         CREATE OR REPLACE VIEW v_country_economics AS
         WITH latest_op_fin AS (
             SELECT
@@ -739,13 +899,12 @@ def main() -> None:
         gross_country AS (
             SELECT
                 iso2,
-                'GROSS_SALES' AS accounting_basis,
-                MAX(fiscal_year) AS latest_fiscal_year,
-                COUNT(DISTINCT operator_id) AS n_operators_reporting,
-                SUM(gross_sales_usd) AS total_sales_usd,
+                MAX(fiscal_year) AS gross_fiscal_year,
+                COUNT(DISTINCT operator_id) AS n_gross_ops,
+                SUM(gross_sales_usd) AS gross_sales_usd,
                 CASE WHEN SUM(CASE WHEN prizes_paid_usd IS NOT NULL THEN gross_sales_usd ELSE 0 END) >= 0.80 * SUM(gross_sales_usd)
                      THEN SUM(prizes_paid_usd) ELSE NULL END AS total_prizes_usd,
-                SUM(good_causes_usd) AS total_good_causes_usd,
+                SUM(good_causes_usd) AS gross_good_causes_usd,
                 ROUND(100.0 * SUM(CASE WHEN prizes_paid_usd IS NOT NULL THEN gross_sales_usd ELSE 0 END) / SUM(gross_sales_usd), 1) AS prizes_coverage_pct,
                 CASE WHEN SUM(CASE WHEN prizes_paid_usd IS NOT NULL THEN gross_sales_usd END) > 0
                      THEN 100.0 * SUM(prizes_paid_usd) / SUM(CASE WHEN prizes_paid_usd IS NOT NULL THEN gross_sales_usd END)
@@ -757,24 +916,13 @@ def main() -> None:
         ggr_country AS (
             SELECT
                 iso2,
-                'GGR_REVENUE' AS accounting_basis,
-                MAX(fiscal_year) AS latest_fiscal_year,
-                COUNT(DISTINCT operator_id) AS n_operators_reporting,
-                SUM(gross_sales_usd) AS total_sales_usd,
-                CAST(NULL AS DOUBLE) AS total_prizes_usd,
-                SUM(good_causes_usd) AS total_good_causes_usd,
-                0.0 AS prizes_coverage_pct,
-                CAST(NULL AS DOUBLE) AS weighted_rtp_pct
+                MAX(fiscal_year) AS ggr_fiscal_year,
+                COUNT(DISTINCT operator_id) AS n_ggr_ops,
+                SUM(gross_sales_usd) AS ggr_revenue_usd,
+                SUM(good_causes_usd) AS ggr_good_causes_usd
             FROM latest_op_fin
             WHERE rn = 1 AND accounting_basis = 'GGR_REVENUE'
             GROUP BY iso2
-        ),
-        merged_fin AS (
-            SELECT * FROM gross_country
-            UNION ALL
-            SELECT g.* FROM ggr_country g
-            LEFT JOIN gross_country gr ON g.iso2 = gr.iso2
-            WHERE gr.iso2 IS NULL
         )
         SELECT
             c.iso2,
@@ -790,22 +938,42 @@ def main() -> None:
             c.population,
             c.gdp_usd,
             c.gdp_per_capita_usd,
-            mf.accounting_basis,
-            mf.latest_fiscal_year AS fiscal_year,
-            COALESCE(mf.n_operators_reporting, 0) AS n_operators_reporting,
-            mf.total_sales_usd,
-            mf.total_prizes_usd,
-            mf.prizes_coverage_pct,
-            mf.total_good_causes_usd,
-            mf.weighted_rtp_pct,
-            CASE WHEN c.population > 0 AND mf.total_sales_usd IS NOT NULL THEN mf.total_sales_usd / c.population END AS sales_per_capita_usd,
-            CASE WHEN c.population > 0 AND mf.total_prizes_usd IS NOT NULL THEN mf.total_prizes_usd / c.population END AS prizes_per_capita_usd,
-            CASE WHEN c.gdp_usd > 0 AND mf.total_sales_usd IS NOT NULL THEN 100.0 * mf.total_sales_usd / c.gdp_usd END AS sales_pct_gdp,
-            CASE WHEN mf.weighted_rtp_pct IS NOT NULL AND c.tax_rate_top_pct IS NOT NULL
-                 THEN mf.weighted_rtp_pct * (1.0 - LEAST(c.tax_rate_top_pct, 100.0) / 100.0) END AS post_tax_effective_rtp_top_pct
+            m.gdp_ppp_usd,
+            m.gdp_per_capita_ppp_usd,
+            m.ppp_conversion_factor,
+            m.gini_index,
+            m.adult_pop_15plus_pct,
+            m.urban_pop_pct,
+            CASE WHEN gr.gross_sales_usd IS NOT NULL THEN 'GROSS_SALES'
+                 WHEN gg.ggr_revenue_usd IS NOT NULL THEN 'GGR_REVENUE'
+                 ELSE NULL END AS accounting_basis,
+            COALESCE(gr.gross_fiscal_year, gg.ggr_fiscal_year) AS fiscal_year,
+            COALESCE(gr.n_gross_ops, 0) + COALESCE(gg.n_ggr_ops, 0) AS n_operators_reporting,
+            COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) AS total_sales_usd,
+            gr.gross_sales_usd,
+            gg.ggr_revenue_usd,
+            gr.total_prizes_usd,
+            gr.prizes_coverage_pct,
+            COALESCE(gr.gross_good_causes_usd, 0) + COALESCE(gg.ggr_good_causes_usd, 0) AS total_good_causes_usd_raw,
+            CASE WHEN gr.gross_good_causes_usd IS NOT NULL OR gg.ggr_good_causes_usd IS NOT NULL
+                 THEN COALESCE(gr.gross_good_causes_usd, 0) + COALESCE(gg.ggr_good_causes_usd, 0) END AS total_good_causes_usd,
+            gr.weighted_rtp_pct,
+            (c.iso2 IN ({blended_sql})) AS includes_blended_casino_sports,
+            CASE WHEN c.population > 0 AND COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) IS NOT NULL
+                 THEN COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) / c.population END AS sales_per_capita_usd,
+            CASE WHEN c.population > 0 AND gr.gross_sales_usd IS NOT NULL AND c.gdp_per_capita_usd > 0 AND m.gdp_per_capita_ppp_usd > 0
+                 THEN (gr.gross_sales_usd / c.population) * (m.gdp_per_capita_ppp_usd / c.gdp_per_capita_usd) END AS sales_per_capita_ppp,
+            CASE WHEN c.population > 0 AND gr.total_prizes_usd IS NOT NULL
+                 THEN gr.total_prizes_usd / c.population END AS prizes_per_capita_usd,
+            CASE WHEN c.gdp_usd > 0 AND COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) IS NOT NULL
+                 THEN 100.0 * COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) / c.gdp_usd END AS sales_pct_gdp,
+            CASE WHEN gr.weighted_rtp_pct IS NOT NULL AND c.tax_rate_top_pct IS NOT NULL
+                 THEN gr.weighted_rtp_pct * (1.0 - LEAST(c.tax_rate_top_pct, 100.0) / 100.0) END AS post_tax_effective_rtp_top_pct
         FROM countries c
-        LEFT JOIN merged_fin mf ON c.iso2 = mf.iso2
-        ORDER BY mf.total_sales_usd DESC NULLS LAST, c.iso2
+        LEFT JOIN macro_indicators_ppp m ON c.iso2 = m.iso2
+        LEFT JOIN gross_country gr ON c.iso2 = gr.iso2
+        LEFT JOIN ggr_country gg ON c.iso2 = gg.iso2
+        ORDER BY gr.gross_sales_usd DESC NULLS LAST, gg.ggr_revenue_usd DESC NULLS LAST, c.iso2
     """)
 
     econ_df = con.execute("SELECT * FROM v_country_economics").df()
