@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2, pearsonr, spearmanr
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 
 
 def exact_chi2_wor(counts: np.ndarray, n_draws: int, k: int, n_pool: int) -> tuple[float, float]:

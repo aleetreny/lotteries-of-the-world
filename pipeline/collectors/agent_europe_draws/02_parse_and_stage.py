@@ -656,7 +656,10 @@ def parse_eurojackpot(draws: list[dict[str, Any]], counts: Counter[str]) -> None
                 continue
             mains = [int(r[f"n{i}"]) for i in range(1, 6)]
             euros = [int(r["e1"]), int(r["e2"])]
-            w, jp = hu_ej_meta.get(dstr, (None, None))
+            hu_w, jp = hu_ej_meta.get(dstr, (None, None))
+            # IMPORTANT: hu_eurojackpot.csv reports HUNGARY-ONLY national winners, NEVER pan-European Tier-1 winners!
+            # Keep pan-European jackpot_winners=None here so official Veikkaus pan-European Tier-1 counts populate cleanly.
+            extra_lbl = json.dumps({"hu_national_tier1_winners": hu_w}) if hu_w is not None else None
             seen.add(dstr)
             draws.append(
                 make_row(
@@ -665,9 +668,10 @@ def parse_eurojackpot(draws: list[dict[str, Any]], counts: Counter[str]) -> None
                     draw_date=dstr,
                     main_numbers=mains,
                     bonus_numbers=euros,
+                    extra_label=extra_lbl,
                     jackpot_local=jp,
                     jackpot_currency="EUR" if jp is not None else None,
-                    jackpot_winners=w,
+                    jackpot_winners=None,
                     source_id=src,
                 )
             )

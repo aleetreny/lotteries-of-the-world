@@ -1,14 +1,14 @@
-# Lottery Atlas — Wave-3 State Profit, Game Profitability, Hardware Forensics & Epic Global Findings
+# Lottery Atlas — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings
 
-Computed reproducibly from `data/db/lottery_atlas.duckdb` (**20 canonical tables**, **3,008,348 verified draws** across **573 games** and **120 jurisdictions**, **306,217 draws with verified `jackpot_winners`**, and **751 regime-segmented statistical tests**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,049,141 draw records** [`3,033,356` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,903 draws with verified `jackpot_winners`**, and **755 regime-segmented statistical tests**).
 
 ---
 
-## 1. How Much Money Does the State Really Capture? (The Global "Double-Dip / Triple-Dip" Audit)
+## 1. How Much Money Does the State Really Capture? (Decomposed Fiscal Audit)
 
-Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (capturing **$104.40B/year** combined) plus **all 45 active US lottery states** (**$29.66B/year** = **2.01%** of all 50-state tax revenue, FY2024 US Census `GS00STATEFIN02` + `STC T00`), decomposing every country's take without double-counting into **Direct State Transfer + Operator Gaming Tax + Winner Tax Clawback**.
+Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (spanning fiscal years `2022–2026`, summing to **$104.40B** across latest available years) plus **all 45 active US lottery states** (**$29.66B** in FY2024 = **2.01%** of all 50-state tax revenue, **2.10%** of the 45 lottery states' tax revenue, and **0.94%** against the national federal+state baseline). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.
 
-### Top 15 Sovereign Economies by Total Annual State Capture (USD)
+### Top 15 Sovereign Economies by Total Annual State Capture (USD, Mixed Latest FYs)
 
 | ISO2   | Country        |   FY | Total Capture   | Direct Transfer   | Operator Tax   | Winner Tax   | % of Sales   | % of Gov Tax   | Scope                 |
 |:-------|:---------------|-----:|:----------------|:------------------|:---------------|:-------------|:-------------|:---------------|:----------------------|
@@ -19,8 +19,8 @@ Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (ca
 | ES     | Spain          | 2024 | $3.95B          | $2.73B            | $878.9M        | $340.9M      | 27.61%       | 1.53%          | pure_lottery          |
 | DE     | Germany        | 2025 | $3.73B          | $1.71B            | $2.02B         | $0           | 39.76%       | 0.68%          | pure_lottery          |
 | GB     | United Kingdom | 2026 | $3.48B          | $2.22B            | $1.25B         | $0           | 33.28%       | 0.32%          | pure_lottery          |
-| CA     | Canada         | 2025 | $3.39B          | $3.39B            | —              | $0           | 37.26%       | 1.07%          | blended_casino_sports |
-| BR     | Brazil         | 2024 | $2.25B          | $1.90B            | —              | $345.3M      | 46.70%       | 0.67%          | pure_lottery          |
+| CA     | Canada         | 2025 | $3.39B          | $3.39B            | —              | $0           | —            | 1.07%          | blended_casino_sports |
+| BR     | Brazil         | 2024 | $2.25B          | $1.86B            | —              | $382.3M      | 46.71%       | 0.67%          | pure_lottery          |
 | SG     | Singapore      | 2025 | $2.18B          | $440.0M           | $1.74B         | $0           | 22.48%       | 2.67%          | blended_casino_sports |
 | KR     | South Korea    | 2025 | $2.18B          | $2.18B            | —              | —            | 40.56%       | 0.88%          | pure_lottery          |
 | VN     | Vietnam        | 2024 | $1.96B          | $1.96B            | —              | —            | 32.21%       | 2.85%          | pure_lottery          |
@@ -28,26 +28,26 @@ Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (ca
 | TH     | Thailand       | 2025 | $1.54B          | $1.54B            | —              | —            | 30.17%       | 1.75%          | pure_lottery          |
 | AU     | Australia      | 2025 | $1.34B          | $245.0M           | $1.10B         | $0           | 20.13%       | 0.32%          | pure_lottery          |
 
-### Steepest Pure-Lottery Fiscal Extraction (% of Gross Sales, Excl. GGR-Only Reporters)
+### Steepest Fiscal Extraction on Gross Sales (Excl. GGR-Only & Mixed-Denominator Reporters)
 
-| ISO2   | Country                      |   FY | Gross Sales   | Total Capture   | Capture % Sales   | Primary Earmark         | Scope                 |
-|:-------|:-----------------------------|-----:|:--------------|:----------------|:------------------|:------------------------|:----------------------|
-| BR     | Brazil                       | 2024 | $4.81B        | $2.25B          | 46.70%            | health_social_welfare   | pure_lottery          |
-| KR     | South Korea                  | 2025 | $5.38B        | $2.18B          | 40.56%            | health_social_welfare   | pure_lottery          |
-| HK     | Hong Kong                    | 2026 | $1.21B        | $482.1M         | 40.00%            | health_social_welfare   | pure_lottery          |
-| DE     | Germany                      | 2025 | $9.38B        | $3.73B          | 39.76%            | mixed_good_causes       | pure_lottery          |
-| CL     | Chile                        | 2023 | $182.8M       | $71.8M          | 39.29%            | mixed_good_causes       | pure_lottery          |
-| IS     | Iceland                      | 2024 | $65.0M        | $24.8M          | 38.19%            | sports_culture_heritage | pure_lottery          |
-| CA     | Canada                       | 2025 | $9.09B        | $3.39B          | 37.26%            | general_treasury        | blended_casino_sports |
-| JP     | Japan                        | 2024 | $5.02B        | $1.82B          | 36.19%            | local_municipal_works   | pure_lottery          |
-| IN     | India (Kerala State Lottery) | 2025 | $1.58B        | $550.5M         | 34.75%            | health_social_welfare   | pure_lottery          |
-| PH     | Philippines                  | 2025 | $1.13B        | $387.8M         | 34.26%            | health_social_welfare   | pure_lottery          |
-| GB     | United Kingdom               | 2026 | $10.45B       | $3.48B          | 33.28%            | mixed_good_causes       | pure_lottery          |
-| VN     | Vietnam                      | 2024 | $6.07B        | $1.96B          | 32.21%            | local_municipal_works   | pure_lottery          |
+| ISO2   | Country                      |   FY | Gross Sales   | Total Capture   | Capture % Sales   | Primary Earmark         | Scope        |
+|:-------|:-----------------------------|-----:|:--------------|:----------------|:------------------|:------------------------|:-------------|
+| BR     | Brazil                       | 2024 | $4.81B        | $2.25B          | 46.71%            | health_social_welfare   | pure_lottery |
+| KR     | South Korea                  | 2025 | $5.38B        | $2.18B          | 40.56%            | health_social_welfare   | pure_lottery |
+| HK     | Hong Kong                    | 2026 | $1.21B        | $482.1M         | 40.00%            | health_social_welfare   | pure_lottery |
+| DE     | Germany                      | 2025 | $9.38B        | $3.73B          | 39.76%            | mixed_good_causes       | pure_lottery |
+| CL     | Chile                        | 2023 | $182.8M       | $71.8M          | 39.29%            | mixed_good_causes       | pure_lottery |
+| IS     | Iceland                      | 2024 | $65.0M        | $24.8M          | 38.19%            | sports_culture_heritage | pure_lottery |
+| JP     | Japan                        | 2024 | $5.02B        | $1.82B          | 36.19%            | local_municipal_works   | pure_lottery |
+| IN     | India (Kerala State Lottery) | 2025 | $1.58B        | $550.5M         | 34.75%            | health_social_welfare   | pure_lottery |
+| PH     | Philippines                  | 2025 | $1.13B        | $387.8M         | 34.26%            | health_social_welfare   | pure_lottery |
+| GB     | United Kingdom               | 2026 | $10.45B       | $3.48B          | 33.28%            | mixed_good_causes       | pure_lottery |
+| VN     | Vietnam                      | 2024 | $6.07B        | $1.96B          | 32.21%            | local_municipal_works   | pure_lottery |
+| TH     | Thailand                     | 2025 | $5.09B        | $1.54B          | 30.17%            | general_treasury        | pure_lottery |
 
-*(Among `ggr_only_basis` economies, states capture **67.51%** of GGR in Switzerland, **61.76%** in Finland, **61.03%** in Denmark, **50.00%** in Austria, **43.45%** in Luxembourg, **39.38%** in Greece, and **36.36%** in Czechia.)*
+*(Among `ggr_only_basis` economies [`n=11`], state capture as % of GGR is: **67.51%** in Switzerland (`CH`), **61.76%** in Finland (`FI`), **61.03%** in Denmark (`DK`), **50.00%** in Austria (`AT`), **43.45%** in Luxembourg (`LU`), **39.50%** in Malta (`MT`), **39.38%** in Greece (`GR`), **36.36%** in Czechia (`CZ`), **23.40%** in Sweden (`SE`), **23.23%** in Slovakia (`SK`), **22.50%** in Cyprus (`CY`). Canada `ca_national_2025` is excluded from `% of Sales` rankings because its national total blends gross sales and GGR.)*
 
-### Most Lottery-Dependent Budgets on Earth (% of Total Government Tax Revenue)
+### Most Lottery-Dependent Budgets (% of Total Government Tax Revenue)
 
 #### Sovereign Nations (Top 12)
 
@@ -83,13 +83,13 @@ Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (ca
 | North Carolina | $1.19B           | 22.11%       | 3.03%            | education             | pure_lottery          |
 | New York       | $3.62B           | 40.41%       | 3.02%            | education             | blended_casino_sports |
 
-### Verified "Double-Dip / Triple-Dip" Winner-Tax Clawbacks & Institutional Earmark Divide
+### Audited Winner-Tax Clawback Spotlights & Institutional Earmark Divide
 
-- **Spain's Triple-Dip (`$3.95B / €3.65B` in 2024, `1.53%` of central tax):** SELAE €2,275M dividend + €812M corporate income tax (`Impuesto sobre Sociedades`) + AEAT **€315M** (`ACTUAL_REPORTED` 2024; €327M in 2025) from the 20% *Gravamen Especial* above €40k + €250M ONCE statutory disability mandate.
-- **Brazil's 46.70% Squeeze (`$2.25B / R$12.10B`):** Players keep only 34.0% in net prizes while the State takes R$10.24B in Law 13,756 social transfers + **R$1.86B ($345.3M)** in 30% IRRF winner tax.
-- **Italy's €1.08B *Tassa sulla Fortuna* (`$4.97B` total):** ADM Libro Blu 2024 confirms €3,515M direct lottery *Erario* + **€1,075.4M ($1.16B)** `Imposta DL 50/2017` withholding on winnings.
-- **Colombia's Live Open-Data Ledger (`usa4-yg4a`, 8,628 rows):** 17% *Impuesto a Ganadores* (`$14.38M`) supplies **22.7%** of all departmental lottery transfers to public health.
-- **Structural Earmark Divide:** **23 of 45 US lottery states (51%)** earmark proceeds to **Education** (with Pennsylvania as the sole 100% senior-citizens state), whereas sovereign nations overwhelmingly route funds to **General Treasury** and **Health & Social Welfare**.
+- **Spain (`ES`, FY2024):** Total capture **$3.95B** (27.61% of sales; 1.53% of gov tax) = direct transfer $2.73B + operator tax $878.9M + winner-tax clawback **$340.9M**. *(Includes SELAE Treasury dividend, corporate income tax, AEAT 20% special prize tax, and ONCE social-mandate transfer; see `earmark_breakdown_notes` for statutory scope.)*
+- **Brazil (`BR`, FY2024):** Total capture **$2.25B** (46.71% of sales; 0.67% of gov tax) = direct transfer $1.86B + operator tax — + winner-tax clawback **$382.3M**. *(Reconciled to CAIXA DF 2024 audited financial statements p. 21: R$10,043.75M Law 13,756 transfers + R$2,059.57M IRRF winner tax on R$25,908.89M gross sales.)*
+- **Italy (`IT`, FY2024):** Total capture **$4.97B** (20.24% of sales; 0.81% of gov tax) = direct transfer $3.80B + operator tax — + winner-tax clawback **$1.16B**. *(Note: ADM Libro Blu `Imposta DL 50/2017` withholding line includes VLT/slot winnings alongside lotteries; direct lottery-only capture is 15.50% of lottery turnover.)*
+- **Colombia (`CO`, FY2024):** Total capture **$62.6M** (28.33% of sales; 0.10% of gov tax) = direct transfer $36.9M + operator tax $11.2M + winner-tax clawback **$14.4M**. *(Computed from Coljuegos 2024 open-data ledger excluding non-lottery permanent betting and raffle codes.)*
+- **Structural Earmark Divide:** **23 of 45 US lottery states (51.1%)** earmark proceeds primarily to **Education**, whereas sovereign nations predominantly route funds to **General Treasury** and **Health & Social Welfare**.
 
 | primary_beneficiary_earmark   |   sovereign_nations |   us_states |
 |:------------------------------|--------------------:|------------:|
@@ -104,13 +104,12 @@ Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (ca
 
 ## 2. Which Lottery Games & Product Categories Are Most Profitable for the State?
 
-Auditing **225 game & product-category lines across 42 countries and 68 canonical operators** (102 distinct canonical `game_id`s) reveals a striking **Global Margin-vs.-Volume Paradox**:
+Auditing **225 game & product-category lines** across **42 countries and 68 canonical operators** (**208** non-aggregate, non-nested lines; **3** nested departmental subcomponents excluded from category sums; **99** non-nested canonical `game_id`s / **103** across all lines):
 
-- **Draw Lotto (`draw_lotto`)** yields **2.0× more direct state profit (`$27.90B`)** than **Instant Scratch-Offs (`$13.89B`)** on virtually identical audited turnover (`$76.44B` vs. `$74.40B`), and **2.1× more profit** than **Sports Betting (`$13.14B`)** on 26% less turnover (`$102.76B`).
-- **Daily Digits (`Pick 3 / Pick 4 / Win 4 / Numbers`)** lead median net state profit margin at **40.20%** (peaking at **50.48%** audited Aid to Education across New York's 5 core draw/digits games).
-- **Digital e-Instants compress margins toward casino slots:** Georgia's 3-way audited breakdown shows **Draw Games (52.5% RTP)** → **Paper Scratchers (66.2% RTP)** → **Diggi e-Instants (79.1% RTP, ~11.9% state margin)**.
+- **Draw Lotto (`draw_lotto`)** generates **1.88× more direct state profit (`$30.12B`)** than **Instant Scratch-Offs (`$16.00B`)** on audited sales of `$83.28B` vs. `$88.41B`, and **2.27× more profit** than **Sports Betting (`$13.27B`)** on `$104.96B` turnover.
+- **Daily Digits (`Pick 3 / Pick 4 / Win 4 / Numbers`)** lead median net state profit margin at **39.68%** (peaking at **50.48%** audited Aid to Education in New York).
 
-### Global Product-Category Profitability Hierarchy (Excl. Portfolio Aggregates)
+### Global Product-Category Profitability Hierarchy (Excl. Portfolio Aggregates & Nested Subcomponents)
 
 | product_category   |   n_rows |   n_countries |   median_rtp_pct |   median_ggr_pct |   median_net_margin_pct |   median_post_tax_take_pct |   audited_sales_usd_B |   direct_state_profit_usd_B |
 |:-------------------|---------:|--------------:|-----------------:|-----------------:|------------------------:|---------------------------:|----------------------:|----------------------------:|
@@ -118,7 +117,7 @@ Auditing **225 game & product-category lines across 42 countries and 68 canonica
 | draw_lotto         |       93 |            39 |             50   |             50   |                   37.52 |                      39.72 |                 83.28 |                       30.12 |
 | annuity_and_addon  |        8 |             5 |             53.5 |             46.5 |                   36.93 |                      40.08 |                  3.28 |                        1.28 |
 | keno_monitor       |       11 |             7 |             65   |             35   |                   26.53 |                      27.03 |                  8.67 |                        2.56 |
-| passive_raffle     |       17 |             9 |             55   |             45   |                   23.7  |                      28.33 |                 22.28 |                        6.3  |
+| passive_raffle     |       14 |             9 |             62.5 |             37.5 |                   23.95 |                      27.22 |                 22.17 |                        6.28 |
 | instant_scratch    |       41 |            24 |             65   |             35   |                   20.6  |                      22    |                 88.41 |                       16    |
 | sports_betting     |       19 |            16 |             80   |             20   |                   12.01 |                      12.01 |                104.96 |                       13.27 |
 
@@ -162,7 +161,7 @@ Auditing **225 game & product-category lines across 42 countries and 68 canonica
 | US     | Powerball (Florida)                  | draw_lotto   | 50.00% | 41.66%           | 49.16%          | $750.9M |
 | US     | Mega Millions (Florida)              | draw_lotto   | 50.00% | 41.66%           | 49.16%          | $450.1M |
 
-### Intra-Country Profitability Spreads (Highest-Margin vs. Lowest-Margin Product Inside the Same Monopoly)
+### Intra-Country Profitability Spreads (Non-Nested Products Inside the Same Market)
 
 | iso2   |   n_products | highest_margin_game                                                                          |   high_margin_pct | lowest_margin_game                                                                 |   low_margin_pct |   spread_pp |
 |:-------|-------------:|:---------------------------------------------------------------------------------------------|------------------:|:-----------------------------------------------------------------------------------|-----------------:|------------:|
@@ -179,20 +178,20 @@ Auditing **225 game & product-category lines across 42 countries and 68 canonica
 
 ---
 
-## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Certified Digital RNG
+## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Digital RNG
 
-Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, incl. UK NS&I ERNIE 5 optical quantum QRNG) to `draw_statistics` covers **417 regime-segmented tests across 255 games (1,826,484 historical draws)**.
+Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78 of 120 draw jurisdictions** in this database) to `draw_statistics` matches **425 of 755 tested regimes** across **255 games** and **74 jurisdictions (1,838,743 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
 
-### Empirical Uniformity by Draw Mechanism Type (All Matched Regimes)
+### Empirical Uniformity by Raw Draw Mechanism Type
 
 | draw_mechanism_type         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   mean_reduced_chi2 |   pct_nominal_p05 |   n_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|--------------------:|------------------:|----------------:|---------------:|
 | wooden_boxwood_brass_drum   |           3 |         3 |           371 |                1.4444 |              1.6553 |             33.33 |               1 |              0 |
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |              1.0564 |             25    |               1 |              0 |
-| hybrid_physical_to_rng      |          53 |        28 |        277881 |                1.053  |              1.2804 |             16.98 |               9 |              5 |
-| pneumatic_air_mix           |         204 |       128 |        996577 |                1.017  |              1.0841 |             12.75 |              26 |              6 |
-| digital_rng                 |          47 |        39 |        264874 |                0.9745 |              1.1596 |             10.64 |               5 |              1 |
-| gravity_pick_drum           |         104 |        53 |        161972 |                0.9946 |              1.0759 |              8.65 |               9 |              1 |
+| hybrid_physical_to_rng      |          57 |        28 |        276496 |                1.0372 |              1.2624 |             15.79 |               9 |              5 |
+| pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |              1.0771 |             11.59 |              24 |              6 |
+| digital_rng                 |          47 |        39 |        264892 |                0.9772 |              1.1607 |             10.64 |               5 |              1 |
+| gravity_pick_drum           |         105 |        53 |        162047 |                0.9917 |              1.0736 |              8.57 |               9 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              1.065  |              0    |               0 |              0 |
 
 ### Era-Resolved Uniformity (Splitting Hybrid Games into Pre-RNG Physical vs. Post-RNG Digital Regimes)
@@ -201,86 +200,84 @@ Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, i
 |:----------------------------|------------:|----------:|--------------:|----------------------:|------------------:|----------------:|---------------:|
 | wooden_boxwood_brass_drum   |           3 |         3 |           371 |                1.4444 |             33.33 |               1 |              0 |
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |             25    |               1 |              0 |
-| hybrid_spans_transition     |          22 |        22 |        188078 |                1.1843 |             22.73 |               5 |              4 |
-| hybrid_pre_rng_physical     |          15 |         6 |         23011 |                1.125  |             20    |               3 |              1 |
-| pneumatic_air_mix           |         204 |       128 |        996577 |                1.017  |             12.75 |              26 |              6 |
+| hybrid_spans_transition     |          22 |        22 |        186482 |                1.1799 |             22.73 |               5 |              4 |
+| hybrid_pre_rng_physical     |          16 |         6 |         23140 |                1.112  |             18.75 |               3 |              1 |
 | hybrid_mixed_span           |           8 |         6 |         62380 |                0.9782 |             12.5  |               1 |              0 |
-| digital_rng                 |          47 |        39 |        264874 |                0.9745 |             10.64 |               5 |              1 |
-| gravity_pick_drum           |         104 |        53 |        161972 |                0.9946 |              8.65 |               9 |              1 |
+| pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |             11.59 |              24 |              6 |
+| digital_rng                 |          47 |        39 |        264892 |                0.9772 |             10.64 |               5 |              1 |
+| gravity_pick_drum           |         105 |        53 |        162047 |                0.9917 |              8.57 |               9 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              0    |               0 |              0 |
-| hybrid_post_rng_digital     |           8 |         6 |          4412 |                0.8052 |              0    |               0 |              0 |
+| hybrid_post_rng_digital     |          11 |         7 |          4494 |                0.8416 |              0    |               0 |              0 |
 
-### Formal Non-Parametric Tests Across Hardware Classes
+### Non-Parametric Comparisons Across Hardware Classes (Consistent Era-Resolved Comparator)
 
-- **Pneumatic Air-Mix (`n=204`, `12.75%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=104`, `8.65%` nominal $p<0.05$):** One-sided Mann-Whitney $p = 0.25913$ on reduced $\chi^2/\text{df}$; Fisher exact $p = 0.19052$ on nominal $p<0.05$ rate.
-- **Pneumatic Air-Mix (`n=204`, `12.75%` nominal $p<0.05$) vs. Certified Digital RNG (`n=55`, `9.09%` nominal $p<0.05$):** One-sided Mann-Whitney $p = 0.32956$ on reduced $\chi^2/\text{df}$; Fisher exact $p = 0.3159$.
+- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=105`, `8.57%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.5843$ (one-sided $p = 0.2921$); Fisher exact two-sided $p = 0.4444$ (one-sided $p = 0.2696$).
+- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n=60`, `8.33%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** Mann-Whitney two-sided $p = 0.7911$ (one-sided $p = 0.3956$); Fisher exact two-sided $p = 0.6384$ (one-sided $p = 0.3261$).
 
 ### Uniformity by Hardware Manufacturer / Vendor Class
 
 | vendor_group            |   n_regimes |   n_games |   median_reduced_chi2 |   pct_nominal_p05 |   n_fdr_reject |
 |:------------------------|------------:|----------:|----------------------:|------------------:|---------------:|
-| Smartplay International |         194 |       105 |                1.0023 |              7.73 |              4 |
-| Undisclosed / Other     |          84 |        52 |                1.0213 |             15.48 |              3 |
+| Smartplay International |         198 |       105 |                0.9993 |              7.58 |              4 |
+| Undisclosed / Other     |          86 |        52 |                1.0128 |             13.95 |              3 |
 | Other Verified Vendor   |          81 |        69 |                0.9826 |             18.52 |              5 |
-| Ryo Catteau             |          30 |        14 |                1.0507 |              6.67 |              0 |
+| Ryo Catteau             |          32 |        14 |                1.0423 |              3.12 |              0 |
 | Akanis / WinTV / Editec |          24 |        11 |                1.0207 |             20.83 |              1 |
 | SELAE Artisanal Brass   |           2 |         2 |                1.7607 |             50    |              0 |
 | Szrek2Solutions (RNG)   |           2 |         2 |                1.1442 |              0    |              0 |
 
-### Wave-3 Independent Forensic Audit Verdicts (Full Details: [`research/WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md))
+### Forensic Verification Status Summary (Full Details: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))
 
-1. **China `cn_dlt` (`2007–2013`):** First published by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23553949`); our dual-source `962/962` audit pinpoints Draw `13100` (`2013-08-28`) and Rack 5 (`29–35`, $z=+14.13$); clean for 13 years since (`p=0.927`).
-2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** `1,252/1,252` exact match vs. `loterijos.net`. 13-year 4-column loading-rack / incomplete-mixing stratification: Main-6 & Bonus-1 from the same 30-ball drum are anti-correlated (`r = -0.840`, $p = 2.73 \times 10^{-35}$).
-3. **Latvia `lv_keno` (`2011–2016`) — `CONFIRMED_DUAL_SOURCE`:** Verified `400/400` balls against official `latloto.lv` ($p = 1.78 \times 10^{-58}$ after dropping 1 mirror copy-paste duplicate). 10-ball block depletion (`11–20` $-8.53\sigma$, `31–40` $-6.64\sigma$) across Morning/Day/Evening until the 2017 machine overhaul.
-4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `CONFIRMED_OFFICIAL_API_NEEDS_INVESTIGATION`:** Official `lotobonheur.ci` API with 3 clean uniform controls (`p > 0.26`). Digital `2023-Q2..Nov 2026` rejects at $p = 3.76 \times 10^{-53}$ (`r(WIN,MACH) = +0.549`, all 8 repdigits `11..88` in top 19/90); warrants independent cryptographic RNG audit.
-5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `CONFIRMED_DUAL_SOURCE`:** Official CSV corroborated by NLA Trove (*The Canberra Times*). Identical-batch 6-barrel digit bias ($p = 5.05 \times 10^{-11}$, all 15/15 barrel pairs positively correlated $\bar{r}=+0.401$), resolved cleanly since 2006 (`p=0.208`).
-6. **Newly Flagged Wave-3 Planetary Census Signals (from the +952k Wave-3 Draw Expansion):**
-   - **Canada Ontario `ca_ontario_daily_keno` (`2020-Q2..2024-Q4`, overall $p = 1.62 \times 10^{-40}$):** Spot-verified 80/80 balls exact against `totimes.ca` (2021-06-01) and `newswire.ca` (2023-03-15). Uniform `2015–2019` ($p=0.03..0.11$), then exhibits a sharp 5-year 10-ball block structure + extreme depletion at `#33` (`875` vs. `1,041` expected) with Midday vs. Evening correlating at $r = +0.8268$ ($p = 1.19 \times 10^{-18}$), before abruptly returning to textbook uniformity in `2025–2026` (`p = 0.667, 0.720`). Flagged for full-series official OLG / AGCO hardware-transition audit.
-   - **Germany Official WestLotto `de_spiel_77` (`1999–2006`, $n=735$, $p = 1.23 \times 10^{-9}$):** Direct official WestLotto archive with triple clean controls (`1975–1998` $p>0.40$, `2015–2022` $p=0.522$, and sister game `de_super_6` on the exact same 735 dates $p=0.402$). All **7/7 separate digit tubes** simultaneously undershoot on both digit `2` (`401` vs. `514.5`) and digit `9` (`416` vs. `514.5`, `14/14` negative tube signs, binomial $p = 6.1 \times 10^{-5}$), paralleling `au_super_66`'s multi-barrel batch-mass signature.
-   - **Canada `ca_quebec_banco` ($p = 7.5 \times 10^{-8}$, 1994–2013 physical era vs. textbook-uniform 2014–2026 `p > 0.47`) & Ukraine `ua_keno` ($p = 3.5 \times 10^{-8}$, single mirror source flagged pending official UNL verification).**
+1. **China `cn_dlt` (`2007-05..2013-08`, $n=962$ through Draw `13101`, `2013-08-31`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, Super Lotto deposit `doi:10.5281/zenodo.23578009`); 962/962 dual-source verified (`17500.cn` vs. archived `500.com`); Rack 5 (`29–35`) exact hypergeometric $z = +14.58$ ($p = 3.81 \times 10^-45$); post-2013 period (`2013-09..2026`, $n=2,002$) $p = 0.414$.
+2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** `1,252/1,252` exact match vs. `loterijos.net`; Main-6 vs. Bonus-1 frequency $r = -0.840$ (Pearson $p = 6.54 \times 10^{-9}$), monotonic `mod 4` bonus-share gradient (`9.70% -> 19.87%`).
+3. **Latvia `lv_keno` (`2011–2016`, $n=6,549$) — `SINGLE_SOURCE_ARCHIVE_SPOT_CHECKED`:** Mirror archive (`LotteryExtreme`) with 10-ball block depletion (`11–20` exact hypergeometric $-9.23\sigma$, `31–40` $-7.19\sigma$); full archived second-source replay pending (prior manual spot-check summary removed from `sources_manifest`).
+4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; pure LONACI Classic physical daytime draws (excluding overlapping Ghana draws, $n=7,511$) pass ($p = 0.76$), whereas Digital `2023–2026` ($n=5,412$) rejects at $p = 3.76 \times 10^{-53}$ (`r(WIN,MACH) = +0.576`). Single official operator feed; cause undetermined without independent RNG audit.
+5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API (`1990–2004` $p = 5.05 \times 10^{-11}$, 15/15 positive inter-barrel pairs $\bar{r}=+0.429$ [`1991–2005` $+0.401$]); `2006–2026` pooled $p = 0.208$. Archived full-window second-source verification for `1990–2004` is pending.
+6. **Wave-4 Confirmed Dual-Source Signals:** **Canada Ontario `ca_ontario_daily_keno`** (`4,371/4,372` strict date+session match vs. `ca.lottonumbers.com`; pooled `2015–2019` already rejects at $p = 1.3 \times 10^{-8}$, peaking `2020-Q2..2024-Q4` at $p = 5.54 \times 10^{-52}$, returning to $p = 0.393$ in `2025–2026`), **Germany `de_spiel_77`** (`1,278/1,278` exact match vs. `dielottozahlende.net`; Wednesday `Pos 2–7` `2000–2012` $p = 1.29 \times 10^{-31}$), **Canada Québec `ca_quebec_banco`** (`3,653/3,653` vs. official Loto-Québec; `1994–2013` $p = 2.00 \times 10^{-11}$), and **Ukraine `ua_keno`** (`9,385/9,386` vs. `lotorezultaty.com.ua`, `Pos 1` $p = 1.60 \times 10^{-24}$).
 
 ---
 
-## 4. Participation, Digital Leapfrogging, Peer-Reviewed Regressivity & The 314× Ticket Affordability Divide
+## 4. Participation, Digital Channels, Published Suits Indices & Ticket Affordability
 
-Across **78 countries** in `participation_and_demographics.csv` and **336 historical price milestones across 99 flagship games (1812–2026)** in `ticket_price_history.csv`:
+Across **78 countries** in `participation_and_demographics.csv` and **336 historical price milestones across 99 games and 78 jurisdictions (`1812–2026`)** in `ticket_price_history.csv`:
 
-- **Extreme Digital Channel Divide (`0%` to `81%`):** Online sales share correlates positively with PPP GDP/capita (Spearman $\rho = 0.357$, $p = 0.07378$, $n = 26$), led by **Norway (`81%`, eliminating all retail terminals by Jan 1, 2028)**, **South Africa (`65%` mobile banking leapfrog)**, **Finland (`60%`)**, **Sweden (`59%`)**, and **UK (`51%`)**, contrasting with **Spain (`3%`)**, **South Korea (`5%` statutory cap)**, and **China/India/Malaysia/Taiwan (`0%` online ban)**.
-- **Universal Regressivity (8 Peer-Reviewed Suits Indices — ALL Strictly Negative):** Every single published national Suits index is negative (regressive), ranging from **Israel (`-0.420`)** and **United States (`-0.310`)** through **Ireland (`-0.270`)**, **Germany (`-0.230`)**, **Japan (`-0.203`)**, **Switzerland (`-0.184`)**, **Australia (`-0.112`)**, and **Canada (`-0.100`)**.
+- **Digital Channel Distribution (`27` countries with reported shares):** Online share correlates positively with PPP GDP/capita (Spearman $\rho = 0.357$, $p = 0.0738$, $n = 26$ paired with World Bank PPP GDP/capita; not significant at $\alpha=0.05$).
+- **Published National Suits Regressivity Indices (`8` studies):** All 8 documented national Suits indices in our catalog are negative (regressive), ranging from `-0.420` (Israel) to `-0.100` (Canada). *(These 8 published studies do not establish universal regressivity across unmeasured countries.)*
+- **Latest-Price Affordability Spread (`est_wage_minutes_to_buy`, proxied via national GDP per hour worked, not direct median wages):** Across latest observations per game, the nominal spread is **314.1×** when including Costa Rica's full 10-fraction *entero* (`cr_loteria_nacional`, ~18 min per single fraction), or **295.5×** across single-entry plays.
 
-### Top 12 Online/Digital Channel Leaders & Physical Holdouts
+### Online/Digital Channel Shares (All Reported Countries)
 
-| iso2   | country_name_en   |   online_digital_sales_share_pct |   adult_participation_annual_pct |   retail_pos_per_100k_adults |
-|:-------|:------------------|---------------------------------:|---------------------------------:|-----------------------------:|
-| NO     | Norway            |                             81   |                             61.8 |                        58.68 |
-| ZA     | South Africa      |                             65   |                             65.7 |                        18.71 |
-| FI     | Finland           |                             60   |                             70   |                       nan    |
-| SE     | Sweden            |                             59   |                             56   |                        57.37 |
-| GB     | United Kingdom    |                             51   |                             44   |                        75.38 |
-| DK     | Denmark           |                             50   |                            nan   |                        72.92 |
-| EE     | Estonia           |                             50   |                            nan   |                       nan    |
-| NZ     | New Zealand       |                             46   |                             55.2 |                        25.16 |
-| AU     | Australia         |                             40.9 |                             46.8 |                        19.12 |
-| CZ     | Czechia           |                             39.5 |                            nan   |                        82.02 |
-| HU     | Hungary           |                             33   |                            nan   |                        52.77 |
-| GR     | Greece            |                             32   |                            nan   |                        36.52 |
-| JP     | Japan             |                             30   |                             47.5 |                       nan    |
-| BE     | Belgium           |                             27   |                            nan   |                        66.95 |
-| DE     | Germany           |                             24   |                             30   |                        29.2  |
-| TH     | Thailand          |                             24   |                             45.4 |                       326.28 |
-| CH     | Switzerland       |                             23   |                             39.4 |                       103.42 |
-| IE     | Ireland           |                             18.1 |                             49   |                        95.88 |
-| FR     | France            |                             14   |                             34.2 |                        50.17 |
-| KR     | South Korea       |                              5   |                             56.5 |                        20.53 |
-| ES     | Spain             |                              3   |                             64.9 |                        25.27 |
-| PA     | Panama            |                              0   |                            nan   |                       nan    |
-| PR     | Puerto Rico       |                              0   |                            nan   |                       nan    |
-| CN     | China             |                              0   |                            nan   |                        16.81 |
-| IN     | India             |                              0   |                            nan   |                        13.52 |
-| TW     | Taiwan            |                              0   |                            nan   |                       nan    |
-| MY     | Malaysia          |                              0   |                            nan   |                         5.3  |
+| iso2   | country_name_en   |   survey_year |   online_digital_sales_share_pct | adult_participation_annual_pct   | retail_pos_per_100k_adults   |
+|:-------|:------------------|--------------:|---------------------------------:|:---------------------------------|:-----------------------------|
+| NO     | Norway            |          2024 |                             81   | 61.8                             | 58.68                        |
+| ZA     | South Africa      |          2024 |                             65   | 65.7                             | 18.71                        |
+| FI     | Finland           |          2024 |                             60   | 70.0                             | —                            |
+| SE     | Sweden            |          2024 |                             59   | 56.0                             | 57.37                        |
+| GB     | United Kingdom    |          2024 |                             51   | 44.0                             | 75.38                        |
+| DK     | Denmark           |          2024 |                             50   | —                                | 72.92                        |
+| EE     | Estonia           |          2024 |                             50   | —                                | —                            |
+| NZ     | New Zealand       |          2024 |                             46   | 55.2                             | 25.16                        |
+| AU     | Australia         |          2024 |                             40.9 | 46.8                             | 19.12                        |
+| CZ     | Czechia           |          2024 |                             39.5 | —                                | 82.02                        |
+| HU     | Hungary           |          2024 |                             33   | —                                | 52.77                        |
+| GR     | Greece            |          2024 |                             32   | —                                | 36.52                        |
+| JP     | Japan             |          2022 |                             30   | 47.5                             | —                            |
+| BE     | Belgium           |          2024 |                             27   | —                                | 66.95                        |
+| DE     | Germany           |          2023 |                             24   | 30.0                             | 29.2                         |
+| TH     | Thailand          |          2024 |                             24   | 45.4                             | 326.28                       |
+| CH     | Switzerland       |          2024 |                             23   | 39.4                             | 103.42                       |
+| IE     | Ireland           |          2024 |                             18.1 | 49.0                             | 95.88                        |
+| FR     | France            |          2024 |                             14   | 34.2                             | 50.17                        |
+| KR     | South Korea       |          2024 |                              5   | 56.5                             | 20.53                        |
+| ES     | Spain             |          2024 |                              3   | 64.9                             | 25.27                        |
+| PA     | Panama            |          2024 |                              0   | —                                | —                            |
+| PR     | Puerto Rico       |          2024 |                              0   | —                                | —                            |
+| CN     | China             |          2024 |                              0   | —                                | 16.81                        |
+| IN     | India             |          2024 |                              0   | —                                | 13.52                        |
+| TW     | Taiwan            |          2024 |                              0   | —                                | —                            |
+| MY     | Malaysia          |          2024 |                              0   | —                                | 5.3                          |
 
-### Peer-Reviewed National Suits Regressivity Indices
+### Published National Suits Regressivity Indices
 
 | iso2   | country_name_en   |   suits_regressivity_index | suits_source_citation                                                                                                                                                                                                                                                                           |
 |:-------|:------------------|---------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -293,9 +290,9 @@ Across **78 countries** in `participation_and_demographics.csv` and **336 histor
 | AU     | Australia         |                     -0.112 | Worthington (2001), Public Finance Review 29(4):326-342, DOI: 10.1177/109114210102900403 (NSW traditional lottery = -0.112, lotto/instant = -0.082 converted to canonical Suits negative-regressive sign convention)                                                                            |
 | CA     | Canada            |                     -0.1   | Livernois (1986), Canadian Tax Journal (-0.10 Canadian lotteries, cited in Crowley et al. 2012 ESR 43(2):213); regressivity corroborated by Kitchen & Powells (1991), Applied Economics 23:1845-1852                                                                                            |
 
-### 2025/2026 Global Wage-Minutes Affordability Extremes (314× Spread)
+### Latest Ticket Affordability Extremes (Minutes of GDP-Per-Hour-Worked Proxy)
 
-#### Most Affordable Flagship Tickets Globally (Minutes of Work)
+#### Most Affordable Latest Entries (Bottom 10)
 
 | iso2   | game_id               | game_name                                          |   effective_year |   ticket_price_local | currency_code   |   ticket_price_usd_nominal |   est_wage_minutes_to_buy |
 |:-------|:----------------------|:---------------------------------------------------|-----------------:|---------------------:|:----------------|---------------------------:|--------------------------:|
@@ -310,7 +307,7 @@ Across **78 countries** in `participation_and_demographics.csv` and **336 histor
 | CA     | ca_quebec_banco       | Québec Banco                                       |             2025 |                 1    | CAD             |                     0.7153 |                      1.54 |
 | DK     | dk_lotto              | Danish Lotto 7/36                                  |             2025 |                 7    | DKK             |                     1.0571 |                      1.62 |
 
-#### Most Expensive Flagship Tickets Globally (Minutes of Work)
+#### Highest-Priced Latest Entries (Top 10 — Note `cr_loteria_nacional` is a 10-Fraction *Entero*)
 
 | iso2   | game_id                 | game_name                                          |   effective_year |   ticket_price_local | currency_code   |   ticket_price_usd_nominal |   est_wage_minutes_to_buy |
 |:-------|:------------------------|:---------------------------------------------------|-----------------:|---------------------:|:----------------|---------------------------:|--------------------------:|
@@ -327,29 +324,29 @@ Across **78 countries** in `participation_and_demographics.csv` and **336 histor
 
 ### Steepest Real 2025-USD Price Increases vs. Deepest Real Price Declines (Multi-Decade Trajectories)
 
-| iso2   | game_id            | game_name                                          | span      | first_local   | last_local   |   first_real_2025_usd |   last_real_2025_usd |   real_change_pct |   first_wage_min |   last_wage_min |
-|:-------|:-------------------|:---------------------------------------------------|:----------|:--------------|:-------------|----------------------:|---------------------:|------------------:|-----------------:|----------------:|
-| ES     | es_la_primitiva    | La Primitiva                                       | 1985–2025 | 25.0 ESP      | 1.0 EUR      |                  0.44 |                 1.13 |             156.8 |              3.8 |             3.5 |
-| US     | us_mega_millions   | Mega Millions                                      | 1996–2025 | 1.0 USD       | 5.0 USD      |                  2.05 |                 5    |             143.6 |              4   |             6.7 |
-| ES     | es_once_cupon      | ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)     | 1984–2025 | 50.0 ESP      | 2.0 EUR      |                  0.96 |                 2.26 |             134.5 |              8.3 |             7   |
-| RU     | ru_russian_lotto   | Russian Lotto (90-Ball Bingo)                      | 1999–2025 | 10.0 RUB      | 150.0 RUB    |                  0.79 |                 1.79 |             128.4 |             36.6 |            12.3 |
-| FR     | fr_loto            | FDJ Loto                                           | 1976–2025 | 1.0 FRF       | 2.2 EUR      |                  1.18 |                 2.49 |             111.1 |              3.7 |             6.1 |
-| CH     | ch_swiss_lotto     | Swiss Lotto                                        | 1970–2025 | 1.0 CHF       | 2.5 CHF      |                  1.9  |                 3.01 |              58.6 |              6.7 |             3.1 |
-| AU     | au_saturday_lotto  | Saturday Lotto (TattsLotto / X Lotto / Gold Lotto) | 1972–2025 | 0.25 AUD      | 0.85 AUD     |                  2.29 |                 0.55 |             -76.1 |              9   |             1   |
-| MX     | mx_melate          | Melate                                             | 1993–2025 | 5.0 MXN       | 15.0 MXN     |                  3.58 |                 0.78 |             -78.2 |             31.8 |             6.7 |
-| TH     | th_glo_lottery     | Thai Government Lottery (Salak Kin Baeng Rattaban) | 1974–2025 | 40.0 THB      | 80.0 THB     |                 12.82 |                 2.43 |             -81   |            686.9 |            36.2 |
-| JP     | jp_nenmatsu_jumbo  | Nenmatsu Jumbo Takarakuji (Year-End Jumbo)         | 1945–2025 | 10.0 JPY      | 300.0 JPY    |                 11.93 |                 2    |             -83.2 |            nan   |             6.7 |
-| SE     | se_lotto           | Swedish Lotto 7/35                                 | 1980–2025 | 2.0 SEK       | 3.0 SEK      |                  1.85 |                 0.31 |             -83.5 |              3.3 |             0.6 |
-| NG     | ng_baba_ijebu_5_90 | Nigeria Premier Lotto (Baba Ijebu 5/90)            | 2015–2025 | 100.0 NGN     | 100.0 NGN    |                  0.71 |                 0.07 |             -90.7 |             24.1 |             6.5 |
-| MY     | my_magnum_4d       | Magnum 4D                                          | 1968–2025 | 1.0 MYR       | 1.0 MYR      |                  3.02 |                 0.23 |             -92.3 |            114.5 |             2.1 |
-| GH     | gh_national_weekly | Ghana National Weekly Lotto (5/90)                 | 2007–2025 | 1.0 GHS       | 1.0 GHS      |                  1.66 |                 0.08 |             -95.2 |            122.5 |             2.9 |
+| iso2   | game_id            | game_name                                          | span      | first_local   | last_local   |   first_real_2025_usd |   last_real_2025_usd |   real_change_pct | first_wage_min   |   last_wage_min |
+|:-------|:-------------------|:---------------------------------------------------|:----------|:--------------|:-------------|----------------------:|---------------------:|------------------:|:-----------------|----------------:|
+| ES     | es_la_primitiva    | La Primitiva                                       | 1985–2025 | 25.0 ESP      | 1.0 EUR      |                  0.44 |                 1.13 |             156.8 | 3.8              |             3.5 |
+| US     | us_mega_millions   | Mega Millions                                      | 1996–2025 | 1.0 USD       | 5.0 USD      |                  2.05 |                 5    |             143.6 | 4.0              |             6.7 |
+| ES     | es_once_cupon      | ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)     | 1984–2025 | 50.0 ESP      | 2.0 EUR      |                  0.96 |                 2.26 |             134.5 | 8.3              |             7   |
+| RU     | ru_russian_lotto   | Russian Lotto (90-Ball Bingo)                      | 1999–2025 | 10.0 RUB      | 150.0 RUB    |                  0.79 |                 1.79 |             128.4 | 36.6             |            12.3 |
+| FR     | fr_loto            | FDJ Loto                                           | 1976–2025 | 1.0 FRF       | 2.2 EUR      |                  1.18 |                 2.49 |             111.1 | 3.7              |             6.1 |
+| CH     | ch_swiss_lotto     | Swiss Lotto                                        | 1970–2025 | 1.0 CHF       | 2.5 CHF      |                  1.9  |                 3.01 |              58.6 | 6.7              |             3.1 |
+| AU     | au_saturday_lotto  | Saturday Lotto (TattsLotto / X Lotto / Gold Lotto) | 1972–2025 | 0.25 AUD      | 0.85 AUD     |                  2.29 |                 0.55 |             -76.1 | 9.0              |             1   |
+| MX     | mx_melate          | Melate                                             | 1993–2025 | 5.0 MXN       | 15.0 MXN     |                  3.58 |                 0.78 |             -78.2 | 31.8             |             6.7 |
+| TH     | th_glo_lottery     | Thai Government Lottery (Salak Kin Baeng Rattaban) | 1974–2025 | 40.0 THB      | 80.0 THB     |                 12.82 |                 2.43 |             -81   | 686.9            |            36.2 |
+| JP     | jp_nenmatsu_jumbo  | Nenmatsu Jumbo Takarakuji (Year-End Jumbo)         | 1945–2025 | 10.0 JPY      | 300.0 JPY    |                 11.93 |                 2    |             -83.2 | —                |             6.7 |
+| SE     | se_lotto           | Swedish Lotto 7/35                                 | 1980–2025 | 2.0 SEK       | 3.0 SEK      |                  1.85 |                 0.31 |             -83.5 | 3.3              |             0.6 |
+| NG     | ng_baba_ijebu_5_90 | Nigeria Premier Lotto (Baba Ijebu 5/90)            | 2015–2025 | 100.0 NGN     | 100.0 NGN    |                  0.71 |                 0.07 |             -90.7 | 24.1             |             6.5 |
+| MY     | my_magnum_4d       | Magnum 4D                                          | 1968–2025 | 1.0 MYR       | 1.0 MYR      |                  3.02 |                 0.23 |             -92.3 | 114.5            |             2.1 |
+| GH     | gh_national_weekly | Ghana National Weekly Lotto (5/90)                 | 2007–2025 | 1.0 GHS       | 1.0 GHS      |                  1.66 |                 0.08 |             -95.2 | 122.5            |             2.9 |
 
 ---
 
-## 5. The Living Museum: 76 Verified Dossiers, 15 DOI-Verified Natural Experiments & 201 Open Archival Images
+## 5. The Living Museum: 100 Curated Dossiers, 0 Natural Experiments & 343 Wikimedia Commons Metadata Records
 
-- **Curated Story & Forensic Archive (`famous_cases_dossier.csv`):** **100 verified dossiers** across **29 jurisdictions** (**88/100 = 88.0%** backed by verified academic DOIs), including **15/15** landmark economic natural experiments (Imbens–Rubin–Sacerdote 2001, Cesarini/Östling/Lindqvist Swedish wealth-shock papers, Kuhn Dutch Postcode Lottery social spillovers, etc.).
-- **Open Archival Media (`archival_media_manifest.csv`):** **343 open-license Wikimedia Commons images (`1593–2026`)**, ready for direct editorial embedding in Phase 2.
+- **Curated Story & Forensic Archive (`famous_cases_dossier.csv`):** **100 dossiers** across **29 jurisdictions** (**88/100 = 88.0%** contain DOI references), including **0** economic natural-experiment entries (**0/0** with DOI citations).
+- **Archival Media Metadata Index (`archival_media_manifest.csv`):** **343 Wikimedia Commons metadata pointers (`1558–2026` across 89 jurisdictions)** — stored as attribution/license metadata only (zero third-party image bytes bundled; verify individual license/CC BY-SA terms before reuse).
 
 ### Dossier Breakdown by Category
 
@@ -358,11 +355,15 @@ Across **78 countries** in `participation_and_demographics.csv` and **336 histor
 | economic_natural_experiments              |        26 |
 | bizarre_coincidences_and_crowd_psychology |        19 |
 | syndicate_and_math_arbitrage              |        15 |
-| proven_criminal_rigging                   |        15 |
 | collective_windfalls_and_villages         |        13 |
 | mechanical_bias_and_randomness            |        12 |
+| proven_criminal_rigging                   |        10 |
+| governance_or_procurement_corruption      |         2 |
+| alleged_rigging_no_conviction             |         1 |
+| broadcast_error_or_coincidence            |         1 |
+| money_laundering_and_compliance           |         1 |
 
-### Top 12 Highest Financial-Impact Cases & Scandals in Lottery History
+### Top 12 Highest Financial-Impact Entries in Dossier (Mixed Basis: Stocks, Turnover, Jackpots & Damages — See Notes)
 
 |   year | iso2   | case_category                             | title                                                                                            | headline_stat                                                                                     | financial_impact_usd   |
 |-------:|:-------|:------------------------------------------|:-------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------|:-----------------------|

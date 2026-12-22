@@ -11,7 +11,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 from pipeline.schema import (  # noqa: E402
     DATA_CURATED,
@@ -106,39 +106,6 @@ def build_manifest() -> pd.DataFrame:
             zenodo_tier="public_facts_only",
             record_count=9386,
             notes="Verified 9,385/9,386 (99.99%) exact matches vs LotteryExtreme and uncovered Pos 1 Rack-6 (51-60) +9.73σ incomplete-mixing signature (p=1.60e-24).",
-        ),
-        build_source_entry(
-            source_id="w4_anomalies_stats_audit_json",
-            agent_slug=AGENT_SLUG,
-            title="Wave-4 Forensic Statistical Diagnostics Bundle (4 Wave-3 Anomalies)",
-            url="local://data/raw/agent_w4_complete_hardware_participation_prices/wave4_anomalies_stats.json",
-            local_path=RAW_DIR / "wave4_anomalies_stats.json",
-            license_or_terms="CC-BY-4.0 (Lottery Atlas reproducible statistical output)",
-            zenodo_tier="open_cc",
-            record_count=4,
-            notes="Reproducible exact Joe chi2, changepoint, block, tube, and independence outputs for ca_ontario_daily_keno, de_spiel_77, ca_quebec_banco, ua_keno.",
-        ),
-        build_source_entry(
-            source_id="w4_secondary_verification_logs",
-            agent_slug=AGENT_SLUG,
-            title="Wave-4 Multi-Source Cross-Verification Summary Logs (Batches 1 & 2)",
-            url="local://data/raw/agent_w4_complete_hardware_participation_prices/wave4_secondary_verification_batch2.json",
-            local_path=RAW_DIR / "wave4_secondary_verification_batch2.json",
-            license_or_terms="CC-BY-4.0 (Lottery Atlas reproducible verification output)",
-            zenodo_tier="open_cc",
-            record_count=4,
-            notes="Aggregated verification match statistics and mechanistic extraction-order / tube dissections across all 4 Wave-4 forensic cases.",
-        ),
-        build_source_entry(
-            source_id="w4_hardware_dispersion_crosscheck",
-            agent_slug=AGENT_SLUG,
-            title="Wave-4 Expanded 262-Game / 416-Regime Hardware-vs-Uniformity Dispersion Crosscheck",
-            url="local://data/raw/agent_w4_complete_hardware_participation_prices/hardware_dispersion_crosscheck_w4.json",
-            local_path=RAW_DIR / "hardware_dispersion_crosscheck_w4.json",
-            license_or_terms="CC-BY-4.0 (Lottery Atlas reproducible statistical output)",
-            zenodo_tier="open_cc",
-            record_count=7,
-            notes="Maps 416/560 regimes (254 games) and 13/13 global BH-FDR anomalies onto hardware/RNG draw mechanisms.",
         ),
     ]
     df = pd.DataFrame(entries)

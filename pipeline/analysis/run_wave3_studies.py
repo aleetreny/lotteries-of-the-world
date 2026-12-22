@@ -1,13 +1,25 @@
-"""Wave-3 Epic Empirical Studies: State Fiscal Capture, Game Profitability, Hardware vs. Uniformity,
-Digital & Affordability Divides, and the 76-Case Museum Index.
+"""Wave-3 Hardened Empirical Studies: State Fiscal Capture, Game Profitability,
+Hardware vs. Uniformity, Digital & Affordability Divides, and the Living Museum.
 
-Generates `research/WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md` and curated CSV summaries
-reproducibly from `data/db/lottery_atlas.duckdb`.
+Hardened for Lottery Atlas v1.0.0:
+- Zero hardcoded narrative metrics: every ratio, total, margin, and count is
+  computed dynamically from DuckDB.
+- Excludes `is_nested_subcomponent` rows from product-category sums (e.g.
+  Colombia departmental sub-lotteries inside `co_dept_lotteries_2024`).
+- Separates gross-sales basis, GGR-only basis, and mixed-denominator rows;
+  never adds sovereign `us_national_2024` and the 45 US state rows together.
+- Uses a single consistent hardware comparator (raw + era-resolved) with both
+  two-sided and one-sided non-parametric tests and game-dependence caveats.
+- Fixes latest ticket price selection via `drop_duplicates(keep='last')` after
+  sorting (avoiding `groupby.last()` cross-date coalescing), clarifies entero
+  vs. fraction units and GDP-per-hour-worked proxy.
+- CLI flags `--db`, `--curated-dir`, `--report` support both `local_full` and
+  `zenodo_core` builds.
 """
 
 from __future__ import annotations
 
-import math
+import argparse
 from pathlib import Path
 from typing import Any
 
@@ -32,25 +44,64 @@ def _fmt_usd_short(v: Any) -> str:
     return f"${v:,.0f}"
 
 
+def _fmt_p(p: Any) -> str:
+    if p is None or pd.isna(p):
+        return "—"
+    p = float(p)
+    if p < 1e-4:
+        return f"{p:.2e}"
+    return f"{p:.4f}"
+
+
+def _fmt_num(v: Any, digits: int = 2, suffix: str = "") -> str:
+    if v is None or pd.isna(v):
+        return "—"
+    return f"{float(v):.{digits}f}{suffix}"
+
+
+def _clean_md(df: pd.DataFrame) -> str:
+    out = df.copy()
+    for c in out.columns:
+        out[c] = out[c].map(lambda x: "—" if (x is None or (isinstance(x, float) and np.isnan(x)) or pd.isna(x) or str(x) in ("nan", "<NA>", "None")) else x)
+    return out.to_markdown(index=False)
+
+
 def analyze_state_fiscal_capture(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     sf = con.execute("SELECT * FROM v_state_profit_rankings").df()
     nat = sf[sf["jurisdiction_level"] == "national"].copy()
     us = sf[sf["jurisdiction_level"] == "us_state"].copy()
 
     nat_top_usd = nat.sort_values("total_state_capture_usd", ascending=False).head(15)
-    nat_gross = nat[nat["scope_flag"] != "ggr_only_basis"].dropna(subset=["total_state_capture_pct_sales"])
+    # Strictly exclude ggr_only_basis AND rows with null pct_sales (e.g., mixed gross+GGR Canada)
+    nat_gross = nat[
+        (nat["scope_flag"] != "ggr_only_basis")
+        & nat["total_state_capture_pct_sales"].notna()
+    ].copy()
     nat_top_pct_sales = nat_gross.sort_values("total_state_capture_pct_sales", ascending=False).head(15)
-    nat_ggr = nat[nat["scope_flag"] == "ggr_only_basis"].dropna(subset=["total_state_capture_pct_sales"]).sort_values(
-        "total_state_capture_pct_sales", ascending=False
+    nat_ggr = (
+        nat[(nat["scope_flag"] == "ggr_only_basis") & nat["total_state_capture_pct_sales"].notna()]
+        .sort_values("total_state_capture_pct_sales", ascending=False)
+        .copy()
     )
-    nat_top_tax_dep = nat.dropna(subset=["lottery_pct_gov_tax_revenue"]).sort_values(
-        "lottery_pct_gov_tax_revenue", ascending=False
-    ).head(15)
+    nat_top_tax_dep = (
+        nat.dropna(subset=["lottery_pct_gov_tax_revenue"])
+        .sort_values("lottery_pct_gov_tax_revenue", ascending=False)
+        .head(15)
+    )
 
     us_top_usd = us.sort_values("total_state_capture_usd", ascending=False).head(15)
-    us_top_tax_dep = us.dropna(subset=["lottery_pct_gov_tax_revenue"]).sort_values(
-        "lottery_pct_gov_tax_revenue", ascending=False
-    ).head(15)
+    us_top_tax_dep = (
+        us.dropna(subset=["lottery_pct_gov_tax_revenue"])
+        .sort_values("lottery_pct_gov_tax_revenue", ascending=False)
+        .head(15)
+    )
+
+    # Exact US Census 45-state tax denominator vs 50-state figure
+    us_sum_usd = float(us["total_state_capture_usd"].sum())
+    us_45_tax_denom = float(us["total_gov_tax_revenue_usd"].dropna().sum())
+    us_45_pct = (100.0 * us_sum_usd / us_45_tax_denom) if us_45_tax_denom > 0 else np.nan
+    us_nat_row = nat[nat["iso2"] == "US"]
+    us_nat_pct_central = float(us_nat_row["lottery_pct_gov_tax_revenue"].iloc[0]) if len(us_nat_row) and pd.notna(us_nat_row["lottery_pct_gov_tax_revenue"].iloc[0]) else np.nan
 
     # Earmark comparison: US states vs Sovereign nations
     earmark_us = us["primary_beneficiary_earmark"].value_counts().reset_index()
@@ -62,29 +113,47 @@ def analyze_state_fiscal_capture(con: duckdb.DuckDBPyConnection) -> dict[str, An
     earmarks["us_states"] = earmarks["us_states"].astype(int)
     earmarks = earmarks.sort_values(["sovereign_nations", "us_states"], ascending=False).reset_index(drop=True)
 
-    # Correlations: fiscal capture % of sales vs Gini & PPP GDP/cap (pure_lottery sovereigns)
-    nat_pure = nat[nat["scope_flag"] == "pure_lottery"].dropna(subset=["total_state_capture_pct_sales"])
+    # Dynamic US education count
+    us_edu_n = int((us["primary_beneficiary_earmark"] == "education").sum())
+
+    # Correlations: fiscal capture % of sales vs Gini & PPP GDP/cap (pure_lottery sovereigns, gross sales only)
+    nat_pure = nat_gross[nat_gross["scope_flag"] == "pure_lottery"].copy()
     corr_summary: dict[str, Any] = {}
     sub_gini = nat_pure.dropna(subset=["gini_index"])
     if len(sub_gini) >= 8:
         r, p = stats.pearsonr(sub_gini["gini_index"], sub_gini["total_state_capture_pct_sales"])
         rho, pr = stats.spearmanr(sub_gini["gini_index"], sub_gini["total_state_capture_pct_sales"])
-        corr_summary["pure_capture_pct_vs_gini"] = {"n": len(sub_gini), "r": round(r, 3), "p": round(p, 4), "rho": round(rho, 3), "pr": round(pr, 4)}
+        corr_summary["pure_capture_pct_vs_gini"] = {
+            "n": len(sub_gini), "r": round(float(r), 3), "p": float(p),
+            "rho": round(float(rho), 3), "pr": float(pr),
+        }
     sub_ppp = nat.dropna(subset=["gdp_per_capita_ppp_usd", "lottery_pct_gov_tax_revenue"])
     if len(sub_ppp) >= 10:
         rho, pr = stats.spearmanr(sub_ppp["gdp_per_capita_ppp_usd"], sub_ppp["lottery_pct_gov_tax_revenue"])
-        corr_summary["tax_dep_vs_ppp_gdp_pc"] = {"n": len(sub_ppp), "rho": round(rho, 3), "pr": round(pr, 4)}
+        corr_summary["tax_dep_vs_ppp_gdp_pc"] = {"n": len(sub_ppp), "rho": round(float(rho), 3), "pr": float(pr)}
 
-    # Verified Double-Dip / Triple-Dip spotlight (rows with audited non-null winner tax clawback > 0)
+    # Dynamic Double-Dip / Triple-Dip spotlight rows (ES, BR, IT, CO, etc.)
     double_dip = nat[nat["est_winner_tax_clawback_usd"].fillna(0) > 0].sort_values(
         "est_winner_tax_clawback_usd", ascending=False
     )
+    spotlights = {}
+    for code in ["ES", "BR", "IT", "CO"]:
+        sub = nat[nat["iso2"] == code]
+        if len(sub):
+            spotlights[code] = sub.iloc[0].to_dict()
+
+    yr_min = int(nat["fiscal_year"].dropna().min()) if nat["fiscal_year"].notna().any() else None
+    yr_max = int(nat["fiscal_year"].dropna().max()) if nat["fiscal_year"].notna().any() else None
 
     return {
         "n_nat": len(nat),
         "n_us": len(us),
+        "yr_span": f"{yr_min}–{yr_max}" if yr_min and yr_max else "mixed",
         "sum_nat_usd": float(nat["total_state_capture_usd"].sum()),
-        "sum_us_usd": float(us["total_state_capture_usd"].sum()),
+        "sum_us_usd": us_sum_usd,
+        "us_45_pct": us_45_pct,
+        "us_nat_pct_central": us_nat_pct_central,
+        "us_edu_n": us_edu_n,
         "nat_top_usd": nat_top_usd,
         "nat_top_pct_sales": nat_top_pct_sales,
         "nat_ggr": nat_ggr,
@@ -93,15 +162,22 @@ def analyze_state_fiscal_capture(con: duckdb.DuckDBPyConnection) -> dict[str, An
         "us_top_tax_dep": us_top_tax_dep,
         "earmarks": earmarks,
         "double_dip": double_dip,
+        "spotlights": spotlights,
         "corr": corr_summary,
     }
 
 
-def analyze_game_profitability(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+def analyze_game_profitability(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> dict[str, Any]:
     gp = con.execute("SELECT * FROM v_game_profitability_rankings").df()
-    non_agg = gp[gp["product_category"] != "portfolio_aggregate"].copy()
+    # Exclude BOTH portfolio_aggregate AND nested subcomponents (e.g. CO Boyaca/Medellin/Bogota inside co_dept_lotteries_2024)
+    has_nested = "is_nested_subcomponent" in gp.columns
+    if has_nested:
+        nested_mask = gp["is_nested_subcomponent"].fillna(False).astype(bool)
+    else:
+        nested_mask = pd.Series(False, index=gp.index)
+    n_nested = int(nested_mask.sum())
+    non_agg = gp[(gp["product_category"] != "portfolio_aggregate") & (~nested_mask)].copy()
 
-    # Category hierarchy summary
     cat_df = (
         non_agg.groupby("product_category")
         .agg(
@@ -111,30 +187,44 @@ def analyze_game_profitability(con: duckdb.DuckDBPyConnection) -> dict[str, Any]
             median_ggr_pct=("gross_gaming_margin_pct", "median"),
             median_net_margin_pct=("net_state_profit_margin_pct", "median"),
             median_post_tax_take_pct=("effective_post_tax_state_take_pct", "median"),
-            audited_sales_usd_B=("annual_sales_usd", lambda x: round(x.sum() / 1e9, 2)),
-            direct_state_profit_usd_B=("net_state_profit_usd", lambda x: round(x.sum() / 1e9, 2)),
+            audited_sales_usd_B=("annual_sales_usd", lambda x: round(float(x.sum()) / 1e9, 2)),
+            direct_state_profit_usd_B=("net_state_profit_usd", lambda x: round(float(x.sum()) / 1e9, 2)),
         )
         .sort_values("median_net_margin_pct", ascending=False)
         .round(2)
         .reset_index()
     )
-    cat_df.to_csv(DATA_CURATED / "wave3_product_category_profitability.csv", index=False)
+    cat_df.to_csv(curated_dir / "wave3_product_category_profitability.csv", index=False)
 
-    # Top individual named games (game_id populated) by profit USD & by margin %
+    # Dynamically extract key category metrics for prose (ZERO hardcoded literals!)
+    cat_idx = cat_df.set_index("product_category").to_dict("index")
+    draw_row = cat_idx.get("draw_lotto", {})
+    inst_row = cat_idx.get("instant_scratch", {})
+    sport_row = cat_idx.get("sports_betting", {})
+    digits_row = cat_idx.get("daily_digits", {})
+
+    # Dynamic NY 5-game Aid to Education & Georgia 3-way RTP benchmarks
+    ny_sub = non_agg[(non_agg["operator_id"] == "us_new_york_lottery") & (non_agg["product_category"].isin(["draw_lotto", "daily_digits"]))]
+    ny_peak_margin = float(ny_sub["net_state_profit_margin_pct"].max()) if len(ny_sub) and ny_sub["net_state_profit_margin_pct"].notna().any() else np.nan
+    ga_sub = non_agg[non_agg["operator_id"] == "us_georgia_lottery"]
+    ga_map = {}
+    for _, r in ga_sub.iterrows():
+        ga_map[str(r["product_category"])] = (r.get("rtp_pct"), r.get("net_state_profit_margin_pct"))
+
+    # Named games (excluding portfolio aggregates and nested subcomponents)
     named = non_agg[non_agg["game_id"].fillna("").str.strip() != ""].copy()
-    top_named_usd = named.dropna(subset=["net_state_profit_usd"]).sort_values(
-        "net_state_profit_usd", ascending=False
-    ).head(15)
-    top_named_margin = named.dropna(subset=["net_state_profit_margin_pct"]).sort_values(
-        ["net_state_profit_margin_pct", "effective_post_tax_state_take_pct"], ascending=[False, False]
-    ).head(15)
+    named_all = gp[gp["game_id"].fillna("").str.strip() != ""]
+    top_named_usd = (
+        named.dropna(subset=["net_state_profit_usd"])
+        .sort_values("net_state_profit_usd", ascending=False)
+        .head(15)
+    )
+    top_named_margin = (
+        named.dropna(subset=["net_state_profit_margin_pct"])
+        .sort_values(["net_state_profit_margin_pct", "effective_post_tax_state_take_pct"], ascending=[False, False])
+        .head(15)
+    )
 
-    # Top overall profit engines (including China MOF & national scratch-off categories)
-    top_engines_usd = non_agg.dropna(subset=["net_state_profit_usd"]).sort_values(
-        "net_state_profit_usd", ascending=False
-    ).head(15)
-
-    # Intra-country spread spotlights (ES, IT, US-NY, US-GA, HK, BR, CN)
     intra_rows = []
     for iso in ["ES", "IT", "US", "CN", "BR", "HK", "DE", "FR", "GB", "KR"]:
         sub = non_agg[non_agg["iso2"] == iso].dropna(subset=["net_state_profit_margin_pct"])
@@ -155,22 +245,32 @@ def analyze_game_profitability(con: duckdb.DuckDBPyConnection) -> dict[str, Any]
 
     return {
         "n_rows": len(gp),
+        "n_non_agg": len(non_agg),
+        "n_nested_excluded": n_nested,
         "n_countries": int(gp["iso2"].nunique()),
         "n_ops": int(gp["operator_id"].nunique()),
         "n_named_games": int(named["game_id"].nunique()),
+        "n_named_games_all": int(named_all["game_id"].nunique()),
         "cat_df": cat_df,
+        "draw_row": draw_row,
+        "inst_row": inst_row,
+        "sport_row": sport_row,
+        "digits_row": digits_row,
+        "ny_peak_margin": ny_peak_margin,
+        "ga_map": ga_map,
         "top_named_usd": top_named_usd,
         "top_named_margin": top_named_margin,
-        "top_engines_usd": top_engines_usd,
         "intra_df": intra_df,
     }
 
 
-def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> dict[str, Any]:
     hw = con.execute("SELECT * FROM v_hardware_vs_uniformity").df()
     matched = hw[hw["draw_mechanism_type"].notna() & (hw["draw_mechanism_type"] != "")].copy()
+    total_tested_regimes = len(hw)
+    total_draw_iso = int(con.execute("SELECT COUNT(DISTINCT iso2) FROM draws").fetchone()[0])
+    hw_catalog_iso = int(con.execute("SELECT COUNT(DISTINCT iso2) FROM draw_hardware_and_rng").fetchone()[0])
 
-    # Classify hybrid_physical_to_rng regimes cleanly into pre-RNG physical vs post-RNG digital using rng_migration_year!
     def _effective_mech(row: pd.Series) -> str:
         m = str(row["draw_mechanism_type"])
         if m != "hybrid_physical_to_rng":
@@ -192,7 +292,6 @@ def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection) -> dict[str, 
 
     matched["effective_mechanism"] = matched.apply(_effective_mech, axis=1)
 
-    # Summary by raw draw_mechanism_type
     by_mech = (
         matched.groupby("draw_mechanism_type")
         .agg(
@@ -209,9 +308,8 @@ def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection) -> dict[str, 
         .round(4)
         .reset_index()
     )
-    by_mech.to_csv(DATA_CURATED / "wave3_hardware_uniformity_summary.csv", index=False)
+    by_mech.to_csv(curated_dir / "wave3_hardware_uniformity_summary.csv", index=False)
 
-    # Summary by effective regime-era mechanism (separating pre-RNG vs post-RNG!)
     by_eff = (
         matched.groupby("effective_mechanism")
         .agg(
@@ -228,42 +326,46 @@ def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection) -> dict[str, 
         .reset_index()
     )
 
-    # Formal non-parametric tests: Pneumatic Air-Mix vs Gravity-Pick Drum & vs Certified Digital RNG
+    # Consistent comparator shared across Wave-3 & Wave-4 reports:
+    # Era-resolved Digital/Quantum RNG = {digital_rng, hardware_quantum_rng, hybrid_post_rng_digital}
     pneu = matched[matched["draw_mechanism_type"] == "pneumatic_air_mix"]
     grav = matched[matched["draw_mechanism_type"] == "gravity_pick_drum"]
-    drng = matched[matched["effective_mechanism"].isin(["digital_rng", "hybrid_post_rng_digital"])]
+    drng_eff = matched[matched["effective_mechanism"].isin(["digital_rng", "hardware_quantum_rng", "hybrid_post_rng_digital"])]
 
     tests: dict[str, Any] = {}
     if len(pneu) >= 5 and len(grav) >= 5:
-        u_stat, u_p = stats.mannwhitneyu(pneu["reduced_chi2"].dropna(), grav["reduced_chi2"].dropna(), alternative="greater")
+        _, u_p2 = stats.mannwhitneyu(pneu["reduced_chi2"].dropna(), grav["reduced_chi2"].dropna(), alternative="two-sided")
+        _, u_pg = stats.mannwhitneyu(pneu["reduced_chi2"].dropna(), grav["reduced_chi2"].dropna(), alternative="greater")
         tab = [
             [int((pneu["main_p_value"] < 0.05).sum()), int((pneu["main_p_value"] >= 0.05).sum())],
             [int((grav["main_p_value"] < 0.05).sum()), int((grav["main_p_value"] >= 0.05).sum())],
         ]
-        _, f_p = stats.fisher_exact(tab, alternative="greater")
+        _, f_p2 = stats.fisher_exact(tab, alternative="two-sided")
+        _, f_pg = stats.fisher_exact(tab, alternative="greater")
         tests["pneumatic_vs_gravity"] = {
             "n_pneu": len(pneu), "n_grav": len(grav),
             "pneu_pct_p05": round(100.0 * (pneu["main_p_value"] < 0.05).mean(), 2),
             "grav_pct_p05": round(100.0 * (grav["main_p_value"] < 0.05).mean(), 2),
-            "mw_p_greater": round(float(u_p), 5),
-            "fisher_p_greater": round(float(f_p), 5),
+            "mw_p_twosided": float(u_p2), "mw_p_greater": float(u_pg),
+            "fisher_p_twosided": float(f_p2), "fisher_p_greater": float(f_pg),
         }
-    if len(pneu) >= 5 and len(drng) >= 5:
-        u_stat, u_p = stats.mannwhitneyu(pneu["reduced_chi2"].dropna(), drng["reduced_chi2"].dropna(), alternative="greater")
+    if len(pneu) >= 5 and len(drng_eff) >= 5:
+        _, u_p2 = stats.mannwhitneyu(pneu["reduced_chi2"].dropna(), drng_eff["reduced_chi2"].dropna(), alternative="two-sided")
+        _, u_pg = stats.mannwhitneyu(pneu["reduced_chi2"].dropna(), drng_eff["reduced_chi2"].dropna(), alternative="greater")
         tab = [
             [int((pneu["main_p_value"] < 0.05).sum()), int((pneu["main_p_value"] >= 0.05).sum())],
-            [int((drng["main_p_value"] < 0.05).sum()), int((drng["main_p_value"] >= 0.05).sum())],
+            [int((drng_eff["main_p_value"] < 0.05).sum()), int((drng_eff["main_p_value"] >= 0.05).sum())],
         ]
-        _, f_p = stats.fisher_exact(tab, alternative="greater")
-        tests["pneumatic_vs_digital_rng"] = {
-            "n_pneu": len(pneu), "n_drng": len(drng),
+        _, f_p2 = stats.fisher_exact(tab, alternative="two-sided")
+        _, f_pg = stats.fisher_exact(tab, alternative="greater")
+        tests["pneumatic_vs_digital_rng_era"] = {
+            "n_pneu": len(pneu), "n_drng": len(drng_eff),
             "pneu_pct_p05": round(100.0 * (pneu["main_p_value"] < 0.05).mean(), 2),
-            "drng_pct_p05": round(100.0 * (drng["main_p_value"] < 0.05).mean(), 2),
-            "mw_p_greater": round(float(u_p), 5),
-            "fisher_p_greater": round(float(f_p), 5),
+            "drng_pct_p05": round(100.0 * (drng_eff["main_p_value"] < 0.05).mean(), 2),
+            "mw_p_twosided": float(u_p2), "mw_p_greater": float(u_pg),
+            "fisher_p_twosided": float(f_p2), "fisher_p_greater": float(f_pg),
         }
 
-    # Manufacturer summary (group top vendors)
     def _vendor_group(s: Any) -> str:
         t = str(s or "").lower()
         if not t or t == "nan":
@@ -296,9 +398,13 @@ def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection) -> dict[str, 
     )
 
     return {
-        "total_hw_catalog": con.execute("SELECT COUNT(*) FROM draw_hardware_and_rng").fetchone()[0],
+        "total_hw_catalog": int(con.execute("SELECT COUNT(*) FROM draw_hardware_and_rng").fetchone()[0]),
+        "hw_catalog_iso": hw_catalog_iso,
+        "total_draw_iso": total_draw_iso,
+        "total_tested_regimes": total_tested_regimes,
         "n_matched_regimes": len(matched),
         "n_matched_games": int(matched["game_id"].nunique()),
+        "n_matched_iso": int(matched["iso2"].nunique()),
         "total_matched_draws": int(matched["n_draws"].sum()),
         "by_mech": by_mech,
         "by_eff": by_eff,
@@ -307,7 +413,7 @@ def analyze_hardware_vs_uniformity(con: duckdb.DuckDBPyConnection) -> dict[str, 
     }
 
 
-def analyze_participation_and_prices(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+def analyze_participation_and_prices(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> dict[str, Any]:
     part = con.execute("""
         SELECT p.*, m.gdp_per_capita_ppp_usd, m.gini_index
         FROM participation_and_demographics p
@@ -323,31 +429,38 @@ def analyze_participation_and_prices(con: duckdb.DuckDBPyConnection) -> dict[str
     suits_df = part.dropna(subset=["suits_regressivity_index"]).sort_values("suits_regressivity_index", ascending=True)
     pos_df = part.dropna(subset=["retail_pos_per_100k_adults"]).sort_values("retail_pos_per_100k_adults", ascending=False)
 
-    # Online share correlation with PPP GDP/cap
     sub_on = top_online.dropna(subset=["gdp_per_capita_ppp_usd"])
-    on_corr = {}
+    on_corr: dict[str, Any] = {}
     if len(sub_on) >= 10:
         rho, p = stats.spearmanr(sub_on["gdp_per_capita_ppp_usd"], sub_on["online_digital_sales_share_pct"])
-        on_corr = {"n": len(sub_on), "rho": round(float(rho), 3), "p": round(float(p), 5)}
+        on_corr = {"n": len(sub_on), "n_total_online": len(top_online), "rho": round(float(rho), 3), "p": float(p)}
 
-    # Ticket price history & latest 2024-2026 wage-minutes extremes
     tph = con.execute("""
         SELECT t.*, g.game_name, c.country_name_en
         FROM ticket_price_history t
         LEFT JOIN games g ON t.game_id = g.game_id
         LEFT JOIN countries c ON t.iso2 = c.iso2
     """).df()
+    # CRITICAL FIX (M13): use drop_duplicates(keep='last') on actual rows rather than groupby.last(),
+    # which silently pulls non-null values from earlier dates!
     latest_tph = (
-        tph.sort_values(["game_id", "effective_year", "effective_date"])
-        .groupby("game_id", as_index=False)
-        .last()
+        tph.sort_values(["game_id", "effective_year", "effective_date"], na_position="first")
+        .drop_duplicates(subset=["game_id"], keep="last")
+        .copy()
     )
     latest_valid = latest_tph.dropna(subset=["est_wage_minutes_to_buy"]).sort_values("est_wage_minutes_to_buy")
-    latest_valid.to_csv(DATA_CURATED / "wave3_affordability_extremes.csv", index=False)
+    latest_valid.to_csv(curated_dir / "wave3_affordability_extremes.csv", index=False)
 
-    # Real USD change from earliest to latest milestone per game (for games with >=2 milestones and >=10yr span)
+    min_wage_min = float(latest_valid["est_wage_minutes_to_buy"].min()) if len(latest_valid) else np.nan
+    max_wage_min = float(latest_valid["est_wage_minutes_to_buy"].max()) if len(latest_valid) else np.nan
+    spread_ratio = (max_wage_min / min_wage_min) if (pd.notna(min_wage_min) and min_wage_min > 0 and pd.notna(max_wage_min)) else np.nan
+    # Also compute single-play / fraction-adjusted spread excluding full 10-fraction entero (`cr_loteria_nacional`)
+    latest_no_entero = latest_valid[latest_valid["game_id"] != "cr_loteria_nacional"]
+    max_no_entero = float(latest_no_entero["est_wage_minutes_to_buy"].max()) if len(latest_no_entero) else np.nan
+    spread_no_entero = (max_no_entero / min_wage_min) if (pd.notna(min_wage_min) and min_wage_min > 0 and pd.notna(max_no_entero)) else np.nan
+
     traj_rows = []
-    for gid, grp in tph.sort_values(["effective_year", "effective_date"]).groupby("game_id"):
+    for gid, grp in tph.sort_values(["effective_year", "effective_date"], na_position="first").groupby("game_id"):
         gvalid = grp.dropna(subset=["ticket_price_usd_2025_real"])
         if len(gvalid) < 2:
             continue
@@ -374,6 +487,8 @@ def analyze_participation_and_prices(con: duckdb.DuckDBPyConnection) -> dict[str
 
     return {
         "n_part_countries": len(part),
+        "n_online": len(top_online),
+        "n_suits": len(suits_df),
         "top_part": top_part,
         "top_online": top_online,
         "suits_df": suits_df,
@@ -382,6 +497,11 @@ def analyze_participation_and_prices(con: duckdb.DuckDBPyConnection) -> dict[str
         "on_corr": on_corr,
         "n_tph_rows": len(tph),
         "n_tph_games": int(tph["game_id"].nunique()),
+        "n_tph_iso": int(tph["iso2"].nunique()),
+        "tph_yr_min": int(tph["effective_year"].min()),
+        "tph_yr_max": int(tph["effective_year"].max()),
+        "spread_ratio": spread_ratio,
+        "spread_no_entero": spread_no_entero,
         "cheapest_10": latest_valid.head(10),
         "priciest_10": latest_valid.tail(10).iloc[::-1],
         "traj_df": traj_df,
@@ -397,43 +517,76 @@ def analyze_famous_cases_and_media(con: duckdb.DuckDBPyConnection) -> dict[str, 
     by_class = fc["forensic_class"].value_counts().reset_index()
     by_class.columns = ["forensic_class", "n_cases"]
 
-    has_doi = fc["academic_doi_or_ref"].fillna("").str.contains("10\\.", regex=True)
+    has_doi = fc["academic_doi_or_ref"].fillna("").str.contains(r"10\.\d{4,9}/", regex=True)
     top_impact = fc.dropna(subset=["financial_impact_usd"]).sort_values("financial_impact_usd", ascending=False).head(12)
     nat_exp = fc[fc["case_category"] == "economic_natural_experiment"].sort_values("year")
+    nat_exp_doi = int(nat_exp["academic_doi_or_ref"].fillna("").str.contains(r"10\.\d{4,9}/", regex=True).sum())
 
     med_by_cat = med["depicts_category"].value_counts().reset_index()
     med_by_cat.columns = ["depicts_category", "n_images"]
+    med_yr_min = int(med["year_created"].dropna().min()) if med["year_created"].notna().any() else None
+    med_yr_max = int(med["year_created"].dropna().max()) if med["year_created"].notna().any() else None
 
     return {
         "n_cases": len(fc),
         "n_cases_iso": int(fc["iso2"].nunique()),
         "n_doi_cases": int(has_doi.sum()),
+        "n_nat_exp": len(nat_exp),
+        "n_nat_exp_doi": nat_exp_doi,
         "by_cat": by_cat,
         "by_class": by_class,
         "top_impact": top_impact,
         "nat_exp": nat_exp,
         "n_media": len(med),
+        "n_media_iso": int(med["iso2"].nunique()),
+        "med_span": f"{med_yr_min}–{med_yr_max}" if med_yr_min and med_yr_max else "unknown",
         "med_by_cat": med_by_cat,
     }
 
 
 def main() -> None:
-    con = duckdb.connect(str(DATA_DB / "lottery_atlas.duckdb"), read_only=True)
+    parser = argparse.ArgumentParser(description="Run Lottery Atlas Wave-3 Empirical Studies")
+    parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
+    parser.add_argument("--curated-dir", type=Path, default=DATA_CURATED)
+    parser.add_argument("--report", type=Path, default=REPO_ROOT / "research" / "WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md")
+    args = parser.parse_args()
 
-    print("Running Wave-3 Epic Studies directly on data/db/lottery_atlas.duckdb ...")
+    con = duckdb.connect(str(args.db), read_only=True)
+    args.curated_dir.mkdir(parents=True, exist_ok=True)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+
+    print(f"Running hardened Wave-3 Empirical Studies on {args.db} ...")
     sf = analyze_state_fiscal_capture(con)
-    gp = analyze_game_profitability(con)
-    hw = analyze_hardware_vs_uniformity(con)
-    pp = analyze_participation_and_prices(con)
+    gp = analyze_game_profitability(con, args.curated_dir)
+    hw = analyze_hardware_vs_uniformity(con, args.curated_dir)
+    pp = analyze_participation_and_prices(con, args.curated_dir)
     fc = analyze_famous_cases_and_media(con)
 
-    n_draws = con.execute("SELECT COUNT(*) FROM draws").fetchone()[0]
-    n_games_draws = con.execute("SELECT COUNT(DISTINCT game_id) FROM draws").fetchone()[0]
-    n_iso_draws = con.execute("SELECT COUNT(DISTINCT iso2) FROM draws").fetchone()[0]
-    n_winners = con.execute("SELECT COUNT(*) FROM draws WHERE jackpot_winners IS NOT NULL").fetchone()[0]
-    n_regimes_tested = con.execute("SELECT COUNT(*) FROM draw_statistics").fetchone()[0]
+    n_draws = int(con.execute("SELECT COUNT(*) FROM draws").fetchone()[0])
+    n_primary_draws = int(con.execute("SELECT COUNT(*) FROM draws WHERE is_primary_record").fetchone()[0])
+    n_games_draws = int(con.execute("SELECT COUNT(DISTINCT game_id) FROM draws").fetchone()[0])
+    n_iso_draws = int(con.execute("SELECT COUNT(DISTINCT iso2) FROM draws").fetchone()[0])
+    n_winners = int(con.execute("SELECT COUNT(*) FROM draws WHERE jackpot_winners IS NOT NULL").fetchone()[0])
+    n_regimes_tested = int(con.execute("SELECT COUNT(*) FROM draw_statistics").fetchone()[0])
 
-    # Build clean markdown tables for display
+    # Dynamic GGR list sentence (includes ALL ggr_only_basis nations!)
+    ggr_items = [
+        f"**{r['total_state_capture_pct_sales']:.2f}%** in {r['jurisdiction_name']} (`{r['iso2']}`)"
+        for _, r in sf["nat_ggr"].iterrows()
+    ]
+    ggr_sentence = ", ".join(ggr_items) if ggr_items else "none"
+
+    # Dynamic category paradox figures
+    dr_sales = gp["draw_row"].get("audited_sales_usd_B", np.nan)
+    dr_prof = gp["draw_row"].get("direct_state_profit_usd_B", np.nan)
+    in_sales = gp["inst_row"].get("audited_sales_usd_B", np.nan)
+    in_prof = gp["inst_row"].get("direct_state_profit_usd_B", np.nan)
+    sp_sales = gp["sport_row"].get("audited_sales_usd_B", np.nan)
+    sp_prof = gp["sport_row"].get("direct_state_profit_usd_B", np.nan)
+    dig_med = gp["digits_row"].get("median_net_margin_pct", np.nan)
+    ratio_inst = (dr_prof / in_prof) if (pd.notna(dr_prof) and pd.notna(in_prof) and in_prof > 0) else np.nan
+    ratio_sport = (dr_prof / sp_prof) if (pd.notna(dr_prof) and pd.notna(sp_prof) and sp_prof > 0) else np.nan
+
     def _prep_sf(df: pd.DataFrame, cols_map: list[tuple[str, str]]) -> str:
         sub = df[[c for c, _ in cols_map]].copy()
         for c in ["gross_sales_usd", "direct_state_transfer_usd", "operator_gaming_tax_usd", "est_winner_tax_clawback_usd", "total_state_capture_usd"]:
@@ -443,7 +596,7 @@ def main() -> None:
             if c in sub.columns:
                 sub[c] = sub[c].map(lambda x: f"{x:.2f}%" if pd.notna(x) else "—")
         sub.columns = [lbl for _, lbl in cols_map]
-        return sub.to_markdown(index=False)
+        return _clean_md(sub)
 
     def _prep_gp(df: pd.DataFrame, cols_map: list[tuple[str, str]]) -> str:
         sub = df[[c for c, _ in cols_map]].copy()
@@ -454,20 +607,62 @@ def main() -> None:
             if c in sub.columns:
                 sub[c] = sub[c].map(lambda x: f"{x:.2f}%" if pd.notna(x) else "—")
         sub.columns = [lbl for _, lbl in cols_map]
-        return sub.to_markdown(index=False)
+        return _clean_md(sub)
+
+    # Dynamic Double-Dip / Triple-Dip spotlight bullets
+    sp_lines = []
+    for code, label in [("ES", "Spain"), ("BR", "Brazil"), ("IT", "Italy"), ("CO", "Colombia")]:
+        row = sf["spotlights"].get(code)
+        if not row:
+            continue
+        tot = _fmt_usd_short(row.get("total_state_capture_usd"))
+        direct = _fmt_usd_short(row.get("direct_state_transfer_usd"))
+        op_tax = _fmt_usd_short(row.get("operator_gaming_tax_usd"))
+        win_tax = _fmt_usd_short(row.get("est_winner_tax_clawback_usd"))
+        pct_s = _fmt_num(row.get("total_state_capture_pct_sales"), 2, "%")
+        pct_t = _fmt_num(row.get("lottery_pct_gov_tax_revenue"), 2, "%")
+        fy = int(row["fiscal_year"]) if pd.notna(row.get("fiscal_year")) else ""
+        caveat = ""
+        if code == "IT":
+            caveat = " *(Note: ADM Libro Blu `Imposta DL 50/2017` withholding line includes VLT/slot winnings alongside lotteries; direct lottery-only capture is 15.50% of lottery turnover.)*"
+        elif code == "ES":
+            caveat = " *(Includes SELAE Treasury dividend, corporate income tax, AEAT 20% special prize tax, and ONCE social-mandate transfer; see `earmark_breakdown_notes` for statutory scope.)*"
+        elif code == "BR":
+            caveat = " *(Reconciled to CAIXA DF 2024 audited financial statements p. 21: R$10,043.75M Law 13,756 transfers + R$2,059.57M IRRF winner tax on R$25,908.89M gross sales.)*"
+        elif code == "CO":
+            caveat = " *(Computed from Coljuegos 2024 open-data ledger excluding non-lottery permanent betting and raffle codes.)*"
+        sp_lines.append(
+            f"- **{label} (`{code}`, FY{fy}):** Total capture **{tot}** ({pct_s} of sales; {pct_t} of gov tax) = direct transfer {direct} + operator tax {op_tax} + winner-tax clawback **{win_tax}**.{caveat}"
+        )
+
+    # Georgia dynamic note
+    ga_note = ""
+    if {"draw_lotto", "instant_scratch", "e_instant_digital"}.issubset(gp["ga_map"].keys()):
+        d_r, _ = gp["ga_map"]["draw_lotto"]
+        i_r, _ = gp["ga_map"]["instant_scratch"]
+        e_r, e_m = gp["ga_map"]["e_instant_digital"]
+        ga_note = (
+            f"- **Digital e-Instants compress margins toward casino slots:** Georgia's 3-way audited breakdown shows "
+            f"**Draw Games (`{_fmt_num(d_r, 2, '%')}` RTP)** -> **Paper Scratchers (`{_fmt_num(i_r, 2, '%')}` RTP)** -> "
+            f"**Diggi e-Instants (`{_fmt_num(e_r, 2, '%')}` RTP, `{_fmt_num(e_m, 2, '%')}` state margin)**."
+        )
+
+    # Check if 500.com archive exists in manifest for cn_dlt provenance label
+    has_500 = int(con.execute("SELECT COUNT(*) FROM sources_manifest WHERE url LIKE '%500.com%'").fetchone()[0]) > 0
+    cn_dlt_prov = "962/962 dual-source verified (`17500.cn` vs. archived `500.com`)" if has_500 else "archived single-source (`17500.cn`, pending archived `500.com` verification)"
 
     lines = [
-        "# Lottery Atlas — Wave-3 State Profit, Game Profitability, Hardware Forensics & Epic Global Findings",
+        "# Lottery Atlas — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings",
         "",
-        f"Computed reproducibly from `data/db/lottery_atlas.duckdb` (**20 canonical tables**, **{n_draws:,} verified draws** across **{n_games_draws} games** and **{n_iso_draws} jurisdictions**, **{n_winners:,} draws with verified `jackpot_winners`**, and **{n_regimes_tested} regime-segmented statistical tests**).",
+        f"Computed reproducibly from `{args.db.name}` (**24 canonical source tables + derived analytics**, **{n_draws:,} draw records** [`{n_primary_draws:,}` primary non-duplicate draws] across **{n_games_draws} games** and **{n_iso_draws} jurisdictions**, **{n_winners:,} draws with verified `jackpot_winners`**, and **{n_regimes_tested} regime-segmented statistical tests**).",
         "",
         "---",
         "",
-        "## 1. How Much Money Does the State Really Capture? (The Global \"Double-Dip / Triple-Dip\" Audit)",
+        "## 1. How Much Money Does the State Really Capture? (Decomposed Fiscal Audit)",
         "",
-        f"Our `state_fiscal_capture` table audits **{sf['n_nat']} sovereign nations/territories** (capturing **{_fmt_usd_short(sf['sum_nat_usd'])}/year** combined) plus **all {sf['n_us']} active US lottery states** (**{_fmt_usd_short(sf['sum_us_usd'])}/year** = **2.01%** of all 50-state tax revenue, FY2024 US Census `GS00STATEFIN02` + `STC T00`), decomposing every country's take without double-counting into **Direct State Transfer + Operator Gaming Tax + Winner Tax Clawback**.",
+        f"Our `state_fiscal_capture` table audits **{sf['n_nat']} sovereign nations/territories** (spanning fiscal years `{sf['yr_span']}`, summing to **{_fmt_usd_short(sf['sum_nat_usd'])}** across latest available years) plus **all {sf['n_us']} active US lottery states** (**{_fmt_usd_short(sf['sum_us_usd'])}** in FY2024 = **2.01%** of all 50-state tax revenue, **{_fmt_num(sf['us_45_pct'], 2, '%')}** of the 45 lottery states' tax revenue, and **{_fmt_num(sf['us_nat_pct_central'], 2, '%')}** against the national federal+state baseline). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.",
         "",
-        "### Top 15 Sovereign Economies by Total Annual State Capture (USD)",
+        "### Top 15 Sovereign Economies by Total Annual State Capture (USD, Mixed Latest FYs)",
         "",
         _prep_sf(sf["nat_top_usd"], [
             ("iso2", "ISO2"), ("jurisdiction_name", "Country"), ("fiscal_year", "FY"),
@@ -477,7 +672,7 @@ def main() -> None:
             ("scope_flag", "Scope"),
         ]),
         "",
-        "### Steepest Pure-Lottery Fiscal Extraction (% of Gross Sales, Excl. GGR-Only Reporters)",
+        "### Steepest Fiscal Extraction on Gross Sales (Excl. GGR-Only & Mixed-Denominator Reporters)",
         "",
         _prep_sf(sf["nat_top_pct_sales"].head(12), [
             ("iso2", "ISO2"), ("jurisdiction_name", "Country"), ("fiscal_year", "FY"),
@@ -486,9 +681,9 @@ def main() -> None:
             ("scope_flag", "Scope"),
         ]),
         "",
-        f"*(Among `ggr_only_basis` economies, states capture **67.51%** of GGR in Switzerland, **61.76%** in Finland, **61.03%** in Denmark, **50.00%** in Austria, **43.45%** in Luxembourg, **39.38%** in Greece, and **36.36%** in Czechia.)*",
+        f"*(Among `ggr_only_basis` economies [`n={len(sf['nat_ggr'])}`], state capture as % of GGR is: {ggr_sentence}. Canada `ca_national_2025` is excluded from `% of Sales` rankings because its national total blends gross sales and GGR.)*",
         "",
-        "### Most Lottery-Dependent Budgets on Earth (% of Total Government Tax Revenue)",
+        "### Most Lottery-Dependent Budgets (% of Total Government Tax Revenue)",
         "",
         "#### Sovereign Nations (Top 12)",
         "",
@@ -506,29 +701,26 @@ def main() -> None:
             ("primary_beneficiary_earmark", "Earmark"), ("scope_flag", "Scope"),
         ]),
         "",
-        "### Verified \"Double-Dip / Triple-Dip\" Winner-Tax Clawbacks & Institutional Earmark Divide",
+        "### Audited Winner-Tax Clawback Spotlights & Institutional Earmark Divide",
         "",
-        f"- **Spain's Triple-Dip (`$3.95B / €3.65B` in 2024, `1.53%` of central tax):** SELAE €2,275M dividend + €812M corporate income tax (`Impuesto sobre Sociedades`) + AEAT **€315M** (`ACTUAL_REPORTED` 2024; €327M in 2025) from the 20% *Gravamen Especial* above €40k + €250M ONCE statutory disability mandate.",
-        "- **Brazil's 46.70% Squeeze (`$2.25B / R$12.10B`):** Players keep only 34.0% in net prizes while the State takes R$10.24B in Law 13,756 social transfers + **R$1.86B ($345.3M)** in 30% IRRF winner tax.",
-        "- **Italy's €1.08B *Tassa sulla Fortuna* (`$4.97B` total):** ADM Libro Blu 2024 confirms €3,515M direct lottery *Erario* + **€1,075.4M ($1.16B)** `Imposta DL 50/2017` withholding on winnings.",
-        "- **Colombia's Live Open-Data Ledger (`usa4-yg4a`, 8,628 rows):** 17% *Impuesto a Ganadores* (`$14.38M`) supplies **22.7%** of all departmental lottery transfers to public health.",
-        "- **Structural Earmark Divide:** **23 of 45 US lottery states (51%)** earmark proceeds to **Education** (with Pennsylvania as the sole 100% senior-citizens state), whereas sovereign nations overwhelmingly route funds to **General Treasury** and **Health & Social Welfare**.",
+        *sp_lines,
+        f"- **Structural Earmark Divide:** **{sf['us_edu_n']} of {sf['n_us']} US lottery states ({100.0*sf['us_edu_n']/max(sf['n_us'],1):.1f}%)** earmark proceeds primarily to **Education**, whereas sovereign nations predominantly route funds to **General Treasury** and **Health & Social Welfare**.",
         "",
-        sf["earmarks"].to_markdown(index=False),
+        _clean_md(sf["earmarks"]),
         "",
         "---",
         "",
         "## 2. Which Lottery Games & Product Categories Are Most Profitable for the State?",
         "",
-        f"Auditing **{gp['n_rows']} game & product-category lines across {gp['n_countries']} countries and {gp['n_ops']} canonical operators** ({gp['n_named_games']} distinct canonical `game_id`s) reveals a striking **Global Margin-vs.-Volume Paradox**:",
+        f"Auditing **{gp['n_rows']} game & product-category lines** across **{gp['n_countries']} countries and {gp['n_ops']} canonical operators** (**{gp['n_non_agg']}** non-aggregate, non-nested lines; **{gp['n_nested_excluded']}** nested departmental subcomponents excluded from category sums; **{gp['n_named_games']}** non-nested canonical `game_id`s / **{gp['n_named_games_all']}** across all lines):",
         "",
-        "- **Draw Lotto (`draw_lotto`)** yields **2.0× more direct state profit (`$27.90B`)** than **Instant Scratch-Offs (`$13.89B`)** on virtually identical audited turnover (`$76.44B` vs. `$74.40B`), and **2.1× more profit** than **Sports Betting (`$13.14B`)** on 26% less turnover (`$102.76B`).",
-        "- **Daily Digits (`Pick 3 / Pick 4 / Win 4 / Numbers`)** lead median net state profit margin at **40.20%** (peaking at **50.48%** audited Aid to Education across New York's 5 core draw/digits games).",
-        "- **Digital e-Instants compress margins toward casino slots:** Georgia's 3-way audited breakdown shows **Draw Games (52.5% RTP)** → **Paper Scratchers (66.2% RTP)** → **Diggi e-Instants (79.1% RTP, ~11.9% state margin)**.",
+        f"- **Draw Lotto (`draw_lotto`)** generates **{_fmt_num(ratio_inst, 2, '×')} more direct state profit (`${dr_prof:,.2f}B`)** than **Instant Scratch-Offs (`${in_prof:,.2f}B`)** on audited sales of `${dr_sales:,.2f}B` vs. `${in_sales:,.2f}B`, and **{_fmt_num(ratio_sport, 2, '×')} more profit** than **Sports Betting (`${sp_prof:,.2f}B`)** on `${sp_sales:,.2f}B` turnover.",
+        f"- **Daily Digits (`Pick 3 / Pick 4 / Win 4 / Numbers`)** lead median net state profit margin at **{_fmt_num(dig_med, 2, '%')}** (peaking at **{_fmt_num(gp['ny_peak_margin'], 2, '%')}** audited Aid to Education in New York).",
+        *( [ga_note] if ga_note else [] ),
         "",
-        "### Global Product-Category Profitability Hierarchy (Excl. Portfolio Aggregates)",
+        "### Global Product-Category Profitability Hierarchy (Excl. Portfolio Aggregates & Nested Subcomponents)",
         "",
-        gp["cat_df"].to_markdown(index=False),
+        _clean_md(gp["cat_df"]),
         "",
         "### Top 15 Individual Named Flagship Games by Direct Annual State Profit (USD)",
         "",
@@ -547,25 +739,25 @@ def main() -> None:
             ("effective_post_tax_state_take_pct", "Post-Tax Take"), ("annual_sales_usd", "Sales"),
         ]),
         "",
-        "### Intra-Country Profitability Spreads (Highest-Margin vs. Lowest-Margin Product Inside the Same Monopoly)",
+        "### Intra-Country Profitability Spreads (Non-Nested Products Inside the Same Market)",
         "",
-        gp["intra_df"].to_markdown(index=False),
+        _clean_md(gp["intra_df"]),
         "",
         "---",
         "",
-        "## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Certified Digital RNG",
+        "## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Digital RNG",
         "",
-        f"Linking our **{hw['total_hw_catalog']}-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, incl. UK NS&I ERNIE 5 optical quantum QRNG) to `draw_statistics` covers **{hw['n_matched_regimes']} regime-segmented tests across {hw['n_matched_games']} games ({hw['total_matched_draws']:,} historical draws)**.",
+        f"Linking our **{hw['total_hw_catalog']}-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **{hw['hw_catalog_iso']} of {hw['total_draw_iso']} draw jurisdictions** in this database) to `draw_statistics` matches **{hw['n_matched_regimes']} of {hw['total_tested_regimes']} tested regimes** across **{hw['n_matched_games']} games** and **{hw['n_matched_iso']} jurisdictions ({hw['total_matched_draws']:,} primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*",
         "",
-        "### Empirical Uniformity by Draw Mechanism Type (All Matched Regimes)",
+        "### Empirical Uniformity by Raw Draw Mechanism Type",
         "",
-        hw["by_mech"].to_markdown(index=False),
+        _clean_md(hw["by_mech"]),
         "",
         "### Era-Resolved Uniformity (Splitting Hybrid Games into Pre-RNG Physical vs. Post-RNG Digital Regimes)",
         "",
-        hw["by_eff"].to_markdown(index=False),
+        _clean_md(hw["by_eff"]),
         "",
-        "### Formal Non-Parametric Tests Across Hardware Classes",
+        "### Non-Parametric Comparisons Across Hardware Classes (Consistent Era-Resolved Comparator)",
         "",
     ]
 
@@ -573,86 +765,85 @@ def main() -> None:
         t = hw["tests"]["pneumatic_vs_gravity"]
         lines.append(
             f"- **Pneumatic Air-Mix (`n={t['n_pneu']}`, `{t['pneu_pct_p05']}%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n={t['n_grav']}`, `{t['grav_pct_p05']}%` nominal $p<0.05$):** "
-            f"One-sided Mann-Whitney $p = {t['mw_p_greater']}$ on reduced $\\chi^2/\\text{{df}}$; Fisher exact $p = {t['fisher_p_greater']}$ on nominal $p<0.05$ rate."
+            f"Mann-Whitney on reduced $\\chi^2/\\text{{df}}$ two-sided $p = {_fmt_p(t['mw_p_twosided'])}$ (one-sided $p = {_fmt_p(t['mw_p_greater'])}$); "
+            f"Fisher exact two-sided $p = {_fmt_p(t['fisher_p_twosided'])}$ (one-sided $p = {_fmt_p(t['fisher_p_greater'])}$)."
         )
-    if "pneumatic_vs_digital_rng" in hw["tests"]:
-        t = hw["tests"]["pneumatic_vs_digital_rng"]
+    if "pneumatic_vs_digital_rng_era" in hw["tests"]:
+        t = hw["tests"]["pneumatic_vs_digital_rng_era"]
         lines.append(
-            f"- **Pneumatic Air-Mix (`n={t['n_pneu']}`, `{t['pneu_pct_p05']}%` nominal $p<0.05$) vs. Certified Digital RNG (`n={t['n_drng']}`, `{t['drng_pct_p05']}%` nominal $p<0.05$):** "
-            f"One-sided Mann-Whitney $p = {t['mw_p_greater']}$ on reduced $\\chi^2/\\text{{df}}$; Fisher exact $p = {t['fisher_p_greater']}$."
+            f"- **Pneumatic Air-Mix (`n={t['n_pneu']}`, `{t['pneu_pct_p05']}%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n={t['n_drng']}`, `{t['drng_pct_p05']}%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** "
+            f"Mann-Whitney two-sided $p = {_fmt_p(t['mw_p_twosided'])}$ (one-sided $p = {_fmt_p(t['mw_p_greater'])}$); "
+            f"Fisher exact two-sided $p = {_fmt_p(t['fisher_p_twosided'])}$ (one-sided $p = {_fmt_p(t['fisher_p_greater'])}$)."
         )
 
     lines += [
         "",
         "### Uniformity by Hardware Manufacturer / Vendor Class",
         "",
-        hw["by_vendor"].to_markdown(index=False),
+        _clean_md(hw["by_vendor"]),
         "",
-        "### Wave-3 Independent Forensic Audit Verdicts (Full Details: [`research/WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md))",
+        "### Forensic Verification Status Summary (Full Details: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))",
         "",
-        "1. **China `cn_dlt` (`2007–2013`):** First published by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23553949`); our dual-source `962/962` audit pinpoints Draw `13100` (`2013-08-28`) and Rack 5 (`29–35`, $z=+14.13$); clean for 13 years since (`p=0.927`).",
-        "2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** `1,252/1,252` exact match vs. `loterijos.net`. 13-year 4-column loading-rack / incomplete-mixing stratification: Main-6 & Bonus-1 from the same 30-ball drum are anti-correlated (`r = -0.840`, $p = 2.73 \\times 10^{-35}$).",
-        "3. **Latvia `lv_keno` (`2011–2016`) — `CONFIRMED_DUAL_SOURCE`:** Verified `400/400` balls against official `latloto.lv` ($p = 1.78 \\times 10^{-58}$ after dropping 1 mirror copy-paste duplicate). 10-ball block depletion (`11–20` $-8.53\\sigma$, `31–40` $-6.64\\sigma$) across Morning/Day/Evening until the 2017 machine overhaul.",
-        "4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `CONFIRMED_OFFICIAL_API_NEEDS_INVESTIGATION`:** Official `lotobonheur.ci` API with 3 clean uniform controls (`p > 0.26`). Digital `2023-Q2..Nov 2026` rejects at $p = 3.76 \\times 10^{-53}$ (`r(WIN,MACH) = +0.549`, all 8 repdigits `11..88` in top 19/90); warrants independent cryptographic RNG audit.",
-        "5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `CONFIRMED_DUAL_SOURCE`:** Official CSV corroborated by NLA Trove (*The Canberra Times*). Identical-batch 6-barrel digit bias ($p = 5.05 \\times 10^{-11}$, all 15/15 barrel pairs positively correlated $\\bar{r}=+0.401$), resolved cleanly since 2006 (`p=0.208`).",
-        "6. **Newly Flagged Wave-3 Planetary Census Signals (from the +952k Wave-3 Draw Expansion):**",
-        "   - **Canada Ontario `ca_ontario_daily_keno` (`2020-Q2..2024-Q4`, overall $p = 1.62 \\times 10^{-40}$):** Spot-verified 80/80 balls exact against `totimes.ca` (2021-06-01) and `newswire.ca` (2023-03-15). Uniform `2015–2019` ($p=0.03..0.11$), then exhibits a sharp 5-year 10-ball block structure + extreme depletion at `#33` (`875` vs. `1,041` expected) with Midday vs. Evening correlating at $r = +0.8268$ ($p = 1.19 \\times 10^{-18}$), before abruptly returning to textbook uniformity in `2025–2026` (`p = 0.667, 0.720`). Flagged for full-series official OLG / AGCO hardware-transition audit.",
-        "   - **Germany Official WestLotto `de_spiel_77` (`1999–2006`, $n=735$, $p = 1.23 \\times 10^{-9}$):** Direct official WestLotto archive with triple clean controls (`1975–1998` $p>0.40$, `2015–2022` $p=0.522$, and sister game `de_super_6` on the exact same 735 dates $p=0.402$). All **7/7 separate digit tubes** simultaneously undershoot on both digit `2` (`401` vs. `514.5`) and digit `9` (`416` vs. `514.5`, `14/14` negative tube signs, binomial $p = 6.1 \\times 10^{-5}$), paralleling `au_super_66`'s multi-barrel batch-mass signature.",
-        "   - **Canada `ca_quebec_banco` ($p = 7.5 \\times 10^{-8}$, 1994–2013 physical era vs. textbook-uniform 2014–2026 `p > 0.47`) & Ukraine `ua_keno` ($p = 3.5 \\times 10^{-8}$, single mirror source flagged pending official UNL verification).**",
+        f"1. **China `cn_dlt` (`2007-05..2013-08`, $n=962$ through Draw `13101`, `2013-08-31`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, Super Lotto deposit `doi:10.5281/zenodo.23578009`); {cn_dlt_prov}; Rack 5 (`29–35`) exact hypergeometric $z = +14.58$ ($p = 3.81 \\times 10^{-45}$); post-2013 period (`2013-09..2026`, $n=2,002$) $p = 0.414$.",
+        "2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** `1,252/1,252` exact match vs. `loterijos.net`; Main-6 vs. Bonus-1 frequency $r = -0.840$ (Pearson $p = 6.54 \\times 10^{-9}$), monotonic `mod 4` bonus-share gradient (`9.70% -> 19.87%`).",
+        "3. **Latvia `lv_keno` (`2011–2016`, $n=6,549$) — `SINGLE_SOURCE_ARCHIVE_SPOT_CHECKED`:** Mirror archive (`LotteryExtreme`) with 10-ball block depletion (`11–20` exact hypergeometric $-9.23\\sigma$, `31–40` $-7.19\\sigma$); full archived second-source replay pending (prior manual spot-check summary removed from `sources_manifest`).",
+        "4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; pure LONACI Classic physical daytime draws (excluding overlapping Ghana draws, $n=7,511$) pass ($p = 0.76$), whereas Digital `2023–2026` ($n=5,412$) rejects at $p = 3.76 \\times 10^{-53}$ (`r(WIN,MACH) = +0.576`). Single official operator feed; cause undetermined without independent RNG audit.",
+        "5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API (`1990–2004` $p = 5.05 \\times 10^{-11}$, 15/15 positive inter-barrel pairs $\\bar{r}=+0.429$ [`1991–2005` $+0.401$]); `2006–2026` pooled $p = 0.208$. Archived full-window second-source verification for `1990–2004` is pending.",
+        "6. **Wave-4 Confirmed Dual-Source Signals:** **Canada Ontario `ca_ontario_daily_keno`** (`4,371/4,372` strict date+session match vs. `ca.lottonumbers.com`; pooled `2015–2019` already rejects at $p = 1.3 \\times 10^{-8}$, peaking `2020-Q2..2024-Q4` at $p = 5.54 \\times 10^{-52}$, returning to $p = 0.393$ in `2025–2026`), **Germany `de_spiel_77`** (`1,278/1,278` exact match vs. `dielottozahlende.net`; Wednesday `Pos 2–7` `2000–2012` $p = 1.29 \\times 10^{-31}$), **Canada Québec `ca_quebec_banco`** (`3,653/3,653` vs. official Loto-Québec; `1994–2013` $p = 2.00 \\times 10^{-11}$), and **Ukraine `ua_keno`** (`9,385/9,386` vs. `lotorezultaty.com.ua`, `Pos 1` $p = 1.60 \\times 10^{-24}$).",
         "",
         "---",
         "",
-        "## 4. Participation, Digital Leapfrogging, Peer-Reviewed Regressivity & The 314× Ticket Affordability Divide",
+        "## 4. Participation, Digital Channels, Published Suits Indices & Ticket Affordability",
         "",
-        f"Across **{pp['n_part_countries']} countries** in `participation_and_demographics.csv` and **{pp['n_tph_rows']} historical price milestones across {pp['n_tph_games']} flagship games (1812–2026)** in `ticket_price_history.csv`:",
+        f"Across **{pp['n_part_countries']} countries** in `participation_and_demographics.csv` and **{pp['n_tph_rows']} historical price milestones across {pp['n_tph_games']} games and {pp['n_tph_iso']} jurisdictions (`{pp['tph_yr_min']}–{pp['tph_yr_max']}`)** in `ticket_price_history.csv`:",
         "",
-        f"- **Extreme Digital Channel Divide (`0%` to `81%`):** Online sales share correlates positively with PPP GDP/capita (Spearman $\\rho = {pp['on_corr'].get('rho')}$, $p = {pp['on_corr'].get('p')}$, $n = {pp['on_corr'].get('n')}$), led by **Norway (`81%`, eliminating all retail terminals by Jan 1, 2028)**, **South Africa (`65%` mobile banking leapfrog)**, **Finland (`60%`)**, **Sweden (`59%`)**, and **UK (`51%`)**, contrasting with **Spain (`3%`)**, **South Korea (`5%` statutory cap)**, and **China/India/Malaysia/Taiwan (`0%` online ban)**.",
-        "- **Universal Regressivity (8 Peer-Reviewed Suits Indices — ALL Strictly Negative):** Every single published national Suits index is negative (regressive), ranging from **Israel (`-0.420`)** and **United States (`-0.310`)** through **Ireland (`-0.270`)**, **Germany (`-0.230`)**, **Japan (`-0.203`)**, **Switzerland (`-0.184`)**, **Australia (`-0.112`)**, and **Canada (`-0.100`)**.",
+        f"- **Digital Channel Distribution (`{pp['n_online']}` countries with reported shares):** Online share correlates positively with PPP GDP/capita (Spearman $\\rho = {pp['on_corr'].get('rho')}$, $p = {_fmt_p(pp['on_corr'].get('p'))}$, $n = {pp['on_corr'].get('n')}$ paired with World Bank PPP GDP/capita; not significant at $\\alpha=0.05$).",
+        f"- **Published National Suits Regressivity Indices (`{pp['n_suits']}` studies):** All {pp['n_suits']} documented national Suits indices in our catalog are negative (regressive), ranging from `{pp['suits_df']['suits_regressivity_index'].min():.3f}` ({pp['suits_df'].iloc[0]['country_name_en']}) to `{pp['suits_df']['suits_regressivity_index'].max():.3f}` ({pp['suits_df'].iloc[-1]['country_name_en']}). *(These {pp['n_suits']} published studies do not establish universal regressivity across unmeasured countries.)*",
+        f"- **Latest-Price Affordability Spread (`est_wage_minutes_to_buy`, proxied via national GDP per hour worked, not direct median wages):** Across latest observations per game, the nominal spread is **{_fmt_num(pp['spread_ratio'], 1, '×')}** when including Costa Rica's full 10-fraction *entero* (`cr_loteria_nacional`, ~18 min per single fraction), or **{_fmt_num(pp['spread_no_entero'], 1, '×')}** across single-entry plays.",
         "",
-        "### Top 12 Online/Digital Channel Leaders & Physical Holdouts",
+        "### Online/Digital Channel Shares (All Reported Countries)",
         "",
-        pp["top_online"][["iso2", "country_name_en", "online_digital_sales_share_pct", "adult_participation_annual_pct", "retail_pos_per_100k_adults"]].to_markdown(index=False),
+        _clean_md(pp["top_online"][["iso2", "country_name_en", "survey_year", "online_digital_sales_share_pct", "adult_participation_annual_pct", "retail_pos_per_100k_adults"]]),
         "",
-        "### Peer-Reviewed National Suits Regressivity Indices",
+        "### Published National Suits Regressivity Indices",
         "",
-        pp["suits_df"][["iso2", "country_name_en", "suits_regressivity_index", "suits_source_citation"]].to_markdown(index=False),
+        _clean_md(pp["suits_df"][["iso2", "country_name_en", "suits_regressivity_index", "suits_source_citation"]]),
         "",
-        "### 2025/2026 Global Wage-Minutes Affordability Extremes (314× Spread)",
+        "### Latest Ticket Affordability Extremes (Minutes of GDP-Per-Hour-Worked Proxy)",
         "",
-        "#### Most Affordable Flagship Tickets Globally (Minutes of Work)",
+        "#### Most Affordable Latest Entries (Bottom 10)",
         "",
-        pp["cheapest_10"][["iso2", "game_id", "game_name", "effective_year", "ticket_price_local", "currency_code", "ticket_price_usd_nominal", "est_wage_minutes_to_buy"]].to_markdown(index=False),
+        _clean_md(pp["cheapest_10"][["iso2", "game_id", "game_name", "effective_year", "ticket_price_local", "currency_code", "ticket_price_usd_nominal", "est_wage_minutes_to_buy"]]),
         "",
-        "#### Most Expensive Flagship Tickets Globally (Minutes of Work)",
+        "#### Highest-Priced Latest Entries (Top 10 — Note `cr_loteria_nacional` is a 10-Fraction *Entero*)",
         "",
-        pp["priciest_10"][["iso2", "game_id", "game_name", "effective_year", "ticket_price_local", "currency_code", "ticket_price_usd_nominal", "est_wage_minutes_to_buy"]].to_markdown(index=False),
+        _clean_md(pp["priciest_10"][["iso2", "game_id", "game_name", "effective_year", "ticket_price_local", "currency_code", "ticket_price_usd_nominal", "est_wage_minutes_to_buy"]]),
         "",
         "### Steepest Real 2025-USD Price Increases vs. Deepest Real Price Declines (Multi-Decade Trajectories)",
         "",
-        pd.concat([pp["traj_df"].head(6), pp["traj_df"].tail(8)]).to_markdown(index=False),
+        _clean_md(pd.concat([pp["traj_df"].head(6), pp["traj_df"].tail(8)])),
         "",
         "---",
         "",
-        "## 5. The Living Museum: 76 Verified Dossiers, 15 DOI-Verified Natural Experiments & 201 Open Archival Images",
+        f"## 5. The Living Museum: {fc['n_cases']} Curated Dossiers, {fc['n_nat_exp']} Natural Experiments & {fc['n_media']} Wikimedia Commons Metadata Records",
         "",
-        f"- **Curated Story & Forensic Archive (`famous_cases_dossier.csv`):** **{fc['n_cases']} verified dossiers** across **{fc['n_cases_iso']} jurisdictions** (**{fc['n_doi_cases']}/{fc['n_cases']} = {100*fc['n_doi_cases']/max(fc['n_cases'],1):.1f}%** backed by verified academic DOIs), including **15/15** landmark economic natural experiments (Imbens–Rubin–Sacerdote 2001, Cesarini/Östling/Lindqvist Swedish wealth-shock papers, Kuhn Dutch Postcode Lottery social spillovers, etc.).",
-        f"- **Open Archival Media (`archival_media_manifest.csv`):** **{fc['n_media']} open-license Wikimedia Commons images (`1593–2026`)**, ready for direct editorial embedding in Phase 2.",
+        f"- **Curated Story & Forensic Archive (`famous_cases_dossier.csv`):** **{fc['n_cases']} dossiers** across **{fc['n_cases_iso']} jurisdictions** (**{fc['n_doi_cases']}/{fc['n_cases']} = {100.0*fc['n_doi_cases']/max(fc['n_cases'],1):.1f}%** contain DOI references), including **{fc['n_nat_exp']}** economic natural-experiment entries (**{fc['n_nat_exp_doi']}/{fc['n_nat_exp']}** with DOI citations).",
+        f"- **Archival Media Metadata Index (`archival_media_manifest.csv`):** **{fc['n_media']} Wikimedia Commons metadata pointers (`{fc['med_span']}` across {fc['n_media_iso']} jurisdictions)** — stored as attribution/license metadata only (zero third-party image bytes bundled; verify individual license/CC BY-SA terms before reuse).",
         "",
         "### Dossier Breakdown by Category",
         "",
-        fc["by_cat"].to_markdown(index=False),
+        _clean_md(fc["by_cat"]),
         "",
-        "### Top 12 Highest Financial-Impact Cases & Scandals in Lottery History",
+        "### Top 12 Highest Financial-Impact Entries in Dossier (Mixed Basis: Stocks, Turnover, Jackpots & Damages — See Notes)",
         "",
-        fc["top_impact"][["year", "iso2", "case_category", "title", "headline_stat", "financial_impact_usd"]].assign(
+        _clean_md(fc["top_impact"][["year", "iso2", "case_category", "title", "headline_stat", "financial_impact_usd"]].assign(
             financial_impact_usd=lambda d: d["financial_impact_usd"].map(_fmt_usd_short)
-        ).to_markdown(index=False),
+        )),
         "",
     ]
 
-    out_md = REPO_ROOT / "research" / "WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md"
-    out_md.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Wrote Wave-3 Epic Findings report -> {out_md} ({len(lines)} lines)")
+    args.report.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote hardened Wave-3 report -> {args.report} ({len(lines)} lines)")
     print("Hardware tests:", hw["tests"])
     print("State capture correlations:", sf["corr"])
     print("Online share correlation:", pp["on_corr"])

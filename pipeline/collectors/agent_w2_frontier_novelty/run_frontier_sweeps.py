@@ -1,9 +1,10 @@
+import os
 #!/usr/bin/env python3
 """
 Reproducible Wave-2 Frontier Literature Sweep, Structural-Hole Audit, Forward Snowball,
 and 7-Question Adversarial Novelty Kill-Test runner for Lottery Atlas.
 
-Wraps `/Users/alejandrotreny/.gemini/config/skills/frontier-gap-hunter/scripts/frontier_sweep.py`
+Wraps ``
 and saves verbatim raw JSON outputs under `data/raw/agent_w2_frontier_novelty/`.
 """
 
@@ -23,7 +24,7 @@ RAW_DIR = REPO_ROOT / "data" / "raw" / "agent_w2_frontier_novelty"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 FRONTIER_SCRIPT = Path(
-    "/Users/alejandrotreny/.gemini/config/skills/frontier-gap-hunter/scripts/frontier_sweep.py"
+    os.environ.get("FRONTIER_SWEEP_SCRIPT", str(Path.home() / ".gemini/config/skills/frontier-gap-hunter/scripts/frontier_sweep.py"))
 )
 
 spec = importlib.util.spec_from_file_location("frontier_sweep", FRONTIER_SCRIPT)

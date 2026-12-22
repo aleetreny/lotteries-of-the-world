@@ -1,0 +1,322 @@
+{
+  "generated_at": "2026-12-22T18:35:06Z",
+  "audit_blockers_addressed": [
+    "C3 (Opus): DO Operación 13 Dicent acquittal (2023/2024/2026) & MX 2012 Melate prescription / 0 convictions",
+    "C04 & C17 (Astra): ZA June 1, 2026 Lotto 6/58->6/52, PowerBall 1/20->1/16, Daily Lotto Plus discontinuation",
+    "C05 (Astra) & C5 (Opus): IE Lotto Sept 5, 2026 6/47->6/45; AZ The Pick June 14/15, 2026 6/44->6/40; JM SVL Lotto 6/38; PT Portarias 833/87 & 836/88",
+    "C02 (Astra) & C1 (Opus): GA Lottery Feb 12, 2017 third daily draw",
+    "M23 (Opus) & C14 (Astra): EuroMillions 2024-10-11 (0 winners, rollover) vs 2024-10-04 (€162,256,512 Spain) & 2020-12-11 (€200M France)",
+    "M13 (Opus): Zhang (2026) Zenodo DOIs 10.5281/zenodo.23578009 (DLT) vs 10.5281/zenodo.23553949 (SSQ)",
+    "C12 (Astra): Working official Singapore Pools 4D/TOTO & LLDJ Loto rules pages replacing 4 hashed 404 files"
+  ],
+  "archived_evidence_count": 21,
+  "archived_evidence": [
+    {
+      "source_id": "w5_do_operacion13_diariolibre_2023",
+      "url": "https://www.diariolibre.com/actualidad/nacional/2023/03/07/dicent-absuelto-de-fraude-en-loteria-condenan-a-ocho/2246952",
+      "final_url": "https://www.diariolibre.com/actualidad/nacional/2023/03/07/dicent-absuelto-de-fraude-en-loteria-condenan-a-ocho/2246952",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/do_operacion13_diariolibre_2023_03_07.html",
+      "sha256": "4e8c23a4742ad78f06fc37dcfd126f448beba0125c1626de804a02209a7a0de1",
+      "file_bytes": 372785,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_do_operacion13_proceso_2024",
+      "url": "https://proceso.com.do/2024/03/14/corte-apelacion-ratifica-sentencia-que-dejo-libres-imputados-en-operacion-13/",
+      "final_url": "https://proceso.com.do/2024/03/14/corte-apelacion-ratifica-sentencia-que-dejo-libres-imputados-en-operacion-13/",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/do_operacion13_proceso_2024_03_14.html",
+      "sha256": "4df005950f1631fd1c8cffe670c801a16f9da382531682df0692fcb4983b2969",
+      "file_bytes": 102690,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_do_operacion13_7segundos_2026",
+      "url": "https://7segundos.com.do/suprema-corte-confirma-absolucion-de-luis-maisichell-dicent-en-operacion-13/10/02/2026/",
+      "final_url": "https://7segundos.com.do/suprema-corte-confirma-absolucion-de-luis-maisichell-dicent-en-operacion-13/10/02/2026/",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/do_operacion13_7segundos_2026_02_10.html",
+      "sha256": "90544e6fc4464cd85ee404c66f1280a07b6032a88deb9632c2758c2e36ec2bd7",
+      "file_bytes": 98506,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_mx_melate_2012_reforma_tv4_2024",
+      "url": "https://tv4noticias.com/acaba-impune-fraude-de-melate-de-110-mdp/",
+      "final_url": "https://tv4noticias.com/acaba-impune-fraude-de-melate-de-110-mdp/",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/mx_melate_2012_reforma_tv4noticias_2024_04_23.html",
+      "sha256": "86467c73565c1b6c1dd2643b94fd2ddb1c8207119fe8d4eb2666d30acf29ce14",
+      "file_bytes": 55209,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_za_nedbank_lottery_faqs_2026",
+      "url": "https://private.nedbank.co.za/content/nedbank/za/en/personal/bank/digital-banking/needs/buy/lottery-faqs.html",
+      "final_url": "https://private.nedbank.co.za/content/nedbank/za/en/personal/bank/digital-banking/needs/buy/lottery-faqs.html",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/za_nedbank_lottery_faqs_2026.html",
+      "sha256": "1cbef343ac9a59b71cf0e358f2993cae71bdca0147ad1a1ff7847d5c3b3661fe",
+      "file_bytes": 136149,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_za_standardbank_play_lotto_2026",
+      "url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/help-centre/play-lotto",
+      "final_url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/help-centre/play-lotto",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/za_standardbank_play_lotto_2026.html",
+      "sha256": "228295702308436a5093f28446eba10c3533f4ec6f20abe9ae317f81d52b60ba",
+      "file_bytes": 696414,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_za_lotterycoza_2026_changes",
+      "url": "https://www.lottery.co.za/2026-south-africa-lottery-changes",
+      "final_url": "https://www.lottery.co.za/2026-south-africa-lottery-changes",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/za_lotterycoza_2026_changes.html",
+      "sha256": "6ec92d0da7a0b07ee68afc8adad427e65f39c1c26c5e6200c50533da47b800a2",
+      "file_bytes": 14054,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_ie_lottery_change_is_coming_2026",
+      "url": "https://www.lottery.ie/news/press-releases/change-is-coming",
+      "final_url": "https://www.lottery.ie/news/press-releases/change-is-coming",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/ie_lottery_change_is_coming_2026_09_01.html",
+      "sha256": "67d5afa2384418a9c2e15d127a12c2b9d3022faac951e439f2cc5606fba3c668",
+      "file_bytes": 100475,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_us_az_the_pick_lotteryusa_6_40",
+      "url": "https://www.lotteryusa.com/arizona/the-pick/",
+      "final_url": "https://www.lotteryusa.com/arizona/the-pick/",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/us_az_the_pick_lotteryusa_6_40_odds.html",
+      "sha256": "0f4d2cff4b59e0d2bc0425f6b70741be9a8802131fedd0723fb3b72fd965df6f",
+      "file_bytes": 296611,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_jm_supremeventures_lotto_6_38",
+      "url": "https://supremeventures.com/game/lotto/",
+      "final_url": "https://supremeventures.com/game/lotto/",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/jm_supremeventures_lotto_6_38.html",
+      "sha256": "775bf5e62fbcc65fd9462dabed1b5786b1ee95a0ed5cad9088ff2d8c5d8e133a",
+      "file_bytes": 888069,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_us_ga_lottery_2017_extra_drawings",
+      "url": "https://www.galottery.com/en-us/media-center/pressreleaseinput/2017/february/georgia-lottery-adds-extra-drawing-times-to-cash-3-and-cash-4-games.html",
+      "final_url": "https://www.galottery.com/en-us/media-center/pressreleaseinput/2017/february/georgia-lottery-adds-extra-drawing-times-to-cash-3-and-cash-4-games.html",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/us_ga_lottery_2017_extra_drawings_press_release.html",
+      "sha256": "c67fb042d890fdb246307c16ccacd7a478424ccfcbbbd62536d488e070b632ab",
+      "file_bytes": 217806,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_pt_portaria_833_1987_dre",
+      "url": "https://files.diariodarepublica.pt/1s/1987/10/24300/37983799.pdf",
+      "final_url": "https://files.diariodarepublica.pt/1s/1987/10/24300/37983799.pdf",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/pt_portaria_833_1987_dre.pdf",
+      "sha256": "f55eaae909a049b2d272c8dbb0ac291db12e6eadf4a3e73aa85dfb46055c8c3c",
+      "file_bytes": 143916,
+      "kind": "pdf"
+    },
+    {
+      "source_id": "w5_pt_portaria_836_1988_dre",
+      "url": "https://files.diariodarepublica.pt/1s/1988/12/30101/00020005.pdf",
+      "final_url": "https://files.diariodarepublica.pt/1s/1988/12/30101/00020005.pdf",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/pt_portaria_836_1988_dre.pdf",
+      "sha256": "f3b250af78306d0dab67d03ac41ef5d9cb07d2d7ed2a826106ab69f8c35bbadc",
+      "file_bytes": 388367,
+      "kind": "pdf"
+    },
+    {
+      "source_id": "w5_eu_fdj_euromillions_2020_2026_zip",
+      "url": "https://www.sto.api.fdj.fr/anonymous/service-draw-info/v3/documentations/1a2b3c4d-9876-4562-b3fc-2c963f66afe6",
+      "final_url": "https://www.sto.api.fdj.fr/anonymous/service-draw-info/v3/documentations/1a2b3c4d-9876-4562-b3fc-2c963f66afe6",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/eu_fdj_euromillions_2020_2026_official.zip",
+      "sha256": "a75331d3154ea9da47588273d3da40aebfa64f11ca8e3f35163597d3c7c74a7b",
+      "file_bytes": 120123,
+      "kind": "zip"
+    },
+    {
+      "source_id": "w5_zenodo_23578009_zhang_dlt",
+      "url": "https://zenodo.org/api/records/23578009",
+      "final_url": "https://zenodo.org/api/records/23578010",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/zenodo_record_23578009_zhang_dlt.json",
+      "sha256": "2f93a992564abd4608bf941d41dea58afc579cc5cd71411d3b9d5a6b76d199b6",
+      "file_bytes": 4484,
+      "kind": "json"
+    },
+    {
+      "source_id": "w5_zenodo_23553949_zhang_ssq",
+      "url": "https://zenodo.org/api/records/23553949",
+      "final_url": "https://zenodo.org/api/records/23553949",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/zenodo_record_23553949_zhang_ssq.json",
+      "sha256": "ac3b6e51ccb891e634c55c27eb633847a44cefad619948b070ce4a3df96e3d85",
+      "file_bytes": 5856,
+      "kind": "json"
+    },
+    {
+      "source_id": "w5_sg_singaporepools_4d_microsite",
+      "url": "https://www.singaporepools.com.sg/ms/lotteryhomepage/4d/index.html",
+      "final_url": "https://www.singaporepools.com.sg/ms/lotteryhomepage/4d/index.html",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/sg_singaporepools_4d_microsite.html",
+      "sha256": "9fedb716419285f5644dbb37fe2e81c5399407c4f967500751301ab77a5adaa4",
+      "file_bytes": 313080,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_sg_singaporepools_toto_microsite",
+      "url": "https://www.singaporepools.com.sg/ms/lotteryhomepage/toto/index.html",
+      "final_url": "https://www.singaporepools.com.sg/ms/lotteryhomepage/toto/index.html",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/sg_singaporepools_toto_microsite.html",
+      "sha256": "cff5f4fcc89da538faa1bce802aaa8be7f321d51d36bbfb7e8b6ba7485b580fb",
+      "file_bytes": 446305,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_lb_lldj_loto_about",
+      "url": "https://www.lldj.com/en/DrawGames/Loto/About",
+      "final_url": "https://www.lldj.com/en/DrawGames/Loto/About",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/lb_lldj_loto_about.html",
+      "sha256": "e3cd921bfb4f67abe559b04c32d01cdbaa6efc06e62625bc3ed1fdfd3ac0371a",
+      "file_bytes": 28215,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_lb_lldj_loto_how_to_play",
+      "url": "https://www.lldj.com/en/DrawGames/Loto/HowToPlay",
+      "final_url": "https://www.lldj.com/en/DrawGames/Loto/HowToPlay",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/lb_lldj_loto_how_to_play.html",
+      "sha256": "45b2fad9b2ff66f92affad6ecd04c2e91f78a70cce5d714866648b5cdb9fc0ba",
+      "file_bytes": 31043,
+      "kind": "html"
+    },
+    {
+      "source_id": "w5_lb_lldj_loto_prizes",
+      "url": "https://www.lldj.com/en/DrawGames/Loto/Prizes",
+      "final_url": "https://www.lldj.com/en/DrawGames/Loto/Prizes",
+      "local_path": "data/raw/agent_w5_rights_and_official_supplements/lb_lldj_loto_prizes.html",
+      "sha256": "51861685593c842b72cec500640aa7eb30c643981c1375ca6068a082b5c54048",
+      "file_bytes": 28375,
+      "kind": "html"
+    }
+  ],
+  "euromillions_fdj_verification": {
+    "conclusion": "eu_euromillions_2024-10-11 (€200M, Madrid region, Spain) in jackpot_records is ERRONEOUS. Official FDJ archive confirms 0 European Tier-1 winners on 2024-10-11 (rollover). The actual October 2024 Spanish jackpot was €162,256,512 on 2024-10-04 (Derio, Biscay; 2nd-largest Spanish win behind €190M on 2017-10-06), and the first €200,000,000 cap win occurred on 2020-12-11 in Southern France (already present in jackpot_records).",
+    "fdj_official_rows": {
+      "11/10/2024": {
+        "date_de_tirage": "11/10/2024",
+        "main_balls": [
+          16,
+          23,
+          32,
+          46,
+          49
+        ],
+        "lucky_stars": [
+          4,
+          5
+        ],
+        "tier1_winners_europe": 0,
+        "tier1_winners_france": 0,
+        "tier1_payout_eur": "0"
+      },
+      "08/10/2024": {
+        "date_de_tirage": "08/10/2024",
+        "main_balls": [
+          7,
+          14,
+          19,
+          34,
+          40
+        ],
+        "lucky_stars": [
+          6,
+          8
+        ],
+        "tier1_winners_europe": 0,
+        "tier1_winners_france": 0,
+        "tier1_payout_eur": "0"
+      },
+      "04/10/2024": {
+        "date_de_tirage": "04/10/2024",
+        "main_balls": [
+          4,
+          8,
+          16,
+          17,
+          20
+        ],
+        "lucky_stars": [
+          1,
+          6
+        ],
+        "tier1_winners_europe": 1,
+        "tier1_winners_france": 0,
+        "tier1_payout_eur": "162256512,00"
+      },
+      "11/12/2020": {
+        "date_de_tirage": "11/12/2020",
+        "main_balls": [
+          6,
+          9,
+          13,
+          24,
+          41
+        ],
+        "lucky_stars": [
+          3,
+          12
+        ],
+        "tier1_winners_europe": 1,
+        "tier1_winners_france": 1,
+        "tier1_payout_eur": "200000000"
+      }
+    }
+  },
+  "zhang_2026_zenodo_verification": {
+    "w5_zenodo_23578009_zhang_dlt": {
+      "requested_url": "https://zenodo.org/api/records/23578009",
+      "resolved_url": "https://zenodo.org/api/records/23578010",
+      "record_id": 23578010,
+      "doi": "10.5281/zenodo.23578010",
+      "conceptdoi": "10.5281/zenodo.23578009",
+      "title": "Super Lotto (DLT) Companion Data and Code: Conscious Selection, a Vanished Equipment Bias (2007-2013), and Non-Exploitability in China's Sports Lottery, 2007-2026",
+      "creators": [
+        "Zhang, Mingjie"
+      ],
+      "publication_date": "2026-10-22",
+      "license": "cc-zero"
+    },
+    "w5_zenodo_23553949_zhang_ssq": {
+      "requested_url": "https://zenodo.org/api/records/23553949",
+      "resolved_url": "https://zenodo.org/api/records/23553949",
+      "record_id": 23553949,
+      "doi": "10.5281/zenodo.23553949",
+      "conceptdoi": "10.5281/zenodo.23553948",
+      "title": "Conscious Selection and Its Temporal Evolution in China's \"Double Colour Ball\" Lottery, 2003-2026: Data, Code, and Preregistered Book",
+      "creators": [
+        "Zhang, Ming Jie"
+      ],
+      "publication_date": "2026-10-22",
+      "license": "cc-zero"
+    }
+  },
+  "waf_blocked_urls_respected_without_bypass": [
+    {
+      "url": "https://vanguardia.com.mx/noticias/cuatro-implicados-en-fraude-al-melate-no-iran-a-la-carcel-delito-prescribio-segun-tribunal-IL3195947",
+      "http_status": 403,
+      "reason": "Cloudflare challenge ('Just a moment...'); respected without bypass. Replaced with accessible Agencia Reforma report via tv4noticias.com."
+    },
+    {
+      "url": "https://www.arizonalottery.com/draw-games/the-pick/how-to-play/",
+      "http_status": 403,
+      "reason": "Cloudflare challenge ('Just a moment...'); respected without bypass. Replaced with accessible LotteryUSA 6/40 odds page (1 in 3,838,380)."
+    },
+    {
+      "url": "https://www.arizonalottery.com/draw-games/the-pick-old/",
+      "http_status": 403,
+      "reason": "Cloudflare challenge ('Just a moment...'); respected without bypass."
+    }
+  ]
+}

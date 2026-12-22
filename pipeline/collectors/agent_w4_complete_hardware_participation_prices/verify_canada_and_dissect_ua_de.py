@@ -23,7 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 from scipy import stats
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 RAW_DIR = REPO / "data/raw/agent_w4_complete_hardware_participation_prices"
 HDR = {"User-Agent": "LotteryAtlasResearchBot/1.0 (open scientific audit)"}
 

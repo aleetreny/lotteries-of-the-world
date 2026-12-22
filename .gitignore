@@ -15,9 +15,11 @@ __pycache__/
 # Heavy raw downloads, binary databases & local caches (kept on disk, indexed by SHA-256 manifests)
 data/raw/
 data/staged/
+data/collector_logs/
 data/db/*.duckdb
 data/db/*.duckdb.wal
 data/db/*.sqlite
+release/
 _local/
 *.zip
 *.tar.gz

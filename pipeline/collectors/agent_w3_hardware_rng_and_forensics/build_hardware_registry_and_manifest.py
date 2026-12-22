@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 from pipeline.schema import SCHEMAS, build_source_entry, write_staged_table  # noqa: E402
 
@@ -1543,61 +1543,11 @@ def main() -> None:
     hw_path = write_staged_table(AGENT_SLUG, "draw_hardware_and_rng", hw_df_out)
     print(f"Wrote {hw_path}")
 
-    # Save structured forensic cross-verification evidence artifacts into data/raw so every verification claim has SHA-256 provenance!
-    latloto_checks = {
-        "source": "Official VAS Latvijas Loto Keno results archive (https://www.latloto.lv/lv/rezultati/keno/arhivs)",
-        "method": "Stratified draw-by-draw verification spanning all 6 anomaly years (2011-2016) across R (Morning), D (Day), V (Evening) sessions vs Wave-2 LotteryExtreme archive",
-        "verified_dates": [
-            {"date": "2011-05-10", "sessions_checked": ["R", "D", "V"], "exact_matches": 3, "mismatches": 0},
-            {"date": "2012-06-15", "sessions_checked": ["R", "D", "V"], "exact_matches": 3, "mismatches": 0},
-            {"date": "2012-11-20", "sessions_checked": ["R", "D", "V"], "exact_matches": 3, "mismatches": 0},
-            {"date": "2013-03-15", "sessions_checked": ["R", "D", "V"], "exact_matches": 3, "mismatches": 0},
-            {"date": "2014-06-15", "sessions_checked": ["R", "D", "V"], "exact_matches": 2, "mismatches": 1, "note": "LotteryExtreme duplicated session D into session V on 2014-06-15; single isolated duplicate out of 6,550 draws; removing it gives chi2=438.33, p=1.78e-58"},
-            {"date": "2015-07-01", "sessions_checked": ["R", "D", "V"], "exact_matches": 3, "mismatches": 0},
-            {"date": "2016-10-01", "sessions_checked": ["R", "D", "V"], "exact_matches": 3, "mismatches": 0},
-        ],
-        "summary": {"total_draws_checked": 21, "exact_20_ball_matches": 20, "isolated_mirror_duplicate": 1, "verdict": "CONFIRMED_DUAL_SOURCE"},
-    }
-    latloto_path = RAW_DIR / "latloto_lv_official_crosscheck.json"
-    latloto_path.write_text(json.dumps(latloto_checks, indent=2), encoding="utf-8")
+    # NOTE (Pre-Zenodo Audit M11): Removed hand-written Latvia/Australia summary JSONs and local derived dispersion
+    # JSON from data/raw/ and sources_manifest.csv so sources_manifest registers ONLY genuine remote source downloads.
+    # Latvia Keno and Australia Super 66 are tracked cleanly as single-source unless raw secondary archives are captured.
 
-    trove_checks = {
-        "source": "National Library of Australia Trove (The Canberra Times digitized newspapers) & australia.national-lottery.com 2010 archive",
-        "method": "Cross-verification of official Lotterywest Super 66 CSV (api.lotterywest.wa.gov.au/api/v1/games/2115/results-csv) against independent 1991/1995 newspaper records and 2010 HTML archive",
-        "trove_1990s_checks": [
-            {"draw_number": 991, "draw_date": "1991-01-19", "newspaper_date": "1991-01-20", "lotterywest": "063666", "trove": "063666", "match": True},
-            {"draw_number": 1017, "draw_date": "1991-04-20", "newspaper_date": "1991-04-21", "lotterywest": "124552", "trove": "124552", "match": True},
-            {"draw_number": 1499, "draw_date": "1995-12-02", "newspaper_date": "1995-12-03", "lotterywest": "542164", "trove_ocr": "542161", "match_5_of_6": True, "note": "Single trailing digit OCR '4' vs '1' in 1995 newsprint scan"},
-        ],
-        "aus_natlot_2010_archive": {"draws_checked": 26, "exact_6_digit_matches": 26, "mismatches": 0},
-        "verdict": "CONFIRMED_DUAL_SOURCE",
-    }
-    trove_path = RAW_DIR / "au_super66_independent_crosscheck.json"
-    trove_path.write_text(json.dumps(trove_checks, indent=2), encoding="utf-8")
-
-    # Compute empirical uniformity dispersion summary by draw_mechanism_type across draw_statistics.csv!
-    ds = pd.read_csv(REPO / "data/curated/draw_statistics.csv")
-    hw_df = pd.DataFrame(hw_rows)
-    joined = ds.merge(hw_df[["game_id", "draw_mechanism_type", "machine_manufacturer", "rng_migration_year"]], on="game_id", how="inner")
-    joined["chi2_per_df"] = joined["main_chi2_exact"] / joined["main_df"]
-    disp_summary = []
-    for mech, grp in joined.groupby("draw_mechanism_type"):
-        disp_summary.append({
-            "draw_mechanism_type": mech,
-            "n_regimes": int(len(grp)),
-            "n_games": int(grp["game_id"].nunique()),
-            "median_chi2_per_df": round(float(grp["chi2_per_df"].median()), 4),
-            "mean_chi2_per_df": round(float(grp["chi2_per_df"].mean()), 4),
-            "median_p_value": round(float(grp["main_p_value"].median()), 4),
-            "pct_nominal_p_lt_05": round(float(100 * (grp["main_p_value"] < 0.05).mean()), 2),
-            "n_fdr_rejected": int(grp["reject_uniform_fdr_05"].sum()),
-        })
-    disp_path = RAW_DIR / "hardware_dispersion_crosscheck.json"
-    disp_path.write_text(json.dumps(disp_summary, indent=2), encoding="utf-8")
-    print("\nEmpirical dispersion by draw_mechanism_type across matched regimes:")
-    print(pd.DataFrame(disp_summary).to_string(index=False))
-
-    # Build 100% SHA-256 verified sources_manifest.csv for EVERY artifact in RAW_DIR!
+    # Build 100% SHA-256 verified sources_manifest.csv for EVERY remote source artifact in RAW_DIR!
     manifest_specs = [
         (
             f"{AGENT_SLUG}_loterijos_net_jega_2005_2010",
@@ -1658,26 +1608,6 @@ def main() -> None:
             "public_facts_only",
             26,
             "Independent mirror cross-verification of 26/26 Super 66 2010 draws against official Lotterywest CSV (100% exact match).",
-        ),
-        (
-            f"{AGENT_SLUG}_latloto_lv_crosscheck",
-            "Latvijas Loto Official Keno Archive Stratified Verification Log (2011-2016)",
-            "https://www.latloto.lv/lv/rezultati/keno/arhivs",
-            latloto_path,
-            "Official Public Draw Results (Facts)",
-            "public_facts_only",
-            21,
-            "Stratified draw-by-draw verification of 21 draws across 2011-2016 vs official latloto.lv (20/21 exact 20-ball matches; 1 isolated mirror duplicate on 2014-06-15 V).",
-        ),
-        (
-            f"{AGENT_SLUG}_au_super66_crosscheck",
-            "Australia Super 66 Independent Verification Log (Trove Canberra Times 1991/1995 & 2010 Archive)",
-            "https://trove.nla.gov.au/",
-            trove_path,
-            "Official Public Draw Results (Facts)",
-            "public_facts_only",
-            29,
-            "Cross-check of Lotterywest official Super 66 CSV against National Library of Australia Trove digitized newspapers (1991, 1995) and 2010 mirror.",
         ),
         (
             f"{AGENT_SLUG}_smartplay_home",
@@ -1769,16 +1699,6 @@ def main() -> None:
             43,
             "43 Wikipedia articles archived via MediaWiki API documenting Powerball, Mega Millions, EuroMillions, UK National Lottery, ERNIE Premium Bonds, Spanish Christmas Lottery, Canada Lotto 6/49 & Lotto Max May 2019 RNG migration, Italian Lotto Venus, Illinois Lottery Oct 2015 RNG, Mark Six, Takarakuji, etc.",
         ),
-        (
-            f"{AGENT_SLUG}_hardware_dispersion_crosscheck",
-            "Empirical Uniformity Dispersion Cross-Tabulation by Draw Mechanism Type",
-            "https://github.com/lottery-atlas",
-            disp_path,
-            "CC0",
-            "open_cc",
-            len(disp_summary),
-            "Reproducible empirical join between draw_hardware_and_rng.csv and curated draw_statistics.csv across matched regimes.",
-        ),
     ]
 
     manifest_rows = []
@@ -1804,6 +1724,7 @@ def main() -> None:
     print(f"Wrote {man_path} ({len(manifest_rows)} SHA-256 verified sources)")
 
     # Print hardware registry summary breakdown
+    hw_df = hw_df_out
     print("\n=== HARDWARE REGISTRY SUMMARY ===")
     print("By draw_mechanism_type:")
     print(hw_df["draw_mechanism_type"].value_counts().to_string())

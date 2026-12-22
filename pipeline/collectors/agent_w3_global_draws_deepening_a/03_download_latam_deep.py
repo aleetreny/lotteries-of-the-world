@@ -296,11 +296,13 @@ def parse_ar_loto_page(num: int, html: str) -> dict[str, Any] | None:
     if not iso_date:
         return None
 
-    # Extract NRO PLUS (r02 era)
+    # Extract NRO PLUS (r02 era) — match full 1-2 digit token (0..9, often zero-padded like "02")
     nro_plus = None
-    mp = re.search(r"NRO\s+PLUS\s+(\d)", txt, re.I)
+    mp = re.search(r"NRO\s+PLUS\s+(\d{1,2})\b", txt, re.I)
     if mp:
-        nro_plus = int(mp.group(1))
+        val_p = int(mp.group(1))
+        if 0 <= val_p <= 9:
+            nro_plus = val_p
 
     # Extract modalities
     mods: dict[str, dict[str, Any]] = {}

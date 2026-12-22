@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "data/raw/agent_w3_hardware_rng_and_forensics"
 RAW.mkdir(parents=True, exist_ok=True)
 CTX = ssl.create_default_context()

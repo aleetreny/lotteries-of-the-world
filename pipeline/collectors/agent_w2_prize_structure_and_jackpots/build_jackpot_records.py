@@ -99,32 +99,32 @@ def build_records() -> pd.DataFrame:
     #      + exact winning state lottery tax rate (0% in CA, FL, TX, WA, TN, NH).
     # =========================================================================
     us_top = [
-        ("us_powerball", "2022-11-07", 2_040_000_000, 997_600_000, 1, 37.00, "Altadena, California, USA", "All-time world record single-ticket jackpot (Edwin Castro); took cash option. CA exempts lottery winnings from state tax; 37% top federal marginal applies."),
+        ("us_powerball", "2022-11-07", 2_040_000_000, 997_600_000, 1, 37.00, "Altadena, California, USA", "All-time world record single-ticket jackpot; took cash option. CA exempts lottery winnings from state tax; 37% top federal marginal applies."),
         ("us_powerball", "2025-12-24", 1_817_000_000, 834_900_000, 1, 40.90, "Arkansas, USA", "2nd largest lottery jackpot ever; Christmas Eve 2025 single winner. Est. 37% federal + 3.9% AR top state income tax."),
         ("us_powerball", "2025-09-06", 1_787_000_000, 820_600_000, 2, 39.00, "Missouri & Texas, USA", "3rd largest jackpot ever; split by 2 tickets (MO 4.0% state tax, TX 0% -> 39.0% avg combined federal+state rate)."),
-        ("us_powerball", "2023-10-11", 1_765_000_000, 774_100_000, 1, 37.00, "Frazier Park, California, USA", "Won by group led by Theodorus Struyck; CA exempts lottery prizes from state tax (37% federal)."),
-        ("us_mega_millions", "2023-08-08", 1_602_000_000, 794_200_000, 1, 37.00, "Neptune Beach, Florida, USA", "All-time Mega Millions record; single ticket (Saltines Holdings LLC). FL has 0% state income tax; 37% federal."),
+        ("us_powerball", "2023-10-11", 1_765_000_000, 774_100_000, 1, 37.00, "Frazier Park, California, USA", "Won by a California ticket-holder group; CA exempts lottery prizes from state tax (37% federal)."),
+        ("us_mega_millions", "2023-08-08", 1_602_000_000, 794_200_000, 1, 37.00, "Neptune Beach, Florida, USA", "All-time Mega Millions record; single ticket claimed via LLC. FL has 0% state income tax; 37% federal."),
         ("us_powerball", "2016-01-13", 1_586_400_000, 983_500_000, 3, 39.60, "California, Florida & Tennessee, USA", "First $1B+ lottery jackpot in world history; split 3 ways. All 3 states levy 0% lottery tax; 39.6% top 2016 federal rate."),
         ("us_mega_millions", "2018-10-23", 1_537_000_000, 877_800_000, 1, 44.00, "Simpsonville, South Carolina, USA", "Largest single-ticket Mega Millions cash payout ($877.8M); anonymous winner. 37% federal + 7.0% SC state tax."),
-        ("us_mega_millions", "2023-01-13", 1_350_000_000, 724_600_000, 1, 44.15, "Lebanon, Maine, USA", "Friday the 13th jackpot claimed via LaKoma Island Investments LLC. 37% federal + 7.15% ME state tax."),
+        ("us_mega_millions", "2023-01-13", 1_350_000_000, 724_600_000, 1, 44.15, "Lebanon, Maine, USA", "Friday the 13th jackpot claimed via Maine LLC. 37% federal + 7.15% ME state tax."),
         ("us_mega_millions", "2022-07-29", 1_337_000_000, 780_500_000, 1, 41.95, "Des Plaines, Illinois, USA", "Single ticket split by 2 anonymous co-workers. 37% federal + 4.95% IL flat income tax."),
-        ("us_powerball", "2024-04-06", 1_326_000_000, 621_000_000, 1, 46.90, "Portland, Oregon, USA", "Draw held morning of Apr 7; won by Cheng 'Charlie' Saephan & family. 37% federal + 9.9% OR top state tax."),
+        ("us_powerball", "2024-04-06", 1_326_000_000, 621_000_000, 1, 46.90, "Portland, Oregon, USA", "Draw held morning of Apr 7; claimed by an Oregon family syndicate. 37% federal + 9.9% OR top state tax."),
         ("us_mega_millions", "2024-12-27", 1_269_000_000, 571_900_000, 1, 37.00, "Cottonwood, California, USA", "Single ticket sold in Shasta County, CA. CA 0% lottery tax; 37% federal."),
         ("us_mega_millions", "2024-03-26", 1_130_000_000, 537_500_000, 1, 47.75, "Neptune Township, New Jersey, USA", "Single anonymous NJ ticket. 37% federal + 10.75% NJ top state marginal tax."),
-        ("us_powerball", "2023-07-19", 1_080_000_000, 558_100_000, 1, 37.00, "Los Angeles, California, USA", "Single ticket sold at Las Palmitas Mini Market (Yanira Alvarez). CA 0% lottery tax; 37% federal."),
-        ("us_mega_millions", "2021-01-22", 1_050_000_000, 776_600_000, 1, 41.25, "Novi, Michigan, USA", "Claimed by 4-member Wolverine FLL Club. 37% federal + 4.25% MI state tax."),
+        ("us_powerball", "2023-07-19", 1_080_000_000, 558_100_000, 1, 37.00, "Los Angeles, California, USA", "Single winning ticket sold in downtown Los Angeles. CA 0% lottery tax; 37% federal."),
+        ("us_mega_millions", "2021-01-22", 1_050_000_000, 776_600_000, 1, 41.25, "Novi, Michigan, USA", "Claimed by a 4-member Michigan lottery club. 37% federal + 4.25% MI state tax."),
         ("us_powerball", "2026-08-12", 1_040_000_000, 450_500_000, 1, 41.95, "Illinois, USA", "Single ticket in Illinois; 2026 billion-dollar draw. 37% federal + 4.95% IL state tax."),
         ("us_mega_millions", "2025-11-14", 980_000_000, 452_000_000, 1, 42.39, "Georgia, USA", "Largest Mega Millions jackpot under the post-April 2025 $5 format. 37% federal + 5.39% GA state tax."),
         ("us_powerball", "2026-11-04", 847_200_000, 363_100_000, 1, 47.75, "New Jersey, USA", "Single NJ ticket. 37% federal + 10.75% NJ top state marginal tax."),
-        ("us_powerball", "2024-01-01", 842_400_000, 425_200_000, 1, 41.25, "Grand Blanc, Michigan, USA", "New Year's Day 2024 draw won by 'The Breakfast Club' (3 members). 37% federal + 4.25% MI state tax."),
+        ("us_powerball", "2024-01-01", 842_400_000, 425_200_000, 1, 41.25, "Grand Blanc, Michigan, USA", "New Year's Day 2024 draw claimed by a 3-member Michigan lottery club. 37% federal + 4.25% MI state tax."),
         ("us_mega_millions", "2024-09-10", 810_000_000, 409_300_000, 1, 37.00, "Sugar Land, Texas, USA", "Texas record lottery win; TX has 0% state income tax; 37% federal."),
         ("us_mega_millions", "2026-07-28", 800_000_000, 344_200_000, 1, 37.00, "Florida, USA", "Single FL ticket under $5 format. FL 0% state tax; 37% federal."),
-        ("us_powerball", "2019-03-27", 768_400_000, 477_000_000, 1, 44.65, "New Berlin, Wisconsin, USA", "Single winner Manuel Franco (age 24). 37% federal + 7.65% WI state tax."),
-        ("us_powerball", "2017-08-23", 758_700_000, 480_500_000, 1, 44.70, "Chicopee, Massachusetts, USA", "Single winner Mavis Wanczyk. 39.6% 2017 federal + 5.1% MA state tax."),
-        ("us_powerball", "2023-02-06", 754_600_000, 407_200_000, 1, 37.00, "Auburn, Washington, USA", "Single winner Becky Bell. WA has 0% state income tax; 37% federal."),
-        ("us_powerball", "2021-01-20", 731_100_000, 546_800_000, 1, 45.75, "Lonaconing, Maryland, USA", "Claimed by 'The Power Pack' group. 37% federal + 8.75% MD state/local lottery tax."),
-        ("us_powerball", "2021-10-04", 699_800_000, 496_000_000, 1, 37.00, "Morro Bay, California, USA", "Single winner Scott Godfrey. CA 0% lottery tax; 37% federal."),
-        ("us_powerball", "2018-10-27", 687_800_000, 396_200_000, 2, 44.95, "Iowa & New York, USA", "Split 2 ways (Lerynne West in IA [5%] & Robert Bailey in NYC [~10.9% state -> ~7.95% avg state + 37% fed])."),
+        ("us_powerball", "2019-03-27", 768_400_000, 477_000_000, 1, 44.65, "New Berlin, Wisconsin, USA", "Single Wisconsin ticket holder. 37% federal + 7.65% WI state tax."),
+        ("us_powerball", "2017-08-23", 758_700_000, 480_500_000, 1, 44.70, "Chicopee, Massachusetts, USA", "Single Massachusetts ticket holder. 39.6% 2017 federal + 5.1% MA state tax."),
+        ("us_powerball", "2023-02-06", 754_600_000, 407_200_000, 1, 37.00, "Auburn, Washington, USA", "Single Washington ticket holder. WA has 0% state income tax; 37% federal."),
+        ("us_powerball", "2021-01-20", 731_100_000, 546_800_000, 1, 45.75, "Lonaconing, Maryland, USA", "Claimed by a Maryland group syndicate. 37% federal + 8.75% MD state/local lottery tax."),
+        ("us_powerball", "2021-10-04", 699_800_000, 496_000_000, 1, 37.00, "Morro Bay, California, USA", "Single California ticket holder. CA 0% lottery tax; 37% federal."),
+        ("us_powerball", "2018-10-27", 687_800_000, 396_200_000, 2, 44.95, "Iowa & New York, USA", "Split 2 ways (Iowa [5% state] & New York City [~10.9% state/local] -> ~7.95% avg state + 37% federal)."),
         ("us_mega_millions", "2012-03-30", 656_000_000, 471_000_000, 3, 41.47, "Illinois, Kansas & Maryland, USA", "Then world-record jackpot split 3 ways (2012 35% fed + avg ~6.47% state across IL/KS/MD)."),
         ("us_mega_millions", "2013-12-17", 648_000_000, 347_600_000, 2, 42.60, "California & Georgia, USA", "Split 2 ways (CA 0%, GA 6% in 2013 -> 3% avg state + 39.6% 2013 federal)."),
     ]
@@ -144,14 +144,14 @@ def build_records() -> pd.DataFrame:
         ("AT", "2023-12-08", 240_000_000, "EUR", 258_400_000, 1, 0.0, "Austria", "First €240M EuroMillions cap hit; single online player; 100% tax-free."),
         ("GB", "2022-07-19", 230_000_000, "EUR", 235_000_000, 1, 0.0, "United Kingdom (anonymous)", "All-time UK lottery record (£195,707,000 GBP lump sum); 100% tax-free."),
         ("FR", "2021-10-15", 220_000_000, "EUR", 255_200_000, 1, 0.0, "Tahiti, French Polynesia (France)", "First €220M cap hit; young first-time player in Tahiti; 100% tax-free."),
-        ("GB", "2022-05-10", 215_000_000, "EUR", 227_000_000, 1, 0.0, "Gloucestershire, United Kingdom", "Joe & Jess Thwaite (£184,262,899 GBP lump sum); 100% tax-free."),
+        ("GB", "2022-05-10", 215_000_000, "EUR", 227_000_000, 1, 0.0, "Gloucestershire, United Kingdom", "Single UK winning ticket (£184,262,899 GBP lump sum); 100% tax-free."),
         ("PT", "2024-06-25", 213_887_390, "EUR", 229_200_000, 1, 20.0, "Porto, Portugal", "All-time Portuguese lottery record; 20% Imposto do Selo withholding above €5,000."),
         ("GB", "2024-11-26", 212_411_809, "EUR", 223_000_000, 1, 0.0, "United Kingdom (anonymous)", "£177,033,699 GBP lump sum; 3rd largest UK win; 100% tax-free."),
         ("CH", "2021-02-26", 210_000_000, "EUR", 253_800_000, 1, 35.0, "German-speaking Switzerland", "All-time Swiss lottery record (~CHF 230.2M); 35% Swiss withholding above CHF 1M."),
         ("FR", "2020-12-11", 200_000_000, "EUR", 242_400_000, 1, 0.0, "Southern France", "First €200M EuroMillions cap hit; 100% tax-free."),
-        ("ES", "2024-10-11", 200_000_000, "EUR", 218_800_000, 1, 20.0, "Madrid region, Spain", "All-time Spanish EuroMillions record; 20% SELAE withholding above €40,000."),
+        ("ES", "2024-10-04", 162_256_512, "EUR", 178_000_000, 1, 20.0, "Derio, Basque Country, Spain", "Major 2024 Spanish EuroMillions win (verified in FDJ official draw archive); 20% SELAE withholding above €40,000."),
         ("GB", "2022-09-23", 193_007_524, "EUR", 187_200_000, 1, 0.0, "United Kingdom (anonymous)", "£171,815,297 GBP lump sum; 100% tax-free."),
-        ("GB", "2012-08-10", 190_000_000, "EUR", 233_700_000, 1, 0.0, "Haverhill, Suffolk, United Kingdom", "Adrian & Gillian Bayford (£148.65M GBP); first €190M cap hit; 100% tax-free."),
+        ("GB", "2012-08-10", 190_000_000, "EUR", 233_700_000, 1, 0.0, "Haverhill, Suffolk, United Kingdom", "Single UK winning ticket (£148.65M GBP); first €190M cap hit; 100% tax-free."),
         ("PT", "2014-10-24", 190_000_000, "EUR", 240_700_000, 1, 20.0, "Castelo Branco, Portugal", "€190M cap win; 20% Portuguese stamp duty above €5,000."),
         ("ES", "2017-10-06", 190_000_000, "EUR", 223_000_000, 1, 20.0, "Las Palmas, Canary Islands, Spain", "€190M cap win; 20% Spanish tax above €2,500 (2017 threshold)."),
         ("GB", "2019-10-08", 190_000_000, "EUR", 208_200_000, 1, 0.0, "United Kingdom (anonymous)", "£170.2M GBP lump sum; 100% tax-free."),
@@ -241,7 +241,7 @@ def build_records() -> pd.DataFrame:
     add("hr_loto_7", "HR", "2014-01-22", 10_580_614.00, "EUR", 14_350_000, 14_350_000, 1, "lump_sum_cash", 30.0, "Zagreb, Croatia (HRK 79,719,634)", "All-time Croatian Loto 7 record (HRK 79.72M = €10.58M at fixed EUR conversion 7.5345); 30% top Croatian lottery tax.", "https://www.lutrija.hr")
     add("rs_loto_7_39", "RS", "2010-03-23", 485_000_000.00, "RSD", 6_500_000, 6_500_000, 1, "lump_sum_cash", 20.0, "Kanjiža, Vojvodina, Serbia (€4.8M)", "Iconic Serbian State Lottery Loto 7/39 record; 20% Serbian lottery tax.", "https://www.lutrija.rs")
     add("ua_super_loto", "UA", "2021-03-06", 33_032_000.00, "UAH", 1_190_000, 1_190_000, 1, "lump_sum_cash", 19.5, "Ukraine", "All-time Ukrainian National Lottery Super Loto 6/52 record; 18% PIT + 1.5% 2021 military tax.", "https://unl.ua")
-    add("ru_russian_lotto", "RU", "2020-01-01", 1_000_000_000.00, "RUB", 16_100_000, 16_100_000, 1, "lump_sum_cash", 13.0, "Moscow Oblast, Russia (Nadezhda Bartosh)", "First 1-billion-ruble single winner in Russian history (Novogodniy Milliard); 13% Russian PIT in 2020 (raised to 15%-22% later).", "https://www.stoloto.ru")
+    add("ru_russian_lotto", "RU", "2020-01-01", 1_000_000_000.00, "RUB", 16_100_000, 16_100_000, 1, "lump_sum_cash", 13.0, "Moscow Oblast, Russia", "First 1-billion-ruble single winner in Russian history (Novogodniy Milliard); 13% Russian PIT in 2020 (raised to 15%-22% later).", "https://www.stoloto.ru")
     add("ru_gosloto_6_45", "RU", "2016-02-27", 358_358_466.00, "RUB", 4_770_000, 4_770_000, 1, "lump_sum_cash", 13.0, "Novosibirsk, Russia", "All-time Russian Sportloto/Gosloto 6/45 single-ticket record; 13% PIT.", WIKI_REC)
     add("bg_toto_6_49", "BG", "2022-04-21", 11_715_401.70, "BGN", 6_490_000, 6_490_000, 1, "lump_sum_cash", 0.0, "Sliven, Bulgaria", "All-time Bulgarian Sports Totalizator Toto 2 6/49 single-winner record (Draw #31, ~€5.99M); 100% tax-free.", "https://www.toto.bg")
     add("mt_super_5", "MT", "2025-12-31", 1_500_000.00, "EUR", 1_694_975, 1_694_975, 2, "lump_sum_split", 0.0, "Żurrieq & St Paul's Bay, Malta", "Major Maltese Super 5 New Year's Eve jackpot split 2 ways (€750k each; all-time peak was €1.58M in Feb 2017); 100% tax-free.", "https://www.lottery.mt")
@@ -340,7 +340,7 @@ def build_records() -> pd.DataFrame:
     add("vn_vietlott_power_655", "VN", "2025-07-12", 344_987_000_000.00, "VND", 13_690_000, 13_690_000, 1, "lump_sum_cash", 10.0, "Vietnam", "All-time Vietnamese lottery record (Vietlott Power 6/55 Jackpot 1); 10% PIT above VND 10M.", "https://vi.wikipedia.org/wiki/Vietlott")
     add("vn_vietlott_mega_645", "VN", "2016-12-25", 159_232_985_000.00, "VND", 7_000_000, 7_000_000, 2, "lump_sum_split", 10.0, "Vietnam (2 tickets)", "All-time Vietlott Mega 6/45 record (Christmas 2016); 10% PIT above VND 10M.", "https://vi.wikipedia.org/wiki/Vietlott")
     add("th_glo_lottery", "TH", "2018-11-01", 180_000_000.00, "THB", 5_460_000, 5_460_000, 1, "fixed_series_pool", 0.5, "Thailand (30-ticket bundled set)", "Famous record Thai GLO 30-ticket matching bundle (30 × ฿6M); only 0.5% Thai stamp duty!", "https://en.wikipedia.org/wiki/Thai_lottery")
-    add("in_kerala_state_lottery", "IN", "2022-09-18", 250_000_000.00, "INR", 3_130_000, 3_130_000, 1, "lump_sum_cash", 39.0, "Thiruvananthapuram, Kerala, India (Anoop, auto driver)", "First ₹25 Crore Kerala Thiruvonam Bumper record (after 10% agent commission + 30% IT + surcharge/cess -> ~₹15.75 Cr net!).", "https://en.wikipedia.org/wiki/Kerala_State_Lotteries")
+    add("in_kerala_state_lottery", "IN", "2022-09-18", 250_000_000.00, "INR", 3_130_000, 3_130_000, 1, "lump_sum_cash", 39.0, "Thiruvananthapuram, Kerala, India", "First ₹25 Crore Kerala Thiruvonam Bumper record (after 10% agent commission + 30% IT + surcharge/cess -> ~₹15.75 Cr net!).", "https://en.wikipedia.org/wiki/Kerala_State_Lotteries")
 
     # =========================================================================
     # 7. AFRICA & MENA — 13 RECORDS ACROSS 6 COUNTRIES

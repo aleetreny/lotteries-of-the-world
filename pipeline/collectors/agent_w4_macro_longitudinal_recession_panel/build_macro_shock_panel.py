@@ -1,3 +1,4 @@
+import shutil
 """Master reproducible ETL pipeline for Agent W4-4 (`agent_w4_macro_longitudinal_recession_panel`).
 
 Assembles:
@@ -240,7 +241,7 @@ def parse_us_census_all(legacy: dict[str, Any]) -> dict[int, dict[str, Any]]:
 
     # 2004 & 2006 PDFs
     for yr, fn in [(2004, "us_census_04lottery.pdf"), (2006, "us_census_06lottery.pdf")]:
-        txt = subprocess.check_output(["/opt/homebrew/bin/pdftotext", "-layout", str(RAW_DIR / fn), "-"], text=True, stderr=subprocess.DEVNULL)
+        txt = subprocess.check_output([(shutil.which("pdftotext") or "pdftotext"), "-layout", str(RAW_DIR / fn), "-"], text=True, stderr=subprocess.DEVNULL)
         for line in txt.splitlines():
             if "United States" in line and re.search(r"\d{2},\d{3},\d{3}", line):
                 nums = [float(x.replace(",", "")) * 1000.0 for x in re.findall(r"\d{1,3}(?:,\d{3})+", line)]

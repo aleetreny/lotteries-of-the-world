@@ -18,7 +18,7 @@ from typing import Any
 
 import pandas as pd
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 from pipeline.schema import DATA_CURATED, SCHEMAS, write_staged_table  # noqa: E402
 

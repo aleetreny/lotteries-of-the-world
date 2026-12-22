@@ -1,14 +1,18 @@
-"""Regime-aware statistical distribution & comparative analysis engine for Lottery Atlas.
+"""Regime-aware statistical distribution & comparative analysis engine for Lottery Atlas v1.0.
 
-Implements exact without-replacement finite-population chi-square corrections (Joe 1993),
-exact hypergeometric sum & lag-1 repeat expectations, consecutive-pair combinatorics,
-passive-ticket ending-digit (terminaciones) uniformity, and Benjamini-Hochberg FDR control.
+Implements Joe's (1993) exact without-replacement finite-population chi-square correction,
+design-specific stratified moments (Japan Bingo 5), restricted leading-digit suffix tests
+(WCLC Western Extra, ALC TAG, Loto-Québec La Mini), corrected lag-1 intersections on
+transformed arrays, exact exclusion accounting, and Benjamini-Hochberg FDR control across
+main, bonus, sum-of-balls, and lag-1 test families. Tests primary non-shared draw records only.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -37,6 +41,25 @@ def _parse_int_list(s: Any) -> list[int]:
     return []
 
 
+def _parse_draw_num_sort_key(val: Any) -> tuple[int, str]:
+    s = str(val or "").strip()
+    m = re.match(r"^(\d+)", s)
+    return (int(m.group(1)), s) if m else (10**9, s)
+
+
+def _extract_wheel(extra_label: Any) -> str:
+    txt = str(extra_label or "").strip()
+    if not txt:
+        return ""
+    try:
+        obj = json.loads(txt)
+        if isinstance(obj, dict) and obj.get("wheel"):
+            return str(obj["wheel"])
+    except Exception:
+        pass
+    return ""
+
+
 def analyze_matrix_regime(
     game_id: str,
     regime_id: str,
@@ -45,12 +68,12 @@ def analyze_matrix_regime(
     sub_df: pd.DataFrame,
     reg_meta: dict[str, Any] | None,
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
-    """Run exact finite-population uniformity & structural diagnostics for a matrix draw regime."""
+    """Run finite-population uniformity & structural diagnostics for a matrix/digits draw regime."""
+    total_raw_rows = len(sub_df)
     parsed_main = [lst for lst in (_parse_int_list(x) for x in sub_df["main_numbers"]) if lst]
     if len(parsed_main) < 20:
         return None, []
 
-    # Determine expected k and [min_val, max_val] from regime metadata or empirical mode
     k_counts = Counter(len(x) for x in parsed_main)
     emp_k = k_counts.most_common(1)[0][0]
     if reg_meta and pd.notna(reg_meta.get("main_pick_k")) and int(reg_meta["main_pick_k"]) > 0:
@@ -58,12 +81,12 @@ def analyze_matrix_regime(
     else:
         k = emp_k
 
-    # Special handling for games with distinct positional domains or upstream sorted-union formatting:
-    # 1) Canadian WCLC Western Extra (7-dig) & ALC TAG (6-dig): pos 0 is officially 1..6, pos 1..end are 0..9.
-    #    Test the uniform 0..9 positions (pos 1..end) cleanly so pos 0's 1..6 rule does not trigger a false positive.
-    # 2) WCLC Western Lightning Lotto: upstream CSV sorted all 6 balls ascending starting Oct 2025, putting b6 in bonus.
+    # Special positional/format handling:
+    # 1) WCLC Western Extra (7-dig), ALC TAG (6-dig), Loto-Québec La Mini (6-dig):
+    #    leading digit is restricted (1..6 for Extra/TAG, 1..9 for La Mini); test uniform 0..9 positions (pos 1..end).
+    # 2) WCLC Western Lightning Lotto: upstream CSV sorted all 6 balls ascending starting 2025-09-30, putting b6 in bonus.
     #    Test the true 6-of-49 without-replacement union (main + bonus) cleanly.
-    if game_id in {"ca_western_extra", "ca_atlantic_tag"}:
+    if game_id in {"ca_western_extra", "ca_atlantic_tag", "ca_quebec_la_mini"}:
         tix_valid = [
             (idx, [int(ch) for ch in str(t).strip()[1:]])
             for idx, t in zip(sub_df.index, sub_df["ticket_number_str"])
@@ -88,7 +111,6 @@ def analyze_matrix_regime(
         valid_main = [p[1] for p in union_valid]
         k = 6
     else:
-        # Filter to valid length-k draws inside regime
         valid_indices = []
         valid_main = []
         for idx, lst in zip(sub_df.index, (_parse_int_list(x) for x in sub_df["main_numbers"])):
@@ -112,34 +134,34 @@ def analyze_matrix_regime(
         min_v = 0 if min_obs == 0 else 1
         max_v = max_obs
 
-    # Check if all balls within [min_v, max_v] and without replacement
     in_range_pairs = [
         (idx, draw) for idx, draw in zip(valid_indices, valid_main)
         if all(min_v <= b <= max_v for b in draw)
     ]
-    n_excluded = len(valid_main) - len(in_range_pairs)
+    # Count BOTH length-mismatch exclusions (e.g. ru_russian_lotto stopping-rule draws) AND range exclusions (M05/m3)
+    n_excluded = total_raw_rows - len(in_range_pairs)
     if len(in_range_pairs) < 20:
         return None, []
 
     in_idx = [p[0] for p in in_range_pairs]
     draws_clean = [p[1] for p in in_range_pairs]
+    transformed_by_idx = {idx: draw for idx, draw in in_range_pairs}
     n = len(draws_clean)
     pool_n = max_v - min_v + 1
+    is_bingo5 = (game_id == "jp_bingo_5" and pool_n == 40 and k == 8)
     without_replacement = all(len(set(d)) == k for d in draws_clean)
 
-    # 1. Exact Main Ball Uniformity Test
+    # 1. Main Ball Uniformity Test (exact finite-population variance adjustment; asymptotic chi-square p-value)
     counts = Counter(b for d in draws_clean for b in d)
     obs = np.array([counts.get(v, 0) for v in range(min_v, max_v + 1)], dtype=float)
     exp = n * k / pool_n
 
     naive_chi2 = float(np.sum((obs - exp) ** 2 / exp))
-    if game_id == "jp_bingo_5" and pool_n == 40 and k == 8:
-        # Stratified 8 independent 1-of-5 blocks (1..5, 6..10, ..., 36..40): sum of 8 independent chi2(4) => exact df=32, corr=1.0
+    if is_bingo5:
         corr_factor = 1.0
         exact_chi2 = naive_chi2
         df_main = 32
     elif without_replacement and pool_n > k:
-        # Exact Joe (1993) / Boland-Pawitan without-replacement correction: (N-1)/(N-k)
         corr_factor = (pool_n - 1.0) / (pool_n - k)
         exact_chi2 = naive_chi2 * corr_factor
         df_main = pool_n - 1
@@ -150,9 +172,12 @@ def analyze_matrix_regime(
     p_main_exact = float(stats.chi2.sf(exact_chi2, df_main)) if df_main > 0 else np.nan
     p_main_naive = float(stats.chi2.sf(naive_chi2, df_main)) if df_main > 0 else np.nan
 
-    # Per-ball marginal binomial z-scores (exact marginal variance n*p*(1-p) where p=k/N!)
-    p_ball = k / pool_n if without_replacement else (1.0 / pool_n)
-    sd_ball = math.sqrt(n * p_ball * (1.0 - p_ball)) if without_replacement else math.sqrt(n * k * p_ball * (1.0 - p_ball))
+    p_ball = (1.0 / 5.0) if is_bingo5 else (k / pool_n if without_replacement else 1.0 / pool_n)
+    sd_ball = (
+        math.sqrt(n * p_ball * (1.0 - p_ball))
+        if (without_replacement or is_bingo5)
+        else math.sqrt(n * k * p_ball * (1.0 - p_ball))
+    )
     z_balls = (obs - exp) / sd_ball if sd_ball > 0 else np.zeros_like(obs)
     balls_range = np.arange(min_v, max_v + 1)
     hottest_idx = int(np.argmax(obs))
@@ -171,12 +196,16 @@ def analyze_matrix_regime(
             "n_draws": n,
             "z_score": round(float(z_val), 4),
             "rel_freq_pct": round(100.0 * float(c_val) / n, 4),
+            "slot_freq_pct": round(100.0 * float(c_val) / (n * k), 4),
         })
 
-    # 2. Sum of main balls vs exact hypergeometric expectation
+    # 2. Sum of main balls vs exact design-specific expectation (M05: stratified Bingo 5 SD = 4.0)
     sums = np.array([sum(d) for d in draws_clean], dtype=float)
     theo_sum_mean = k * (min_v + max_v) / 2.0
-    if without_replacement and pool_n > 1:
+    if is_bingo5:
+        # 8 independent Uniform({1..5}) blocks: Var = 8 * (5^2 - 1)/12 = 16.0 => SD = 4.0
+        theo_sum_var = 16.0
+    elif without_replacement and pool_n > 1:
         theo_sum_var = k * ((pool_n ** 2 - 1.0) / 12.0) * ((pool_n - k) / (pool_n - 1.0))
     else:
         theo_sum_var = k * ((pool_n ** 2 - 1.0) / 12.0)
@@ -186,24 +215,42 @@ def analyze_matrix_regime(
     z_sum_mean = (obs_sum_mean - theo_sum_mean) / (theo_sum_std / math.sqrt(n))
     p_sum_mean = float(2.0 * stats.norm.sf(abs(z_sum_mean)))
 
-    # 3. Consecutive adjacent pairs (x, x+1) in sorted draw
+    # 3. Consecutive adjacent pairs (x, x+1) in sorted draw (M05: Bingo 5 exact 7/25 = 0.28)
     adj_counts = np.array(
         [sum(1 for a, b in zip(sorted(d), sorted(d)[1:]) if b - a == 1) for d in draws_clean],
         dtype=float,
     )
     obs_adj_mean = float(np.mean(adj_counts))
-    theo_adj_mean = (k * (k - 1.0) / pool_n) if (without_replacement and pool_n > 0) else np.nan
+    if is_bingo5:
+        theo_adj_mean = 7.0 / 25.0
+    elif without_replacement and pool_n > 0:
+        theo_adj_mean = k * (k - 1.0) / pool_n
+    else:
+        theo_adj_mean = np.nan
     pct_draws_with_consec = float(100.0 * np.mean(adj_counts > 0))
 
-    # 4. Lag-1 ball repeat across consecutive chronological draws
-    sorted_sub = sub_df.loc[in_idx].sort_values(["draw_date", "draw_id"])
-    chron_sets = [set(_parse_int_list(x)) for x in sorted_sub["main_numbers"]]
-    repeats = np.array([len(a & b) for a, b in zip(chron_sets, chron_sets[1:])], dtype=float)
+    # 4. Lag-1 ball repeat across consecutive chronological draws using TRANSFORMED arrays (C06!)
+    #    Proper numeric draw_number tie-breaking & within-wheel isolation for Italian Ruote (C06!)
+    sub_in = sub_df.loc[in_idx].copy()
+    sub_in["_wheel"] = sub_in["extra_label"].map(_extract_wheel)
+    sub_in["_dn_key"] = sub_in["draw_number"].map(_parse_draw_num_sort_key)
+    sub_in = sub_in.sort_values(["_wheel", "draw_date", "_dn_key", "draw_id"])
+    repeats_list: list[int] = []
+    for _wh, wgrp in sub_in.groupby("_wheel", sort=False):
+        chron_sets = [set(transformed_by_idx[idx]) for idx in wgrp.index]
+        for a, b in zip(chron_sets, chron_sets[1:]):
+            repeats_list.append(len(a & b))
+    repeats = np.array(repeats_list, dtype=float)
     obs_lag1_mean = float(np.mean(repeats)) if len(repeats) > 0 else np.nan
-    if without_replacement and pool_n > 1:
+    if is_bingo5 and len(repeats) > 0:
+        theo_lag1_mean = 8.0 * 0.2
+        theo_lag1_var = 8.0 * 0.2 * 0.8  # 1.28 (M05)
+        z_lag1 = (obs_lag1_mean - theo_lag1_mean) / math.sqrt(theo_lag1_var / len(repeats))
+        p_lag1 = float(2.0 * stats.norm.sf(abs(z_lag1)))
+    elif without_replacement and pool_n > 1 and len(repeats) > 0:
         theo_lag1_mean = (k * k) / pool_n
         theo_lag1_var = (k * k * (pool_n - k) ** 2) / (pool_n * pool_n * (pool_n - 1.0))
-        z_lag1 = (obs_lag1_mean - theo_lag1_mean) / math.sqrt(max(theo_lag1_var, 1e-12) / max(len(repeats), 1))
+        z_lag1 = (obs_lag1_mean - theo_lag1_mean) / math.sqrt(max(theo_lag1_var, 1e-12) / len(repeats))
         p_lag1 = float(2.0 * stats.norm.sf(abs(z_lag1)))
     else:
         theo_lag1_mean = np.nan
@@ -216,9 +263,7 @@ def analyze_matrix_regime(
     mid = (min_v + max_v) / 2.0
     low_frac = float(np.mean([sum(1 for b in d if b <= mid) / k for d in draws_clean]))
 
-    # 6. Bonus ball uniformity (if present and from an independent lottery drum)
-    # Note: Spanish La Primitiva & BonoLoto store [complementario (1..49 main drum), reintegro (0..9 separate drum)]
-    # so we test ONLY the separate-drum reintegro (index 1, 0..9). Lototurf's first bonus is a live horse race (not a uniform drum).
+    # 6. Bonus ball uniformity (independent drums only; never test same-pool or live horse races)
     bonus_chi2 = np.nan
     bonus_p = np.nan
     bonus_n_draws = 0
@@ -230,7 +275,6 @@ def analyze_matrix_regime(
         b_same_pool = bool(reg_meta.get("bonus_from_same_pool")) if reg_meta and pd.notna(reg_meta.get("bonus_from_same_pool")) else False
         b_clean = [x for x in parsed_bonus if len(x) == b_len_mode]
 
-        # Special clean separation for dual-drum Spanish games: extract pure 0..9 Reintegro drum
         override_bounds: tuple[int, int] | None = None
         skip_non_drum = False
         if game_id in {"es_la_primitiva", "es_bonoloto", "es_el_gordo_primitiva"} and b_len_mode == 2:
@@ -239,18 +283,24 @@ def analyze_matrix_regime(
             b_same_pool = False
             override_bounds = (0, 9)
         elif game_id == "do_leidsa_loto_mas" and b_len_mode == 1:
-            # Single bonus column in W2 is Loto Mas (1..12), separate from Super Mas (1..15)
             override_bounds = (1, 12)
         elif game_id == "es_lototurf":
             if b_len_mode == 2:
-                # Index 0 is a live horse race (non-uniform field sizes); index 1 is 0..9 Reintegro drum
                 b_clean = [[x[1]] for x in b_clean]
                 b_len_mode = 1
                 b_same_pool = False
                 override_bounds = (0, 9)
             else:
-                # Single bonus is live horse race winner, not a uniform ball drum
                 skip_non_drum = True
+        elif game_id == "it_superenalotto" and b_len_mode == 2:
+            # Position 0 is same-pool Jolly (1..90); position 1 is independent SuperStar (1..90) (C07)
+            b_clean = [[x[1]] for x in b_clean]
+            b_len_mode = 1
+            b_same_pool = False
+            override_bounds = (1, 90)
+        elif game_id == "ca_western_lightning_lotto":
+            # Sorted 6-ball union makes bonus slot non-independent (C06/M14)
+            skip_non_drum = True
 
         if len(b_clean) >= 20 and not b_same_pool and not skip_non_drum:
             b_flat = [b for draw in b_clean for b in draw]
@@ -287,6 +337,7 @@ def analyze_matrix_regime(
                         "n_draws": len(b_in),
                         "z_score": round(float((c_val - b_exp) / b_sd), 4) if b_sd > 0 else 0.0,
                         "rel_freq_pct": round(100.0 * float(c_val) / len(b_in), 4),
+                        "slot_freq_pct": round(100.0 * float(c_val) / (len(b_in) * b_len_mode), 4),
                     })
 
     dates = sub_df.loc[in_idx, "draw_date"]
@@ -310,6 +361,7 @@ def analyze_matrix_regime(
         "main_df": df_main,
         "main_p_value": p_main_exact,
         "main_p_value_naive": p_main_naive,
+        "min_expected_cell_count": round(float(exp), 3),
         "hottest_ball": int(balls_range[hottest_idx]),
         "hottest_count": int(obs[hottest_idx]),
         "hottest_z": round(float(z_balls[hottest_idx]), 3),
@@ -330,6 +382,7 @@ def analyze_matrix_regime(
         "lag1_repeat_theo_mean": round(float(theo_lag1_mean), 4) if pd.notna(theo_lag1_mean) else np.nan,
         "lag1_repeat_z": round(float(z_lag1), 3) if pd.notna(z_lag1) else np.nan,
         "lag1_repeat_p": p_lag1,
+        "n_exact_repeated_tickets": np.nan,
         "odd_frac_obs": round(odd_frac, 4),
         "odd_frac_theo": round(theo_odd_frac, 4),
         "low_half_frac_obs": round(low_frac, 4),
@@ -348,7 +401,7 @@ def analyze_passive_tickets(
     game_name: str,
     sub_df: pd.DataFrame,
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
-    """Analyze ending digits (terminaciones 0-9), last-2-digits, and exact repeats for passive raffles."""
+    """Analyze ending digits (terminaciones 0-9) and exact repeats for passive raffles (uniform 0-9 ending digit across pool sizes)."""
     tickets = [str(x).strip() for x in sub_df["ticket_number_str"] if str(x).strip().isdigit()]
     if len(tickets) < 20:
         return None, []
@@ -362,7 +415,6 @@ def analyze_passive_tickets(
     sd = math.sqrt(n * 0.1 * 0.9)
     z_vals = (obs - exp) / sd
 
-    # Exact repeated full ticket numbers
     ticket_counts = Counter(tickets)
     repeated_tickets = {k: v for k, v in ticket_counts.items() if v > 1}
 
@@ -389,7 +441,7 @@ def analyze_passive_tickets(
         "game_name": game_name,
         "analysis_type": "passive_ending_digit",
         "n_draws": n,
-        "n_excluded_out_of_regime": 0,
+        "n_excluded_out_of_regime": len(sub_df) - n,
         "first_draw_date": str(sub_df["draw_date"].min()),
         "last_draw_date": str(sub_df["draw_date"].max()),
         "main_pick_k": 1,
@@ -402,6 +454,7 @@ def analyze_passive_tickets(
         "main_df": 9,
         "main_p_value": p_val,
         "main_p_value_naive": p_val,
+        "min_expected_cell_count": round(float(exp), 3),
         "hottest_ball": hottest_d,
         "hottest_count": int(obs[hottest_d]),
         "hottest_z": round(float(z_vals[hottest_d]), 3),
@@ -418,10 +471,11 @@ def analyze_passive_tickets(
         "consec_pairs_obs_mean": np.nan,
         "consec_pairs_theo_mean": np.nan,
         "pct_draws_with_consec": np.nan,
-        "lag1_repeat_obs_mean": float(len(repeated_tickets)),  # count of exact repeated full numbers
+        "lag1_repeat_obs_mean": np.nan,
         "lag1_repeat_theo_mean": np.nan,
         "lag1_repeat_z": np.nan,
         "lag1_repeat_p": np.nan,
+        "n_exact_repeated_tickets": float(len(repeated_tickets)),
         "odd_frac_obs": round(float(np.mean([d % 2 == 1 for d in last_digits])), 4),
         "odd_frac_theo": 0.5,
         "low_half_frac_obs": round(float(np.mean([d <= 4 for d in last_digits])), 4),
@@ -434,11 +488,11 @@ def analyze_passive_tickets(
     return summary, term_rows
 
 
-def main() -> None:
-    db_path = DATA_DB / "lottery_atlas.duckdb"
+def run_stats(db_path: Path = DATA_DB / "lottery_atlas.duckdb", curated_dir: Path = DATA_CURATED) -> pd.DataFrame:
     con = duckdb.connect(str(db_path))
 
-    draws = con.execute("SELECT * FROM draws").df()
+    # Filter strictly to primary non-shared event records (M15/M06)
+    draws = con.execute("SELECT * FROM draws WHERE is_primary_record IS TRUE").df()
     games = con.execute("SELECT * FROM games").df()
     regimes = con.execute("SELECT * FROM game_rule_regimes").df()
 
@@ -450,8 +504,6 @@ def main() -> None:
     term_rows: list[dict[str, Any]] = []
 
     if not draws.empty:
-        # Matrix & digit games grouped by (game_id, regime_id) — exclude passive_raffle_ticket games
-        # whose ticket_number_str is analyzed separately below via ending-digit uniformity
         passive_gids = set(games.loc[games["mechanic_family"] == "passive_raffle_ticket", "game_id"]) if not games.empty else set()
         matrix_draws = draws[(draws["main_numbers"].fillna("").str.strip() != "") & (~draws["game_id"].isin(passive_gids))]
         for (gid, rid), grp in matrix_draws.groupby(["game_id", "regime_id"], dropna=False):
@@ -465,8 +517,6 @@ def main() -> None:
                 stat_rows.append(srow)
                 ball_rows.extend(bfrows)
 
-        # Passive ticket raffles grouped by game_id (ending digit uniformity ONLY for true passive_raffle_ticket games,
-        # never double-testing digits_draw games already tested across all digits above!)
         passive_draws = draws[(draws["ticket_number_str"].fillna("").str.strip() != "") & (draws["game_id"].isin(passive_gids))]
         for gid, grp in passive_draws.groupby("game_id"):
             gmeta = game_lookup.get(gid, {})
@@ -479,78 +529,69 @@ def main() -> None:
 
     stats_df = pd.DataFrame(stat_rows)
     if not stats_df.empty:
-        # Benjamini-Hochberg FDR multiple-testing correction on main uniformity p-values
-        valid_p = stats_df["main_p_value"].notna()
-        stats_df["main_q_value_fdr"] = np.nan
-        stats_df["reject_uniform_fdr_05"] = False
-        if valid_p.sum() > 0:
-            reject, qvals, _, _ = multipletests(stats_df.loc[valid_p, "main_p_value"], alpha=0.05, method="fdr_bh")
-            stats_df.loc[valid_p, "main_q_value_fdr"] = qvals
-            stats_df.loc[valid_p, "reject_uniform_fdr_05"] = reject
+        for pcol, qcol, rcol in [
+            ("main_p_value", "main_q_value_fdr", "reject_uniform_fdr_05"),
+            ("bonus_p_value", "bonus_q_value_fdr", "reject_bonus_uniform_fdr_05"),
+            ("sum_mean_p", "sum_q_value_fdr", "reject_sum_fdr_05"),
+            ("lag1_repeat_p", "lag1_q_value_fdr", "reject_lag1_fdr_05"),
+        ]:
+            valid = stats_df[pcol].notna()
+            stats_df[qcol] = np.nan
+            stats_df[rcol] = False
+            if valid.sum() > 0:
+                rej, qv, _, _ = multipletests(stats_df.loc[valid, pcol], alpha=0.05, method="fdr_bh")
+                stats_df.loc[valid, qcol] = qv
+                stats_df.loc[valid, rcol] = rej
 
-        valid_bp = stats_df["bonus_p_value"].notna()
-        stats_df["bonus_q_value_fdr"] = np.nan
-        stats_df["reject_bonus_uniform_fdr_05"] = False
-        if valid_bp.sum() > 0:
-            reject_b, qvals_b, _, _ = multipletests(stats_df.loc[valid_bp, "bonus_p_value"], alpha=0.05, method="fdr_bh")
-            stats_df.loc[valid_bp, "bonus_q_value_fdr"] = qvals_b
-            stats_df.loc[valid_bp, "reject_bonus_uniform_fdr_05"] = reject_b
-
-        stats_df = stats_df.sort_values(["main_p_value", "n_draws"], ascending=[True, False]).reset_index(drop=True)
+        stats_df = stats_df.sort_values(["main_p_value", "n_draws", "regime_id"], ascending=[True, False, True]).reset_index(drop=True)
 
     balls_df = pd.DataFrame(ball_rows)
     terms_df = pd.DataFrame(term_rows)
 
-    stats_df.to_csv(DATA_CURATED / "draw_statistics.csv", index=False)
-    stats_df.to_parquet(DATA_CURATED / "draw_statistics.parquet", index=False)
-    balls_df.to_csv(DATA_CURATED / "ball_frequencies.csv", index=False)
-    balls_df.to_parquet(DATA_CURATED / "ball_frequencies.parquet", index=False)
-    terms_df.to_csv(DATA_CURATED / "terminaciones_statistics.csv", index=False)
+    curated_dir.mkdir(parents=True, exist_ok=True)
+    stats_df.to_csv(curated_dir / "draw_statistics.csv", index=False)
+    stats_df.to_parquet(curated_dir / "draw_statistics.parquet", index=False)
+    balls_df.to_csv(curated_dir / "ball_frequencies.csv", index=False)
+    balls_df.to_parquet(curated_dir / "ball_frequencies.parquet", index=False)
+    terms_df.to_csv(curated_dir / "terminaciones_statistics.csv", index=False)
 
-    # Persist into DuckDB
     if not stats_df.empty:
-        con.execute("CREATE OR REPLACE TABLE draw_statistics AS SELECT * FROM read_parquet(?)", [(DATA_CURATED / "draw_statistics.parquet").as_posix()])
+        con.execute("CREATE OR REPLACE TABLE draw_statistics AS SELECT * FROM read_parquet(?)", [(curated_dir / "draw_statistics.parquet").as_posix()])
         con.execute("""
             CREATE OR REPLACE VIEW v_hardware_vs_uniformity AS
             SELECT
-                ds.game_id,
-                ds.regime_id,
-                ds.iso2,
-                ds.game_name,
-                ds.analysis_type,
-                ds.n_draws,
-                ds.first_draw_date,
-                ds.last_draw_date,
-                ds.main_chi2_exact,
-                ds.main_df,
+                ds.game_id, ds.regime_id, ds.iso2, ds.game_name, ds.analysis_type, ds.n_draws,
+                ds.first_draw_date, ds.last_draw_date, ds.main_chi2_exact, ds.main_df,
                 CASE WHEN ds.main_df > 0 THEN ds.main_chi2_exact / ds.main_df ELSE NULL END AS reduced_chi2,
-                ds.main_p_value,
-                ds.main_q_value_fdr,
-                ds.reject_uniform_fdr_05,
-                hw.draw_mechanism_type,
-                hw.machine_manufacturer,
-                hw.machine_model,
-                hw.ball_material,
-                hw.ball_weight_grams,
-                hw.n_ball_sets_rotated,
-                hw.rng_migration_year,
-                hw.independent_audit_body
+                ds.main_p_value, ds.main_q_value_fdr, ds.reject_uniform_fdr_05,
+                hw.draw_mechanism_type, hw.machine_manufacturer, hw.machine_model,
+                hw.ball_material, hw.ball_weight_grams, hw.n_ball_sets_rotated,
+                hw.rng_migration_year, hw.independent_audit_body
             FROM draw_statistics ds
             LEFT JOIN draw_hardware_and_rng hw ON ds.game_id = hw.game_id
-            ORDER BY ds.main_p_value ASC NULLS LAST
+            ORDER BY ds.main_p_value ASC NULLS LAST, ds.regime_id ASC
         """)
     if not balls_df.empty:
-        con.execute("CREATE OR REPLACE TABLE ball_frequencies AS SELECT * FROM read_parquet(?)", [(DATA_CURATED / "ball_frequencies.parquet").as_posix()])
+        con.execute("CREATE OR REPLACE TABLE ball_frequencies AS SELECT * FROM read_parquet(?)", [(curated_dir / "ball_frequencies.parquet").as_posix()])
     if not terms_df.empty:
-        con.execute("CREATE OR REPLACE TABLE terminaciones_statistics AS SELECT * FROM read_csv_auto(?)", [(DATA_CURATED / "terminaciones_statistics.csv").as_posix()])
+        con.execute("CREATE OR REPLACE TABLE terminaciones_statistics AS SELECT * FROM read_csv_auto(?)", [(curated_dir / "terminaciones_statistics.csv").as_posix()])
 
-    print(f"Analyzed {len(stats_df)} game-regimes across {stats_df['game_id'].nunique() if not stats_df.empty else 0} games.")
+    print(f"Analyzed {len(stats_df)} primary game-regimes across {stats_df['game_id'].nunique() if not stats_df.empty else 0} games.")
     if not stats_df.empty:
-        n_raw_sig = int((stats_df["main_p_value"] < 0.05).sum())
-        n_fdr_sig = int(stats_df["reject_uniform_fdr_05"].sum())
-        print(f"  Raw p < 0.05 (before multiple-testing correction): {n_raw_sig}/{len(stats_df)}")
-        print(f"  BH-FDR q < 0.05 (statistically significant departure from uniformity): {n_fdr_sig}/{len(stats_df)}")
+        print(f"  Main BH-FDR q < 0.05:  {int(stats_df['reject_uniform_fdr_05'].sum())}/{len(stats_df)} (raw p<0.05: {int((stats_df['main_p_value'] < 0.05).sum())})")
+        print(f"  Bonus BH-FDR q < 0.05: {int(stats_df['reject_bonus_uniform_fdr_05'].sum())}/{int(stats_df['bonus_p_value'].notna().sum())}")
+        print(f"  Sum BH-FDR q < 0.05:   {int(stats_df['reject_sum_fdr_05'].sum())}/{int(stats_df['sum_mean_p'].notna().sum())}")
+        print(f"  Lag-1 BH-FDR q < 0.05: {int(stats_df['reject_lag1_fdr_05'].sum())}/{int(stats_df['lag1_repeat_p'].notna().sum())}")
     con.close()
+    return stats_df
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run regime-segmented lottery uniformity diagnostics.")
+    parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
+    parser.add_argument("--curated-dir", type=Path, default=DATA_CURATED)
+    args = parser.parse_args()
+    run_stats(db_path=args.db, curated_dir=args.curated_dir)
 
 
 if __name__ == "__main__":

@@ -1492,7 +1492,9 @@ def parse_south_africa(existing: dict[str, set[str]]) -> list[dict[str, Any]]:
                 )
             )
 
-    parse_lcoza("za/lottery_co_za_daily_lotto_plus_2026.html", "za_daily_lotto_plus", f"{AGENT_SLUG}_za_daily_lotto_plus_2026", 5, 0, seen_dlp)
+    # NOTE (Pre-Zenodo Audit C1/C17): South Africa Daily Lotto Plus ended permanently on 2026-05-31;
+    # lottery.co.za redirected its June-Dec 2026 Daily Lotto Plus URL to base Daily Lotto results!
+    # Never ingest post-2026-05-31 rows from lottery_co_za_daily_lotto_plus_2026.html into za_daily_lotto_plus.
     parse_lcoza("za/lottery_co_za_lotto_plus_2_2026.html", "za_lotto_plus_2", f"{AGENT_SLUG}_za_lotto_plus_2_2026", 6, 1, set(existing["za_lotto_plus_2"]))
     parse_lcoza("za/lottery_co_za_powerball_plus_2026.html", "za_powerball_plus", f"{AGENT_SLUG}_za_powerball_plus_2026", 5, 1, set(existing["za_powerball_plus"]))
     return draws

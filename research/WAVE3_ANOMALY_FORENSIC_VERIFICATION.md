@@ -10,19 +10,21 @@
 - `pipeline/collectors/agent_w3_hardware_rng_and_forensics/verify_lt_jega_full_2006_2009.py`  
 - `pipeline/collectors/agent_w3_hardware_rng_and_forensics/build_hardware_registry_and_manifest.py`
 
+**Note (v1.0.0 Hardening):** This report has been audited and updated against canonical database queries (`M11`, `M12`, `M13`, `M20`). Provenance badges reflect **archived, programmatically replayable raw evidence only**: `cn_dlt` (`w5_cn_dlt_500com_07001_13101`) and `lt_jega` (`loterijos_net_jega_2005_2010_full.json`) are full-window **`CONFIRMED_DUAL_SOURCE`**; `au_super_66` (`SINGLE_OFFICIAL_API_HISTORICAL`) and `ci_loto_bonheur_5_90` (`SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`) come directly from official operator APIs; and `lv_keno` (`SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`) remains single-source pending full archived second-source replay. Exploratory mechanical/algorithmic interpretations are explicitly distinguished from distributional findings.
+
 ---
 
 ## 1. Executive Summary & Pre-Publication Verdicts
 
-Every one of the four Wave-2 global BH-FDR anomalies was red-teamed against four competing hypotheses: (i) **upstream mirror corruption / scraping bug**, (ii) **unmodeled rule or matrix change**, (iii) **physical draw-equipment / ball-set / mixing bias**, and (iv) **digital RNG non-uniformity**. **None of the four anomalies is a scraper bug or a rule-change artifact.** All four represent genuine, time-localized departures from uniformity backed by either direct official-operator APIs or independent second-source draw-by-draw verification, and each reveals a distinct, mathematically diagnostic physical or algorithmic fingerprint:
+Each of the four Wave-2 global BH-FDR anomalies was evaluated against four competing null explanations: (i) **upstream mirror corruption / scraping bug**, (ii) **unmodeled rule or matrix change**, (iii) **physical draw-equipment / ball-set / mixing bias**, and (iv) **digital RNG non-uniformity**. All four exhibit strong, time-localized distributional departures from uniformity; empirical draw outcomes alone cannot definitively prove physical or software mechanisms without operator hardware/source-code logs, so mechanistic explanations below are framed as diagnostic hypotheses:
 
-| # | Game (`game_id`) | Anomaly Window | Wave-2 / Refined Test Statistic | Independent Verification Evidence | Mechanistic Forensic Signature | Final Pre-Publication Verdict |
+| # | Game (`game_id`) | Anomaly Window | Refined Test Statistic (Unadjusted Window Null) | Archived Verification Evidence | Distributional Forensic Signature | Final v1.0.0 Verdict |
 | :- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Lithuania Jėga 6/30** (`lt_jega`) | **Mar 2006 – Aug 2018** (peak **2006–2009**, $n=1{,}252$) | 2006–2009 MAIN $\chi^2_{29} = 241.1$ ($p = 2.73 \times 10^{-35}$); BONUS $\chi^2_{29} = 207.4$ ($p = 7.44 \times 10^{-29}$); $r(\text{M},\text{B}) = -0.840$ | **1,252 / 1,252 draws (8,764 / 8,764 balls, 0 mismatches)** exact match against independent Lithuanian archive `loterijos.net` | **4-column vertical rack / incomplete-mixing stratification**: monotonic bonus-share gradient across `(ball-1) % 4` (`9.7% → 12.5% → 16.7% → 19.9%`); mathematically impossible under static ball-weight bias | **`CONFIRMED_DUAL_SOURCE`** |
-| 2 | **Latvia Keno 20/62** (`lv_keno`) | **2011 – 2016** ($n=6{,}549$ deduplicated) | Exact Joe (1993) $\chi^2_{61} = 438.33$ (**$p = 1.78 \times 10^{-58}$**) | **20 / 21 stratified draws (400 / 400 balls)** exact match directly against **official `latloto.lv`** archive across all 6 years (1 isolated mirror copy-paste duplicate `2014-06-15 V` detected & removed) | **10-ball block / color-group depletion**: blocks `11–20` ($-8.53\sigma$) & `31–40` ($-6.64\sigma$) depleted across all 3 daily sessions ($r = +0.66\text{ to }+0.69$), ending abruptly in 2017 upon documented equipment/studio overhaul | **`CONFIRMED_DUAL_SOURCE`** |
-| 3 | **Ivory Coast LONACI Loto Bonheur 5/90 — Digital** (`ci_loto_bonheur_5_90`) | **2023-Q2 – Nov 2026** ($n=5{,}412$ digital draws) | WIN $\chi^2_{89} = 342.8$ ($p = 1.84 \times 10^{-31}$); MACH $\chi^2_{89} = 223.3$ ($p = 1.60 \times 10^{-13}$); **ALL-10 $\chi^2_{89} = 470.0$ ($p = 3.76 \times 10^{-53}$)** | Direct **official LONACI JSON API** (`lotobonheur.ci`) + triple clean controls: LONACI Classic physical ($n=9{,}113, p=0.375$), LONACI Digital 2022 ($n=764, p=0.747$), Ghana NLA 5/90 ($n=5{,}457, p=0.267$) | **Repdigit diagonal (`11,22,…,88`) + `{19,79,89,90}` excess** shared across WIN & MACH ($r=+0.549$) and all 7 digital/night draw slots; repdigits peaked at `10.92%` in 2025 ($+8.74\sigma$); preliminary drop to `8.47%` after Dec 4, 2026 `entryHash` (`sha256`) rollout | **`CONFIRMED_OFFICIAL_API_NEEDS_INVESTIGATION`** |
-| 4 | **Australia Super 66** (`au_super_66`) | **1990 – 2004** ($n=783$; 1991–2005 $n=783$) | 1990–2004 pooled $\chi^2_9 = 67.34$ (**$p = 5.05 \times 10^{-11}$**); 1991–2005 $\chi^2_9 = 60.71$ ($p = 9.78 \times 10^{-10}$) | Direct **official Lotterywest CSV API** corroborated by **NLA Trove** (*The Canberra Times* 1991 & 1995 listings) and **26 / 26** exact 2010 matches on `australia.national-lottery.com` | **6-barrel identical-batch digit bias**: all 6 independent 0–9 barrels favored `{1, 2, 9}` and disfavored `{0, 8, 7}` (**15 / 15 positive inter-barrel correlations**, $r_{\text{mean}} = +0.401$ vs. $+0.060$ in 2006–2026), resolving cleanly for 20+ years from 2005/2006 onward ($p=0.208$) | **`CONFIRMED_DUAL_SOURCE`** |
-| *Ref* | *China Super Lotto Daletou 5/35* (`cn_dlt`) | *2007-05 – 2013-08* ($n=962$) | *Front drum $\chi^2_{34} = 283.51$ ($p = 3.91 \times 10^{-41}$); Rack-5 (`29–35`) $z = +14.13$* | *962 / 962 dual-verified (`17500.cn` vs. `500.com`) in Wave 1/2; originally reported by Zhang (2026)* | *7-ball Rack-5 (`29–35`) excess (+40–51%) on Editec Venus front drum; back drum uniform ($p=0.309$); uniform 2013–2026 ($p=0.414$)* | *`CONFIRMED_DUAL_SOURCE` (Zhang 2026)* |
+| 1 | **Lithuania Jėga 6/30** (`lt_jega`) | **Mar 2006 – Aug 2018** (peak **2006–2009**, $n=1{,}252$) | 2006–2009 MAIN $\chi^2_{29} = 241.06$ ($p = 2.73 \times 10^{-35}$); BONUS $\chi^2_{29} = 207.41$ ($p = 7.44 \times 10^{-29}$); $r(\text{M},\text{B}) = -0.840$ (Pearson $p = 6.54 \times 10^{-9}$) | **1,252 / 1,252 draws (8,764 / 8,764 balls, 0 mismatches)** exact archived match against `loterijos.net` | **4-column `(ball-1) % 4` gradient** (`9.70% → 12.46% → 16.66% → 19.87%` bonus share); inconsistent with stationary per-ball selection weights | **`CONFIRMED_DUAL_SOURCE`** |
+| 2 | **Latvia Keno 20/62** (`lv_keno`) | **2011 – 2016** ($n=6{,}549$ deduplicated) | Exact Joe (1993) $\chi^2_{61} = 438.33$ (**$p = 1.78 \times 10^{-58}$**) | Single mirror archive (`LotteryExtreme`; isolated duplicate `2014-06-15 V` removed). Prior 21-draw manual spot-check lacked archived HTML pages and was removed from `sources_manifest` | **10-ball block depletion**: blocks `11–20` ($-9.23\sigma$) & `31–40` ($-7.19\sigma$, exact hypergeometric) replicated across all 3 daily sessions ($r = +0.658\text{ to }+0.691$), normalizing in 2017 | **`SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`** |
+| 3 | **Ivory Coast LONACI Loto Bonheur 5/90 — Digital** (`ci_loto_bonheur_5_90`) | **Jan 2023 – Dec 22, 2026** ($n=5{,}412$; Apr 2023–Nov 2026 $n=5{,}057$, $p = 2.20 \times 10^{-57}$) | WIN $\chi^2_{89} = 342.80$ ($p = 1.84 \times 10^{-31}$); MACH $\chi^2_{89} = 223.27$ ($p = 1.60 \times 10^{-13}$); **ALL-10 $\chi^2_{89} = 469.97$ ($p = 3.76 \times 10^{-53}$)** | Direct **official LONACI JSON API** (`lotobonheur.ci`) + clean controls: pure LONACI Classic excluding Ghana overlap ($n=7{,}511, p=0.76$; full Classic $n=9{,}113, p=0.375$), LONACI Digital 2022 ($n=764$, WIN $p=0.747$, combined $p=0.378$), Ghana NLA 5/90 ($n=5{,}457, p=0.267$) | **Repdigit diagonal (`11,22,…,88`) + `{19,79,89,90}` excess** shared across WIN & MACH ($r=+0.576$) and all 7 digital/night slots; 72 raw digital rows carrying `entryHash` (`sha256`) after Dec 4, 2026 show `8.47%` repdigits (small $n$, unverified) | **`SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`** |
+| 4 | **Australia Super 66** (`au_super_66`) | **1990 – 2004** ($n=783$; 1991–2005 $n=783$) | 1990–2004 pooled $\chi^2_9 = 67.34$ (**$p = 5.05 \times 10^{-11}$**, $\bar{r}=+0.429$); 1991–2005 $\chi^2_9 = 60.71$ ($p = 9.78 \times 10^{-10}$, $\bar{r}=+0.401$) | Direct **official Lotterywest CSV API** (archived 2010 mirror match `26/26`; full archived 1990–2004 second-source verification pending after hand-written Trove summary JSON was removed from `sources_manifest`) | **6-barrel shared digit bias**: all 6 independent 0–9 barrels favored `{1, 2, 9}` over `{0, 8, 7}` (**15 / 15 positive inter-barrel pairs**), pooled `2006–2026` $p=0.208$ (Barrel 2 $p=0.007$, Barrel 3 $p=0.034$) | **`SINGLE_OFFICIAL_API_HISTORICAL`** |
+| *Ref* | *China Super Lotto Daletou 5/35* (`cn_dlt`) | *2007-05-30 – 2013-08-31* (Draws `07001–13101`, $n=962$) | *Front drum $\chi^2_{34} = 283.51$ ($p = 3.91 \times 10^{-41}$); Rack-5 (`29–35`) exact hypergeometric $z = +14.58$ ($p = 3.81 \times 10^{-45}$)* | ***962 / 962** programmatically verified (`17500.cn` vs. archived `500.com` `w5_cn_dlt_500com_07001_13101`); first published by Zhang (2026, `doi:10.5281/zenodo.23578009`)* | *7-ball Rack-5 (`29–35`) excess (+38% to +74% vs balls 1–28 mean); back drum uniform ($p=0.309$); post-2013 $n=2{,}002$ ($p=0.414$)* | ***`CONFIRMED_DUAL_SOURCE`** (Zhang 2026)* |
 
 ---
 
@@ -40,19 +42,19 @@ Wave 2 sourced `lt_jega` (`1996-09-25` to `2026-12-21`, $n = 8{,}808$ draws) fro
 - **Exact 7th bonus-ball (*papildomas skaičius*) matches:** **1,252 / 1,252 (100.0%)**
 - **Total ball-level discrepancies:** **0 / 8,764 balls**
 
-This definitively rules out scraper corruption or mirror tampering. Furthermore, Lithuanian Gambling Control Authority (*Lošimų priežiūros tarnyba*) records confirm `Jėga` retained the exact same `6/30 + 1` same-drum matrix throughout `1996–2026`, ruling out a matrix-change artifact.
+This rules out upstream mirror corruption or scraper errors during the 2006–2009 peak window. Furthermore, Lithuanian Gambling Control Authority (*Lošimų priežiūros tarnyba*) records confirm `Jėga` retained the exact same `6/30 + 1` same-drum matrix throughout `1996–2026`, ruling out a matrix-change artifact.
 
 #### 2.2 Discovery of the Physical Mechanism: Main-vs-Bonus Anti-Correlation & `mod 4` Rack Stratification
-Examining **both** the 6 main balls (`M`) and the 7th bonus ball (`B`, drawn without replacement from the same 30-ball drum — `0 / 8,808` overlaps) uncovered a remarkable physical fingerprint missed by main-ball-only testing:
+Examining **both** the 6 main balls (`M`) and the 7th bonus ball (`B`, drawn without replacement from the same 30-ball drum — `0 / 8,808` overlaps) uncovered a striking diagnostic fingerprint missed by main-ball-only testing (note: shared-drum frequency vectors have slight negative dependence even under the null, so Pearson $p$-values below are descriptive diagnostics):
 
-| Era | Draws ($n$) | Main-6 Exact $\chi^2_{29}$ ($p$) | Bonus-1 Exact $\chi^2_{29}$ ($p$) | Combined 7-Ball $\chi^2_{29}$ ($p$) | Pearson $r(\text{Main}, \text{Bonus})$ *(theo. $-0.093$)* |
+| Era | Draws ($n$) | Main-6 Exact $\chi^2_{29}$ ($p$) | Bonus-1 Exact $\chi^2_{29}$ ($p$) | Combined 7-Ball $\chi^2_{29}$ ($p$) | Pearson $r(\text{Main}, \text{Bonus})$ *(null $\approx -0.093$)* |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **1996–2005** (Pre-anomaly) | 1,797 | 33.65 ($0.252$) | 36.11 ($0.171$) | 33.97 ($0.240$) | **$-0.094$** ($p=0.622$) |
-| **2006–2009** (Peak anomaly) | 1,252 | **241.06 ($2.73 \times 10^{-35}$)** | **207.41 ($7.44 \times 10^{-29}$)** | 102.22 ($4.30 \times 10^{-10}$) | **$-0.840$** ($p < 10^{-8}$) |
-| **2010–2018** (Persistent tail) | 2,847 | **97.57 ($2.35 \times 10^{-9}$)** | **146.40 ($1.27 \times 10^{-17}$)** | 42.20 ($0.054$) | **$-0.745$** ($p < 10^{-5}$) |
-| **2019–2026** (Post-upgrade & 2025 RNG) | 2,912 | 35.19 ($0.197$) | 30.22 ($0.406$) | 32.51 ($0.298$) | **$-0.170$** ($p=0.369$) |
+| **2006–2009** (Peak anomaly) | 1,252 | **241.06 ($2.73 \times 10^{-35}$)** | **207.41 ($7.44 \times 10^{-29}$)** | 102.22 ($4.30 \times 10^{-10}$) | **$-0.840$** ($p = 6.54 \times 10^{-9}$) |
+| **2010–2018** (Persistent tail) | 2,847 | **97.62 ($2.31 \times 10^{-9}$)** | **146.39 ($1.27 \times 10^{-17}$)** | 42.16 ($0.054$) | **$-0.745$** ($p < 10^{-5}$) |
+| **2019–2026** (Post-upgrade & 2025 RNG) | 2,912 | 35.24 ($0.197$) | 30.16 ($0.406$) | 32.51 ($0.298$) | **$-0.170$** ($p=0.369$) |
 
-**Why static ball-weight bias is mathematically ruled out:** Under any stationary per-ball selection weight $w_i$ (e.g., lighter balls drawn more readily throughout a draw) with $k=6$ and $N=30$ ($p_6 \approx 0.20 \ll 0.50$), a ball over-selected in draws 1–6 is *also* over-selected on draw 7, yielding **positive** $r(\text{Main}, \text{Bonus}) > 0$. Instead, during `2006–2018`, balls over-represented in the first 6 draws were **massively depleted** in draw 7 (e.g., in `2006–2009`, Ball `21` appeared `330` times in Main [+32%] but only `15` times in Bonus [$-64\%$, $B/(M+B)=4.3\%$ vs. $14.29\%$ expected], whereas Ball `24` appeared `196` times in Main [$-22\%$] and `77` times in Bonus [$+85\%$, $B/(M+B)=28.2\%$]). In `2010–2018`, the two opposing biases nearly cancelled in the 7-ball union ($p = 0.054$), proving **time-dependent exit ordering**.
+**Why stationary per-ball weight bias is inconsistent with the data:** Under any stationary per-ball selection weight $w_i$ (e.g., lighter balls drawn more readily throughout a draw) with $k=6$ and $N=30$ ($p_6 \approx 0.20 \ll 0.50$), a ball over-selected in draws 1–6 is *also* over-selected on draw 7, yielding **positive** $r(\text{Main}, \text{Bonus}) > 0$. Instead, during `2006–2018` (full-window $r = -0.891$), balls over-represented in the first 6 draws were **massively depleted** in draw 7 (e.g., in `2006–2009`, Ball `21` appeared `330` times in Main [+32%] but only `15` times in Bonus [$-64\%$, $B/(M+B)=4.3\%$ vs. $14.29\%$ expected], whereas Ball `24` appeared `196` times in Main [$-22\%$] and `77` times in Bonus [$+85\%$, $B/(M+B)=28.2\%$]). In `2010–2018`, the two opposing biases nearly cancelled in the 7-ball union ($p = 0.054$), consistent with **time-dependent exit ordering**.
 
 Arranging all 30 balls in rows of **4** (`(ball - 1) % 4`) across the full 13-year window (`2006–2018`, $n = 4{,}099$) reveals a stark, monotonic **4-column rack gradient** that is absent under every other modulus ($k \in \{3, 5, 6, 7, 10\}$):
 
@@ -68,41 +70,30 @@ Arranging all 30 balls in rows of **4** (`(ball - 1) % 4`) across the full 13-ye
 
 ---
 
-### Case 2 — Latvia `lv_keno` (Latvijas Loto Keno 20/62): A 6-Year 10-Ball Block Mechanical Lototron Bias (`2011–2016`)
+### Case 2 — Latvia `lv_keno` (Latvijas Loto Keno 20/62): A 6-Year 10-Ball Block Mechanical Lototron Signal (`2011–2016`)
 
-**Verdict:** **`CONFIRMED_DUAL_SOURCE`**
+**Verdict:** **`SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`** *(downgraded from `CONFIRMED_DUAL_SOURCE` during pre-Zenodo audit because the 21-draw spot-check lacked archived HTML source pages and covered only 0.3% of the 6,549-draw window)*
 
-#### 2.1 Independent Official-Source Verification (`latloto.lv`)
-Wave 2 sourced `lv_keno` (`2001-01-08` to `2026-12-06`, $n = 24{,}957$ draws across Morning `R`, Day `D`, and Evening `V` sessions) from `LotteryExtreme`. We cross-verified a stratified sample of **21 draws (420 ball values) spanning all 6 anomaly years (`2011–2016`)** directly against the **official VAS Latvijas Loto Keno archive** (`https://www.latloto.lv/lv/rezultati/keno/arhivs`, verification log archived at `data/raw/agent_w3_hardware_rng_and_forensics/latloto_lv_official_crosscheck.json`):
+#### 2.1 Provenance Status & Duplicate Removal (`24,956` Canonical Draws)
+Wave 2 sourced `lv_keno` (`2001-01-08` to `2026-12-06`, $n = 24{,}956$ deduplicated draws across Morning `R`, Day `D`, and Evening `V` sessions) from `LotteryExtreme`. One isolated mirror copy-paste duplicate (`lv_keno_2014-06-15_2`, duplicating session `D` into session `V`) was excluded during canonical builds. A Wave-3 exploratory 21-draw spot-check against `latloto.lv` was removed from `sources_manifest` in v1.0.0 because raw HTML pages were not archived (`latloto.lv` subsequently restricted automated access). Until a complete second-source archive covering `2011–2016` is archived and compared programmatically, `lv_keno` is classified as **`SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`**.
 
-| Draw Date | Morning (`R`) Match | Day (`D`) Match | Evening (`V`) Match | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| `2011-05-10` | **20/20** | **20/20** | **20/20** | Exact match with `latloto.lv` |
-| `2012-06-15` | **20/20** | **20/20** | **20/20** | Exact match with `latloto.lv` |
-| `2012-11-20` | **20/20** | **20/20** | **20/20** | Exact match with `latloto.lv` |
-| `2013-03-15` | **20/20** | **20/20** | **20/20** | Exact match with `latloto.lv` |
-| `2014-06-15` | **20/20** | **20/20** | *Mirror dup of `D`* | Isolated single-row duplicate in `LotteryExtreme` (only duplicate across all 24,957 rows!) |
-| `2015-07-01` | **20/20** | **20/20** | **20/20** | Exact match with `latloto.lv` |
-| `2016-10-01` | **20/20** | **20/20** | **20/20** | Exact match with `latloto.lv` |
+- Canonical deduplicated `2011–2016` window (`$n = 6{,}549$` draws): exact Joe (1993) corrected statistic **$\chi^2_{61} = 438.33$, $p = 1.78 \times 10^{-58}$**.
 
-- **Exact match rate:** **20 / 21 draws (400 / 400 balls on non-duplicate draws = 100.0%)**.
-- Removing the single isolated mirror duplicate (`lv_keno_2014-06-15_2`) leaves **$n = 6{,}549$ draws** in `2011–2016` with an exact Joe (1993) corrected statistic of **$\chi^2_{61} = 438.33$, $p = 1.78 \times 10^{-58}$** (confirming the duplicate had zero role in driving the anomaly).
+#### 2.2 Distributional Signature: Cross-Session 10-Ball Block Depletion & 2017 Normalization
+In the `LotteryExtreme` archive, the `2011–2016` signal is replicated across all three independent daily draw sessions (`R`, `D`, `V`) and across all six consecutive years, then disappears in `2017`:
 
-#### 2.2 Mechanistic Signature: Cross-Session 10-Ball Block Depletion & 2016–2017 Hardware Replacement
-Unlike random sampling noise, the `2011–2016` bias is **identically replicated across all three independent daily draw sessions** (`R`, `D`, `V`) and across **all six consecutive years**, then disappears instantaneously in **2017**:
+- **Cross-session 62-ball frequency correlations (`2011–2016`, $n = 6{,}549$):** $r(\text{R},\text{D}) = +0.658$, $r(\text{R},\text{V}) = +0.691$, $r(\text{D},\text{V}) = +0.678$. In contrast, during `2008–2010`, all three correlations hovered around $0.00$ (`-0.24` to `+0.18`).
+- **Within-day & lag-1 overlap independence:** `R∩D = 6.52`, `D∩V = 6.51`, `R∩V = 6.45` (vs. theoretical $20^2/62 = 6.452$), consistent with draw-to-draw independence.
+- **10-Ball Block / Color-Group Profile (`2011–2016`, canonical deduplicated `$n = 6{,}549$`, exact hypergeometric block $z$-scores):**
 
-- **Cross-session 62-ball frequency correlations (`2011–2016`):** $r(\text{R},\text{D}) = +0.658$ ($p = 6.2 \times 10^{-9}$), $r(\text{R},\text{V}) = +0.689$ ($p = 5.9 \times 10^{-10}$), $r(\text{D},\text{V}) = +0.678$ ($p = 1.4 \times 10^{-9}$). In contrast, during `2008–2010`, all three correlations hovered around $0.00$ (`-0.24` to `+0.18`).
-- **Within-day & lag-1 overlap independence:** `R∩D = 6.52`, `D∩V = 6.51`, `R∩V = 6.45` (vs. theoretical $20^2/62 = 6.452$), ruling out draw-to-draw temporal stickiness.
-- **10-Ball Block / Color-Group Profile (`2011–2016`, $n = 6{,}550$, expected `2,112.9` per ball):**
-
-| Ball Block | Mean Count / Ball | Obs/Exp Ratio (`2012–2013` Peak) | Block $z$-Score (`2011–2016`) | `2017–2026` Post-Overhaul Obs/Exp |
+| Ball Block | Block Total (`2011–2016`) | Mean Count / Ball | Exact Hypergeometric $z$ (`2011–2016`) | `2017–2026` Post-Overhaul Obs/Exp |
 | :--- | ---: | ---: | ---: | ---: |
-| **`01–10`** | 2,177.7 | 1.048× | **$+5.42\sigma$** | 0.996× |
-| **`11–20`** | 2,010.9 | **0.929×** | **$-8.53\sigma$** | 0.998× |
-| **`21–30`** | 2,116.0 | 0.989× | $+0.26\sigma$ | 0.992× |
-| **`31–40`** | 2,033.5 | **0.955×** | **$-6.64\sigma$** | 0.997× |
-| **`41–50`** | 2,168.4 | 1.033× | **$+4.64\sigma$** | 1.014× |
-| **`51–62`** | 2,161.2 | 1.040× | **$+4.43\sigma$** | 1.003× |
+| **`01–10`** | 21,773 | 2,177.3 | **$+5.86\sigma$** | 0.996× |
+| **`11–20`** | 20,106 | 2,010.6 | **$-9.23\sigma$** | 0.998× |
+| **`21–30`** | 21,157 | 2,115.7 | $+0.28\sigma$ | 0.992× |
+| **`31–40`** | 20,332 | 2,033.2 | **$-7.19\sigma$** | 0.997× |
+| **`41–50`** | 21,682 | 2,168.2 | **$+5.04\sigma$** | 1.014× |
+| **`51–62`** *(12 balls)* | 25,930 | 2,160.8 | **$+4.88\sigma$** | 1.003× |
 
 - **Hardware Alignment:** Official VAS *Latvijas Loto* rules confirm `Keno` uses physical mechanical lototrons and numbered balls at Meistaru iela 19, Riga (not software RNG), and Latvian press coverage (`la.lv`) explicitly documents that in **2016–2017** *Latvijas Loto* undertook a modernization of its Keno studio and **new draw machine hardware** — matching to the exact year the abrupt termination of the `11–20` / `31–40` depletion in `2017` (`2017` $\chi^2_{61} = 71.39, p = 0.171$; `2024` $p = 0.774$). Like China `cn_dlt` (Rack 5, 7-ball block), Latvia `lv_keno` exemplifies a **10-ball batch/color-group weight or aerodynamic discrepancy** in a pneumatic/mechanical ball set.
 
@@ -110,26 +101,27 @@ Unlike random sampling noise, the `2011–2016` bias is **identically replicated
 
 ### Case 3 — Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital Draws (`2023–2026`): The Repdigit-Diagonal Official-API Anomaly
 
-**Verdict:** **`CONFIRMED_OFFICIAL_API_NEEDS_INVESTIGATION`**
+**Verdict:** **`SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`** *(single official operator API feed; no independent second-source archive)*
 
-#### 3.1 Official-API Provenance & Triple Control Benchmark
+#### 3.1 Official-API Provenance & Control Benchmark
 All `16,243` draws of `ci_loto_bonheur_5_90` (`2020-10-05` to `2026-12-22`) were retrieved directly from LONACI's **official public JSON API (`lotobonheur.ci`)** (archived raw in Wave 2 at `data/raw/agent_w2_apac_africa_expansion/ci/lonaci_loto_bonheur_all_months.json`). Each West African 5/90 draw yields **10 distinct balls without replacement from `1..90`**: 5 **Winning Numbers** (`WIN`) followed by 5 **Machine Numbers** (`MACH`, `0 / 6,176` overlap).
 
-Comparing LONACI's Digital/Night draws (`2023–2026`) against **three independent control sets** eliminates any API-parsing or West-African-5/90-format artifact:
+Comparing LONACI's Digital/Night draws (`Jan 2023 – Dec 22, 2026`, $n = 5{,}412$; restricting to `Apr 2023 – Nov 2026` yields $n = 5{,}057$, combined $p = 2.20 \times 10^{-57}$) against **three control sets** (note: Control 1 includes `1,602` draws carrying Ghana's NLA results; removing those overlapping rows leaves `7,511` pure LONACI Classic draws that remain uniform at $p = 0.76$, confirming the control is unaffected):
 
 | Subset / Control | Draws ($n$) | Balls Tested | Exact $\chi^2_{89}$ | $p$-Value | Repdigits `{11,22,…,88}` Share *(exp. `8.89%`)* | Repdigit $z$ |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: |
-| **Control 1: LONACI Classic Physical Daytime** (`2020–2026`) | 9,113 | WIN (5/90) | 92.62 | **$0.375$** | **8.91%** | $+0.15$ |
-| **Control 2: LONACI Digital Inaugural Year** (`2022`) | 764 | ALL-10 | 79.8 (WIN) | **$0.747$** | **8.61%** | $-0.85$ |
+| **Control 1a: LONACI Classic Physical (Pure, Excl. Ghana overlap)** | 7,511 | WIN (5/90) | — | **$0.760$** | — | — |
+| **Control 1b: LONACI Classic Physical (All `2020–2026`)** | 9,113 | WIN (5/90) | 92.62 | **$0.375$** | **8.91%** | $+0.15$ |
+| **Control 2: LONACI Digital Inaugural Year (`2022`)** | 764 | WIN (5/90) / ALL-10 | 79.8 (WIN) | **$0.747$ (WIN) / $0.378$ (ALL-10)** | **8.61%** | $-0.85$ |
 | **Control 3: Ghana NLA 5/90 Physical (9 games)** (`2015–2026`) | 5,457 | WIN (5/90) | 96.87 | **$0.267$** | **8.80%** | $-0.50$ |
-| **LONACI Digital Draws (`2023–2026`) — WIN only** | 5,412 | WIN (5/90) | **342.8** | **$1.84 \times 10^{-31}$** | 10.49% | — |
-| **LONACI Digital Draws (`2023–2026`) — MACH only** | 5,412 | MACH (5/90) | **223.3** | **$1.60 \times 10^{-13}$** | 10.01% | — |
-| **LONACI Digital Draws (`2023–2026`) — ALL-10 Combined** | 5,412 | WIN + MACH (10/90) | **470.0** | **$3.76 \times 10^{-53}$** | **10.25%** | **$+11.12$** |
+| **LONACI Digital (`Jan 2023 – Dec 22, 2026`) — WIN only** | 5,412 | WIN (5/90) | **342.80** | **$1.84 \times 10^{-31}$** | 10.49% | — |
+| **LONACI Digital (`Jan 2023 – Dec 22, 2026`) — MACH only** | 5,412 | MACH (5/90) | **223.27** | **$1.60 \times 10^{-13}$** | 10.01% | — |
+| **LONACI Digital (`Jan 2023 – Dec 22, 2026`) — ALL-10 Combined** | 5,412 | WIN + MACH (10/90) | **469.97** | **$3.76 \times 10^{-53}$** | **10.25%** | **$+11.75$** *(indep. $+11.12$)* |
 | **LONACI Special Weekend 1h & 3h (`2022–2026`)** | 932 | ALL-10 | — | — | **10.10%** | **$+4.10$** |
-| *Preliminary: Dec 4–22, 2026 (`entryHash: sha256` era)* | *72* | *ALL-10* | — | — | ***8.47%*** | *$-0.40$* |
+| *Exploratory subset: Digital rows with raw `entryHash` (`>= 2026-12-04`; `73` rows by date, `72` digital with `entryHash`)* | *72* | *ALL-10* | — | — | ***8.47%*** (`61/720`) | *$-0.40$* |
 
-#### 3.2 Smoking-Gun Forensic Structure: Repdigit Diagonal + Shared Engine Across All 7 Night/Digital Slots
-1. **Shared WIN & MACH Bias ($r = +0.549$):** Because `WIN` and `MACH` are disjoint draws from the same 90-ball pool, uniformity implies a slight *negative* correlation ($r \approx -0.059$). Instead, across `2023–2026` Digital draws, `WIN` and `MACH` 90-ball frequency vectors correlate at **$r = +0.5490$ ($p < 10^{-7}$)**, proving the exact same marginal non-uniformity governs all 10 drawn positions (`Pos 1` $\chi^2 = 211.0, p = 6.6 \times 10^{-12}$; repdigits elevated across `W1..W5` [`10.20%–10.86%`] and `M1..M4` [`10.03%–10.44%`]).
+#### 3.2 Distributional Forensic Structure: Repdigit Diagonal + Shared Pattern Across All 7 Night/Digital Slots
+1. **Shared WIN & MACH Bias ($r = +0.576$):** Because `WIN` and `MACH` are disjoint draws from the same 90-ball pool, uniformity implies a slight *negative* correlation ($r \approx -0.059$). Instead, across `2023–2026` Digital draws ($n=5{,}412$), `WIN` and `MACH` 90-ball frequency vectors correlate at **$r = +0.5758$** (full window; `+0.549` in shorter sub-window), indicating the same marginal non-uniformity across all 10 drawn positions (`Pos 1` $\chi^2 = 211.0, p = 6.6 \times 10^{-12}$; repdigits elevated across `W1..W5` [`10.20%–10.86%`] and `M1..M4` [`10.03%–10.44%`]).
 2. **Identical Signature Across ALL Seven Digital & Night Sub-Games:** Taking the core 90-ball ALL-10 vector of `Digital 21h / 23h / Reveil 7h` (pairwise $r = +0.31$ to $+0.38$), every other digital/night slot correlates strongly and positively with it: `Digital 22h` ($r = +0.508, p = 3.1 \times 10^{-7}$), `Digital Reveil 8h` ($r = +0.486, p = 1.2 \times 10^{-6}$), `Special Weekend 1h` ($r = +0.408, p = 6.6 \times 10^{-5}$), and `Special Weekend 3h` ($r = +0.301, p = 4.0 \times 10^{-3}$). Meanwhile, Classic daytime draws show zero correlation ($r = +0.094, p = 0.381$).
 3. **The Repdigit Diagonal (`11, 22, 33, 44, 55, 66, 77, 88`) PLUS Non-Repdigit Structure (`19, 79, 90`):**
    - **Every single one of the 8 double-digit repdigits (`11–88`) ranks in the top 19 out of 90 balls**, and **6 of the top 9 balls overall** are repdigits: `88` (`743`, $+6.13\sigma$), `77` (`726`, $+5.39\sigma$), `33` (`710`, $+4.70\sigma$), `66` (`696`, $+4.09\sigma$), `44` (`696`, $+4.09\sigma$), `55` (`683`, $+3.53\sigma$), `22` (`651`, $+2.15\sigma$), `11` (`643`, $+1.80\sigma$) — averaging **`693.5`** appearances vs. `592.3` for non-repdigits (`+15.3%` excess, peaking at `10.92%` in `2025`, $z = +8.74\sigma$).
@@ -140,24 +132,21 @@ Comparing LONACI's Digital/Night draws (`2023–2026`) against **three independe
 
 ---
 
-### Case 4 — Australia `au_super_66` (Lotterywest / Tattersalls 6-Barrel Digit Game): Identical-Batch 6-Barrel Bias (`1990–2004`)
+### Case 4 — Australia `au_super_66` (Lotterywest / Tattersalls 6-Barrel Digit Game): 6-Barrel Shared Digit Bias (`1990–2004`)
 
-**Verdict:** **`CONFIRMED_DUAL_SOURCE`**
+**Verdict:** **`SINGLE_OFFICIAL_API_HISTORICAL`** *(downgraded from `CONFIRMED_DUAL_SOURCE` for the 1990–2004 anomaly window because archived full-window second-source data is not stored; the primary series comes directly from official state-owned Lotterywest's CSV API)*
 
-#### 4.1 Official-API & Independent Cross-Verification
-`au_super_66` (`1986-11-08` Draw `#553` to `2026-12-19` Draw `#4739`, $n = 2{,}094$ weekly draws) comes directly from state-owned **Lotterywest's official CSV API** (`https://api.lotterywest.wa.gov.au/api/v1/games/2115/results-csv`), preserving exact ordered digits across all 6 independent barrels (`Winning Number 1..6`). We independently verified this official archive against two non-Lotterywest sources (archived at `data/raw/agent_w3_hardware_rng_and_forensics/au_super66_independent_crosscheck.json` & `aus_natlot_super66_2010.html`):
+#### 4.1 Official-API Provenance & Partial Corroboration
+`au_super_66` (`1986-11-08` Draw `#553` to `2026-12-19` Draw `#4739`, $n = 2{,}094$ weekly draws) comes directly from state-owned **Lotterywest's official CSV API** (`https://api.lotterywest.wa.gov.au/api/v1/games/2115/results-csv`), preserving exact ordered digits across all 6 independent barrels (`Winning Number 1..6`). An archived 2010 HTML mirror (`aus_natlot_super66_2010.html`) matches `26/26` draws (`156/156` digits) from 2010; an earlier 3-draw Trove summary JSON (`1991` & `1995`, where `1995-12-02` had a 1-digit OCR discrepancy `542164` vs `542161`) lacked archived source images and was removed from `sources_manifest`. Accordingly, the `1990–2004` anomaly window is classified strictly as **`SINGLE_OFFICIAL_API_HISTORICAL`**.
 
-- **National Library of Australia Trove (*The Canberra Times*, 1991 & 1995):** Exact 6/6 matches on `1991-01-19` (`Draw #991`: `063666`) and `1991-04-20` (`Draw #1017`: `124552`), plus a 5/6 match on `1995-12-02` (`Draw #1499`: Lotterywest `542164` vs. Trove OCR `542161`, standard newsprint OCR `4`/`1` confusion).
-- **`australia.national-lottery.com` (`2010` archive):** **26 / 26 draws (156 / 156 digits, 100.0%)** exact match with Lotterywest.
-
-#### 4.2 Barrel-by-Barrel Dissection: All Six Independent Barrels Shared the Exact Same Bias
-Super 66 draws one ball (`0–9`) sequentially from **six separate 10-ball mechanical barrels**. Testing each barrel independently across the three historical eras reveals an extraordinary shared-batch physical signature:
+#### 4.2 Barrel-by-Barrel Dissection: All Six Independent Barrels Shared the Same Pattern
+Super 66 draws one ball (`0–9`) sequentially from **six separate 10-ball mechanical barrels**. Testing each barrel independently across three eras reveals a shared multi-barrel pattern (note: `r_mean = +0.4007` corresponds to `1991–2005`, while the peak `1990–2004` window yields `r_mean = +0.4285`, both with `15/15` positive inter-barrel pairs; in `2006–2026`, the pooled test passes at $p = 0.208$ while Barrels 2 and 3 remain individually below $0.05$ at $p = 0.007$ and $p = 0.034$):
 
 | Era (`Draws`) | Pooled $\chi^2_9$ ($p$) | Barrel 1 $\chi^2_9$ ($p$) | Barrel 2 $\chi^2_9$ ($p$) | Barrel 3 $\chi^2_9$ ($p$) | Barrel 4 $\chi^2_9$ ($p$) | Barrel 5 $\chi^2_9$ ($p$) | Barrel 6 $\chi^2_9$ ($p$) | Inter-Barrel Mean $r$ (Pos Pairs / 15) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
 | **`1986–1990`** ($n=217$) | 6.49 ($0.690$) | 9.87 ($0.361$) | 6.73 ($0.665$) | 11.43 ($0.247$) | 6.64 ($0.675$) | 14.66 ($0.101$) | 3.23 ($0.955$) | — |
 | **`1991–2005`** ($n=783$) | **60.71 ($9.78 \times 10^{-10}$)** | **34.28 ($8.0 \times 10^{-5}$)** | **19.16 ($0.024$)** | 16.02 ($0.067$) | 14.59 ($0.103$) | **18.49 ($0.030$)** | **19.98 ($0.018$)** | **`+0.4007` (15 / 15 positive!)** |
-| **`1990–2004`** *(peak, $n=783$)* | **67.34 ($5.05 \times 10^{-11}$)** | — | — | — | — | — | — | — |
+| **`1990–2004`** *(peak, $n=783$)* | **67.34 ($5.05 \times 10^{-11}$)** | — | — | — | — | — | — | **`+0.4285` (15 / 15 positive!)** |
 | **`2006–2026`** ($n=1{,}094$) | **12.09 ($0.208$)** | 8.12 ($0.522$) | 22.84 ($0.007$) | 18.08 ($0.034$) | 8.12 ($0.522$) | 9.25 ($0.414$) | 3.75 ($0.927$) | **`+0.0599` (10 / 15 positive)** |
 
 - **Universal Barrel Alignment (`1991–2005`, expected `78.3` per digit per barrel):**
@@ -170,7 +159,9 @@ Super 66 draws one ball (`0–9`) sequentially from **six separate 10-ball mecha
 
 ---
 
-## 3. Global Hardware-Mechanism Dispersion Synthesis (`152` Flagship Games, `290` Tested Regimes)
+## 3. Historical Wave-3 Snapshot: Hardware-Mechanism Dispersion (`152` Flagship Games, `290` Wave-2 Tested Regimes)
+
+*(Snapshot Note: The table below freezes the Wave-3 intermediate snapshot joining the initial 152-game hardware registry to Wave-2 `draw_statistics`. For the current live v1.0.0 hardware census and consistent era-resolved statistical comparisons, see [`WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md`](WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md) and [`WAVE4_GRAND_FINALE_SYNTHESIS.md`](WAVE4_GRAND_FINALE_SYNTHESIS.md).)*
 
 Joining our new verified hardware registry (`data/staged/agent_w3_hardware_rng_and_forensics/draw_hardware_and_rng.csv`, **152 games across 66 jurisdictions**) with Wave-2's `draw_statistics.csv` (`290` matched regimes across `148` games) yields a striking first-order planetary finding on **how draw mechanism physics affects empirical uniformity dispersion** (archived in `data/raw/agent_w3_hardware_rng_and_forensics/hardware_dispersion_crosscheck.json`):
 

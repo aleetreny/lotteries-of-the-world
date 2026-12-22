@@ -1,12 +1,32 @@
-"""Wave-4 Grand Finale Econometric & Institutional Studies for Lottery Atlas.
+"""Wave-4 Hardened Econometric & Institutional Studies for Lottery Atlas v1.0.0.
 
-Generates `research/WAVE4_GRAND_FINALE_SYNTHESIS.md` and curated analytical CSVs
-reproducibly from `data/db/lottery_atlas.duckdb` (24 canonical tables, 3.01M+ draws).
+Hardened to address every econometric, statistical, and reporting finding:
+- Study A (Macro Shocks): reports BOTH trimmed (|real growth| <= 60%, listing all
+  excluded rows) AND untrimmed Country-FE models, BOTH conditional-on-GDP AND
+  unconditional 2009 shock estimates, pure-gross-turnover sensitivity, exact
+  finite-sample dummy-variable clustered SEs (G-1 df), scientific notation for
+  small p-values, and exact sample year spans (e.g., 1981-2019 for delta-unemp).
+- Study A (COVID-19): removes hardcoded Taiwan exclusion, reports exact Mann-Whitney
+  p-values (two-sided & one-sided), explicitly labels online_digital_sales_share_pct
+  as a post-event (2022-2024) descriptive covariate (no causal lockdown claim), and
+  prints exact dynamic country lists.
+- Study B & C (Unclaimed & Charity): separates active unclaimed tickets, dates the
+  mixed-vintage unclaimed estimate explicitly, computes charity-vs-state medians
+  and percentage-point gaps dynamically on matched gross-basis observed-RTP
+  economies with two-sided tests, and reports non-overlapping cumulative charity
+  totals (excluding nested Novamedia subsidiaries when INTL is included).
+- Study D (Governance): labels NULL WLA levels as Not Reported / Unverified rather
+  than Uncertified, and shows unknown ages/anonymity explicitly.
+- Study E & Hardware: uses dynamic counts, consistent era-resolved comparator, and
+  strictly accurate provenance/mechanism totals.
+- CLI flags `--db`, `--curated-dir`, `--report` support both `local_full` and
+  `zenodo_core` builds.
 """
 
 from __future__ import annotations
 
-import math
+import argparse
+from pathlib import Path
 from typing import Any
 
 import duckdb
@@ -31,18 +51,60 @@ def _fmt_usd(v: Any) -> str:
     return f"${v:,.0f}"
 
 
-def study_recession_and_covid_shocks(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """Study A: Are National Lotteries Recession-Proof? (1973-2026 Panel, 2008 GFC & 2020 COVID Digital Divide)."""
+def _fmt_p(p: Any) -> str:
+    if p is None or pd.isna(p):
+        return "—"
+    p = float(p)
+    if p < 1e-4:
+        return f"{p:.2e}"
+    return f"{p:.4f}"
+
+
+def _clean_md(df: pd.DataFrame) -> str:
+    out = df.copy()
+    for c in out.columns:
+        out[c] = out[c].map(lambda x: "—" if (x is None or (isinstance(x, float) and np.isnan(x)) or pd.isna(x) or str(x) in ("nan", "<NA>", "None")) else x)
+    return out.to_markdown(index=False)
+
+
+def _fit_country_fe(fe_df: pd.DataFrame, x_cols: list[str]) -> dict[str, Any] | None:
+    """Explicit country-dummy OLS with country-clustered SEs (G-1 finite-sample t reference)."""
+    counts_c = fe_df.groupby("iso2")["fiscal_year"].transform("count")
+    sub = fe_df[counts_c >= 4].copy()
+    if len(sub) < 30 or sub["iso2"].nunique() < 5:
+        return None
+    dummies = pd.get_dummies(sub["iso2"], drop_first=True, dtype=float)
+    X = pd.concat([sub[x_cols].astype(float), dummies], axis=1)
+    X = sm.add_constant(X, has_constant="add")
+    y = sub["yoy_real_local_growth_pct"].astype(float)
+    m = sm.OLS(y, X).fit(
+        cov_type="cluster",
+        cov_kwds={"groups": sub["iso2"].astype("category").cat.codes, "use_correction": True},
+        use_t=True,
+    )
+    out: dict[str, Any] = {
+        "n_obs": len(sub),
+        "n_countries": int(sub["iso2"].nunique()),
+        "year_span": f"{int(sub['fiscal_year'].min())}–{int(sub['fiscal_year'].max())}",
+    }
+    for col in x_cols:
+        out[f"beta_{col}"] = round(float(m.params[col]), 3)
+        out[f"se_{col}"] = round(float(m.bse[col]), 3)
+        out[f"p_{col}"] = float(m.pvalues[col])
+    return out
+
+
+def study_recession_and_covid_shocks(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> dict[str, Any]:
+    """Study A: Longitudinal Macro-Shock Panel (Trimmed, Untrimmed, Unconditional 2009, Pure Gross, COVID)."""
     df = con.execute("""
-        SELECT m.*, p.online_digital_sales_share_pct, p.adult_participation_annual_pct, c.region
+        SELECT m.*, p.online_digital_sales_share_pct, p.survey_year AS digital_survey_year,
+               p.adult_participation_annual_pct, c.region
         FROM macro_shock_longitudinal_panel m
         LEFT JOIN participation_and_demographics p ON m.iso2 = p.iso2
         LEFT JOIN countries c ON m.iso2 = c.iso2
         ORDER BY m.iso2, m.fiscal_year
     """).df()
 
-    # Compute exact YoY real local growth (= nominal local growth - CPI inflation, plus exact ratio)
-    # and YoY change in unemployment rate within country
     df = df.sort_values(["iso2", "fiscal_year"]).reset_index(drop=True)
     df["prev_yr"] = df.groupby("iso2")["fiscal_year"].shift(1)
     df["is_consec"] = (df["fiscal_year"] - df["prev_yr"]) == 1
@@ -53,109 +115,98 @@ def study_recession_and_covid_shocks(con: duckdb.DuckDBPyConnection) -> dict[str
         ((1.0 + df["yoy_nominal_local_growth_pct"] / 100.0) / (1.0 + df["cpi_inflation_pct"] / 100.0) - 1.0) * 100.0,
         np.nan,
     )
-    # Trim extreme accounting-reclassification / launch jumps > |60%| for econometric robustness
-    reg_df = df[
-        df["yoy_real_local_growth_pct"].notna()
-        & df["real_gdp_growth_pct"].notna()
-        & (df["yoy_real_local_growth_pct"].abs() <= 60.0)
+    df["d_gfc_2009"] = (df["fiscal_year"] == 2009).astype(float)
+    df["d_covid_2020"] = (df["fiscal_year"] == 2020).astype(float)
+    df["d_rebound_2021"] = (df["fiscal_year"] == 2021).astype(float)
+
+    base_complete = df[df["yoy_real_local_growth_pct"].notna() & df["real_gdp_growth_pct"].notna()].copy()
+    trimmed_out = base_complete[base_complete["yoy_real_local_growth_pct"].abs() > 60.0][
+        ["iso2", "fiscal_year", "yoy_nominal_local_growth_pct", "yoy_real_local_growth_pct"]
     ].copy()
-    reg_df["d_gfc_2009"] = (reg_df["fiscal_year"] == 2009).astype(float)
-    reg_df["d_covid_2020"] = (reg_df["fiscal_year"] == 2020).astype(float)
-    reg_df["d_rebound_2021"] = (reg_df["fiscal_year"] == 2021).astype(float)
-    reg_df["d_recession_gdp_neg"] = (reg_df["real_gdp_growth_pct"] < 0).astype(float)
+    reg_trimmed = base_complete[base_complete["yoy_real_local_growth_pct"].abs() <= 60.0].copy()
+    reg_pure_gross = reg_trimmed[
+        (reg_trimmed["scope_flag"] == "pure_lottery")
+        & (reg_trimmed["accounting_basis"].fillna("GROSS_SALES").str.upper() == "GROSS_SALES")
+    ].copy()
 
-    # 1. Within-country Fixed Effects OLS (country-demeaned + clustered SEs by iso2)
-    fe_results: dict[str, Any] = {}
-    if len(reg_df) >= 50:
-        counts_c = reg_df.groupby("iso2")["fiscal_year"].transform("count")
-        fe = reg_df[counts_c >= 4].copy()
-        x_cols = ["real_gdp_growth_pct", "d_gfc_2009", "d_covid_2020", "d_rebound_2021"]
-        dm = fe[["yoy_real_local_growth_pct"] + x_cols] - fe.groupby("iso2")[["yoy_real_local_growth_pct"] + x_cols].transform("mean")
-        m1 = sm.OLS(dm["yoy_real_local_growth_pct"], dm[x_cols]).fit(cov_type="cluster", cov_kwds={"groups": fe["iso2"]})
-        fe_results["model_gdp_shocks"] = {
-            "n_obs": len(fe),
-            "n_countries": int(fe["iso2"].nunique()),
-            "beta_gdp": round(float(m1.params["real_gdp_growth_pct"]), 3),
-            "p_gdp": round(float(m1.pvalues["real_gdp_growth_pct"]), 4),
-            "beta_gfc_2009": round(float(m1.params["d_gfc_2009"]), 2),
-            "p_gfc_2009": round(float(m1.pvalues["d_gfc_2009"]), 4),
-            "beta_covid_2020": round(float(m1.params["d_covid_2020"]), 2),
-            "p_covid_2020": round(float(m1.pvalues["d_covid_2020"]), 4),
-            "beta_rebound_2021": round(float(m1.params["d_rebound_2021"]), 2),
-            "p_rebound_2021": round(float(m1.pvalues["d_rebound_2021"]), 4),
-        }
+    x_shocks = ["real_gdp_growth_pct", "d_gfc_2009", "d_covid_2020", "d_rebound_2021"]
+    x_uncond = ["d_gfc_2009", "d_covid_2020", "d_rebound_2021"]
 
-        # Model 2: Non-COVID recessions (pre-2020 only!) — pure macroeconomic Lipstick Effect test!
-        fe_pre = fe[fe["fiscal_year"] <= 2019].dropna(subset=["delta_unemp_pp"]).copy()
-        if len(fe_pre) >= 40:
-            c2 = fe_pre.groupby("iso2")["fiscal_year"].transform("count")
-            fe_pre = fe_pre[c2 >= 4].copy()
-            x2 = ["real_gdp_growth_pct", "delta_unemp_pp"]
-            dm2 = fe_pre[["yoy_real_local_growth_pct"] + x2] - fe_pre.groupby("iso2")[["yoy_real_local_growth_pct"] + x2].transform("mean")
-            m2 = sm.OLS(dm2["yoy_real_local_growth_pct"], dm2[x2]).fit(cov_type="cluster", cov_kwds={"groups": fe_pre["iso2"]})
-            fe_results["model_pre_covid_recessions"] = {
-                "n_obs": len(fe_pre),
-                "n_countries": int(fe_pre["iso2"].nunique()),
-                "beta_gdp": round(float(m2.params["real_gdp_growth_pct"]), 3),
-                "p_gdp": round(float(m2.pvalues["real_gdp_growth_pct"]), 4),
-                "beta_delta_unemp": round(float(m2.params["delta_unemp_pp"]), 3),
-                "p_delta_unemp": round(float(m2.pvalues["delta_unemp_pp"]), 4),
-            }
+    fe_results: dict[str, Any] = {
+        "trimmed_conditional": _fit_country_fe(reg_trimmed, x_shocks),
+        "untrimmed_conditional": _fit_country_fe(base_complete, x_shocks),
+        "trimmed_unconditional": _fit_country_fe(reg_trimmed, x_uncond),
+        "pure_gross_conditional": _fit_country_fe(reg_pure_gross, x_shocks),
+    }
 
-    # 2. Direct Event-Window Snapshots: 2009 Great Recession vs 2020 COVID Shock vs 2021 Rebound
-    gfc_2009 = reg_df[reg_df["fiscal_year"] == 2009][
+    # Pre-COVID macroeconomic model (exact observed span reported dynamically)
+    fe_pre = reg_trimmed[reg_trimmed["fiscal_year"] <= 2019].dropna(subset=["delta_unemp_pp"]).copy()
+    fe_results["pre_covid_trimmed"] = _fit_country_fe(fe_pre, ["real_gdp_growth_pct", "delta_unemp_pp"])
+    fe_pre_pure = reg_pure_gross[reg_pure_gross["fiscal_year"] <= 2019].dropna(subset=["delta_unemp_pp"]).copy()
+    fe_results["pre_covid_pure_gross"] = _fit_country_fe(fe_pre_pure, ["real_gdp_growth_pct", "delta_unemp_pp"])
+
+    # Direct Event-Window Snapshots
+    gfc_2009 = reg_trimmed[reg_trimmed["fiscal_year"] == 2009][
         ["iso2", "country_name_en", "yoy_nominal_local_growth_pct", "yoy_real_local_growth_pct", "real_gdp_growth_pct", "delta_unemp_pp", "scope_flag"]
     ].sort_values("yoy_real_local_growth_pct", ascending=False)
 
-    covid_2020 = reg_df[reg_df["fiscal_year"] == 2020][
-        ["iso2", "country_name_en", "online_digital_sales_share_pct", "yoy_nominal_local_growth_pct", "yoy_real_local_growth_pct", "real_gdp_growth_pct", "scope_flag"]
+    covid_2020 = reg_trimmed[reg_trimmed["fiscal_year"] == 2020][
+        ["iso2", "country_name_en", "online_digital_sales_share_pct", "digital_survey_year", "yoy_nominal_local_growth_pct", "yoy_real_local_growth_pct", "real_gdp_growth_pct", "scope_flag"]
     ].sort_values("yoy_real_local_growth_pct", ascending=False)
 
-    rebound_2021 = reg_df[reg_df["fiscal_year"] == 2021][
+    rebound_2021 = reg_trimmed[reg_trimmed["fiscal_year"] == 2021][
         ["iso2", "country_name_en", "yoy_nominal_local_growth_pct", "yoy_real_local_growth_pct", "real_gdp_growth_pct"]
     ]
 
-    # 3. 2020 COVID Digital-First vs Physical-Retail Divergence Test (All vs Pure-Lottery Only!)
+    # 2020 COVID Retrospective Digital Comparison — NO hardcoded Taiwan exclusion!
     cov_dig = covid_2020.dropna(subset=["online_digital_sales_share_pct", "yoy_real_local_growth_pct"]).copy()
     cov_pure = covid_2020[covid_2020["scope_flag"] == "pure_lottery"].copy()
     cov_blended = covid_2020[covid_2020["scope_flag"] != "pure_lottery"].copy()
+
     covid_digital_test: dict[str, Any] = {}
     if len(cov_dig) >= 8:
         r_d, p_d = stats.pearsonr(cov_dig["online_digital_sales_share_pct"], cov_dig["yoy_real_local_growth_pct"])
         rho_d, pr_d = stats.spearmanr(cov_dig["online_digital_sales_share_pct"], cov_dig["yoy_real_local_growth_pct"])
-        hi_dig = cov_dig[cov_dig["online_digital_sales_share_pct"] >= 35.0]
-        lo_dig = cov_dig[cov_dig["online_digital_sales_share_pct"] < 25.0]
-        mw_p = np.nan
-        if len(hi_dig) >= 3 and len(lo_dig) >= 3:
-            _, mw_p = stats.mannwhitneyu(hi_dig["yoy_real_local_growth_pct"], lo_dig["yoy_real_local_growth_pct"], alternative="greater")
-        pure_dig = cov_pure.dropna(subset=["online_digital_sales_share_pct"])
-        pure_hi = pure_dig[pure_dig["online_digital_sales_share_pct"] >= 20.0]
-        pure_lo = pure_dig[(pure_dig["online_digital_sales_share_pct"] < 20.0) & (pure_dig["iso2"] != "TW")]
+        pure_dig = cov_pure.dropna(subset=["online_digital_sales_share_pct"]).copy()
+        pure_hi = pure_dig[pure_dig["online_digital_sales_share_pct"] >= 20.0].sort_values("yoy_real_local_growth_pct", ascending=False)
+        pure_lo = pure_dig[pure_dig["online_digital_sales_share_pct"] < 20.0].sort_values("yoy_real_local_growth_pct", ascending=False)
+        mw_pure_2s, mw_pure_1s = np.nan, np.nan
+        if len(pure_hi) >= 2 and len(pure_lo) >= 2:
+            _, mw_pure_2s = stats.mannwhitneyu(pure_hi["yoy_real_local_growth_pct"], pure_lo["yoy_real_local_growth_pct"], alternative="two-sided")
+            _, mw_pure_1s = stats.mannwhitneyu(pure_hi["yoy_real_local_growth_pct"], pure_lo["yoy_real_local_growth_pct"], alternative="greater")
+
+        survey_yrs = cov_dig["digital_survey_year"].dropna().astype(int).value_counts().sort_index().to_dict()
         covid_digital_test = {
-            "n": len(cov_dig),
+            "n_all": len(covid_2020),
+            "n_with_digital": len(cov_dig),
+            "digital_survey_years": survey_yrs,
             "pearson_r": round(float(r_d), 3),
-            "pearson_p": round(float(p_d), 4),
+            "pearson_p": float(p_d),
             "spearman_rho": round(float(rho_d), 3),
-            "spearman_p": round(float(pr_d), 4),
-            "high_digital_n": len(hi_dig),
-            "high_digital_median_2020_real_pct": round(float(hi_dig["yoy_real_local_growth_pct"].median()), 2) if len(hi_dig) else np.nan,
-            "low_digital_n": len(lo_dig),
-            "low_digital_median_2020_real_pct": round(float(lo_dig["yoy_real_local_growth_pct"].median()), 2) if len(lo_dig) else np.nan,
-            "mw_p_greater": round(float(mw_p), 4) if pd.notna(mw_p) else np.nan,
+            "spearman_p": float(pr_d),
+            "n_pure": len(cov_pure),
+            "n_blended": len(cov_blended),
             "pure_median_2020_real_pct": round(float(cov_pure["yoy_real_local_growth_pct"].median()), 2) if len(cov_pure) else np.nan,
             "blended_median_2020_real_pct": round(float(cov_blended["yoy_real_local_growth_pct"].median()), 2) if len(cov_blended) else np.nan,
-            "pure_hi_dig_median": round(float(pure_hi["yoy_real_local_growth_pct"].median()), 2) if len(pure_hi) else np.nan,
-            "pure_lo_dig_lockdown_median": round(float(pure_lo["yoy_real_local_growth_pct"].median()), 2) if len(pure_lo) else np.nan,
+            "pure_hi_n": len(pure_hi),
+            "pure_hi_median": round(float(pure_hi["yoy_real_local_growth_pct"].median()), 2) if len(pure_hi) else np.nan,
+            "pure_hi_members": [f"{r['iso2']} ({r['yoy_real_local_growth_pct']:+.2f}%)" for _, r in pure_hi.iterrows()],
+            "pure_lo_n": len(pure_lo),
+            "pure_lo_median": round(float(pure_lo["yoy_real_local_growth_pct"].median()), 2) if len(pure_lo) else np.nan,
+            "pure_lo_members": [f"{r['iso2']} ({r['yoy_real_local_growth_pct']:+.2f}%)" for _, r in pure_lo.iterrows()],
+            "mw_pure_twosided_p": float(mw_pure_2s) if pd.notna(mw_pure_2s) else np.nan,
+            "mw_pure_greater_p": float(mw_pure_1s) if pd.notna(mw_pure_1s) else np.nan,
+            "blended_members": [f"{r['iso2']} ({r['yoy_real_local_growth_pct']:+.2f}%)" for _, r in cov_blended.iterrows()],
         }
 
-    # Export curated summary CSV for Phase 2 charts
-    covid_2020.to_csv(DATA_CURATED / "wave4_covid_2020_shock_comparison.csv", index=False)
-    gfc_2009.to_csv(DATA_CURATED / "wave4_gfc_2009_recession_comparison.csv", index=False)
+    covid_2020.to_csv(curated_dir / "wave4_covid_2020_shock_comparison.csv", index=False)
+    gfc_2009.to_csv(curated_dir / "wave4_gfc_2009_recession_comparison.csv", index=False)
 
     return {
         "n_rows": len(df),
         "n_countries": int(df["iso2"].nunique()),
         "year_span": f"{int(df['fiscal_year'].min())}–{int(df['fiscal_year'].max())}",
+        "trimmed_out": trimmed_out,
         "fe_results": fe_results,
         "gfc_2009": gfc_2009,
         "gfc_median_real_pct": round(float(gfc_2009["yoy_real_local_growth_pct"].median()), 2) if len(gfc_2009) else np.nan,
@@ -169,73 +220,116 @@ def study_recession_and_covid_shocks(con: duckdb.DuckDBPyConnection) -> dict[str
 
 
 def study_unclaimed_and_charity(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """Study B & C: Unclaimed Prize Economy + Charity/Postcode Lotteries vs. State Monopolies."""
+    """Study B & C: Mixed-Vintage Unclaimed Economy + Charity vs. State Monopolies."""
     unc = con.execute("SELECT * FROM unclaimed_prizes_and_payout_rules").df()
     ann = unc[unc["record_type"] == "annual_unclaimed_aggregate"].copy()
     rec = unc[unc["record_type"] == "notable_unclaimed_jackpot"].copy()
+    act = unc[unc["record_type"] == "active_unclaimed_jackpot"].copy()
 
-    # Test correlation between claim_deadline_days and pct_of_annual_prizes unclaimed
+    # Non-overlapping annual unclaimed scenario (US national audit + non-US rows, excluding US state sub-rows)
+    us_nat_unc = ann[(ann["iso2"] == "US") & (ann["jurisdiction_name"].str.contains("National|United States", case=False, na=False))]
+    non_us_unc = ann[(ann["iso2"] != "US") & ann["amount_usd"].notna()]
+    us_nat_amt = float(us_nat_unc["amount_usd"].sum()) if len(us_nat_unc) else 0.0
+    non_us_amt = float(non_us_unc["amount_usd"].sum()) if len(non_us_unc) else 0.0
+    combined_mixed_vintage_usd = us_nat_amt + non_us_amt
+
     ann_pct = ann.dropna(subset=["claim_deadline_days", "pct_of_annual_prizes"])
     deadline_corr: dict[str, Any] = {}
     if len(ann_pct) >= 6:
         rho, p = stats.spearmanr(ann_pct["claim_deadline_days"], ann_pct["pct_of_annual_prizes"])
-        deadline_corr = {"n": len(ann_pct), "spearman_rho": round(float(rho), 3), "p": round(float(p), 4)}
+        deadline_corr = {"n": len(ann_pct), "spearman_rho": round(float(rho), 3), "p": float(p)}
 
     ch = con.execute("SELECT * FROM charity_and_postcode_lotteries").df()
-    sf = con.execute("SELECT * FROM state_fiscal_capture WHERE jurisdiction_level = 'national'").df()
-    ec = con.execute("SELECT * FROM v_country_economics WHERE accounting_basis = 'GROSS_SALES' AND weighted_rtp_pct IS NOT NULL").df()
+    # Matched gross-sales state comparators ONLY (excluding GGR-only & mixed Canada; observed RTP coverage >= 80%)
+    sf_gross = con.execute("""
+        SELECT * FROM state_fiscal_capture
+        WHERE jurisdiction_level = 'national'
+          AND scope_flag != 'ggr_only_basis'
+          AND gross_sales_usd > 0
+          AND total_state_capture_pct_sales IS NOT NULL
+    """).df()
+    ec_obs = con.execute("""
+        SELECT * FROM v_country_economics
+        WHERE accounting_basis = 'GROSS_SALES'
+          AND weighted_rtp_pct IS NOT NULL
+          AND prizes_coverage_pct >= 80
+    """).df()
 
-    # Non-aggregate individual charity/postcode lotteries (excl. PLS & consolidated Novamedia group row)
     ch_indiv = ch[
         (~ch["lottery_model"].str.contains("prize_linked_savings|consolidated", case=False, na=False))
         & (ch["iso2"] != "INTL")
     ].copy()
     ch_rtp = ch_indiv["rtp_pct"].dropna()
-    st_rtp = ec["weighted_rtp_pct"].dropna()
+    st_rtp = ec_obs["weighted_rtp_pct"].dropna()
     ch_share = ch_indiv["charity_share_pct"].dropna()
-    sf_direct = (sf["direct_state_transfer_usd"] / sf["gross_sales_usd"] * 100.0).replace([np.inf, -np.inf], np.nan).dropna()
+    sf_direct = (sf_gross["direct_state_transfer_usd"] / sf_gross["gross_sales_usd"] * 100.0).replace([np.inf, -np.inf], np.nan).dropna()
     sf_direct = sf_direct[(sf_direct > 0) & (sf_direct <= 80)]
+    sf_total = sf_gross["total_state_capture_pct_sales"].dropna()
+    sf_total = sf_total[(sf_total > 0) & (sf_total <= 80)]
 
     comp_tests: dict[str, Any] = {}
     if len(ch_rtp) >= 5 and len(st_rtp) >= 5:
-        _, p_rtp = stats.mannwhitneyu(ch_rtp, st_rtp, alternative="less")
+        _, p2 = stats.mannwhitneyu(ch_rtp, st_rtp, alternative="two-sided")
+        _, p1 = stats.mannwhitneyu(ch_rtp, st_rtp, alternative="less")
         comp_tests["charity_vs_state_rtp"] = {
             "charity_n": len(ch_rtp), "charity_median": round(float(ch_rtp.median()), 2),
             "state_n": len(st_rtp), "state_median": round(float(st_rtp.median()), 2),
-            "mw_p_less": round(float(p_rtp), 5),
+            "diff_pp": round(float(ch_rtp.median() - st_rtp.median()), 2),
+            "mw_p_twosided": float(p2), "mw_p_less": float(p1),
         }
     if len(ch_share) >= 5 and len(sf_direct) >= 5:
-        _, p_gc = stats.mannwhitneyu(ch_share, sf_direct, alternative="greater")
+        _, p2 = stats.mannwhitneyu(ch_share, sf_direct, alternative="two-sided")
+        _, p1 = stats.mannwhitneyu(ch_share, sf_direct, alternative="greater")
+        _, p2_tot = stats.mannwhitneyu(ch_share, sf_total, alternative="two-sided")
         comp_tests["charity_vs_state_good_causes"] = {
             "charity_n": len(ch_share), "charity_median": round(float(ch_share.median()), 2),
-            "state_n": len(sf_direct), "state_median": round(float(sf_direct.median()), 2),
-            "mw_p_greater": round(float(p_gc), 5),
+            "state_direct_n": len(sf_direct), "state_direct_median": round(float(sf_direct.median()), 2),
+            "diff_vs_direct_pp": round(float(ch_share.median() - sf_direct.median()), 2),
+            "mw_p_direct_twosided": float(p2), "mw_p_direct_greater": float(p1),
+            "state_total_n": len(sf_total), "state_total_median": round(float(sf_total.median()), 2),
+            "diff_vs_total_pp": round(float(ch_share.median() - sf_total.median()), 2),
+            "mw_p_total_twosided": float(p2_tot),
         }
+
+    # Non-overlapping cumulative charity raised (exclude 5 national Novamedia subsidiaries when INTL consolidated row is kept)
+    is_novamedia_sub = ch["operator_group"].fillna("").str.contains("Novamedia", case=False) & (ch["iso2"] != "INTL")
+    cum_nonoverlap_with_intl = float(ch[~is_novamedia_sub]["cumulative_charity_raised_usd"].dropna().sum())
+    cum_nonoverlap_no_intl = float(ch[ch["iso2"] != "INTL"]["cumulative_charity_raised_usd"].dropna().sum())
 
     return {
         "n_unc_ann": len(ann),
+        "n_unc_ann_usd": int(ann["amount_usd"].notna().sum()),
+        "n_unc_non_us": len(non_us_unc),
+        "us_nat_amt": us_nat_amt,
+        "non_us_amt": non_us_amt,
+        "combined_mixed_vintage_usd": combined_mixed_vintage_usd,
         "n_unc_rec": len(rec),
+        "n_unc_act": len(act),
+        "n_unc_countries": int(unc["iso2"].nunique()),
         "top_unc_ann": ann.dropna(subset=["amount_usd"]).sort_values("amount_usd", ascending=False).head(15),
         "top_unc_rec": rec.dropna(subset=["amount_usd"]).sort_values("amount_usd", ascending=False).head(12),
         "deadline_corr": deadline_corr,
         "n_charity": len(ch),
+        "cum_nonoverlap_with_intl": cum_nonoverlap_with_intl,
+        "cum_nonoverlap_no_intl": cum_nonoverlap_no_intl,
         "top_charity": ch.dropna(subset=["cumulative_charity_raised_usd"]).sort_values("cumulative_charity_raised_usd", ascending=False).head(12),
         "comp_tests": comp_tests,
     }
 
 
 def study_regulation_and_governance(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """Study D: Global Law, Transatlantic Winner Anonymity Divide, Legal Age & WLA RG."""
+    """Study D: Global Law, Winner Anonymity, Legal Age & WLA RG (Explicit Missing/Unverified Categories)."""
     reg = con.execute("SELECT * FROM lottery_regulation_and_governance").df()
     nat = reg[reg["jurisdiction_level"] == "national"]
     us = reg[reg["jurisdiction_level"] == "us_state"]
 
-    anon_tab = pd.crosstab(reg["winner_anonymity_rule"].replace("", "unverified"), reg["jurisdiction_level"])
-    age_tab = reg["min_legal_age"].value_counts(dropna=False).sort_index().reset_index()
+    anon_tab = pd.crosstab(reg["winner_anonymity_rule"].fillna("").replace("", "not_reported"), reg["jurisdiction_level"])
+    age_s = reg["min_legal_age"].map(lambda x: "Not reported" if pd.isna(x) else str(int(x)))
+    age_tab = age_s.value_counts().reset_index()
     age_tab.columns = ["min_legal_age", "n_jurisdictions"]
-    online_tab = pd.crosstab(reg["online_lottery_legality"].replace("", "unverified"), reg["jurisdiction_level"])
+    online_tab = pd.crosstab(reg["online_lottery_legality"].fillna("").replace("", "not_reported"), reg["jurisdiction_level"])
     wla_tab = pd.crosstab(reg["wla_rg_certification_level"].fillna(-1).astype(int), reg["jurisdiction_level"])
-    wla_tab.index = wla_tab.index.map(lambda x: "Uncertified / None" if x == -1 else f"WLA RGF Level {x}")
+    wla_tab.index = wla_tab.index.map(lambda x: "Not reported / Unverified" if x == -1 else f"WLA RGF Level {x}")
 
     return {
         "n_total": len(reg),
@@ -248,21 +342,24 @@ def study_regulation_and_governance(con: duckdb.DuckDBPyConnection) -> dict[str,
     }
 
 
-def study_quickpick_vs_conscious_selection(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """Study E: Direct Test of Quick-Pick % vs. Study-3 Conscious Selection Tax (9 Verified QP Countries!)."""
-    cs_game = pd.read_csv(DATA_CURATED / "conscious_selection_by_game.csv")
-    cs_sphere = pd.read_csv(DATA_CURATED / "conscious_selection_by_sphere.csv")
+def study_quickpick_vs_conscious_selection(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> dict[str, Any]:
+    """Study E: Exploratory Test of Manual-Pick % vs. Study-3 Conscious Selection Slopes."""
+    cs_game = pd.read_csv(curated_dir / "conscious_selection_by_game.csv", keep_default_na=False)
+    for col in ["n_winning_draws", "calendar_sharing_ratio", "ols_beta_frac_cal_cond", "ols_beta_log1p_cal", "spearman_rho_cal_all"]:
+        if col in cs_game.columns:
+            cs_game[col] = pd.to_numeric(cs_game[col], errors="coerce")
+    cs_sphere = pd.read_csv(curated_dir / "conscious_selection_by_sphere.csv", keep_default_na=False)
     part = con.execute("""
         SELECT iso2, country_name_en, quick_pick_share_pct, manual_pick_share_pct
         FROM participation_and_demographics
         WHERE quick_pick_share_pct IS NOT NULL
     """).df()
 
-    # Aggregate median calendar_sharing_ratio and ols_beta_frac_cal_cond per country across qualified Study-3 games
     by_iso = (
         cs_game.groupby("iso2")
         .agg(
-            n_games=("game_id", "count"),
+            n_games=("game_id", "nunique"),
+            n_regimes=("regime_id", "count") if "regime_id" in cs_game.columns else ("game_id", "count"),
             total_winning_draws=("n_winning_draws", "sum"),
             median_cal_ratio=("calendar_sharing_ratio", "median"),
             median_ols_beta_cal=("ols_beta_frac_cal_cond", "median"),
@@ -276,12 +373,17 @@ def study_quickpick_vs_conscious_selection(con: duckdb.DuckDBPyConnection) -> di
     if len(sub) >= 5:
         r, p = stats.pearsonr(sub["manual_pick_share_pct"], sub["median_ols_beta_cal"])
         rho, pr = stats.spearmanr(sub["manual_pick_share_pct"], sub["median_ols_beta_cal"])
-        qp_corr = {"n": len(sub), "pearson_r": round(float(r), 3), "pearson_p": round(float(p), 4), "spearman_rho": round(float(rho), 3), "spearman_p": round(float(pr), 4)}
+        qp_corr = {
+            "n": len(sub), "n_part_qp": len(part),
+            "pearson_r": round(float(r), 3), "pearson_p": float(p),
+            "spearman_rho": round(float(rho), 3), "spearman_p": float(pr),
+        }
 
-    merged.to_csv(DATA_CURATED / "wave4_quickpick_vs_conscious_selection.csv", index=False)
+    merged.to_csv(curated_dir / "wave4_quickpick_vs_conscious_selection.csv", index=False)
     return {
         "cs_sphere": cs_sphere,
-        "n_cs_games": len(cs_game),
+        "n_cs_rows": len(cs_game),
+        "n_cs_games": int(cs_game["game_id"].nunique()),
         "n_cs_countries": int(cs_game["iso2"].nunique()),
         "qp_merged": merged,
         "qp_corr": qp_corr,
@@ -289,32 +391,63 @@ def study_quickpick_vs_conscious_selection(con: duckdb.DuckDBPyConnection) -> di
 
 
 def main() -> None:
-    con = duckdb.connect(str(DATA_DB / "lottery_atlas.duckdb"), read_only=True)
+    parser = argparse.ArgumentParser(description="Run Lottery Atlas Wave-4 Grand Finale Studies")
+    parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
+    parser.add_argument("--curated-dir", type=Path, default=DATA_CURATED)
+    parser.add_argument("--report", type=Path, default=REPO_ROOT / "research" / "WAVE4_GRAND_FINALE_SYNTHESIS.md")
+    args = parser.parse_args()
 
-    print("Running Wave-4 Grand Finale Econometric & Institutional Studies ...")
-    mac = study_recession_and_covid_shocks(con)
+    con = duckdb.connect(str(args.db), read_only=True)
+    args.curated_dir.mkdir(parents=True, exist_ok=True)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+
+    print(f"Running hardened Wave-4 Grand Finale Studies on {args.db} ...")
+    mac = study_recession_and_covid_shocks(con, args.curated_dir)
     uc = study_unclaimed_and_charity(con)
     reg = study_regulation_and_governance(con)
-    qp = study_quickpick_vs_conscious_selection(con)
+    qp = study_quickpick_vs_conscious_selection(con, args.curated_dir)
 
-    # Global headline counts from DuckDB
-    n_draws = con.execute("SELECT COUNT(*) FROM draws").fetchone()[0]
-    n_games_d = con.execute("SELECT COUNT(DISTINCT game_id) FROM draws").fetchone()[0]
-    n_iso_d = con.execute("SELECT COUNT(DISTINCT iso2) FROM draws").fetchone()[0]
-    n_win_d = con.execute("SELECT COUNT(*) FROM draws WHERE jackpot_winners IS NOT NULL").fetchone()[0]
-    n_win_iso = con.execute("SELECT COUNT(DISTINCT iso2) FROM draws WHERE jackpot_winners IS NOT NULL").fetchone()[0]
-    n_stats = con.execute("SELECT COUNT(*) FROM draw_statistics").fetchone()[0]
-    n_fdr = con.execute("SELECT COUNT(*) FROM draw_statistics WHERE reject_uniform_fdr_05").fetchone()[0]
-    n_gini = len(pd.read_csv(DATA_CURATED / "lottery_gini_index.csv"))
-    n_sf_nat = con.execute("SELECT COUNT(*) FROM state_fiscal_capture WHERE jurisdiction_level='national'").fetchone()[0]
-    n_gp = con.execute("SELECT COUNT(*) FROM game_profitability_economics").fetchone()[0]
-    n_hw = con.execute("SELECT COUNT(*) FROM draw_hardware_and_rng").fetchone()[0]
-    n_cases = con.execute("SELECT COUNT(*) FROM famous_cases_dossier").fetchone()[0]
-    n_media = con.execute("SELECT COUNT(*) FROM archival_media_manifest").fetchone()[0]
-    n_civic = con.execute("SELECT COUNT(*) FROM civic_projects_funded").fetchone()[0]
+    # Dynamic headline counts from DuckDB
+    n_draws = int(con.execute("SELECT COUNT(*) FROM draws").fetchone()[0])
+    n_primary_draws = int(con.execute("SELECT COUNT(*) FROM draws WHERE is_primary_record").fetchone()[0])
+    n_games_d = int(con.execute("SELECT COUNT(DISTINCT game_id) FROM draws").fetchone()[0])
+    n_iso_d = int(con.execute("SELECT COUNT(DISTINCT iso2) FROM draws").fetchone()[0])
+    n_win_d = int(con.execute("SELECT COUNT(*) FROM draws WHERE jackpot_winners IS NOT NULL").fetchone()[0])
+    n_win_iso = int(con.execute("SELECT COUNT(DISTINCT iso2) FROM draws WHERE jackpot_winners IS NOT NULL").fetchone()[0])
+    n_stats = int(con.execute("SELECT COUNT(*) FROM draw_statistics").fetchone()[0])
+    n_fdr = int(con.execute("SELECT COUNT(*) FROM draw_statistics WHERE reject_uniform_fdr_05").fetchone()[0])
+    n_gini = len(pd.read_csv(args.curated_dir / "lottery_gini_index.csv"))
+    n_sf_nat = int(con.execute("SELECT COUNT(*) FROM state_fiscal_capture WHERE jurisdiction_level='national'").fetchone()[0])
+    n_sf_us = int(con.execute("SELECT COUNT(*) FROM state_fiscal_capture WHERE jurisdiction_level='us_state'").fetchone()[0])
+    n_gp = int(con.execute("SELECT COUNT(*) FROM game_profitability_economics").fetchone()[0])
+    n_hw = int(con.execute("SELECT COUNT(*) FROM draw_hardware_and_rng").fetchone()[0])
+    n_hw_iso = int(con.execute("SELECT COUNT(DISTINCT iso2) FROM draw_hardware_and_rng").fetchone()[0])
+    n_cases = int(con.execute("SELECT COUNT(*) FROM famous_cases_dossier").fetchone()[0])
+    n_media = int(con.execute("SELECT COUNT(*) FROM archival_media_manifest").fetchone()[0])
+    n_civic = int(con.execute("SELECT COUNT(*) FROM civic_projects_funded").fetchone()[0])
+    n_countries = int(con.execute("SELECT COUNT(*) FROM countries").fetchone()[0])
+    n_countries_sov = int(con.execute("SELECT COUNT(*) FROM countries WHERE iso2 <> 'INTL'").fetchone()[0])
 
-    # Upgraded hardware-vs-uniformity snapshot (now across 262 hardware-mapped games!)
+    # Hardware-vs-uniformity snapshot using the SAME era-resolved comparator as Wave 3!
     hw_df = con.execute("SELECT * FROM v_hardware_vs_uniformity WHERE draw_mechanism_type IS NOT NULL AND draw_mechanism_type != ''").df()
+    def _eff_mech(row: pd.Series) -> str:
+        m = str(row["draw_mechanism_type"])
+        if m != "hybrid_physical_to_rng":
+            return m
+        mig_yr = row.get("rng_migration_year")
+        if pd.isna(mig_yr):
+            return "hybrid_mixed_span"
+        try:
+            y0, y1 = int(str(row["first_draw_date"])[:4]), int(str(row["last_draw_date"])[:4])
+        except Exception:
+            return "hybrid_mixed_span"
+        if y1 < int(mig_yr):
+            return "hybrid_pre_rng_physical"
+        if y0 >= int(mig_yr):
+            return "hybrid_post_rng_digital"
+        return "hybrid_spans_transition"
+
+    hw_df["effective_mechanism"] = hw_df.apply(_eff_mech, axis=1)
     hw_by_mech = (
         hw_df.groupby("draw_mechanism_type")
         .agg(
@@ -331,86 +464,147 @@ def main() -> None:
     )
     pneu = hw_df[hw_df["draw_mechanism_type"] == "pneumatic_air_mix"]
     grav = hw_df[hw_df["draw_mechanism_type"] == "gravity_pick_drum"]
-    drng = hw_df[hw_df["draw_mechanism_type"].isin(["digital_rng", "hardware_quantum_rng"])]
-    _, fp_pg = stats.fisher_exact([[int((pneu["main_p_value"] < 0.05).sum()), int((pneu["main_p_value"] >= 0.05).sum())], [int((grav["main_p_value"] < 0.05).sum()), int((grav["main_p_value"] >= 0.05).sum())]], alternative="greater")
-    _, fp_pd = stats.fisher_exact([[int((pneu["main_p_value"] < 0.05).sum()), int((pneu["main_p_value"] >= 0.05).sum())], [int((drng["main_p_value"] < 0.05).sum()), int((drng["main_p_value"] >= 0.05).sum())]], alternative="greater")
+    drng = hw_df[hw_df["effective_mechanism"].isin(["digital_rng", "hardware_quantum_rng", "hybrid_post_rng_digital"])]
+    fp_pg_2s = fp_pd_2s = np.nan
+    if len(pneu) >= 5 and len(grav) >= 5:
+        _, fp_pg_2s = stats.fisher_exact(
+            [[int((pneu["main_p_value"] < 0.05).sum()), int((pneu["main_p_value"] >= 0.05).sum())],
+             [int((grav["main_p_value"] < 0.05).sum()), int((grav["main_p_value"] >= 0.05).sum())]],
+            alternative="two-sided",
+        )
+    if len(pneu) >= 5 and len(drng) >= 5:
+        _, fp_pd_2s = stats.fisher_exact(
+            [[int((pneu["main_p_value"] < 0.05).sum()), int((pneu["main_p_value"] >= 0.05).sum())],
+             [int((drng["main_p_value"] < 0.05).sum()), int((drng["main_p_value"] >= 0.05).sum())]],
+            alternative="two-sided",
+        )
 
-    m1 = mac["fe_results"].get("model_gdp_shocks", {})
-    m2 = mac["fe_results"].get("model_pre_covid_recessions", {})
+    m_trim = mac["fe_results"].get("trimmed_conditional") or {}
+    m_untrim = mac["fe_results"].get("untrimmed_conditional") or {}
+    m_uncond = mac["fe_results"].get("trimmed_unconditional") or {}
+    m_pure = mac["fe_results"].get("pure_gross_conditional") or {}
+    m_pre = mac["fe_results"].get("pre_covid_trimmed") or {}
+    m_pre_pure = mac["fe_results"].get("pre_covid_pure_gross") or {}
     cd = mac["covid_digital_test"]
+    c_rtp = uc["comp_tests"].get("charity_vs_state_rtp", {})
+    c_gc = uc["comp_tests"].get("charity_vs_state_good_causes", {})
+
+    # Build FE model sensitivity table
+    fe_table = pd.DataFrame([
+        {
+            "Specification": f"Primary Trimmed (|g|<=60%, {m_trim.get('year_span','')})",
+            "N (Countries)": f"{m_trim.get('n_obs','—')} ({m_trim.get('n_countries','—')})",
+            "GDP β (p)": f"{m_trim.get('beta_real_gdp_growth_pct','—')} ({_fmt_p(m_trim.get('p_real_gdp_growth_pct'))})",
+            "2009 GFC β (p)": f"{m_trim.get('beta_d_gfc_2009','—')} ({_fmt_p(m_trim.get('p_d_gfc_2009'))})",
+            "2020 COVID β (p)": f"{m_trim.get('beta_d_covid_2020','—')} ({_fmt_p(m_trim.get('p_d_covid_2020'))})",
+            "2021 Rebound β (p)": f"{m_trim.get('beta_d_rebound_2021','—')} ({_fmt_p(m_trim.get('p_d_rebound_2021'))})",
+        },
+        {
+            "Specification": f"Untrimmed Full Panel ({m_untrim.get('year_span','')})",
+            "N (Countries)": f"{m_untrim.get('n_obs','—')} ({m_untrim.get('n_countries','—')})",
+            "GDP β (p)": f"{m_untrim.get('beta_real_gdp_growth_pct','—')} ({_fmt_p(m_untrim.get('p_real_gdp_growth_pct'))})",
+            "2009 GFC β (p)": f"{m_untrim.get('beta_d_gfc_2009','—')} ({_fmt_p(m_untrim.get('p_d_gfc_2009'))})",
+            "2020 COVID β (p)": f"{m_untrim.get('beta_d_covid_2020','—')} ({_fmt_p(m_untrim.get('p_d_covid_2020'))})",
+            "2021 Rebound β (p)": f"{m_untrim.get('beta_d_rebound_2021','—')} ({_fmt_p(m_untrim.get('p_d_rebound_2021'))})",
+        },
+        {
+            "Specification": f"Unconditional Year Shocks (No GDP Control)",
+            "N (Countries)": f"{m_uncond.get('n_obs','—')} ({m_uncond.get('n_countries','—')})",
+            "GDP β (p)": "—",
+            "2009 GFC β (p)": f"{m_uncond.get('beta_d_gfc_2009','—')} ({_fmt_p(m_uncond.get('p_d_gfc_2009'))})",
+            "2020 COVID β (p)": f"{m_uncond.get('beta_d_covid_2020','—')} ({_fmt_p(m_uncond.get('p_d_covid_2020'))})",
+            "2021 Rebound β (p)": f"{m_uncond.get('beta_d_rebound_2021','—')} ({_fmt_p(m_uncond.get('p_d_rebound_2021'))})",
+        },
+        {
+            "Specification": f"Pure-Lottery Gross Turnover Only ({m_pure.get('year_span','')})",
+            "N (Countries)": f"{m_pure.get('n_obs','—')} ({m_pure.get('n_countries','—')})",
+            "GDP β (p)": f"{m_pure.get('beta_real_gdp_growth_pct','—')} ({_fmt_p(m_pure.get('p_real_gdp_growth_pct'))})",
+            "2009 GFC β (p)": f"{m_pure.get('beta_d_gfc_2009','—')} ({_fmt_p(m_pure.get('p_d_gfc_2009'))})",
+            "2020 COVID β (p)": f"{m_pure.get('beta_d_covid_2020','—')} ({_fmt_p(m_pure.get('p_d_covid_2020'))})",
+            "2021 Rebound β (p)": f"{m_pure.get('beta_d_rebound_2021','—')} ({_fmt_p(m_pure.get('p_d_rebound_2021'))})",
+        },
+    ])
+
+    trimmed_list_str = ", ".join(
+        f"`{r['iso2']} {int(r['fiscal_year'])}` ({r['yoy_real_local_growth_pct']:+.1f}%)"
+        for _, r in mac["trimmed_out"].iterrows()
+    )
 
     lines = [
-        "# Lottery Atlas — Wave-4 Grand Finale Econometric, Governance & Planetary Synthesis",
+        "# Lottery Atlas — Econometric, Governance, Unclaimed Economy & Hardware Synthesis",
         "",
-        f"Computed reproducibly from `data/db/lottery_atlas.duckdb` (**24 canonical tables**, **{n_draws:,} verified draws** across **{n_games_d} games** and **{n_iso_d} jurisdictions**, **{n_win_d:,} draws with verified `jackpot_winners`** across **{n_win_iso} jurisdictions**, **{n_stats} regime-segmented statistical tests**, **{n_gini} Lottery Gini flagships**, **{n_sf_nat} sovereign nations + 45 US states** in state fiscal capture, **{n_gp} game profitability lines**, **{n_hw} hardware-mapped games**, **{n_cases} museum dossiers**, **{n_civic} geolocated civic monuments**, and **{n_media} open Wikimedia Commons images**).",
+        f"Computed reproducibly from `{args.db.name}` (**24 canonical source tables**, **{n_draws:,} draw records** [`{n_primary_draws:,}` primary non-duplicate draws] across **{n_games_d} games** and **{n_iso_d} jurisdictions**, **{n_win_d:,} draws with verified `jackpot_winners`** across **{n_win_iso} jurisdictions**, **{n_stats} regime-segmented statistical tests** [`{n_fdr}` main BH-FDR rejections], **{n_gini} clean disjoint Lottery Gini games**, **{n_sf_nat} sovereign nations + {n_sf_us} US states** in state fiscal capture, **{n_gp} game profitability lines**, **{n_hw} hardware-mapped games** across **{n_hw_iso} jurisdictions**, **{n_cases} museum dossiers**, **{n_civic} geolocated civic monuments**, and **{n_media} Wikimedia Commons metadata pointers**).",
         "",
         "---",
         "",
-        "## 1. Are National Lotteries Really Recession-Proof? (54-Year Macro-Shock Panel: 1973–2026)",
+        "## 1. Are National Lotteries Recession-Proof? (Longitudinal Macro-Shock Panel)",
         "",
-        f"Using `macro_shock_longitudinal_panel` (**{mac['n_rows']} audited country-years across {mac['n_countries']} economies, `{mac['year_span']}`**, incl. US 52 yrs, Canada 45 yrs, China 37 yrs, Japan 33 yrs, South Korea 32 yrs, Australia 26 yrs, UK 24 yrs), we estimate **within-country Fixed-Effects regressions** (country-clustered SEs) of real local-currency YoY lottery sales growth on real GDP growth, unemployment shocks, the **2009 Great Recession**, and the **2020 COVID-19 lockdown**:",
+        f"Using `macro_shock_longitudinal_panel` (**{mac['n_rows']} audited country-years across {mac['n_countries']} economies, `{mac['year_span']}`**), we estimate explicit country-dummy Fixed-Effects OLS regressions with country-clustered standard errors and finite-sample $t$-inference ($G-1$ df). All four specifications are reported side by side so sensitivity to extreme growth trimming, GDP conditioning, and accounting basis is transparent:",
         "",
-        f"- **Full-Panel Country-FE Model (`n = {m1.get('n_obs')}` country-years, `{m1.get('n_countries')}` countries):**",
-        f"  - Real GDP growth elasticity $\\beta_{{\\text{{GDP}}}} = {m1.get('beta_gdp')}$ ($p = {m1.get('p_gdp')}$)",
-        f"  - **2009 Great Recession shock:** $\\beta_{{2009}} = {m1.get('beta_gfc_2009'):+.2f}$ pp ($p = {m1.get('p_gfc_2009')}$)",
-        f"  - **2020 COVID-19 lockdown shock:** $\\beta_{{2020}} = {m1.get('beta_covid_2020'):+.2f}$ pp ($p = {m1.get('p_covid_2020')}$)",
-        f"  - **2021 post-lockdown rebound:** $\\beta_{{2021}} = {m1.get('beta_rebound_2021'):+.2f}$ pp ($p = {m1.get('p_rebound_2021')}$)",
-        f"- **Pre-COVID Pure Macroeconomic Test (`1973–2019`, `n = {m2.get('n_obs')}` obs, `{m2.get('n_countries')}` countries):** $\\beta_{{\\text{{GDP}}}} = {m2.get('beta_gdp')}$ ($p = {m2.get('p_gdp')}$), $\\beta_{{\\Delta\\text{{Unemp}}}} = {m2.get('beta_delta_unemp')}$ ($p = {m2.get('p_delta_unemp')}$).",
-        f"- **2009 Great Recession Direct Evidence (`n = {len(mac['gfc_2009'])}` countries):** Even as median real GDP plunged **`{mac['gfc_median_gdp_pct']:+.2f}%`**, median real lottery sales stayed remarkably resilient at **`{mac['gfc_median_real_pct']:+.2f}%`** (with **`{mac['gfc_pct_positive_real']:.1f}%`** of countries posting positive real growth during the depths of the 2009 crash!).",
-        f"- **2020 COVID-19 Structural Split (Pure Lotteries vs. Blended Casino/Sports Monopolies):** Across all `{cd.get('n')}` countries, raw online-share correlation is muted ($r = {cd.get('pearson_r')}$, $p = {cd.get('pearson_p')}$) because **blended casino/VLT/sports monopolies** (`FI` $-25.7\\%$, `SE` $-11.0\\%$, `GR` $-29.4\\%$, `CA` $-39.3\\%$, `HK` $-39.2\\%$; median **`{cd.get('blended_median_2020_real_pct'):+.2f}%`**) suffered physical casino/slot/sports shutdowns despite high digital lottery shares. Isolating **pure-lottery markets** (`median {cd.get('pure_median_2020_real_pct'):+.2f}%`) reveals the stark lockdown divide: digital-enabled pure lotteries (`>=20%` online: UK `+8.59%`, DE `+8.06%`, JP `+2.91%`, CZ `+1.79%`, AU `+0.72%`; median **`{cd.get('pure_hi_dig_median'):+.2f}%`**) boomed even through double-digit GDP crashes, whereas strict-lockdown physical-retail pure lotteries (China `-26.25%`, Spain `-18.94%`, Italy `-17.35%`; median **`{cd.get('pure_lo_dig_lockdown_median'):+.2f}%`**) plunged (while zero-lockdown Taiwan grew `+11.05%`), before rebounding **`{mac['rebound_median_real_pct']:+.2f}%`** median in 2021!",
+        _clean_md(fe_table),
         "",
-        "### 2020 COVID-19 Shock: Digital-First Resilience vs. Physical-Retail Crash",
+        f"- **Sensitivity to Trimming (`{len(mac['trimmed_out'])}` excluded rows with `|real growth| > 60%`):** {trimmed_list_str}. In the **trimmed conditional model**, real lottery sales co-move positively with GDP ($\\beta_{{\\text{{GDP}}}} = {m_trim.get('beta_real_gdp_growth_pct')}$, $p = {_fmt_p(m_trim.get('p_real_gdp_growth_pct'))}$) and the 2009 indicator is positive **conditional on GDP** ($\\beta_{{2009}} = {m_trim.get('beta_d_gfc_2009'):+.2f}$ pp, $p = {_fmt_p(m_trim.get('p_d_gfc_2009'))}$) — meaning sales declined *less* than their normal GDP elasticity predicted, NOT that sales boomed unconditionally (unconditional $\\beta_{{2009}} = {m_uncond.get('beta_d_gfc_2009'):+.2f}$ pp, $p = {_fmt_p(m_uncond.get('p_d_gfc_2009'))}$). In the **untrimmed panel**, neither GDP ($p = {_fmt_p(m_untrim.get('p_real_gdp_growth_pct'))}$) nor 2009 ($p = {_fmt_p(m_untrim.get('p_d_gfc_2009'))}$) reaches statistical significance due to early high-variance launch years.",
+        f"- **Pre-COVID Pure Macroeconomic Test (`{m_pre.get('year_span','')}`, `n = {m_pre.get('n_obs')}` obs, `{m_pre.get('n_countries')}` countries):** $\\beta_{{\\text{{GDP}}}} = {m_pre.get('beta_real_gdp_growth_pct')}$ ($p = {_fmt_p(m_pre.get('p_real_gdp_growth_pct'))}$), $\\beta_{{\\Delta\\text{{Unemp}}}} = {m_pre.get('beta_delta_unemp_pp')}$ ($p = {_fmt_p(m_pre.get('p_delta_unemp_pp'))}$). Restricted to pure-lottery gross turnover (`{m_pre_pure.get('year_span','')}`, `n = {m_pre_pure.get('n_obs')}`, `{m_pre_pure.get('n_countries')}` countries): $\\beta_{{\\text{{GDP}}}} = {m_pre_pure.get('beta_real_gdp_growth_pct')}$ ($p = {_fmt_p(m_pre_pure.get('p_real_gdp_growth_pct'))}$), $\\beta_{{\\Delta\\text{{Unemp}}}} = {m_pre_pure.get('beta_delta_unemp_pp')}$ ($p = {_fmt_p(m_pre_pure.get('p_delta_unemp_pp'))}$).",
+        f"- **2009 Great Recession Direct Snapshot (`n = {len(mac['gfc_2009'])}` countries):** Median real GDP fell **`{mac['gfc_median_gdp_pct']:+.2f}%`**, while median real lottery sales posted **`{mac['gfc_median_real_pct']:+.2f}%`** (`{mac['gfc_pct_positive_real']:.1f}%` positive real growth).",
+        f"- **2020 COVID-19 Retrospective Comparison (Post-Event Digital Share Caveat):** Across all `{cd.get('n_all')}` observed countries (`{cd.get('n_pure')}` pure lottery, median **`{cd.get('pure_median_2020_real_pct'):+.2f}%`**; `{cd.get('n_blended')}` blended casino/sports, median **`{cd.get('blended_median_2020_real_pct'):+.2f}%`** [{', '.join(cd.get('blended_members', []))}]), `online_digital_sales_share_pct` is available for `{cd.get('n_with_digital')}` countries and was **measured post-pandemic** (`{cd.get('digital_survey_years')}`), so it cannot identify a causal pre-lockdown channel effect. Across all `{cd.get('n_with_digital')}` countries, Pearson $r = {cd.get('pearson_r')}$ ($p = {_fmt_p(cd.get('pearson_p'))}$), Spearman $\\rho = {cd.get('spearman_rho')}$ ($p = {_fmt_p(cd.get('spearman_p'))}$). Within pure-lottery markets (including all observed markets with digital share, **without excluding Taiwan**): higher-digital (`>=20%`, `n={cd.get('pure_hi_n')}`: {', '.join(cd.get('pure_hi_members', []))}; median **`{cd.get('pure_hi_median'):+.2f}%`**) vs. lower-digital (`<20%`, `n={cd.get('pure_lo_n')}`: {', '.join(cd.get('pure_lo_members', []))}; median **`{cd.get('pure_lo_median'):+.2f}%`**) do **not** differ significantly (two-sided Mann-Whitney $p = {_fmt_p(cd.get('mw_pure_twosided_p'))}$, one-sided $p = {_fmt_p(cd.get('mw_pure_greater_p'))}$). In 2021, median real sales rebounded **`{mac['rebound_median_real_pct']:+.2f}%`**.",
         "",
-        mac["covid_2020"].round(2).to_markdown(index=False),
+        "### 2020 COVID-19 Shock Table (All Observed Countries)",
+        "",
+        _clean_md(mac["covid_2020"].round(2)),
         "",
         "### 2009 Great Recession Scorecard (Real Lottery Sales Growth vs. Real GDP Growth)",
         "",
-        mac["gfc_2009"].round(2).to_markdown(index=False),
+        _clean_md(mac["gfc_2009"].round(2)),
         "",
         "---",
         "",
-        "## 2. The Global $3.12B–$3.97B Annual Unclaimed Prize Economy",
+        "## 2. Unclaimed Prize Economy (Mixed-Vintage Scenario Estimate)",
         "",
-        f"Auditing **{uc['n_unc_ann']} annual unclaimed prize aggregates** and **{uc['n_unc_rec']} world-record unclaimed tickets** across 22 countries proves that at least **$3.12B to $3.97B every single year** in winning lottery tickets expires uncollected (US `$2.04B–$2.89B/yr` + 17 non-US operators `$1.08B/yr`).",
-        f"- **Shorter Claim Windows -> Higher Forfeiture Rate:** Across `{uc['deadline_corr'].get('n')}` reporting jurisdictions with exact `% of annual prizes unclaimed`, statutory claim window length correlates negatively with forfeiture share (Spearman $\\rho = {uc['deadline_corr'].get('spearman_rho')}$, $p = {uc['deadline_corr'].get('p')}$): Brazil's strict 90-day window forfeits **4.91%** of all prizes (`R$431.7M` -> 100% FIES student loans) and Ireland's 90-day window forfeits **3.10%**, whereas 365-day / 180-day regimes lose ~1.0%–2.3%.",
+        f"Auditing **{uc['n_unc_ann']} annual unclaimed prize records** (`{uc['n_unc_ann_usd']}` with USD amounts), **{uc['n_unc_rec']} permanently expired record tickets**, and **{uc['n_unc_act']} still-active unclaimed jackpot records** across {uc['n_unc_countries']} countries yields a **mixed-vintage scenario estimate** of **{_fmt_usd(uc['combined_mixed_vintage_usd'])}** combining the national US audit benchmark (**{_fmt_usd(uc['us_nat_amt'])}**, 2013–2017 audit range up to $2.89B/yr in press reports; individual US state rows are excluded from this sum to prevent double counting) plus **{uc['n_unc_non_us']} non-US operators** (**{_fmt_usd(uc['non_us_amt'])}** across heterogeneous fiscal years).",
+        f"- **Exploratory Claim-Window Association (`n = {uc['deadline_corr'].get('n')}` reporting jurisdictions, incl. US states):** Spearman $\\rho = {uc['deadline_corr'].get('spearman_rho')}$ ($p = {_fmt_p(uc['deadline_corr'].get('p'))}$); directional only and not significant at $\\alpha=0.05$.",
         "",
-        "### Top 12 Annual Unclaimed Prize Flows Worldwide",
+        "### Top 12 Annual Unclaimed Prize Records Worldwide",
         "",
-        uc["top_unc_ann"][["iso2", "jurisdiction_name", "year_or_draw_date", "amount_usd", "pct_of_annual_prizes", "claim_deadline_days", "expired_funds_destination"]].assign(
+        _clean_md(uc["top_unc_ann"][["iso2", "jurisdiction_name", "year_or_draw_date", "amount_usd", "pct_of_annual_prizes", "claim_deadline_days", "expired_funds_destination"]].assign(
             amount_usd=lambda d: d["amount_usd"].map(_fmt_usd)
-        ).head(12).to_markdown(index=False),
+        ).head(12)),
         "",
-        "### World-Record Permanently Unclaimed Individual Tickets (Top 12)",
+        "### World-Record Permanently Unclaimed Individual Tickets (Top 12 — Excl. Active Claimable Tickets)",
         "",
-        uc["top_unc_rec"][["iso2", "jurisdiction_name", "game_id", "year_or_draw_date", "amount_usd", "claim_deadline_days", "expired_funds_destination"]].assign(
+        _clean_md(uc["top_unc_rec"][["iso2", "jurisdiction_name", "game_id", "year_or_draw_date", "amount_usd", "claim_deadline_days", "expired_funds_destination"]].assign(
             amount_usd=lambda d: d["amount_usd"].map(_fmt_usd)
-        ).to_markdown(index=False),
+        )),
         "",
         "---",
         "",
         "## 3. Charity & Postcode Lotteries vs. State Fiscal Monopolies",
         "",
-        f"Comparing **{uc['n_charity']} audited charity, postcode, class & prize-linked lotteries** (`charity_and_postcode_lotteries.csv`) against **82 sovereign state fiscal monopolies** (`state_fiscal_capture.csv`) exposes a massive institutional efficiency gap:",
-        f"- **Lower RTP (`{uc['comp_tests'].get('charity_vs_state_rtp',{}).get('charity_median')}%` median charity vs. `{uc['comp_tests'].get('charity_vs_state_rtp',{}).get('state_median')}%` state monopolies, Mann-Whitney $p = {uc['comp_tests'].get('charity_vs_state_rtp',{}).get('mw_p_less')}$)** directly funds **`+13` percentage points higher direct charity conversion (`{uc['comp_tests'].get('charity_vs_state_good_causes',{}).get('charity_median')}%` vs. `{uc['comp_tests'].get('charity_vs_state_good_causes',{}).get('state_median')}%`, Mann-Whitney $p = {uc['comp_tests'].get('charity_vs_state_good_causes',{}).get('mw_p_greater')}$)**!",
-        "- **Novamedia Postcode Lottery Group** (`38.15%` RTP -> `35.89%` direct charity, **$1.10B/yr**, **$16.38B cumulative** across NL/GB/SE/DE/NO) ranks as the 3rd-largest private charity donor on Earth; our audited Table-24 ecosystem totals **$30.57B cumulative** charity raised.",
-        "- **Prize-Linked Savings Benchmark:** UK **NS&I Premium Bonds** (`£133.15B` holdings, `£5.35B` FY24-25 prizes) return **100.0% of principal** — proving lottery excitement can mobilize household savings rather than regressive expenditure.",
+        f"Comparing **{uc['n_charity']} audited charity, postcode, class & prize-linked savings records** (`charity_and_postcode_lotteries.csv`) against matched **gross-sales observed-RTP state monopolies** (`prizes_coverage_pct >= 80%` for RTP; gross-sales sovereigns for direct & total transfers):",
+        f"- **Prize Payout (RTP):** Charity/postcode lotteries (`n={c_rtp.get('charity_n')}`, median **`{c_rtp.get('charity_median')}%`**) have lower median RTP than observed gross-sales state monopolies (`n={c_rtp.get('state_n')}`, median **`{c_rtp.get('state_median')}%`**, difference `{c_rtp.get('diff_pp'):+.2f}` pp, two-sided Mann-Whitney $p = {_fmt_p(c_rtp.get('mw_p_twosided'))}$).",
+        f"- **Charity / Direct Good-Causes Share of Gross Sales:** Charity/postcode lotteries (`n={c_gc.get('charity_n')}`, median **`{c_gc.get('charity_median')}%`**) allocate **`{c_gc.get('diff_vs_direct_pp'):+.2f}` pp** more of gross sales directly to beneficiaries than state monopolies' direct transfers (`n={c_gc.get('state_direct_n')}`, median **`{c_gc.get('state_direct_median')}%`**, two-sided Mann-Whitney $p = {_fmt_p(c_gc.get('mw_p_direct_twosided'))}$), and **`{c_gc.get('diff_vs_total_pp'):+.2f}` pp** relative to total state fiscal capture including gaming/winner taxes (`n={c_gc.get('state_total_n')}`, median **`{c_gc.get('state_total_median')}%`**, two-sided $p = {_fmt_p(c_gc.get('mw_p_total_twosided'))}$). *(Note: sample compositions and multi-country operator groups overlap; tests are descriptive.)*",
+        f"- **Non-Overlapping Cumulative Charity Raised:** **{_fmt_usd(uc['cum_nonoverlap_with_intl'])}** retaining the consolidated `INTL` Novamedia group row while excluding its 5 national subsidiaries (or **{_fmt_usd(uc['cum_nonoverlap_no_intl'])}** summing country-level rows only).",
+        "- **Prize-Linked Savings Benchmark:** UK **NS&I Premium Bonds** preserve 100% of depositors' principal and distribute an annual interest-equivalent prize fund — economically distinct from ticket-consumption RTP.",
         "",
         "### Top 12 Charity & Postcode Lotteries by Cumulative Funds Raised (USD)",
         "",
-        uc["top_charity"][["iso2", "lottery_name", "lottery_model", "founded_year", "rtp_pct", "charity_share_pct", "annual_charity_raised_usd", "cumulative_charity_raised_usd"]].assign(
+        _clean_md(uc["top_charity"][["iso2", "lottery_name", "lottery_model", "founded_year", "rtp_pct", "charity_share_pct", "annual_charity_raised_usd", "cumulative_charity_raised_usd"]].assign(
             annual_charity_raised_usd=lambda d: d["annual_charity_raised_usd"].map(_fmt_usd),
             cumulative_charity_raised_usd=lambda d: d["cumulative_charity_raised_usd"].map(_fmt_usd),
-        ).to_markdown(index=False),
+        )),
         "",
         "---",
         "",
-        "## 4. Global Law, The Transatlantic Anonymity Divide & 100% Planetary Country Resolution",
+        "## 4. Global Law, Winner Anonymity & Governance Census",
         "",
-        f"Our `lottery_regulation_and_governance` census covers **{reg['n_total']} jurisdictions** (**{reg['n_nat']} national/territories + all {reg['n_us']} active US states & DC**), while closing the final 13 country metadata gaps in `countries.csv` brings global tax & legal coverage to **223/223 (`0` unknown tax regimes, `0` `none_known` lottery statuses)**!",
+        f"Our `lottery_regulation_and_governance` table covers **{reg['n_total']} jurisdictions** (**{reg['n_nat']} national/territories + {reg['n_us']} US lottery jurisdictions**), alongside **{n_countries} catalog entries** (`{n_countries_sov}` sovereign/territories + `INTL`) in `countries.csv`.",
         "",
         "### Winner Anonymity Rules: Sovereign Nations vs. US States",
         "",
         reg["anon_tab"].to_markdown(),
+        "",
+        "### Minimum Legal Age Distribution (Explicitly Separating Unreported Entries)",
+        "",
+        _clean_md(reg["age_tab"]),
         "",
         "### Online Lottery Legality & WLA Responsible Gaming Certification",
         "",
@@ -420,37 +614,35 @@ def main() -> None:
         "",
         "---",
         "",
-        "## 5. Upgraded Cross-Cultural Conscious Selection Tax (`39` Countries, `75` Games — Including Africa!) & Quick-Pick % Test",
+        f"## 5. Cross-Cultural Conscious Selection (`{qp['n_cs_games']}` Games, `{qp['n_cs_rows']}` Regimes, `{qp['n_cs_countries']}` Jurisdictions) & Exploratory Quick-Pick Check",
         "",
-        f"Unlocking **+18 brand-new winner-count countries** (total **`{n_win_iso}` jurisdictions**, **`{n_win_d:,}` draws with `jackpot_winners`**, including **South Africa `ZA`** as Africa's first entry!) expands Study 3 to **{qp['n_cs_games']} flagship games across {qp['n_cs_countries']} countries**:",
+        f"Across **{n_win_d:,} draws with verified `jackpot_winners` in `{n_win_iso}` jurisdictions**, Study 3's unified single-regime sample covers **{qp['n_cs_games']} games ({qp['n_cs_rows']} game-regimes) across {qp['n_cs_countries']} jurisdictions** (see [`NOVEL_EMPIRICAL_STUDIES.md`](NOVEL_EMPIRICAL_STUDIES.md) for zero-inclusive `log(1+w)` and game-clustered SEs):",
         "",
-        qp["cs_sphere"].to_markdown(index=False),
+        _clean_md(qp["cs_sphere"]),
         "",
-        f"### Direct Cross-National Test: Does Manual-Pick Share Explain the Calendar-Number (`1–31`) Tax? (`n = {qp['qp_corr'].get('n')}` Verified Countries)",
-        f"- Pearson $r = {qp['qp_corr'].get('pearson_r')}$ ($p = {qp['qp_corr'].get('pearson_p')}$), Spearman $\\rho = {qp['qp_corr'].get('spearman_rho')}$ ($p = {qp['qp_corr'].get('spearman_p')}$).",
+        f"### Exploratory Cross-National Check: Manual-Pick Share vs. Median Calendar Slope (`n = {qp['qp_corr'].get('n')}` Overlapping Countries of `{qp['qp_corr'].get('n_part_qp')}` with Quick-Pick Data)",
+        f"- Pearson $r = {qp['qp_corr'].get('pearson_r')}$ ($p = {_fmt_p(qp['qp_corr'].get('pearson_p'))}$), Spearman $\\rho = {qp['qp_corr'].get('spearman_rho')}$ ($p = {_fmt_p(qp['qp_corr'].get('spearman_p'))}$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*",
         "",
-        qp["qp_merged"].round(3).to_markdown(index=False),
+        _clean_md(qp["qp_merged"].round(3)),
         "",
         "---",
         "",
-        f"## 6. Final Planetary Hardware-vs.-Randomness Census (`262` Hardware-Mapped Games, `{len(hw_df)}` Regimes)",
+        f"## 6. Planetary Hardware-vs.-Randomness Census (`{n_hw}` Mapped Games Across `{n_hw_iso}` of `{n_iso_d}` Draw Jurisdictions)",
         "",
-        f"Expanding `draw_hardware_and_rng` to **100% of all 78 Wave-3 draw jurisdictions (`262` games)** maps **`{len(hw_df)}` regime-segmented tests ({int(hw_df['n_draws'].sum()):,} draws)**:",
-        f"- **Directional Hardware Dispersion:** Pneumatic Air-Mix blowers (`{round(100*(pneu['main_p_value']<0.05).mean(), 2)}%` nominal $p<0.05$, `n={len(pneu)}`) remain higher than Gravity-Pick drums (`{round(100*(grav['main_p_value']<0.05).mean(), 2)}%`, `n={len(grav)}`, Fisher $p = {fp_pg:.4f}$) and Digital/Quantum RNG (`{round(100*(drng['main_p_value']<0.05).mean(), 2)}%`, `n={len(drng)}`, Fisher $p = {fp_pd:.4f}$; no longer significant at $\\alpha=0.05$ once `ca_ontario_daily_keno` and newly mapped RNG regimes enter). Crucially, **8 of the 9 confirmed dual-source planetary anomalies** occurred on physical draw machines (air-mix blowers, gravity barrels, or mechanical digit tubes), while `ca_ontario_daily_keno` (`2020–2024`) and `ci_loto_bonheur` Digital (`2023–2026`) demonstrate that digital draw pipelines require equally rigorous independent continuous auditing.",
-        "- **All 9 major planetary historical anomalies** (`cn_dlt`, `lt_jega`, `lv_keno`, `ci_loto_bonheur`, `au_super_66`, `ca_ontario_daily_keno`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`) are now **independently dual-source verified** (see [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md)), including Wave 4's studio-isolated **German ZDF Mainz `Spiel 77` Tubes 2–7** ($p = 1.29 \\times 10^{-31}$) and **Ukraine `ua_keno` First-Ball `Pos 1` Incomplete Mixing** ($p = 1.60 \\times 10^{-24}$).",
+        f"Joining `draw_hardware_and_rng` (`{n_hw}` games across `{n_hw_iso}` of `{n_iso_d}` draw jurisdictions in this build) to `draw_statistics` matches **`{len(hw_df)}` of `{n_stats}` tested regimes** ({int(hw_df['n_draws'].sum()):,} primary draws):",
+        f"- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`{round(100*(pneu['main_p_value']<0.05).mean(), 2) if len(pneu) else 0}%` nominal $p<0.05$, `n={len(pneu)}`) vs. Gravity-Pick (`{round(100*(grav['main_p_value']<0.05).mean(), 2) if len(grav) else 0}%`, `n={len(grav)}`, two-sided Fisher $p = {_fmt_p(fp_pg_2s)}$) and vs. Era-Resolved Digital/Quantum RNG (`{round(100*(drng['main_p_value']<0.05).mean(), 2) if len(drng) else 0}%`, `n={len(drng)}`, two-sided Fisher $p = {_fmt_p(fp_pd_2s)}$). Neither difference is statistically significant at $\\alpha=0.05$, and regimes within the same game are not independent.",
+        "- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **five to six** (`lt_jega`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`, `ca_ontario_daily_keno`, plus `cn_dlt` once its `500.com` mirror is archived) have full archived dual-source verification, whereas **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).",
         "",
-        hw_by_mech.to_markdown(index=False),
+        _clean_md(hw_by_mech),
         "",
     ]
 
-    out_md = REPO_ROOT / "research" / "WAVE4_GRAND_FINALE_SYNTHESIS.md"
-    out_md.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Wrote Wave-4 Grand Finale Synthesis -> {out_md} ({len(lines)} lines)")
+    args.report.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote hardened Wave-4 report -> {args.report} ({len(lines)} lines)")
     print("FE macro:", mac["fe_results"])
     print("COVID digital test:", mac["covid_digital_test"])
     print("Charity vs State tests:", uc["comp_tests"])
     print("Quick-Pick vs Conscious Selection:", qp["qp_corr"])
-    print(f"Hardware Fisher p (pneu vs grav={fp_pg:.5f}, pneu vs rng={fp_pd:.5f})")
     con.close()
 
 

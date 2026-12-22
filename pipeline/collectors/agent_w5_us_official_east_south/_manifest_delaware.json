@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "w5_de_play_3",
+    "agent_slug": "agent_w5_us_official_east_south",
+    "title": "Delaware Lottery \u2014 Official Play 3 Complete Archive",
+    "url": "https://www.delottery.com/Winning-Numbers/Search-Winners/2026/12/Play3",
+    "local_path": "data/raw/agent_w5_us_official_east_south/de_play_3.json",
+    "sha256": "27ff1d825e69541730db3901f09b9e4a0d2c7c27779f6f34a5a096a0df9affa2",
+    "file_bytes": 1952518,
+    "accessed_at": "2026-12-22T18:40:14Z",
+    "license_or_terms": "Official Public Draw Results (Delaware State Lottery)",
+    "zenodo_tier": "public_facts_only",
+    "record_count": 0,
+    "notes": "Consolidated official delottery.com/Winning-Numbers/Search-Winners monthly archive (Play3)."
+  },
+  {
+    "source_id": "w5_de_play_4",
+    "agent_slug": "agent_w5_us_official_east_south",
+    "title": "Delaware Lottery \u2014 Official Play 4 Complete Archive",
+    "url": "https://www.delottery.com/Winning-Numbers/Search-Winners/2026/12/Play4",
+    "local_path": "data/raw/agent_w5_us_official_east_south/de_play_4.json",
+    "sha256": "88197e1b39caa7016e012a9e6ee67e430ef68148b61952fdcdd4641d503309c2",
+    "file_bytes": 1917370,
+    "accessed_at": "2026-12-22T18:42:07Z",
+    "license_or_terms": "Official Public Draw Results (Delaware State Lottery)",
+    "zenodo_tier": "public_facts_only",
+    "record_count": 0,
+    "notes": "Consolidated official delottery.com/Winning-Numbers/Search-Winners monthly archive (Play4)."
+  },
+  {
+    "source_id": "w5_de_play_5",
+    "agent_slug": "agent_w5_us_official_east_south",
+    "title": "Delaware Lottery \u2014 Official Play 5 Complete Archive",
+    "url": "https://www.delottery.com/Winning-Numbers/Search-Winners/2026/12/Play5",
+    "local_path": "data/raw/agent_w5_us_official_east_south/de_play_5.json",
+    "sha256": "07d4926ee1a159ba68bf1878e5947be2dcaad4bdc4b055da21b9be059bb105a2",
+    "file_bytes": 129684,
+    "accessed_at": "2026-12-22T18:42:14Z",
+    "license_or_terms": "Official Public Draw Results (Delaware State Lottery)",
+    "zenodo_tier": "public_facts_only",
+    "record_count": 0,
+    "notes": "Consolidated official delottery.com/Winning-Numbers/Search-Winners monthly archive (Play5)."
+  },
+  {
+    "source_id": "w5_de_multi_win_lotto",
+    "agent_slug": "agent_w5_us_official_east_south",
+    "title": "Delaware Lottery \u2014 Official Multi-Win Lotto Complete Archive",
+    "url": "https://www.delottery.com/Winning-Numbers/Search-Winners/2026/12/MultiWin",
+    "local_path": "data/raw/agent_w5_us_official_east_south/de_multi_win_lotto.json",
+    "sha256": "037eaecd7d317a0be9ff9fc03abc172284185670973bd02856698f27979c5ff6",
+    "file_bytes": 324900,
+    "accessed_at": "2026-12-22T18:42:43Z",
+    "license_or_terms": "Official Public Draw Results (Delaware State Lottery)",
+    "zenodo_tier": "public_facts_only",
+    "record_count": 0,
+    "notes": "Consolidated official delottery.com/Winning-Numbers/Search-Winners monthly archive (MultiWin)."
+  }
+]

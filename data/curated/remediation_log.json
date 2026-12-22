@@ -1,0 +1,99 @@
+{
+  "mode": "local_full",
+  "remediated_sources_manifest": {
+    "entries_reclassified": 785,
+    "sha256_tier_conflicts_resolved": 4
+  },
+  "countries_added_jg_aggregate": true,
+  "countries_fx_er_api_replaced": [
+    "AF",
+    "CU",
+    "GN",
+    "MM",
+    "PS",
+    "SO",
+    "TM",
+    "TW",
+    "VE"
+  ],
+  "countries_fx_er_api_nulled": [],
+  "countries_open_m49_wb_taxonomy_verified": 224,
+  "remediated_operators_financials": {
+    "added_gb_nsandi": true,
+    "vn_xskt_restored_non_aggregate": true,
+    "hkjc_2024_2025_aligned_mark_six_only": true,
+    "br_caixa_2024_gross_rtp_audited_pdf": true
+  },
+  "remediated_draws": {
+    "initial_rows": 3055247,
+    "final_rows": 3049141,
+    "za_daily_lotto_plus_phantom_deleted": 204,
+    "us_ga_cash_4_night_phantom_deleted": 5885,
+    "za_lotto_plus_2_dup_deleted": 1,
+    "ph_cross_source_dups_deleted": 11,
+    "eu_eurojackpot_veikkaus_winners_reloaded": 1017,
+    "br_dupla_sena_s2_winners_reloaded": 3047,
+    "tr_sayisal_yok_zeros_nulled": 593,
+    "placeholder_zero_windows_nulled": {
+      "br_loteria_federal:1900-01-01..2019-04-02": 5366,
+      "br_loteria_federal:2026-07-01..2026-07-31": 9,
+      "hu_otoslotto:1900-01-01..1998-01-09": 2131,
+      "hu_hatoslotto:1900-01-01..1998-03-09": 305,
+      "hu_joker:1900-01-01..1998-01-09": 157,
+      "pl_mini_lotto:1979-01-03..2011-08-27": 2450,
+      "cn_csl_pl5:2004-12-17..2005-12-20": 362,
+      "hk_mark_six:1993-01-01..1996-06-10": 348,
+      "jp_numbers_3:1994-01-01..1996-06-11": 162,
+      "jp_numbers_4:1994-01-01..1996-06-11": 162,
+      "us_mega_millions:2000-06-01..2002-05-14": 199
+    },
+    "ar_loto_plus_truncated_bonus_cleared": 252,
+    "sorted_drawn_order_cleared": 3485,
+    "shared_secondary_draws_flagged": 15785
+  },
+  "remediated_games_and_regimes": {
+    "added_gb_premium_bonds": true,
+    "regimes_split": 15,
+    "new_regimes_created": 16,
+    "invented_1995_dates_nulled": 87
+  },
+  "zenodo_core_filter": {
+    "local_full_draws": 3049141,
+    "zenodo_core_draws": 1778101,
+    "excluded_draws": 1271040,
+    "zenodo_core_games": 267,
+    "zenodo_core_jurisdictions": 35,
+    "excluded_source_ids": 472
+  },
+  "remediated_timeline": {
+    "operator_fks_resolved": 0,
+    "game_fks_resolved": 2,
+    "duplicate_events_merged": 18,
+    "event_id_remap": {
+      "1906_ro_loteria_romana_founded": "1906_ro_romania_loteria_romana_chartered",
+      "1957_bg_sports_totalizator_founded": "1957_bg_bulgaria_sports_totalizator_founded",
+      "1967_in_india_kerala_state_lottery_pioneer": "1967_in_kerala_state_lottery",
+      "1968_sg_singapore_pools_founded": "1968_sg_singapore_pools_incorporated",
+      "1970_ru_sportloto_first_draw": "1970_ru_ussr_sportloto_moscow_launch",
+      "1976_hk_mark_six_launch": "1976_hk_hong_kong_mark_six_launch",
+      "1987_nz_lotto_launch": "1987_nz_new_zealand_lotto_nz_launch",
+      "1993_id_indonesia_sdsb_lottery_abolition": "1993_id_sdsb_lottery_abolished",
+      "2002_kr_south_korea_lotto_645_launch": "2002_kr_lotto_645_launch",
+      "2009_bg_consecutive_repeat_anomaly": "2009_bg_bulgaria_6_42_consecutive_exact_repeat_coincidence",
+      "2014_sg_singapore_toto_matrix_expansion_6_49": "2014_sg_toto_649_expansion",
+      "2015_rs_loto_graphic_scandal": "2015_rs_serbia_loto_7_39_ball_21_broadcast_glitch",
+      "2018_au_australia_powerball_matrix_expansion_7_35": "2018_au_powerball_735_reform",
+      "2020_tr_sayisal_loto_6_90_overhaul": "2020_tr_turkey_milli_piyango_privatized_cilgin_sayisal_6_90",
+      "2020_za_powerball_5_6_7_8_9_10": "2020_za_south_africa_powerball_5_6_7_8_9_10_anomaly",
+      "2022_au_oz_lotto_747_reform": "2022_au_australia_oz_lotto_matrix_expansion_7_47",
+      "2022_ph_philippines_pcso_6_55_multiples_of_9_433_winners": "2022_ph_grand_lotto_433_winners",
+      "2024_au_powerball_200m_record": "2024_au_australia_powerball_200m_record_jackpot"
+    }
+  },
+  "remediated_other_tables": {
+    "media_html_credits_cleaned": 2,
+    "media_pd_license_urls_filled": 29,
+    "unclaimed_active_tickets_relabeled": 2,
+    "game_prof_nested_colombia_flagged": 3
+  }
+}

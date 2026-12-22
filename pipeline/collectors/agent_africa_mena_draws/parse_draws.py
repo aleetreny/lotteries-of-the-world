@@ -463,7 +463,9 @@ def parse_turkey(source_counts: Counter) -> list[dict[str, Any]]:
                 continue
             seen_sayisal.add(dt)
             loc = row[8].strip() if len(row) > 8 else ""
-            w_cnt = 0 if loc in ("Devir", "Yok", "") else None
+            # Only explicit "Devir" marks a verified rollover (0 jackpot winners); "Yok" or blank denotes unreported,
+            # and named winning cities indicate >=1 winner with exact ticket count unreported.
+            w_cnt = 0 if loc == "Devir" else None
             extra = {"winner_location": loc} if loc and loc not in ("Devir", "Yok") else None
             rows.append(
                 make_row(

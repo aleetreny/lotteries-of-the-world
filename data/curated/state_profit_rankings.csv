@@ -6,8 +6,8 @@ it_national_2024,IT,Italy,national,Europe,2024,pure_lottery,24547716719.52,17534
 es_national_2024,ES,Spain,national,Europe,2024,pure_lottery,14315340570.85,8493868317.66,2733009340.94,878892508.85,340949680.16,3952851529.94,27.6127,257718036750.78,1.5338,general_treasury,threshold_withholding,20.0,59964.25,33.4
 de_national_2025,DE,Germany,national,Europe,2025,pure_lottery,9378859598.47,4519932336.61,1707410090.07,2021534087.63,0.0,3728944177.71,39.759,550079573658.66,0.6779,mixed_good_causes,tax_free,0.0,76387.25,33.7
 gb_national_2026,GB,United Kingdom,national,Europe,2026,pure_lottery,10447959635.18,5885326867.54,2223458780.27,1253755156.08,0.0,3477213936.36,33.2813,1087049782316.52,0.3199,mixed_good_causes,tax_free,0.0,64693.12,32.4
-ca_national_2025,CA,Canada,national,Americas,2025,blended_casino_sports,9085863303.64,,3385165359.42,,0.0,3385165359.42,37.2575,317204209255.94,1.0672,general_treasury,tax_free,0.0,66782.7,31.5
-br_national_2024,BR,Brazil,national,Americas,2024,pure_lottery,4809749637.26,1633639913.09,1900962807.96,,345292072.54,2246254880.5,46.7021,336840226849.6,0.6669,health_social_welfare,flat_withholding,30.0,23433.29,50.3
+ca_national_2025,CA,Canada,national,Americas,2025,blended_casino_sports,,,3385165359.42,,0.0,3385165359.42,,317204209255.94,1.0672,general_treasury,tax_free,0.0,66782.7,31.5
+br_national_2024,BR,Brazil,national,Americas,2024,pure_lottery,4809749822.9,1642869607.32,1864531524.05,,382339684.23,2246871208.28,46.7149,336840226849.6,0.667,health_social_welfare,flat_withholding,30.0,23433.29,50.3
 sg_national_2025,SG,Singapore,national,Asia,2025,blended_casino_sports,9717280691.69,7230575002.87,439955621.87,1744519683.23,0.0,2184475305.1,22.4803,81886327939.18,2.6677,mixed_good_causes,tax_free,0.0,163353.99,
 kr_national_2025,KR,South Korea,national,Asia,2025,pure_lottery,5383844320.5,2803983060.29,2183640913.52,,,2183640913.52,40.5591,249437525107.37,0.8754,health_social_welfare,progressive_income,33.0,63440.91,32.9
 vn_national_2024,VN,Vietnam,national,Asia,2024,pure_lottery,6072896825.4,,1956230158.73,,,1956230158.73,32.2125,68730158730.16,2.8462,local_municipal_works,threshold_withholding,10.0,18088.49,36.1
@@ -47,11 +47,11 @@ jm_national_2023,JM,Jamaica,national,Americas,2023,blended_casino_sports,,,75117
 cl_national_2023,CL,Chile,national,Americas,2023,pure_lottery,182779774.83,77141683.37,47970978.79,23840814.17,0.0,71811792.96,39.2887,59451789877.23,0.1208,mixed_good_causes,tax_free,0.0,37774.09,43.0
 bf_national_2023,BF,Burkina Faso,national,Africa,2023,blended_casino_sports,338757414.04,,67312951.21,0.0,0.0,67312951.21,19.8705,3731189254.93,1.8041,general_treasury,threshold_withholding,15.0,3071.63,37.4
 do_national_2024,DO,Dominican Republic,national,Americas,2024,blended_casino_sports,,,0.0,67302795.71,,67302795.71,,18273767606.2,0.3683,general_treasury,flat_withholding,25.0,28721.1,39.0
-co_national_2024,CO,Colombia,national,Americas,2024,pure_lottery,220861465.49,,37697664.93,11246722.09,14380521.1,63324908.12,28.6718,64000594999.58,0.0989,health_social_welfare,threshold_withholding,20.0,22624.85,54.4
+co_national_2024,CO,Colombia,national,Americas,2024,pure_lottery,220861465.49,,36945523.2,11246722.09,14380521.1,62572766.4,28.3312,64000594999.58,0.0978,health_social_welfare,threshold_withholding,20.0,22624.85,54.4
 az_national_2024,AZ,Azerbaijan,national,Asia,2024,blended_casino_sports,192694117.65,,0.0,54352941.18,,54352941.18,28.2069,12876770000.0,0.4221,general_treasury,threshold_withholding,10.0,26121.14,26.6
 ru_national_2024,RU,Russia,national,Europe,2024,pure_lottery,,,51862512.48,0.0,,51862512.48,,237708920847.37,0.0218,sports_culture_heritage,progressive_income,22.0,49568.14,33.0
 tr_national_2024,TR,Türkiye,national,Asia,2024,pure_lottery,,,4783154.14,42418845.96,,47202000.1,,239400022954.14,0.0197,general_treasury,threshold_withholding,20.0,45446.3,43.7
-cy_national_2025,CY,Cyprus,national,Europe,2025,ggr_only_basis,201136998.43,,0.0,45255824.65,0.0,45255824.65,22.5,9929091201.18,0.4558,general_treasury,threshold_withholding,20.0,67814.58,31.8
+cy_national_2025,CY,Cyprus,national,Asia,2025,ggr_only_basis,201136998.43,,0.0,45255824.65,0.0,45255824.65,22.5,9929091201.18,0.4558,general_treasury,threshold_withholding,20.0,67814.58,31.8
 hr_national_2024,HR,Croatia,national,Europe,2024,blended_casino_sports,154401573.87,,44598404.83,0.0,,44598404.83,28.8847,19843348427.35,0.2248,mixed_good_causes,progressive_income,30.0,51538.17,30.1
 ro_national_2024,RO,Romania,national,Europe,2024,pure_lottery,280706885.22,,44397384.33,,,44397384.33,15.8163,62000054367.03,0.0716,general_treasury,progressive_income,40.0,51195.15,29.8
 lu_national_2024,LU,Luxembourg,national,Europe,2024,ggr_only_basis,98388336.27,,42754007.51,,0.0,42754007.51,43.4543,26712462657.15,0.1601,mixed_good_causes,tax_free,0.0,156657.01,33.6

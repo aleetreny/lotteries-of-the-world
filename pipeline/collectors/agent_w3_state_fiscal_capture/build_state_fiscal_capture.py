@@ -163,19 +163,25 @@ def parse_colombia_coljuegos_2024() -> dict[str, float]:
     """Parse exact 2024 Colombian departmental lottery sales & transfers by tax concept (COP)."""
     def _clean(val: Any) -> float:
         s = str(val).replace("$", "").replace(",", "").replace(" ", "").strip()
-        try:
-            return float(s)
-        except ValueError:
-            return 0.0
+        if not s:
+            raise ValueError("Empty numeric value in Coljuegos transfer/sales payload")
+        return float(s)
 
     sales_rows = json.loads((RAW_DIR / "co_coljuegos_loterias_sales_2024.json").read_text(encoding="utf-8"))
-    total_sales = sum(_clean(r.get("ventas", 0)) for r in sales_rows)
+    total_sales = sum(_clean(r.get("ventas", "")) for r in sales_rows)
 
     trans_rows = json.loads((RAW_DIR / "co_coljuegos_loterias_transfers_2024.json").read_text(encoding="utf-8"))
     by_code: dict[str, float] = {}
+    non_lottery_cop = 0.0
     for r in trans_rows:
         code = str(r.get("c_digo_del_impuesto", "")).strip()
-        by_code[code] = by_code.get(code, 0.0) + _clean(r.get("valor_transferido", 0))
+        concept = str(r.get("nombre_del_impuesto", "") or r.get("concepto", "")).upper()
+        amt = _clean(r.get("valor_transferido", ""))
+        # Exclude non-traditional-lottery tax concepts (permanent betting / chance, raffles, unknown) from pure-lottery direct transfers
+        if any(tok in concept for tok in ("PERMANENTE", "RIFA", "PROMOCIONAL", "DESCONOC")):
+            non_lottery_cop += amt
+            continue
+        by_code[code] = by_code.get(code, 0.0) + amt
 
     winner_tax_cop = by_code.get("3", 0.0)       # IMPUESTO A GANADORES (17%)
     foraneos_tax_cop = by_code.get("1", 0.0)     # IMPUESTOS A FORÁNEOS (10% out-of-dept tax)
@@ -185,6 +191,7 @@ def parse_colombia_coljuegos_2024() -> dict[str, float]:
         "direct_monopoly_cop": direct_monopoly_cop,
         "foraneos_tax_cop": foraneos_tax_cop,
         "winner_tax_cop": winner_tax_cop,
+        "non_lottery_excluded_cop": non_lottery_cop,
         "total_transfers_cop": sum(by_code.values()),
     }
 
@@ -745,33 +752,33 @@ def build_rows() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     )
 
     # 7. CANADA (FY2024/25 — 5 Provincial Crown Corporations: OLG pure lottery + WCLC + ALC + BCLC + Loto-Québec)
-    # CAD 4,446M (OLG pure lottery) + CAD 1,570.1M (WCLC) + CAD 890.9M GGR (ALC) + CAD 2,803M GGR (BCLC) + CAD 2,993M GGR (Loto-Québec) = CAD 12,703.0M mixed base
-    # Net transfers to provincial treasuries: OLG pure lottery CAD 827M + WCLC CAD 481.12M + ALC CAD 498.7M + BCLC CAD 1,408M + Loto-Québec CAD 1,518M = CAD 4,732.82M
+    # Note: OLG+WCLC report gross sales (CAD 6,016.1M) whereas Loto-Québec+BCLC+ALC report IFRS GGR (CAD 6,686.9M);
+    # flagged explicitly as mixed-basis (sales_lcu_m=None for unqualified gross-% comparisons; CAD 12,703.0M documented in notes).
     add_national(
         "CA", "Canada", 2025, "CAD", 1.398106,
-        sales_lcu_m=12_703.0, prizes_lcu_m=None, retail_lcu_m=None, opex_lcu_m=None,
+        sales_lcu_m=None, prizes_lcu_m=None, retail_lcu_m=None, opex_lcu_m=None,
         direct_lcu_m=4_732.82, op_tax_lcu_m=None, winner_tax_lcu_m=0.0,
         earmark="general_treasury",
         notes=(
             "Combined FY2024/25 audited transfers of all 5 Canadian provincial lottery/gaming Crown corporations: OLG Enterprise Lottery pure-lottery net profit to Ontario CAD 827M (consolidated OLG incl. casinos = CAD 2,247M), "
             "Loto-Québec CAD 1,518M, BCLC CAD 1,408M, Atlantic Lottery (ALC) CAD 498.7M (NS/NB/NL/PE), Western Canada Lottery (WCLC) CAD 481.12M -> CAD 4,732.82M total to provincial general treasuries (healthcare, education, municipal hosting). "
-            "Note sales figure sums OLG+WCLC gross sales (CAD 6,016.1M) and Loto-Québec+BCLC+ALC IFRS GGR (CAD 6,686.9M). "
+            "Note: OLG+WCLC report gross sales (CAD 6,016.1M) whereas Loto-Québec+BCLC+ALC report IFRS GGR (CAD 6,686.9M; mixed sum CAD 12,703.0M); gross_sales_usd & % of sales left NULL to avoid mixing gross sales with GGR denominators. "
             "[WINNER_TAX: ACTUAL_REPORTED 0.0 — Canadian lottery windfalls are 100% tax-free; WB tax baseline is central/federal only.]"
         ),
         scope="blended_casino_sports",
         url="https://about.olg.ca/wp-content/uploads/2025/08/OLG-Annual-Report-2024-2025.pdf",
     )
 
-    # 8. BRAZIL (2024 — CAIXA Loterias Relatório Anual 2024 'A Sorte em Números')
+    # 8. BRAZIL (2024 — CAIXA Loterias Demonstrações Financeiras Auditadas 2024, br_caixa_df_2024.pdf p. 21)
     add_national(
         "BR", "Brazil", 2024, "BRL", 5.386744,
-        sales_lcu_m=25_908.89, prizes_lcu_m=8_800.0, retail_lcu_m=None, opex_lcu_m=None,
-        direct_lcu_m=10_240.0, op_tax_lcu_m=None, winner_tax_lcu_m=1_860.0,
+        sales_lcu_m=25_908.891, prizes_lcu_m=8_849.718, retail_lcu_m=None, opex_lcu_m=None,
+        direct_lcu_m=10_043.754, op_tax_lcu_m=None, winner_tax_lcu_m=2_059.566,
         earmark="health_social_welfare",
         notes=(
-            "CAIXA Loterias Relatório 2024 ('A Sorte em Números'): record arrecadação BRL 25.91B, net prizes paid BRL 8.80B (33.97% net RTP!), record total social & legal capture BRL 12.10B (46.70% of gross sales — highest pure-lottery state take among major economies!). "
-            "Direct statutory transfers under Law 13,756/2018 = BRL 10.24B (Seguridade Social ~17.3%, FNSP Public Security ~9.3%, Sports/COB/CPB/CBC ~4.6%, Fundo Nacional da Cultura ~2.9%, FIES student loans, FNAS/health), strictly excluding IRRF to avoid double-counting. "
-            "[WINNER_TAX: ACTUAL_REPORTED CAIXA 2024 Imposto de Renda sobre Prêmios (30% statutory IRRF on gross prize pool) = BRL 1.86B ($345.29M).]"
+            "CAIXA Loterias Audited Financial Statements 2024 (br_caixa_df_2024.pdf p. 21, 2024 column — excl. LOTEX): arrecadação BRL 25,908.891M, net prizes paid (after 30% IRRF) BRL 8,849.718M (34.16% net RTP; gross pre-IRRF prize pool = BRL 10,909.284M = 42.11% gross RTP), "
+            "total social & IRRF capture BRL 12,103.320M (46.71% of gross sales). Direct statutory transfers under Law 13,756/2018 = BRL 10,043.754M (Seguridade Social, FNSP Public Security, Sports/COB/CPB/CBC, Fundo Nacional da Cultura, FIES student loans, FNAS/health), strictly excluding IRRF. "
+            "[WINNER_TAX: ACTUAL_REPORTED CAIXA DF 2024 p. 21 Imposto de Renda sobre Prêmios (30% statutory IRRF) = BRL 2,059.566M ($382.34M; note 'A Sorte em Números' incl. LOTEX reports BRL 2,148.668M; 2023 DF was BRL 1,862.872M).]"
         ),
         scope="pure_lottery",
         url="https://www.caixa.gov.br/site/paginas/downloads.aspx",

@@ -1,9 +1,9 @@
 {
-  "title": "Lottery Atlas — Global Historical, Economic and Draw-Distribution Database of National Lotteries",
+  "title": "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)",
   "upload_type": "dataset",
-  "version": "0.1.0-draft",
+  "version": "1.0.0",
   "publication_date": "2026-12-22",
-  "description": "<p>Global comparative database of national lotteries worldwide: country legal status and taxation, national operators and multi-year financial flows (sales, prizes distributed, return-to-player ratios, and good causes), game mechanics and rule-change regimes, historical timeline and cultural traditions, and harmonized historical winning-number draw archives with regime-aware uniformity and distribution diagnostics.</p>",
+  "description": "<p>Global comparative relational database of national lotteries worldwide (Zenodo Core v1.0.0): country legal status and winner taxation across 225 catalog entries, national operators and multi-year financial flows, decomposed state fiscal capture (82 sovereign jurisdictions + 45 US states), game-by-game profitability, draw hardware/RNG registry, regulation and winner anonymity census (152 jurisdictions), unclaimed prizes, charity and postcode lotteries, 54-year macro-shock panel, historical timeline and cultural traditions, and harmonized official/open-license historical winning-number draw archives with regime-aware statistical diagnostics. Curated dataset and documentation are released under CC BY 4.0; pipeline and analytical code under MIT. Restricted/unverified third-party mirrors are excluded from the Zenodo Core archive and documented with reproduction recipes.</p>",
   "creators": [
     {
       "name": "Treny Ortega, Alejandro",
@@ -18,6 +18,7 @@
     "historical draws",
     "return to player",
     "public finance",
+    "state fiscal capture",
     "probability",
     "statistical uniformity",
     "comparative economics"

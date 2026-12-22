@@ -625,27 +625,29 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "event_id": "",
         "year": 2012,
         "exact_date": "2012-01-22",
-        "case_category": "proven_criminal_rigging",
-        "forensic_class": "Class A: Insider Rigging & Fraud",
-        "title": "Mexico's Melate #2518 Fake Live Broadcast: Officials Pre-Record Draw to Steal MXN 160M",
-        "headline_stat": "MXN 160M (~$12.2M USD) draw [6,12,15,24,25,49] staged hours before 'live' TV",
+        "case_category": "alleged_rigging_no_conviction",
+        "forensic_class": "Class A: Alleged Insider Rigging (No Conviction / Time-Barred)",
+        "title": "Mexico's Melate #2518 Pre-Recorded Broadcast Scandal: Frozen MXN 160M Payouts & Statute-of-Limitations Dismissal",
+        "headline_stat": "MXN 160M (~$12.2M USD) draw [6,12,15,24,25,49] allegedly pre-recorded; payouts frozen, charges later ruled time-barred",
         "financial_impact_usd": 12200000.0,
         "narrative_summary": (
             "On January 22, 2012, Mexico's state agency *Pronósticos para la Asistencia Pública* broadcast Melate "
             "and Revancha Draw #2518 (`[6,12,15,24,25,49] + [42]`, verified verbatim in `mx_melate_2012-01-22_1`), "
-            "producing an extraordinary cluster of winning tickets worth MXN 160 million (~$12.2M USD). Internal "
-            "auditors noticed impossible claim patterns—including tickets purchased by relatives of Pronósticos "
-            "executives minutes before sales closed—and uncovered a cinematic heist: senior lottery officials and "
-            "staff at broadcast contractor *Just Marketing* had secretly pre-recorded a staged draw hours earlier "
-            "using a green screen, placed winning bets on the known numbers, and spliced the fake recording into the "
-            "national 'live' broadcast. Authorities froze payouts before funds left the country and prosecuted the ring."
+            "producing an unusual cluster of winning tickets worth MXN 160 million (~$12.2M USD). Internal "
+            "auditors flagged claims linked to relatives of Pronósticos staff and contractor *Just Marketing* "
+            "personnel, alleging the draw had been secretly pre-recorded hours before sales closed and spliced "
+            "into the broadcast. Authorities froze the payouts before funds left the country and filed federal "
+            "prosecutions; however, no final criminal conviction was secured—a federal court later ruled the "
+            "offense time-barred (prescribed) for four defendants, and press reports (*Reforma*) state the "
+            "alleged organizer died without a verdict."
         ),
         "statistical_or_economic_lesson": (
             "Shows that visual 'live' television broadcasts alone do not guarantee draw integrity without "
-            "independent time-stamped cryptographic commitment of ticket sales BEFORE balls drop (sales-cutoff seal)."
+            "independent time-stamped cryptographic commitment of ticket sales BEFORE balls drop (sales-cutoff seal), "
+            "and illustrates how prosecutorial delays can leave major alleged frauds without a final conviction."
         ),
-        "academic_doi_or_ref": "Procuraduría General de la República (PGR Mexico) Investigation — Sorteo Melate 2518 (2012)",
-        "source_url": "https://es.wikipedia.org/wiki/Melate",
+        "academic_doi_or_ref": "Procuraduría General de la República (PGR Mexico) Investigation (2012); Vanguardia / Reforma press reports on judicial prescription",
+        "source_url": "https://vanguardia.com.mx/noticias/cuatro-implicados-en-fraude-al-melate-no-iran-a-la-carcel-delito-prescribio-segun-tribunal-IL3195947",
     },
     {
         "case_id": "case_2015_rs_serbia_loto_ball_21_broadcast_scandal",
@@ -654,26 +656,26 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "event_id": "2015_rs_loto_graphic_scandal",
         "year": 2015,
         "exact_date": "2015-07-28",
-        "case_category": "proven_criminal_rigging",
+        "case_category": "broadcast_error_or_coincidence",
         "forensic_class": "Class D: Fair Statistical Coincidence & Crowd Selection",
         "title": "Serbia Loto 7/39 Broadcast Graphic Scandal: Ball #21 Appears on Screen Before Leaving the Drum",
-        "headline_stat": "1-in-35 coincidence during a TV typo ignited a criminal probe & director's resignation",
+        "headline_stat": "1-in-35 coincidence during a TV graphics typo; prosecutors closed inquiry finding no crime",
         "financial_impact_usd": None,
         "narrative_summary": (
             "During Serbia's live televised State Lottery Loto 7/39 draw on July 28, 2015, after balls 4, 33, 12, "
             "and 27 had emerged, the on-screen graphics operator accidentally typed `21` instead of `27`—leaving "
             "both 27 and 21 displayed before the fifth ball had even been drawn. Seconds later, physical ball `21` "
-            "rolled out of the drum. The viral broadcast triggered national outrage, police seizure of the draw "
-            "machine, polygraph testing of six lottery staff, and the resignation of State Lottery Director Aleksandar "
-            "Vulović. Prosecutors ultimately closed the case finding a human graphics typo colliding with a 1-in-35 "
-            "chance draw—yet public trust in Serbian Loto suffered years of damage."
+            "rolled out of the drum. The viral broadcast triggered national outrage, police inspection of the draw "
+            "machine, polygraph testing of six lottery staff, and the resignation of the State Lottery Director. "
+            "Prosecutors ultimately closed the case with no criminal charges, finding a human graphics typo colliding "
+            "with a 1-in-35 chance draw—yet public trust in Serbian Loto suffered years of damage."
         ),
         "statistical_or_economic_lesson": (
             "Even a purely accidental 1-in-35 coincidence inside a manual TV-overlay pipeline creates an "
             "irrefutable visual illusion of rigging; modern studios automate graphics directly from RFID ball "
             "readers with zero manual keyboard entry."
         ),
-        "academic_doi_or_ref": "10.1080/01621459.1989.10478847; Higher Public Prosecutor's Office Belgrade Inquiry (2015)",
+        "academic_doi_or_ref": "10.1080/01621459.1989.10478847; Higher Public Prosecutor's Office Belgrade Inquiry (2015, closed without charges)",
         "source_url": "https://en.wikipedia.org/wiki/State_Lottery_of_Serbia",
     },
     {
@@ -683,24 +685,24 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "event_id": "2018_cn_china_welfare_lottery_officials_corruption_probe",
         "year": 2018,
         "exact_date": "",
-        "case_category": "proven_criminal_rigging",
-        "forensic_class": "Class A: Insider Rigging & Fraud",
+        "case_category": "governance_or_procurement_corruption",
+        "forensic_class": "Class E: Governance, Financial & Tax Distortion",
         "title": "China Welfare Lottery Leadership Anti-Corruption Sweep & Online Sales Crackdown",
-        "headline_stat": "Multiple senior CWL directors prosecuted; permanent freeze on unauthorized online apps",
+        "headline_stat": "Senior CWL executives prosecuted for procurement bribery (no draw rigging found); online apps frozen",
         "financial_impact_usd": None,
         "narrative_summary": (
             "Following a 2015 National Audit Office inspection uncovering billions of yuan in misallocated public "
             "welfare funds and unregulated internet lottery resellers, China's Central Commission for Discipline "
             "Inspection (CCDI) launched a sweeping probe into the China Welfare Lottery Issuance and Management "
             "Center (2016–2018). Four consecutive senior executives—including former directors Bao Xuequan and "
-            "Wang Suyi and deputy directors Wang Yunhe and Feng Lizhi—were investigated or convicted for taking "
-            "bribes in IT/printing vendor procurement and licensing unauthorized online ticket platforms. Notably, "
-            "no rigging of `cn_ssq` draw machines was found, but the scandal cemented China's strict retail-only "
-            "sales policy and centralized Ministry of Finance welfare-fund audits."
+            "Wang Suying (王素英) and deputy directors Wang Yunge (王云戈) and Feng Lizhi—were investigated or "
+            "prosecuted for taking bribes in IT/printing vendor procurement and licensing unauthorized online ticket "
+            "platforms. Crucially, no rigging of `cn_ssq` draw machines was found, but the governance scandal "
+            "cemented China's strict retail-only sales policy and centralized Ministry of Finance welfare-fund audits."
         ),
         "statistical_or_economic_lesson": (
             "Highlights procurement and channel-licensing corruption as a major governance failure mode in massive "
-            "state monopolies ($87B+ annual turnover), distinct from draw-machine manipulation."
+            "state monopolies ($87B+ annual turnover), completely distinct from draw-machine manipulation."
         ),
         "academic_doi_or_ref": "10.12783/dtssehs/seme2017/18036; 10.12677/aps.2024.121018",
         "source_url": "https://en.wikipedia.org/wiki/China_Welfare_Lottery",
@@ -712,23 +714,24 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "event_id": "2020_za_south_africa_nlc_grant_corruption_siu_probe",
         "year": 2020,
         "exact_date": "2020-11-06",
-        "case_category": "proven_criminal_rigging",
-        "forensic_class": "Class A: Insider Rigging & Fraud",
-        "title": "South Africa's NLC Good-Causes Looting Scandal Exposed by GroundUp & SIU Proclamation R.32",
-        "headline_stat": "ZAR 1.4B+ (~$80M+ USD) in charity lottery grants flagged in SIU asset-recovery probes",
+        "case_category": "governance_or_procurement_corruption",
+        "forensic_class": "Class E: Governance, Financial & Tax Distortion",
+        "title": "South Africa's NLC Good-Causes Grant Diversion Probe (GroundUp & SIU Proclamation R.32)",
+        "headline_stat": "ZAR 1.4B+ (~$80M+ USD) in charity lottery grants flagged in SIU asset-recovery probes (not draw rigging)",
         "financial_impact_usd": 80000000.0,
         "narrative_summary": (
-            "Beginning in 2018–2020, South African investigative outlet *GroundUp* uncovered how executives and "
-            "board allies inside South Africa's National Lotteries Commission (NLC) systematically hijacked dormant "
-            "nonprofits to divert 'proactive' good-causes grants—earmarked for drug rehabilitation centers, old-age "
-            "homes, and sports fields—into luxury estates and shell companies. On November 6, 2020, President Cyril "
+            "Beginning in 2018–2020, South African investigative outlet *GroundUp* uncovered allegations that officials "
+            "and intermediaries tied to South Africa's National Lotteries Commission (NLC) diverted 'proactive' "
+            "good-causes grants—earmarked for drug rehabilitation centers, old-age homes, and sports facilities—through "
+            "hijacked nonprofits into private assets and shell companies. On November 6, 2020, President Cyril "
             "Ramaphosa signed Proclamation R.32 authorizing the Special Investigating Unit (SIU) to investigate. "
             "Subsequent SIU parliamentary briefings identified over ZAR 1.4 billion (~$80M+ USD) in tainted grants, "
-            "leading to asset freezes, criminal indictments of former NLC executives, and wholesale board replacement."
+            "resulting in civil asset freezes, criminal indictments of former NLC officials (proceedings ongoing; "
+            "no draw-machine rigging involved), and wholesale board replacement."
         ),
         "statistical_or_economic_lesson": (
             "Proves that lottery integrity is a two-sided ledger: even when draw drums operate cleanly, opaque "
-            "'good causes' grant allocation without public beneficiary registries enables massive fiscal capture."
+            "'good causes' grant allocation without public beneficiary registries enables massive fiscal diversion."
         ),
         "academic_doi_or_ref": "Republic of South Africa Proclamation R.32 of 2020; SIU Parliamentary Briefings (2022–2024)",
         "source_url": "https://en.wikipedia.org/wiki/National_Lottery_(South_Africa)",
@@ -743,24 +746,25 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "case_category": "proven_criminal_rigging",
         "forensic_class": "Class A: Insider Rigging & Fraud",
         "title": "Dominican Republic 'Operación 13': Live TV Sleight-of-Hand Ball Swap Caught on Camera",
-        "headline_stat": "DOP 500M+ (~$8.8M USD) fraud; National Lottery Director convicted in 2023",
+        "headline_stat": "DOP 500M+ (~$8.8M USD) fraud; 8 defendants convicted (former Director acquitted at trial, on appeal & by Supreme Court)",
         "financial_impact_usd": 8800000.0,
         "narrative_summary": (
             "During the May 1, 2021 evening televised draw of the Dominican Republic's historic *Lotería Nacional*, "
-            "eagle-eyed viewers replaying broadcast footage noticed something astonishing: the blindfolded draw "
-            "attendant extracted NOTHING from the spinning glass globe, mimed holding an invisible ball, and handed "
-            "over an empty fist to host Valentina Rosario Cruz—who simultaneously produced a pre-concealed ball `#13` "
-            "from her palm. Prosecutors (PEPCA) launched 'Operación 13,' revealing that conspirators had placed "
-            "massive nationwide quiniela bets on `13` across private *bancas de lotería*, defrauding operators of "
-            "over DOP 500 million (~$8.8M USD). Suspended National Lottery Director Luis Maisichell Dicent and "
-            "accomplices were arrested and convicted in 2023."
+            "viewers replaying broadcast footage noticed that the blindfolded draw attendant extracted nothing from "
+            "the spinning glass globe, mimed holding an invisible ball, and handed an empty fist to the draw host—"
+            "who simultaneously produced a pre-concealed ball `#13` from her palm. Prosecutors (PEPCA) launched "
+            "'Operación 13,' revealing that conspirators had placed massive nationwide quiniela bets on `13` across "
+            "private *bancas de lotería*, defrauding operators of over DOP 500 million (~$8.8M USD). Eight defendants "
+            "were convicted in March 2023. Crucially, former National Lottery Director Luis Maisichell Dicent was "
+            "acquitted at trial in March 2023—an acquittal upheld by the Court of Appeal in March 2024 and confirmed "
+            "by the Dominican Supreme Court in February 2026."
         ),
         "statistical_or_economic_lesson": (
             "A vivid modern confirmation that human-contact manual extraction creates severe sleight-of-hand risk; "
             "automated gravity/air-mix chutes with transparent acrylic tracks eliminate human hands from the draw path."
         ),
-        "academic_doi_or_ref": "Ministerio Público República Dominicana (PEPCA) — Caso Operación 13 (2021–2023)",
-        "source_url": "https://es.wikipedia.org/wiki/Loter%C3%ADa_Nacional_(Rep%C3%BAblica_Dominicana)",
+        "academic_doi_or_ref": "Ministerio Público República Dominicana (PEPCA) — Caso Operación 13 (2021–2026); Diario Libre (Mar 2023); Suprema Corte de Justicia acquittal confirmation (Feb 2026)",
+        "source_url": "https://www.diariolibre.com/actualidad/nacional/2023/03/07/dicent-absuelto-de-fraude-en-loteria-condenan-a-ocho/2246952",
     },
     {
         "case_id": "case_2022_be_fr_cross_border_ticket_compliance",
@@ -769,23 +773,23 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "event_id": "",
         "year": 2022,
         "exact_date": "",
-        "case_category": "proven_criminal_rigging",
-        "forensic_class": "Class A: Insider Rigging & Fraud",
+        "case_category": "money_laundering_and_compliance",
+        "forensic_class": "Class E: Governance, Financial & Tax Distortion",
         "title": "European 'Winning Ticket Laundering' Probes Prompt Mandatory ID & Bank-Transfer Thresholds",
-        "headline_stat": "10%–20% illicit cash premiums paid for bearer winning tickets across BE, FR & ES",
+        "headline_stat": "10%–20% illicit cash premiums paid for bearer winning tickets across BE, FR & ES (AML compliance, no draw rigging)",
         "financial_impact_usd": None,
         "narrative_summary": (
             "Across Belgium, France, Spain, and Italy during the 2000s–2020s, anti-money-laundering units (CTIF-CFI, "
-            "TRACFIN, SEPBLAC) repeatedly uncovered organized-crime networks buying genuine winning bearer lottery "
+            "TRACFIN, SEPBLAC) repeatedly documented organized-crime networks buying genuine winning bearer lottery "
             "tickets directly from legitimate winners for 110%–120% of face value in untraceable cash—then claiming "
-            "the prize officially to obtain clean, tax-documented 'lottery wealth.' High-profile prosecutions in Spain "
-            "(where certain politicians miraculously won *El Gordo* repeatedly) and cross-border Belgian/French "
-            "compliance audits drove EU/EFTA operators to tighten bearer-ticket anonymity, impose strict bank-transfer "
-            "payout thresholds (€1,000–€2,000+), and adopt mandatory player ID cards across Nordic and European markets."
+            "the prize officially to obtain clean, tax-documented 'lottery wealth.' High-profile tax/AML investigations "
+            "and cross-border Belgian/French compliance audits drove EU/EFTA operators to tighten bearer-ticket "
+            "anonymity, impose strict bank-transfer payout thresholds (€1,000–€2,000+), and adopt mandatory player "
+            "ID cards across Nordic and European markets. No draw-machine rigging was involved."
         ),
         "statistical_or_economic_lesson": (
-            "Bearer paper lottery tickets function as ideal money-laundering instruments unless redemption is tied "
-            "to verified purchase provenance, bank-account payout rails, and statistical audits of repeat 'lucky' claimants."
+            "Bearer paper lottery tickets function as money-laundering instruments unless redemption is tied "
+            "to verified purchase provenance, bank-account payout rails, and statistical audits of repeat claimants."
         ),
         "academic_doi_or_ref": "10.1007/978-3-319-90620-1_8",
         "source_url": "https://en.wikipedia.org/wiki/Belgian_National_Lottery",
@@ -918,19 +922,20 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "exact_date": "2007-05-30",
         "case_category": "mechanical_bias_and_randomness",
         "forensic_class": "Class B: Mechanical / Hardware Randomization Bias",
-        "title": "China Super Lotto (Daletou) 2007–2013 Rack-5 Green Balls: A 14-Sigma Vanished Equipment Bias",
-        "headline_stat": "Balls 29–35 appeared +39.5% above expectation (z=+14.13, p=2.5e-45) until Draw 13100",
+        "title": "China Super Lotto (Daletou) 2007–2013 Rack-5 Green Balls: A 14.6-Sigma Historical Equipment Bias",
+        "headline_stat": "Balls 29–35 appeared +39.5% above expectation (exact hypergeometric z=+14.58, p=3.8e-45) through Draw 13101",
         "financial_impact_usd": None,
         "narrative_summary": (
             "First documented and deposited on Zenodo by Mingjie Zhang (2026, `doi:10.5281/zenodo.23578009`) and "
             "independently cross-verified across 962/962 draws (0 mismatches between 17500.cn and 500.com) in "
-            "Lottery Atlas, China Sports Lottery's flagship Super Lotto (`cn_dlt`, 5/35 + 2/12) stands out as the "
-            "most dramatic physical equipment anomaly in modern global draw archives. From launch (2007-05-30) "
-            "through Draw 13100 (2013-08-28, n=962 draws), every single ball in the 5th 7-ball loading rack "
-            "(green balls `29–35`) emerged +40% to +51% more frequently than balls `01–28` (1,342 observed vs. "
-            "962.0 expected; hypergeometric z = +14.13, p = 2.5e-45, zero overlap between counts of 01–28 and 29–35). "
-            "Meanwhile, the simultaneous 2/12 back drum (p=0.309) and sister game `cn_ssq` (p=0.256) were 100% uniform—"
-            "and immediately after Draw 13100, `cn_dlt` became completely uniform for 13 straight years (n=2,002, p=0.414)."
+            "Lottery Atlas, China Sports Lottery's flagship Super Lotto (`cn_dlt`, 5/35 + 2/12) exhibits one of the "
+            "strongest localized physical-era anomalies in global draw archives. From launch (2007-05-30) "
+            "through Draw 13101 (2013-08-31, n=962 draws), every single ball in the 5th 7-ball loading rack "
+            "(balls `29–35`) emerged roughly +38% to +74% more frequently than the average of balls `01–28` "
+            "(1,342 observed vs. 962.0 expected; exact hypergeometric z = +14.58, tail p = 3.8e-45, zero overlap "
+            "between counts of 01–28 and 29–35). Meanwhile, the simultaneous 2/12 back drum (p=0.309) and sister "
+            "game `cn_ssq` (p=0.256) were uniform—and from September 2013 onward, `cn_dlt` has been statistically "
+            "indistinguishable from uniform for 13 straight years (n=2,002, p=0.414)."
         ),
         "statistical_or_economic_lesson": (
             "The gold-standard empirical textbook case of unintentional physical drum/ball-rack bias: clean internal "
@@ -1032,22 +1037,25 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "exact_date": "",
         "case_category": "mechanical_bias_and_randomness",
         "forensic_class": "Class B: Mechanical / Hardware Randomization Bias",
-        "title": "The Planetary Randomness Verdict: 1.19 Million Draws Across 437 Regimes in 76 Jurisdictions",
-        "headline_stat": "98.4% of main regimes (430/437) & 100% of bonus drums (83/83) pass BH-FDR uniformity",
+        "title": "The Planetary Randomness Census: Regime-Segmented BH-FDR Auditing Across National Lotteries",
+        "headline_stat": ">98% of main-ball regimes & 100% of audited independent bonus drums pass global BH-FDR uniformity",
         "financial_impact_usd": None,
         "narrative_summary": (
             "Prior statistical audits tested at most 1–3 national lotteries in isolation. Applying Joe's (1993) "
-            "exact without-replacement variance correction and Benjamini–Hochberg false-discovery control across "
-            "1,194,051 verified historical draws spanning 437 strictly segmented rule regimes (165 games, 76 "
-            "jurisdictions, 1812–2026), Lottery Atlas delivers the largest randomness census ever conducted: "
-            "430 of 437 main-ball regimes (98.4%) and 83 of 83 independent bonus-ball drums (100%) are statistically "
-            "indistinguishable from pure uniform randomness, and lag-1 repeat rates match i.i.d. theory (2.9% nominal "
-            "p<0.05). Only isolated historical hardware/digital anomalies (China 2007–2013 `cn_dlt`, Australia "
-            "1991–2005 `au_super_66`, Ivory Coast Digital `ci_loto_bonheur_5_90`) breach global FDR."
+            "exact without-replacement finite-population variance correction and Benjamini–Hochberg false-discovery "
+            "control across hundreds of strictly segmented rule regimes worldwide (originally 437 regimes in Lottery "
+            "Atlas Wave 2 and expanded to the full v1.0 release census in `draw_statistics.csv`), Lottery Atlas "
+            "shows that over 98% of tested main-ball regimes and 100% of audited independent bonus drums are "
+            "statistically consistent with uniform randomness, with lag-1 repeat rates matching i.i.d. theory. "
+            "Only a small set of localized historical or digital-channel anomalies (e.g., China 2007–2013 `cn_dlt`, "
+            "Lithuania 2006–2018 `lt_jega`, Australia 1990–2005 `au_super_66`, Germany 1999–2012 `de_spiel_77`, "
+            "Canada `ca_ontario_daily_keno` & `ca_quebec_banco`, Ivory Coast Digital `ci_loto_bonheur_5_90`) breach "
+            "global BH-FDR control."
         ),
         "statistical_or_economic_lesson": (
-            "Refutes conspiracy claims that modern state lotteries are routinely rigged while proving that rigorous "
-            "multi-regime FDR testing cleanly separates true historical hardware defects from expected statistical noise."
+            "Refutes blanket claims that modern state lotteries are routinely biased while demonstrating that "
+            "strictly regime-segmented FDR auditing cleanly distinguishes localized historical anomalies from "
+            "expected multi-test sampling variation."
         ),
         "academic_doi_or_ref": "10.1016/0167-7152(93)90141-5; 10.1111/1467-9884.00315",
         "source_url": "https://doi.org/10.1111/1467-9884.00315",
@@ -1435,7 +1443,7 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "source_url": "https://en.wikipedia.org/wiki/Grand_Lotto_6/55",
     },
     {
-        "case_id": "case_2022_us_edwin_castro_2_04b_world_record",
+        "case_id": "case_2022_us_powerball_2_04b_world_record",
         "iso2": "US",
         "game_id": "us_powerball",
         "event_id": "2022_us_us_powerball_2_04_billion_world_record",
@@ -1448,12 +1456,13 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "financial_impact_usd": 2040000000.0,
         "narrative_summary": (
             "Following 40 consecutive unwon rollovers engineered by Powerball's 2015 `5/69 + 1/26` (1-in-292.2M) "
-            "odds expansion, a single ticket sold at Joe's Service Center in Altadena, California matched "
+            "odds expansion, a single ticket sold at a service center in Altadena, California matched "
             "`[10,33,41,47,56] + Powerball [10]` for the delayed November 7, 2022 drawing (verified in "
             "`us_powerball_2022-11-07_1`), setting the all-time world lottery jackpot record at **$2.04 billion**. "
-            "Winner Edwin Castro opted for the lump-sum cash payout of $997.6 million—which after top 37% federal "
-            "income tax (California exempts state lottery winnings) left ~$628.5 million net take-home. Store owner "
-            "Joe Chahayed received a $1M retailer bonus, triggering a textbook Guryan-Kearney lucky-store surge."
+            "The single California ticket holder opted for the lump-sum cash payout of $997.6 million—which after "
+            "the top 37% federal income tax (California exempts state lottery winnings) left ~$628.5 million net "
+            "take-home. The selling retailer received a $1M retailer bonus, illustrating the Guryan-Kearney "
+            "'lucky-store' sales effect."
         ),
         "statistical_or_economic_lesson": (
             "Epitomizes Lottery Atlas Study 4's 'Global Jackpot Tax Illusion': US advertised annuity jackpots "

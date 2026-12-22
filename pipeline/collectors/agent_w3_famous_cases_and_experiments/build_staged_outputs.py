@@ -679,6 +679,10 @@ def main() -> None:
     valid_categories = {
         "syndicate_and_math_arbitrage",
         "proven_criminal_rigging",
+        "alleged_rigging_no_conviction",
+        "broadcast_error_or_coincidence",
+        "governance_or_procurement_corruption",
+        "money_laundering_and_compliance",
         "mechanical_bias_and_randomness",
         "bizarre_coincidences_and_crowd_psychology",
         "collective_windfalls_and_villages",

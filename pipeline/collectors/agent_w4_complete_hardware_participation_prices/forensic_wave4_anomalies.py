@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-REPO = Path("/Users/alejandrotreny/Proyectos/lottery")
+REPO = Path(__file__).resolve().parents[3]
 OUT_JSON = REPO / "data/raw/agent_w4_complete_hardware_participation_prices/wave4_anomalies_stats.json"
 
 

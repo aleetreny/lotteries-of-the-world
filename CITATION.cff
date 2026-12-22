@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use Lottery Atlas or its datasets, please cite it as below."
-title: "Lottery Atlas — Global Historical, Economic and Draw-Distribution Database of National Lotteries"
+title: "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core)"
 type: dataset
-version: "0.1.0-dev"
+version: "1.0.0"
 date-released: "2026-12-22"
 repository-code: "https://github.com/aleetreny/lottery-atlas"
 license: CC-BY-4.0
@@ -17,11 +17,16 @@ keywords:
   - historical lottery draws
   - statistical randomness
   - public finance
+  - state fiscal capture
   - cultural traditions
   - open dataset
 abstract: >-
-  A global comparative database of national lotteries across sovereign states
-  and major territories, combining historical timelines, cultural traditions,
-  operator economics (sales, prize payouts, taxation and good-cause transfers),
-  game mechanics and rule regimes, and harmonized historical winning-number
-  draw archives with regime-aware statistical distribution diagnostics.
+  A global comparative relational database of national lotteries across 225
+  country/territory catalog entries, combining historical timelines, cultural
+  traditions, civic monuments, operator financials, decomposed state fiscal
+  capture, game-by-game profitability, draw hardware registries, regulation and
+  winner anonymity rules, unclaimed prizes, charity/postcode lotteries,
+  longitudinal macro-shock panels, statutory prize tiers, and verified official
+  and open-license historical winning-number draw archives with regime-aware
+  statistical distribution diagnostics. Curated dataset and documentation are
+  licensed under CC BY 4.0; pipeline and analysis code under MIT.

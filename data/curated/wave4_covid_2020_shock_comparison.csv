@@ -1,26 +1,26 @@
-iso2,country_name_en,online_digital_sales_share_pct,yoy_nominal_local_growth_pct,yoy_real_local_growth_pct,real_gdp_growth_pct,scope_flag
-LV,Latvia,,18.3437,18.08497581798281,-3.4784,pure_lottery
-TW,Taiwan,0.0,10.8256,11.047695390781564,3.4,pure_lottery
-GB,United Kingdom,51.0,9.6621,8.587625446209767,-10.0479,pure_lottery
-DE,Germany,24.0,8.2192,8.062617267579286,-4.0307,pure_lottery
-SG,Singapore,,5.9524,6.1350584355676085,-3.6108,blended_casino_sports
-IE,Ireland,18.1,3.8892,4.229195636165173,6.9833,pure_lottery
-NO,Norway,81.0,4.3404,3.0062628831375893,-1.3606,blended_casino_sports
-JP,Japan,30.0,2.8874,2.9131282820705318,-4.2833,pure_lottery
-HU,Hungary,33.0,6.045,2.6307817824434476,-4.3387,blended_casino_sports
-CZ,Czechia,39.5,5.0063,1.7884613706884211,-5.3049,pure_lottery
-AU,Australia,40.9,1.5776,0.7245636702764235,-0.1108,pure_lottery
-BE,Belgium,27.0,-0.2841,-1.0135312879391734,-4.793,pure_lottery
-US,United States,,-0.8079,-2.0166229394193103,-2.0814,pure_lottery
-PL,Poland,,-0.3152,-3.5692554740288873,-2.0356,pure_lottery
-DK,Denmark,50.0,-5.2231,-5.622505556484958,-1.7801,blended_casino_sports
-NL,Netherlands,,-5.6701,-6.85113446610427,-3.868,pure_lottery
-FR,France,14.0,-7.4265,-7.866621150762809,-7.4406,blended_casino_sports
-SE,Sweden,59.0,-10.549,-10.992524251654,-1.9338,blended_casino_sports
-IT,Italy,,-17.4595,-17.34568500825636,-8.7212,pure_lottery
-ES,Spain,3.0,-19.1974,-18.93588717201693,-10.9401,pure_lottery
-FI,Finland,60.0,-25.4569,-25.672672232509044,-2.491,blended_casino_sports
-CN,China,0.0,-24.4694,-26.253619919663663,2.3395,pure_lottery
-GR,Greece,32.0,-30.2558,-29.374750006328952,-9.1962,blended_casino_sports
-HK,Hong Kong,,-39.0313,-39.183948289792625,-6.5448,pure_lottery
-CA,Canada,,-38.8363,-39.27172175501653,-5.0382,blended_casino_sports
+iso2,country_name_en,online_digital_sales_share_pct,digital_survey_year,yoy_nominal_local_growth_pct,yoy_real_local_growth_pct,real_gdp_growth_pct,scope_flag
+LV,Latvia,,2024,18.3437,18.08497581798281,-3.4784,pure_lottery
+TW,Taiwan,0.0,2024,10.8256,11.047695390781564,3.4,pure_lottery
+GB,United Kingdom,51.0,2024,9.6621,8.587625446209767,-10.0479,pure_lottery
+DE,Germany,24.0,2023,8.2192,8.062617267579286,-4.0307,pure_lottery
+SG,Singapore,,2023,5.9524,6.1350584355676085,-3.6108,blended_casino_sports
+IE,Ireland,18.1,2024,3.8892,4.229195636165173,6.9833,pure_lottery
+NO,Norway,81.0,2024,4.3404,3.0062628831375893,-1.3606,blended_casino_sports
+JP,Japan,30.0,2022,2.8874,2.9131282820705318,-4.2833,pure_lottery
+HU,Hungary,33.0,2024,6.045,2.6307817824434476,-4.3387,blended_casino_sports
+CZ,Czechia,39.5,2024,5.0063,1.7884613706884211,-5.3049,pure_lottery
+AU,Australia,40.9,2024,1.5776,0.7245636702764235,-0.1108,pure_lottery
+BE,Belgium,27.0,2024,-0.2841,-1.0135312879391734,-4.793,pure_lottery
+US,United States,,2024,-0.8079,-2.0166229394193103,-2.0814,blended_casino_sports
+PL,Poland,,2024,-0.3152,-3.5692554740288873,-2.0356,blended_casino_sports
+DK,Denmark,50.0,2024,-5.2231,-5.622505556484958,-1.7801,blended_casino_sports
+NL,Netherlands,,2024,-5.6701,-6.85113446610427,-3.868,blended_casino_sports
+FR,France,14.0,2024,-7.4265,-7.866621150762809,-7.4406,pure_lottery
+SE,Sweden,59.0,2024,-10.549,-10.992524251654,-1.9338,blended_casino_sports
+IT,Italy,,2024,-17.4595,-17.34568500825636,-8.7212,pure_lottery
+ES,Spain,3.0,2024,-19.1974,-18.93588717201693,-10.9401,pure_lottery
+FI,Finland,60.0,2024,-25.4569,-25.672672232509044,-2.491,blended_casino_sports
+CN,China,0.0,2024,-24.4694,-26.253619919663663,2.3395,pure_lottery
+GR,Greece,32.0,2024,-30.2558,-29.374750006328952,-9.1962,blended_casino_sports
+HK,Hong Kong,,2021,-39.0313,-39.183948289792625,-6.5448,pure_lottery
+CA,Canada,,2022,-38.8363,-39.27172175501653,-5.0382,blended_casino_sports

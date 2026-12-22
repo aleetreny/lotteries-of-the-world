@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-22T18:33:45Z",
+  "audit_blockers_addressed": [
+    "M11 (Opus)",
+    "M19 (Astra)"
+  ],
+  "source_url": "https://datachart.500.com/dlt/history/newinc/history.php?start=07001&end=13101",
+  "local_raw_path": "data/raw/agent_w5_rights_and_official_supplements/cn_dlt_500com_07001_13101.html",
+  "window_first_issue": "07001",
+  "window_first_date": "2007-05-30",
+  "window_last_issue": "13101",
+  "window_last_date": "2013-08-31",
+  "parsed_500com_draws": 962,
+  "duckdb_draws_in_window": 962,
+  "exact_date_and_balls_matches": 962,
+  "exact_balls_matches": 962,
+  "date_mismatches": [],
+  "ball_mismatches": [],
+  "missing_in_500com": [],
+  "extra_in_500com": [],
+  "independent_500com_replication": {
+    "n_draws": 962,
+    "front_drum_chi2_hypergeom_df34": 283.51,
+    "block5_balls_29_35_counts": {
+      "29": 199,
+      "30": 182,
+      "31": 173,
+      "32": 200,
+      "33": 216,
+      "34": 171,
+      "35": 201
+    },
+    "block5_sum_observed": 1342,
+    "block5_sum_expected": 962.0,
+    "block5_z_score_hypergeom": 14.5824,
+    "balls_1_28_mean": 123.8571,
+    "block5_pct_elevation_range_vs_1_28_mean": [
+      38.06,
+      74.39
+    ]
+  }
+}

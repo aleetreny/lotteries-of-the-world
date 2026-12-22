@@ -976,7 +976,7 @@ def main() -> None:
         sid = f"{AGENT_SLUG}_lg_{key}"
         g_row, r_row = make_game_and_regime(
             gid, op_id, iso2, gname, mech, ccy, k, n, mn, mx, m, b, same_pool, b_min, b_max,
-            is_flagship=is_fl, draw_freq=freq, effective_from="1995-01-01", context=ctx, source_url=url,
+            is_flagship=is_fl, draw_freq=freq, effective_from="", context=ctx, source_url=url,
         )
         cnt = 0
         seq_map: dict[str, int] = defaultdict(int)
@@ -1056,7 +1056,7 @@ def main() -> None:
         sid = f"{AGENT_SLUG}_magayo_{key}"
         g_row, r_row = make_game_and_regime(
             gid, op_id, iso2, gname, mech, ccy, k, n, mn, mx, m, b, same_pool, b_min, b_max,
-            is_flagship=is_fl, draw_freq=freq, effective_from="1995-01-01", context=ctx, source_url=url,
+            is_flagship=is_fl, draw_freq=freq, effective_from="", context=ctx, source_url=url,
         )
         cnt = 0
         for row in d.get("draws", []):

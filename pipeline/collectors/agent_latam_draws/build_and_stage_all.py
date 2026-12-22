@@ -141,11 +141,20 @@ def parse_brazil_caixa(
                 base_extra["valor_arrecadado_brl"] = float(rec["valorArrecadado"])
 
             if slug == "duplasena":
-                # Two independent 6/50 draws per concurso: [:6] = 1º Sorteio, [6:12] = 2º Sorteio
+                # Two independent 6/50 draws per concurso: [:6] = 1º Sorteio, [6:12] = 2º Sorteio.
+                # Historical concursos (<June 2016) had 3 tiers per draw (6 total: indices 0 & 3 for "6 acertos"),
+                # whereas post-June 2016 concursos have 4 tiers per draw (8 total: indices 0 & 4 for "6 acertos").
+                # Select strictly by tier description ("6 acertos") rather than positional index!
                 if len(dez_raw) != 12:
                     continue
+                sena_indices = [
+                    idx_p for idx_p, p0 in enumerate(premiacoes)
+                    if "6" in str(p0.get("descricao", "")).lower()
+                ]
+                idx_s1 = sena_indices[0] if len(sena_indices) >= 1 else 0
+                idx_s2 = sena_indices[1] if len(sena_indices) >= 2 else (3 if len(premiacoes) == 6 else 4)
                 for s_idx, (slc_dez, s_name, faixa_i) in enumerate(
-                    [(dez_raw[:6], "1_sorteio", 0), (dez_raw[6:12], "2_sorteio", 4)],
+                    [(dez_raw[:6], "1_sorteio", idx_s1), (dez_raw[6:12], "2_sorteio", idx_s2)],
                     start=1,
                 ):
                     date_seq[(game_id, draw_date)] += 1
