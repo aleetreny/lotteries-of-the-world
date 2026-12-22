@@ -24,7 +24,7 @@ _local/
 *.xlsx
 *.pdf
 
-# Keep curated Zenodo-ready lightweight CSV/metadata manifests tracked (exclude huge multi-MB parquet/csv raw draws from git if >25MB)
-data/curated/draws.parquet
+# Keep curated Zenodo-ready lightweight CSVs tracked in Git; keep heavy Parquet/gz/DuckDB on disk for local queries & Zenodo packaging
+data/curated/*.parquet
 data/curated/draws.csv
 data/curated/draws.csv.gz
