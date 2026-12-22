@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use Lottery Atlas or its datasets, please cite it as below."
+title: "Lottery Atlas — Global Historical, Economic and Draw-Distribution Database of National Lotteries"
+type: dataset
+version: "0.1.0-dev"
+date-released: "2026-12-22"
+repository-code: "https://github.com/aleetreny/lottery-atlas"
+license: CC-BY-4.0
+authors:
+  - family-names: "Treny Ortega"
+    given-names: "Alejandro"
+    orcid: "https://orcid.org/0009-0006-5270-0481"
+    affiliation: "University College London"
+keywords:
+  - national lotteries
+  - gambling economics
+  - historical lottery draws
+  - statistical randomness
+  - public finance
+  - cultural traditions
+  - open dataset
+abstract: >-
+  A global comparative database of national lotteries across sovereign states
+  and major territories, combining historical timelines, cultural traditions,
+  operator economics (sales, prize payouts, taxation and good-cause transfers),
+  game mechanics and rule regimes, and harmonized historical winning-number
+  draw archives with regime-aware statistical distribution diagnostics.

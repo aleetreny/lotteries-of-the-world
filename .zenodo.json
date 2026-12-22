@@ -1,0 +1,26 @@
+{
+  "title": "Lottery Atlas — Global Historical, Economic and Draw-Distribution Database of National Lotteries",
+  "upload_type": "dataset",
+  "version": "0.1.0-draft",
+  "publication_date": "2026-12-22",
+  "description": "<p>Global comparative database of national lotteries worldwide: country legal status and taxation, national operators and multi-year financial flows (sales, prizes distributed, return-to-player ratios, and good causes), game mechanics and rule-change regimes, historical timeline and cultural traditions, and harmonized historical winning-number draw archives with regime-aware uniformity and distribution diagnostics.</p>",
+  "creators": [
+    {
+      "name": "Treny Ortega, Alejandro",
+      "affiliation": "University College London",
+      "orcid": "0009-0006-5270-0481"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "national lotteries",
+    "historical draws",
+    "return to player",
+    "public finance",
+    "probability",
+    "statistical uniformity",
+    "comparative economics"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,283 @@
+"""Canonical schema, provenance helpers, and validation utilities for Lottery Atlas."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DATA_RAW = REPO_ROOT / "data" / "raw"
+DATA_STAGED = REPO_ROOT / "data" / "staged"
+DATA_CURATED = REPO_ROOT / "data" / "curated"
+DATA_DB = REPO_ROOT / "data" / "db"
+
+SCHEMAS: dict[str, list[str]] = {
+    "countries": [
+        "iso2",
+        "iso3",
+        "country_name_en",
+        "country_name_es",
+        "region",
+        "subregion",
+        "currency_code",
+        "has_national_lottery",
+        "legal_status_summary",
+        "first_recorded_lottery_year",
+        "modern_national_lottery_year",
+        "state_monopoly_model",
+        "tax_regime_type",
+        "tax_rate_top_pct",
+        "tax_exempt_threshold_local",
+        "tax_notes",
+        "gdp_usd",
+        "gdp_per_capita_usd",
+        "population",
+        "macro_year",
+        "fx_local_per_usd",
+        "fx_year",
+        "cultural_tradition_summary",
+        "notable_annual_event",
+        "confidence_grade",
+        "source_urls",
+    ],
+    "operators": [
+        "operator_id",
+        "iso2",
+        "participating_iso2",
+        "operator_name",
+        "native_name",
+        "founded_year",
+        "status",
+        "ownership_type",
+        "regulator_name",
+        "associations",
+        "website_url",
+        "beneficiary_causes",
+        "beneficiary_notes",
+        "latest_fiscal_year",
+        "annual_sales_local",
+        "annual_sales_currency",
+        "annual_sales_usd",
+        "annual_prizes_paid_local",
+        "annual_prizes_paid_usd",
+        "annual_good_causes_usd",
+        "overall_payout_ratio_pct",
+        "good_causes_ratio_pct",
+        "source_urls",
+        "notes",
+    ],
+    "operator_financials": [
+        "operator_id",
+        "iso2",
+        "fiscal_year",
+        "currency_code",
+        "gross_sales_local",
+        "prizes_paid_local",
+        "good_causes_local",
+        "gross_sales_usd",
+        "prizes_paid_usd",
+        "good_causes_usd",
+        "payout_ratio_pct",
+        "source_type",
+        "source_url",
+        "notes",
+    ],
+    "games": [
+        "game_id",
+        "operator_id",
+        "iso2",
+        "game_name",
+        "native_name",
+        "is_national_flagship",
+        "mechanic_family",
+        "draw_mechanism",
+        "launch_year",
+        "end_year",
+        "status",
+        "draw_frequency",
+        "current_main_pick_k",
+        "current_main_pool_n",
+        "current_bonus_pick_m",
+        "current_bonus_pool_b",
+        "bonus_from_same_pool",
+        "ticket_space_size",
+        "jackpot_odds_denominator",
+        "ticket_price_local",
+        "ticket_price_currency",
+        "ticket_price_usd",
+        "nominal_rtp_pct",
+        "jackpot_structure",
+        "record_jackpot_local",
+        "record_jackpot_currency",
+        "record_jackpot_usd",
+        "record_jackpot_date",
+        "annual_prize_pool_usd",
+        "tradition_and_context",
+        "source_urls",
+    ],
+    "game_rule_regimes": [
+        "regime_id",
+        "game_id",
+        "effective_from",
+        "effective_to",
+        "main_pick_k",
+        "main_pool_n",
+        "main_min_val",
+        "main_max_val",
+        "bonus_pick_m",
+        "bonus_pool_b",
+        "bonus_from_same_pool",
+        "bonus_min_val",
+        "bonus_max_val",
+        "ticket_space_size",
+        "jackpot_odds_denominator",
+        "ticket_price_local",
+        "currency_code",
+        "change_notes",
+        "source_url",
+    ],
+    "historical_timeline": [
+        "event_id",
+        "year",
+        "exact_date",
+        "iso2",
+        "game_id",
+        "operator_id",
+        "category",
+        "title",
+        "description",
+        "significance_score",
+        "source_url",
+        "source_citation",
+    ],
+    "draws": [
+        "draw_id",
+        "game_id",
+        "iso2",
+        "draw_date",
+        "draw_year",
+        "draw_number",
+        "main_numbers",
+        "main_numbers_drawn_order",
+        "bonus_numbers",
+        "ticket_number_str",
+        "extra_label",
+        "jackpot_local",
+        "jackpot_currency",
+        "jackpot_winners",
+        "total_prize_pool_local",
+        "source_id",
+    ],
+    "sources_manifest": [
+        "source_id",
+        "agent_slug",
+        "title",
+        "url",
+        "local_path",
+        "sha256",
+        "file_bytes",
+        "accessed_at",
+        "license_or_terms",
+        "zenodo_tier",
+        "record_count",
+        "notes",
+    ],
+}
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def make_draw_id(game_id: str, draw_date: str, seq: int | str = 1) -> str:
+    return f"{game_id}_{draw_date}_{seq}"
+
+
+def json_int_list(vals: Iterable[int] | None, sort: bool = True) -> str:
+    if vals is None:
+        return ""
+    cleaned = [int(v) for v in vals if v is not None and str(v).strip() != ""]
+    if not cleaned:
+        return ""
+    if sort:
+        cleaned = sorted(cleaned)
+    return json.dumps(cleaned, separators=(",", ":"))
+
+
+def write_staged_table(
+    agent_slug: str,
+    table_name: str,
+    rows: list[dict[str, Any]] | pd.DataFrame,
+    as_parquet: bool = False,
+) -> Path:
+    """Validate columns against SCHEMAS and write to data/staged/<agent_slug>/."""
+    if table_name not in SCHEMAS:
+        raise ValueError(f"Unknown table_name={table_name!r}; expected one of {list(SCHEMAS)}")
+    cols = SCHEMAS[table_name]
+    out_dir = DATA_STAGED / agent_slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    df = rows.copy() if isinstance(rows, pd.DataFrame) else pd.DataFrame(rows)
+    for col in cols:
+        if col not in df.columns:
+            df[col] = None
+    df = df[cols]
+
+    if as_parquet:
+        out_path = out_dir / f"{table_name}.parquet"
+        df.to_parquet(out_path, index=False)
+    else:
+        out_path = out_dir / f"{table_name}.csv"
+        df.to_csv(out_path, index=False, quoting=csv.QUOTE_MINIMAL)
+    return out_path
+
+
+def build_source_entry(
+    source_id: str,
+    agent_slug: str,
+    title: str,
+    url: str,
+    local_path: Path | None,
+    license_or_terms: str,
+    zenodo_tier: str,
+    record_count: int = 0,
+    notes: str = "",
+) -> dict[str, Any]:
+    sha = ""
+    size = 0
+    rel = ""
+    if local_path is not None and local_path.exists():
+        sha = sha256_file(local_path)
+        size = local_path.stat().st_size
+        try:
+            rel = str(local_path.resolve().relative_to(REPO_ROOT.resolve()))
+        except ValueError:
+            rel = str(local_path)
+    return {
+        "source_id": source_id,
+        "agent_slug": agent_slug,
+        "title": title,
+        "url": url,
+        "local_path": rel,
+        "sha256": sha,
+        "file_bytes": size,
+        "accessed_at": utc_now_iso(),
+        "license_or_terms": license_or_terms,
+        "zenodo_tier": zenodo_tier,
+        "record_count": int(record_count),
+        "notes": notes,
+    }
