@@ -247,3 +247,26 @@ Live-harvested **Wikimedia Commons** open-license (Public Domain / CC0 / CC BY /
 ### Table 15: `macro_indicators_ppp`
 World Bank PPP macroeconomic, income inequality (`SI.POV.GINI`), and adult/urban demographic indicators across 217 economies (`gdp_ppp_usd`, `gdp_per_capita_ppp_usd`, `ppp_conversion_factor`, `gini_index`, `adult_pop_15plus_pct`, `urban_pop_pct`).
 
+---
+
+## Wave 3 Flagship Extension Tables (Tables 16–21 — Completing the 20 Canonical Source Tables + Derived Statistics)
+
+### Table 16: `state_fiscal_capture`
+Comprehensive "Double-Dip / Triple-Dip" sovereign and subnational state fiscal capture ledger (`fiscal_id`, `iso2`, `jurisdiction_name`, `jurisdiction_level`, `fiscal_year`, `currency_code`, `gross_sales_usd`, `prizes_paid_usd`, `retailer_commissions_usd`, `operating_admin_costs_usd`, `direct_state_transfer_usd`, `operator_gaming_tax_usd`, `est_winner_tax_clawback_usd`, `total_state_capture_usd`, `total_state_capture_pct_sales`, `total_gov_tax_revenue_usd`, `lottery_pct_gov_tax_revenue`, `primary_beneficiary_earmark`, `earmark_breakdown_notes`, `scope_flag`, `source_url`) covering **52 sovereign nations/territories + all 45 active US lottery states**.
+
+### Table 17: `game_profitability_economics`
+Game-by-game and product-category profitability economics across **28 countries & 43 canonical operators** (`prof_id`, `game_id`, `operator_id`, `iso2`, `product_category`, `game_or_category_name`, `fiscal_year`, `currency_code`, `annual_sales_local`, `annual_sales_usd`, `share_of_operator_sales_pct`, `prizes_paid_usd`, `rtp_pct`, `gross_gaming_margin_pct`, `est_operating_and_retail_pct`, `net_state_profit_margin_pct`, `net_state_profit_usd`, `effective_post_tax_state_take_pct`, `notes`, `source_url`).
+
+### Table 18: `draw_hardware_and_rng`
+Global draw hardware, ball physics, manufacturer, and RNG migration census across **152 games & 66 jurisdictions** (`hardware_id`, `game_id`, `iso2`, `draw_mechanism_type`, `machine_manufacturer`, `machine_model`, `ball_material`, `ball_weight_grams`, `n_ball_sets_rotated`, `rng_migration_year`, `independent_audit_body`, `live_broadcast_status`, `known_hardware_changes`, `source_url`), including the UK NS&I `gb_premium_bonds` ERNIE 1–5 optical quantum QRNG benchmark.
+
+### Table 19: `participation_and_demographics`
+Cross-national adult participation, online/digital sales shares, Quick-Pick vs. manual splits, retail POS density per 100k adults, and peer-reviewed **Suits Regressivity Indices** across **67 countries** (`part_id`, `iso2`, `country_name_en`, `survey_year`, `adult_participation_annual_pct`, `weekly_regular_players_pct`, `online_digital_sales_share_pct`, `quick_pick_share_pct`, `manual_pick_share_pct`, `retail_pos_count`, `retail_pos_per_100k_adults`, `suits_regressivity_index`, `suits_source_citation`, `demographic_profile_notes`, `source_url`).
+
+### Table 20: `ticket_price_history`
+Longitudinal nominal, CPI-adjusted real 2025-USD, and **wage-minutes affordability** ticket price milestones across **61 flagship games & 50 jurisdictions (1812–2026)** (`price_id`, `game_id`, `iso2`, `effective_year`, `effective_date`, `ticket_price_local`, `currency_code`, `ticket_price_usd_nominal`, `ticket_price_usd_2025_real`, `est_wage_minutes_to_buy`, `jackpot_odds_at_date`, `notes`, `source_url`).
+
+### Table 21: `famous_cases_dossier`
+Curated living-museum dossiers of **76 verified scandals, syndicate exploits, physical anomalies, economic natural experiments, and cultural milestones** across **27 jurisdictions** (`case_id`, `iso2`, `game_id`, `event_id`, `year`, `exact_date`, `case_category`, `forensic_class`, `title`, `headline_stat`, `financial_impact_usd`, `narrative_summary`, `statistical_or_economic_lesson`, `academic_doi_or_ref`, `source_url`), with 70/76 backed by verified academic DOIs.
+
+

@@ -1,4 +1,4 @@
-"""Unify all Wave-1 + Wave-2 staged agent tables into data/db/lottery_atlas.duckdb and data/curated/."""
+"""Unify all Wave-1 + Wave-2 + Wave-3 staged agent tables (20 canonical tables) into DuckDB & curated files."""
 
 from __future__ import annotations
 
@@ -319,7 +319,8 @@ def _compute_exact_odds(row: pd.Series) -> Any:
     existing = row.get("jackpot_odds_denominator")
     if pd.notna(existing) and existing > 0:
         return int(existing)
-    if str(row.get("mechanic_family") or "").strip() == "keno_style":
+    mech = str(row.get("mechanic_family") or "").strip()
+    if mech in {"keno_style", "hybrid", "digits_draw"}:
         return pd.NA
     ts = row.get("ticket_space_size")
     k = row.get("current_main_pick_k") if "current_main_pick_k" in row else row.get("main_pick_k")
@@ -330,12 +331,13 @@ def _compute_exact_odds(row: pd.Series) -> Any:
 
     if pd.notna(ts) and int(ts) > 0 and (pd.isna(k) or int(k) == 0):
         return int(ts)
-    if pd.notna(k) and pd.notna(n) and int(k) > 0 and int(n) >= int(k):
+    if pd.notna(k) and pd.notna(n) and 0 < int(k) <= 15 and int(n) >= int(k):
         odds = math.comb(int(n), int(k))
         if pd.notna(m) and pd.notna(b) and int(m) > 0 and int(b) >= int(m):
             if same_pool is not True:
                 odds *= math.comb(int(b), int(m))
-        return int(odds)
+        if odds <= 9_000_000_000_000_000_000:
+            return int(odds)
     return pd.NA
 
 
@@ -523,6 +525,8 @@ def build_games() -> pd.DataFrame:
             "agent_w2_americas_draws_expansion",
             "agent_w2_apac_africa_expansion",
             "agent_w2_prize_structure_and_jackpots",
+            "agent_w3_global_draws_deepening_a",
+            "agent_w3_global_draws_deepening_b",
         ],
         pipe_union_cols={"source_urls"},
     )
@@ -555,7 +559,7 @@ def build_games() -> pd.DataFrame:
     return df.sort_values(["iso2", "game_id"]).reset_index(drop=True)
 
 
-def build_game_rule_regimes() -> pd.DataFrame:
+def build_game_rule_regimes(games_df: pd.DataFrame | None = None) -> pd.DataFrame:
     dfs = _load_staged("game_rule_regimes")
     for _, df in dfs:
         df["game_id"] = df["game_id"].map(_canon_game)
@@ -572,6 +576,8 @@ def build_game_rule_regimes() -> pd.DataFrame:
             "agent_w2_europe_draws_expansion",
             "agent_w2_americas_draws_expansion",
             "agent_w2_apac_africa_expansion",
+            "agent_w3_global_draws_deepening_a",
+            "agent_w3_global_draws_deepening_b",
         ],
     )
     if df.empty:
@@ -593,7 +599,15 @@ def build_game_rule_regimes() -> pd.DataFrame:
         ],
     )
     df = _to_bool_cols(df, ["bonus_from_same_pool"])
-    df["jackpot_odds_denominator"] = df.apply(_compute_exact_odds, axis=1).astype("Int64")
+    if games_df is not None and not games_df.empty:
+        mech_map = games_df.set_index("game_id")["mechanic_family"].to_dict()
+        df["_mech_tmp"] = df["game_id"].map(mech_map)
+        df["jackpot_odds_denominator"] = df.apply(
+            lambda r: _compute_exact_odds(pd.Series({**r.to_dict(), "mechanic_family": r["_mech_tmp"]})), axis=1
+        ).astype("Int64")
+        df = df.drop(columns=["_mech_tmp"])
+    else:
+        df["jackpot_odds_denominator"] = df.apply(_compute_exact_odds, axis=1).astype("Int64")
     return df.sort_values(["game_id", "effective_from", "regime_id"]).reset_index(drop=True)
 
 
@@ -671,16 +685,21 @@ def build_draws(regimes_df: pd.DataFrame) -> pd.DataFrame:
         )
         has_outcome = (df["main_numbers"] != "") | (df["ticket_number_str"] != "") | (df["bonus_numbers"] != "")
         df = df[has_outcome]
-        # Prefer richer rows (e.g. Wave-2 jackpot_winners / jackpot_local enrichments) when deduplicating by draw_id
+        # Prefer richer rows (e.g. Wave-2/3 jackpot_winners / jackpot_local / prize_pool enrichments) when deduplicating by draw_id
         df["_richness"] = (
             df["jackpot_winners"].notna().astype(int) * 4
             + df["jackpot_local"].notna().astype(int) * 2
+            + df["total_prize_pool_local"].notna().astype(int)
             + (df["main_numbers_drawn_order"] != "").astype(int)
             + (df["extra_label"] != "").astype(int)
         )
         parts.append(df)
 
     all_draws = pd.concat(parts, ignore_index=True)
+
+    # Remove verified upstream mirror copy-paste duplicate caught by Wave-3 forensic audit against official latloto.lv
+    # (lv_keno_2014-06-15_2 duplicated Day session D balls into Evening session V; lv_keno_2014-06-15_4 is the true V draw)
+    all_draws = all_draws[all_draws["draw_id"] != "lv_keno_2014-06-15_2"].copy()
 
     # Coalesce duplicate draw_ids so Wave-2 jackpot/winner enrichment merges cleanly into Wave-1 base rows!
     dup_mask = all_draws.duplicated(subset=["draw_id"], keep=False)
@@ -746,6 +765,8 @@ def build_simple_table(
             df["iso2"] = df["iso2"].astype(str).str.strip().str.upper()
         if "game_id" in df.columns:
             df["game_id"] = df["game_id"].map(lambda x: "" if _is_empty(x) else _canon_game(x))
+        if "operator_id" in df.columns:
+            df["operator_id"] = df["operator_id"].map(lambda x: "" if _is_empty(x) else _canon_op(x))
     df = _coalesce_records(dfs, pk_cols=pk_cols)
     if df.empty:
         return pd.DataFrame(columns=SCHEMAS[table_name])
@@ -759,12 +780,12 @@ def main() -> None:
     DATA_CURATED.mkdir(parents=True, exist_ok=True)
     DATA_DB.mkdir(parents=True, exist_ok=True)
 
-    print("Building unified Wave 1 + Wave 2 tables from data/staged/* ...")
+    print("Building unified Wave 1 + Wave 2 + Wave 3 tables (20 canonical tables) from data/staged/* ...")
     countries = build_countries()
     operators = build_operators()
     operator_financials = build_operator_financials(countries)
     games = build_games()
-    regimes = build_game_rule_regimes()
+    regimes = build_game_rule_regimes(games)
     timeline = build_historical_timeline()
     draws = build_draws(regimes)
     sources = build_sources_manifest()
@@ -812,6 +833,99 @@ def main() -> None:
         sort_cols=["iso2"],
     )
 
+    # Wave-3 flagship enrichment tables (6 new tables)
+    state_fiscal_capture = build_simple_table(
+        "state_fiscal_capture",
+        pk_cols=["fiscal_id"],
+        float_cols=[
+            "gross_sales_usd",
+            "prizes_paid_usd",
+            "retailer_commissions_usd",
+            "operating_admin_costs_usd",
+            "direct_state_transfer_usd",
+            "operator_gaming_tax_usd",
+            "est_winner_tax_clawback_usd",
+            "total_state_capture_usd",
+            "total_state_capture_pct_sales",
+            "total_gov_tax_revenue_usd",
+            "lottery_pct_gov_tax_revenue",
+        ],
+        int_cols=["fiscal_year"],
+        sort_cols=["jurisdiction_level", "total_state_capture_usd"],
+    )
+    if not state_fiscal_capture.empty:
+        state_fiscal_capture = state_fiscal_capture.sort_values(
+            ["jurisdiction_level", "total_state_capture_usd"], ascending=[True, False], na_position="last"
+        ).reset_index(drop=True)
+
+    game_profitability = build_simple_table(
+        "game_profitability_economics",
+        pk_cols=["prof_id"],
+        float_cols=[
+            "annual_sales_local",
+            "annual_sales_usd",
+            "share_of_operator_sales_pct",
+            "prizes_paid_usd",
+            "rtp_pct",
+            "gross_gaming_margin_pct",
+            "est_operating_and_retail_pct",
+            "net_state_profit_margin_pct",
+            "net_state_profit_usd",
+            "effective_post_tax_state_take_pct",
+        ],
+        int_cols=["fiscal_year"],
+        sort_cols=["iso2", "net_state_profit_usd"],
+    )
+    if not game_profitability.empty:
+        game_profitability = game_profitability.sort_values(
+            ["iso2", "net_state_profit_usd"], ascending=[True, False], na_position="last"
+        ).reset_index(drop=True)
+
+    draw_hardware = build_simple_table(
+        "draw_hardware_and_rng",
+        pk_cols=["hardware_id"],
+        float_cols=["ball_weight_grams"],
+        int_cols=["n_ball_sets_rotated", "rng_migration_year"],
+        sort_cols=["iso2", "game_id"],
+    )
+
+    participation_demo = build_simple_table(
+        "participation_and_demographics",
+        pk_cols=["part_id"],
+        float_cols=[
+            "adult_participation_annual_pct",
+            "weekly_regular_players_pct",
+            "online_digital_sales_share_pct",
+            "quick_pick_share_pct",
+            "manual_pick_share_pct",
+            "retail_pos_per_100k_adults",
+            "suits_regressivity_index",
+        ],
+        int_cols=["survey_year", "retail_pos_count"],
+        sort_cols=["iso2"],
+    )
+
+    ticket_price_history = build_simple_table(
+        "ticket_price_history",
+        pk_cols=["price_id"],
+        float_cols=[
+            "ticket_price_local",
+            "ticket_price_usd_nominal",
+            "ticket_price_usd_2025_real",
+            "est_wage_minutes_to_buy",
+        ],
+        int_cols=["effective_year", "jackpot_odds_at_date"],
+        sort_cols=["iso2", "game_id", "effective_year", "effective_date"],
+    )
+
+    famous_cases = build_simple_table(
+        "famous_cases_dossier",
+        pk_cols=["case_id"],
+        float_cols=["financial_impact_usd"],
+        int_cols=["year"],
+        sort_cols=["year", "case_id"],
+    )
+
     tables = {
         "countries": countries,
         "operators": operators,
@@ -827,6 +941,12 @@ def main() -> None:
         "cultural_traditions_catalog": cultural_traditions,
         "archival_media_manifest": archival_media,
         "macro_indicators_ppp": macro_ppp,
+        "state_fiscal_capture": state_fiscal_capture,
+        "game_profitability_economics": game_profitability,
+        "draw_hardware_and_rng": draw_hardware,
+        "participation_and_demographics": participation_demo,
+        "ticket_price_history": ticket_price_history,
+        "famous_cases_dossier": famous_cases,
     }
 
     for name, df in tables.items():
@@ -976,10 +1096,73 @@ def main() -> None:
         ORDER BY gr.gross_sales_usd DESC NULLS LAST, gg.ggr_revenue_usd DESC NULLS LAST, c.iso2
     """)
 
+    con.execute("""
+        CREATE OR REPLACE VIEW v_state_profit_rankings AS
+        SELECT
+            s.fiscal_id,
+            s.iso2,
+            s.jurisdiction_name,
+            s.jurisdiction_level,
+            c.region,
+            s.fiscal_year,
+            s.scope_flag,
+            s.gross_sales_usd,
+            s.prizes_paid_usd,
+            s.direct_state_transfer_usd,
+            s.operator_gaming_tax_usd,
+            s.est_winner_tax_clawback_usd,
+            s.total_state_capture_usd,
+            s.total_state_capture_pct_sales,
+            s.total_gov_tax_revenue_usd,
+            s.lottery_pct_gov_tax_revenue,
+            s.primary_beneficiary_earmark,
+            c.tax_regime_type,
+            c.tax_rate_top_pct,
+            m.gdp_per_capita_ppp_usd,
+            m.gini_index
+        FROM state_fiscal_capture s
+        LEFT JOIN countries c ON s.iso2 = c.iso2
+        LEFT JOIN macro_indicators_ppp m ON s.iso2 = m.iso2
+        ORDER BY s.jurisdiction_level, s.total_state_capture_usd DESC NULLS LAST
+    """)
+
+    con.execute("""
+        CREATE OR REPLACE VIEW v_game_profitability_rankings AS
+        SELECT
+            gp.prof_id,
+            gp.iso2,
+            c.country_name_en,
+            c.region,
+            gp.operator_id,
+            o.operator_name,
+            gp.game_id,
+            gp.product_category,
+            gp.game_or_category_name,
+            gp.fiscal_year,
+            gp.annual_sales_usd,
+            gp.share_of_operator_sales_pct,
+            gp.prizes_paid_usd,
+            gp.rtp_pct,
+            gp.gross_gaming_margin_pct,
+            gp.est_operating_and_retail_pct,
+            gp.net_state_profit_margin_pct,
+            gp.net_state_profit_usd,
+            gp.effective_post_tax_state_take_pct,
+            g.mechanic_family,
+            g.jackpot_odds_denominator
+        FROM game_profitability_economics gp
+        LEFT JOIN countries c ON gp.iso2 = c.iso2
+        LEFT JOIN operators o ON gp.operator_id = o.operator_id
+        LEFT JOIN games g ON gp.game_id = g.game_id
+        ORDER BY gp.net_state_profit_usd DESC NULLS LAST, gp.net_state_profit_margin_pct DESC NULLS LAST
+    """)
+
     econ_df = con.execute("SELECT * FROM v_country_economics").df()
     econ_df.to_csv(DATA_CURATED / "country_economics_comparison.csv", index=False)
     game_cov = con.execute("SELECT * FROM v_game_coverage").df()
     game_cov.to_csv(DATA_CURATED / "game_coverage_summary.csv", index=False)
+    con.execute("SELECT * FROM v_state_profit_rankings").df().to_csv(DATA_CURATED / "state_profit_rankings.csv", index=False)
+    con.execute("SELECT * FROM v_game_profitability_rankings").df().to_csv(DATA_CURATED / "game_profitability_rankings.csv", index=False)
 
     con.close()
     print(f"DuckDB built successfully at {db_path} ({db_path.stat().st_size / 1e6:.2f} MB)")

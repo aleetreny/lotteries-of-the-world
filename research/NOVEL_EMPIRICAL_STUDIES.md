@@ -63,10 +63,10 @@ Exact discrete Lorenz/Gini coefficients computed across **60 complete flagship n
 
 ## Study 2 (Q3 `TRUE_NOVELTY`) — The 70-Year Global "Jackpot Fatigue" Arms Race (1960–2026)
 
-Tracking **85 multi-regime national/state matrix lotteries** (out of 455 exact historical rule regimes) across decades:
-- **Expanded harder (odds raised):** 61 games
-- **Rolled back easier (player backlash / redesign):** 10 games
-- **Odds unchanged across price/bonus reforms:** 14 games
+Tracking **103 multi-regime national/state matrix lotteries** (out of 455 exact historical rule regimes) across decades:
+- **Expanded harder (odds raised):** 72 games
+- **Rolled back easier (player backlash / redesign):** 14 games
+- **Odds unchanged across price/bonus reforms:** 17 games
 
 ### Global Odds Escalation Trajectory by Decade (1960–2026)
 
@@ -75,13 +75,13 @@ Tracking **85 multi-regime national/state matrix lotteries** (out of 455 exact h
 |   1960 |               27 | 100000           | 1.39838e+07 | 2.597e+07   | 4.39493e+07 |                 0   |                  0   |
 |   1970 |               36 |      1e+06       | 1.1596e+07  | 2.89665e+07 | 4.39493e+07 |                 0   |                  0   |
 |   1980 |               48 |      3.13131e+06 | 1.1596e+07  | 1.57887e+07 | 4.39493e+07 |                 0   |                  0   |
-|   1990 |               78 |      5.98515e+06 | 1.39838e+07 | 2.08872e+07 | 2.3606e+08  |                 1.3 |                  1.3 |
-|   2000 |              130 |      7.60206e+06 | 1.39838e+07 | 4.16696e+07 | 6.22615e+08 |                 5.4 |                  2.3 |
-|   2005 |              154 |      8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 5.2 |                  3.2 |
-|   2010 |              185 |      8.14506e+06 | 1.90688e+07 | 4.39493e+07 | 6.22615e+08 |                 4.9 |                  2.7 |
-|   2015 |              200 |      9.61847e+06 | 2.23035e+07 | 4.39493e+07 | 6.22615e+08 |                 6   |                  3.5 |
-|   2020 |              212 |      9.93506e+06 | 2.30866e+07 | 4.39493e+07 | 6.22615e+08 |                 7.1 |                  4.2 |
-|   2026 |              226 |      9.1011e+06  | 2.43364e+07 | 4.39493e+07 | 6.22615e+08 |                 7.5 |                  4.9 |
+|   1990 |               80 |      5.24579e+06 | 1.39838e+07 | 2.02957e+07 | 2.3606e+08  |                 1.2 |                  1.2 |
+|   2000 |              144 |      7.05905e+06 | 1.39838e+07 | 3.67396e+07 | 9.56152e+16 |                 5.6 |                  2.8 |
+|   2005 |              178 |      6.72452e+06 | 1.39838e+07 | 4.39493e+07 | 9.56152e+16 |                 5.1 |                  3.4 |
+|   2010 |              215 |      8.14506e+06 | 1.53809e+07 | 4.39493e+07 | 9.56152e+16 |                 4.7 |                  2.8 |
+|   2015 |              244 |      8.14506e+06 | 1.90688e+07 | 4.39493e+07 | 9.56152e+16 |                 6.1 |                  3.3 |
+|   2020 |              267 |      8.14506e+06 | 1.95344e+07 | 4.39493e+07 | 9.56152e+16 |                 6.7 |                  3.7 |
+|   2026 |              284 |      6.72452e+06 | 1.93939e+07 | 4.39493e+07 | 9.56152e+16 |                 7   |                  4.6 |
 
 ### Top 15 Steepest Matrix Escalations in Lottery History
 
@@ -92,8 +92,8 @@ Tracking **85 multi-regime national/state matrix lotteries** (out of 455 exact h
 | nz_lotto_powerball | NZ     | New Zealand       | Oceania  | Lotto NZ & Powerball                               |           4 |         1987 |                 2026 | 6/40+1/40        | 6/40+1/14       |        3838380 |      53737320 |            14     |              1.146 | expanded_harder |
 | us_ma_megabucks    | US     | United States     | Americas | Massachusetts Megabucks                            |           5 |         1982 |                 2023 | 6/30             | 6/44            |         593775 |       7059052 |            11.888 |              1.075 | expanded_harder |
 | pe_la_tinka        | PE     | Peru              | Americas | La Tinka                                           |           6 |         1994 |                 2026 | 6/36             | 6/53+1/53       |        1947792 |      22957480 |            11.786 |              1.071 | expanded_harder |
-| de_lotto_6aus49    | DE     | Germany           | Europe   | German Lotto 6aus49                                |           2 |         1955 |                 1991 | 6/49             | 6/49+1/10       |       13983816 |     139838160 |            10     |              1     | expanded_harder |
 | es_la_primitiva    | ES     | Spain             | Europe   | La Primitiva                                       |           3 |         1985 |                 2012 | 6/49+1/49        | 6/49+2/49       |       13983816 |     139838160 |            10     |              1     | expanded_harder |
+| de_lotto_6aus49    | DE     | Germany           | Europe   | German Lotto 6aus49                                |           2 |         1955 |                 1991 | 6/49             | 6/49+1/10       |       13983816 |     139838160 |            10     |              1     | expanded_harder |
 | mx_melate          | MX     | Mexico            | Americas | Melate                                             |           5 |         1984 |                 2007 | 6/39+1/39        | 6/56+1/56       |        3262623 |      32468436 |             9.952 |              0.998 | expanded_harder |
 | ch_swiss_lotto     | CH     | Switzerland       | Europe   | Swiss Lotto                                        |           4 |         1970 |                 2013 | 6/40+1/40        | 6/42+1/6        |        3838380 |      31474716 |             8.2   |              0.914 | expanded_harder |
 | au_oz_lotto        | AU     | Australia         | Oceania  | Oz Lotto                                           |           3 |         1994 |                 2022 | 6/45+2/45        | 7/47+3/47       |        8145060 |      62891499 |             7.721 |              0.888 | expanded_harder |
@@ -105,18 +105,20 @@ Tracking **85 multi-regime national/state matrix lotteries** (out of 455 exact h
 
 ### Rare Player-Backlash Rollbacks (Games That Made Jackpots Easier)
 
-| game_id            | iso2   | country_name_en     | region   | game_name                          |   n_regimes |   first_year |   latest_regime_year | initial_matrix   | latest_matrix   |   initial_odds |   latest_odds |   odds_multiplier |   delta_log10_odds | direction          |
-|:-------------------|:-------|:--------------------|:---------|:-----------------------------------|------------:|-------------:|---------------------:|:-----------------|:----------------|---------------:|--------------:|------------------:|-------------------:|:-------------------|
-| ar_loto_plus       | AR     | Argentina           | Americas | Loto Plus                          |           2 |         1990 |                 2022 | 6/42+2/10        | 6/46+1/10       |      236060370 |       9366819 |             0.04  |             -1.401 | rolled_back_easier |
-| pr_loto_cash       | PR     | Puerto Rico         | Americas | Loto Cash (formerly Loto Plus)     |           2 |         2015 |                 2021 | 5/40+1/15        | 5/35+1/10       |        9870120 |       3246320 |             0.329 |             -0.483 | rolled_back_easier |
-| pr_revancha_x2     | PR     | Puerto Rico         | Americas | Revancha X2                        |           2 |         2015 |                 2021 | 5/40+1/15        | 5/35+1/10       |        9870120 |       3246320 |             0.329 |             -0.483 | rolled_back_easier |
-| hr_loto_7          | HR     | Croatia             | Europe   | Croatia Loto 7                     |           2 |         1985 |                 2018 | 7/39             | 7/35+1/35       |       15380937 |       6724520 |             0.437 |             -0.359 | rolled_back_easier |
-| pl_mini_lotto      | PL     | Poland              | Europe   | Polish Mini Lotto 5/42             |           2 |         1976 |                 1979 | 5/49             | 5/42            |        1906884 |        850668 |             0.446 |             -0.351 | rolled_back_easier |
-| si_loto            | SI     | Slovenia            | Europe   | Slovenia Loto (Loterija Slovenije) |           2 |         1991 |                 2023 | 7/39+1/39        | 6/44+1/44       |       15380937 |       7059052 |             0.459 |             -0.338 | rolled_back_easier |
-| us_tx_cash_five    | US     | United States       | Americas | Texas Cash Five                    |           3 |         1995 |                 2018 | 5/39             | 5/35            |         575757 |        324632 |             0.564 |             -0.249 | rolled_back_easier |
-| us_co_lotto        | US     | United States       | Americas | Colorado Lotto+                    |           2 |         1989 |                 2019 | 6/42             | 6/40            |        5245786 |       3838380 |             0.732 |             -0.136 | rolled_back_easier |
-| tt_nlcb_lotto_plus | TT     | Trinidad and Tobago | Americas | NLCB Lotto Plus                    |           2 |         2001 |                 2012 | 5/36+1/10        | 5/35+1/10       |        3769920 |       3246320 |             0.861 |             -0.065 | rolled_back_easier |
-| au_set_for_life    | AU     | Australia           | Oceania  | Set for Life (Australia)           |           2 |         2015 |                 2020 | 8/37+2/37        | 7/44+2/44       |       38608020 |      38320568 |             0.993 |             -0.003 | rolled_back_easier |
+| game_id             | iso2   | country_name_en   | region   | game_name                          |   n_regimes |   first_year |   latest_regime_year | initial_matrix   | latest_matrix   |   initial_odds |   latest_odds |   odds_multiplier |   delta_log10_odds | direction          |
+|:--------------------|:-------|:------------------|:---------|:-----------------------------------|------------:|-------------:|---------------------:|:-----------------|:----------------|---------------:|--------------:|------------------:|-------------------:|:-------------------|
+| mz_mega_jackpot     | MZ     | Mozambique        | Africa   | Mozambique SOJOGO Mega Jackpot     |           2 |         2020 |                 2021 | 6/50             | 5/30            |       15890700 |        142506 |             0.009 |             -2.047 | rolled_back_easier |
+| ar_loto_plus        | AR     | Argentina         | Americas | Loto Plus                          |           2 |         1990 |                 2022 | 6/42+2/10        | 6/46+1/10       |      236060370 |       9366819 |             0.04  |             -1.401 | rolled_back_easier |
+| pr_loto_cash        | PR     | Puerto Rico       | Americas | Loto Cash (formerly Loto Plus)     |           2 |         2015 |                 2021 | 5/40+1/15        | 5/35+1/10       |        9870120 |       3246320 |             0.329 |             -0.483 | rolled_back_easier |
+| pr_revancha_x2      | PR     | Puerto Rico       | Americas | Revancha X2                        |           2 |         2015 |                 2021 | 5/40+1/15        | 5/35+1/10       |        9870120 |       3246320 |             0.329 |             -0.483 | rolled_back_easier |
+| hr_loto_7           | HR     | Croatia           | Europe   | Croatia Loto 7                     |           2 |         1985 |                 2018 | 7/39             | 7/35+1/35       |       15380937 |       6724520 |             0.437 |             -0.359 | rolled_back_easier |
+| pl_mini_lotto       | PL     | Poland            | Europe   | Polish Mini Lotto 5/42             |           2 |         1976 |                 1979 | 5/49             | 5/42            |        1906884 |        850668 |             0.446 |             -0.351 | rolled_back_easier |
+| si_loto             | SI     | Slovenia          | Europe   | Slovenia Loto (Loterija Slovenije) |           2 |         1991 |                 2023 | 7/39+1/39        | 6/44+1/44       |       15380937 |       7059052 |             0.459 |             -0.338 | rolled_back_easier |
+| us_tx_cash_five     | US     | United States     | Americas | Texas Cash Five                    |           3 |         1995 |                 2018 | 5/39             | 5/35            |         575757 |        324632 |             0.564 |             -0.249 | rolled_back_easier |
+| us_co_lotto         | US     | United States     | Americas | Colorado Lotto+                    |           2 |         1989 |                 2019 | 6/42             | 6/40            |        5245786 |       3838380 |             0.732 |             -0.136 | rolled_back_easier |
+| us_la_lotto         | US     | United States     | Americas | Louisiana Lotto                    |           3 |         1992 |                 2020 | 6/44             | 6/42            |        7059052 |       5245786 |             0.743 |             -0.129 | rolled_back_easier |
+| sk_euromiliony      | SK     | Slovakia          | Europe   | Slovakia TIPOS Euromiliony         |           2 |         2004 |                 2013 | 7/35+1/5         | 7/33+1/6        |       33622600 |      25632288 |             0.762 |             -0.118 | rolled_back_easier |
+| us_in_hoosier_lotto | US     | United States     | Americas | Indiana Hoosier Lotto              |           2 |         1994 |                 2016 | 6/48             | 6/46            |       12271512 |       9366819 |             0.763 |             -0.117 | rolled_back_easier |
 
 ---
 
@@ -128,9 +130,9 @@ Using actual historical `jackpot_winners` counts across matrix lotteries with po
 
 | cultural_sphere   |   n_games |   n_countries |   n_winning_draws_fe |   beta_calendar_1_31 |   calendar_winner_mult_0_to_100pct |   p_calendar |   beta_digit_8 |   p_digit_8 |   beta_digit_4 |   p_digit_4 |   beta_lucky_7 |   p_lucky_7 |   beta_unlucky_13 |   p_unlucky_13 |   beta_consec_pair |   p_consec_pair |
 |:------------------|----------:|--------------:|---------------------:|---------------------:|-----------------------------------:|-------------:|---------------:|------------:|---------------:|------------:|---------------:|------------:|------------------:|---------------:|-------------------:|----------------:|
-| Europe            |        16 |             9 |                11099 |               0.5695 |                               1.77 |  3.52555e-72 |         0.026  |    0.582781 |         0.0221 |  0.622483   |         0.1217 | 4.02721e-13 |            0.0659 |    3.77517e-05 |            -0.0818 |     2.48363e-24 |
+| Europe            |        20 |            10 |                17469 |               0.4354 |                               1.55 |  2.94455e-68 |         0.0304 |    0.402979 |         0.0216 |  0.538097   |         0.1065 | 1.24562e-15 |            0.0558 |    1.93706e-05 |            -0.0805 |     2.90507e-33 |
 | Anglo-Pacific     |        12 |             3 |                11137 |               0.4151 |                               1.51 |  9.57579e-50 |        -0.0446 |    0.287077 |        -0.1069 |  0.00567671 |         0.0586 | 3.16086e-05 |           -0.0086 |    0.548317    |            -0.0426 |     7.58018e-10 |
-| Latin America     |         4 |             1 |                 4410 |               0.3221 |                               1.38 |  1.14513e-09 |         0.0817 |    0.349585 |         0.0088 |  0.915771   |         0.1613 | 2.06809e-05 |            0.1215 |    0.00517252  |            -0.0184 |     0.404419    |
+| Latin America     |         7 |             3 |                 4447 |               0.321  |                               1.38 |  1.11721e-09 |         0.0823 |    0.343348 |         0.0092 |  0.911714   |         0.1604 | 2.0867e-05  |            0.1204 |    0.00515836  |            -0.018  |     0.409797    |
 | Asia              |         1 |             1 |                  362 |               0.2981 |                               1.35 |  0.0275098   |        -0.1109 |    0.623896 |        -0.2807 |  0.11411    |        -0.0815 | 0.17972     |            0.0551 |    0.413541    |            -0.0078 |     0.812416    |
 | East & SE Asia    |        10 |             5 |                 7059 |               0.2384 |                               1.27 |  5.32895e-07 |         0.0817 |    0.219762 |        -0.116  |  0.0641095  |         0.0319 | 0.14158     |           -0.0341 |    0.0984078   |             0.0173 |     0.112595    |
 

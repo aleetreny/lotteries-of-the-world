@@ -58,13 +58,43 @@ def analyze_matrix_regime(
     else:
         k = emp_k
 
-    # Filter to valid length-k draws inside regime
-    valid_indices = []
-    valid_main = []
-    for idx, lst in zip(sub_df.index, (_parse_int_list(x) for x in sub_df["main_numbers"])):
-        if len(lst) == k:
-            valid_indices.append(idx)
-            valid_main.append(lst)
+    # Special handling for games with distinct positional domains or upstream sorted-union formatting:
+    # 1) Canadian WCLC Western Extra (7-dig) & ALC TAG (6-dig): pos 0 is officially 1..6, pos 1..end are 0..9.
+    #    Test the uniform 0..9 positions (pos 1..end) cleanly so pos 0's 1..6 rule does not trigger a false positive.
+    # 2) WCLC Western Lightning Lotto: upstream CSV sorted all 6 balls ascending starting Oct 2025, putting b6 in bonus.
+    #    Test the true 6-of-49 without-replacement union (main + bonus) cleanly.
+    if game_id in {"ca_western_extra", "ca_atlantic_tag"}:
+        tix_valid = [
+            (idx, [int(ch) for ch in str(t).strip()[1:]])
+            for idx, t in zip(sub_df.index, sub_df["ticket_number_str"])
+            if str(t).strip().isdigit() and len(str(t).strip()) == k
+        ]
+        if len(tix_valid) < 20:
+            return None, []
+        valid_indices = [p[0] for p in tix_valid]
+        valid_main = [p[1] for p in tix_valid]
+        k = k - 1
+    elif game_id == "ca_western_lightning_lotto":
+        union_valid = []
+        for idx, m_str, b_str in zip(sub_df.index, sub_df["main_numbers"], sub_df["bonus_numbers"]):
+            m_lst = _parse_int_list(m_str)
+            b_lst = _parse_int_list(b_str)
+            comb = sorted(set(m_lst + b_lst))
+            if len(comb) == 6:
+                union_valid.append((idx, comb))
+        if len(union_valid) < 20:
+            return None, []
+        valid_indices = [p[0] for p in union_valid]
+        valid_main = [p[1] for p in union_valid]
+        k = 6
+    else:
+        # Filter to valid length-k draws inside regime
+        valid_indices = []
+        valid_main = []
+        for idx, lst in zip(sub_df.index, (_parse_int_list(x) for x in sub_df["main_numbers"])):
+            if len(lst) == k:
+                valid_indices.append(idx)
+                valid_main.append(lst)
 
     if len(valid_main) < 20:
         return None, []
@@ -103,14 +133,20 @@ def analyze_matrix_regime(
     exp = n * k / pool_n
 
     naive_chi2 = float(np.sum((obs - exp) ** 2 / exp))
-    if without_replacement and pool_n > k:
+    if game_id == "jp_bingo_5" and pool_n == 40 and k == 8:
+        # Stratified 8 independent 1-of-5 blocks (1..5, 6..10, ..., 36..40): sum of 8 independent chi2(4) => exact df=32, corr=1.0
+        corr_factor = 1.0
+        exact_chi2 = naive_chi2
+        df_main = 32
+    elif without_replacement and pool_n > k:
         # Exact Joe (1993) / Boland-Pawitan without-replacement correction: (N-1)/(N-k)
         corr_factor = (pool_n - 1.0) / (pool_n - k)
         exact_chi2 = naive_chi2 * corr_factor
+        df_main = pool_n - 1
     else:
         corr_factor = 1.0
         exact_chi2 = naive_chi2
-    df_main = pool_n - 1
+        df_main = pool_n - 1
     p_main_exact = float(stats.chi2.sf(exact_chi2, df_main)) if df_main > 0 else np.nan
     p_main_naive = float(stats.chi2.sf(naive_chi2, df_main)) if df_main > 0 else np.nan
 
@@ -429,8 +465,9 @@ def main() -> None:
                 stat_rows.append(srow)
                 ball_rows.extend(bfrows)
 
-        # Passive ticket raffles grouped by game_id (ending digit uniformity across full history)
-        passive_draws = draws[draws["ticket_number_str"].fillna("").str.strip() != ""]
+        # Passive ticket raffles grouped by game_id (ending digit uniformity ONLY for true passive_raffle_ticket games,
+        # never double-testing digits_draw games already tested across all digits above!)
+        passive_draws = draws[(draws["ticket_number_str"].fillna("").str.strip() != "") & (draws["game_id"].isin(passive_gids))]
         for gid, grp in passive_draws.groupby("game_id"):
             gmeta = game_lookup.get(gid, {})
             iso2 = str(gmeta.get("iso2") or grp["iso2"].iloc[0])
@@ -473,6 +510,35 @@ def main() -> None:
     # Persist into DuckDB
     if not stats_df.empty:
         con.execute("CREATE OR REPLACE TABLE draw_statistics AS SELECT * FROM read_parquet(?)", [(DATA_CURATED / "draw_statistics.parquet").as_posix()])
+        con.execute("""
+            CREATE OR REPLACE VIEW v_hardware_vs_uniformity AS
+            SELECT
+                ds.game_id,
+                ds.regime_id,
+                ds.iso2,
+                ds.game_name,
+                ds.analysis_type,
+                ds.n_draws,
+                ds.first_draw_date,
+                ds.last_draw_date,
+                ds.main_chi2_exact,
+                ds.main_df,
+                CASE WHEN ds.main_df > 0 THEN ds.main_chi2_exact / ds.main_df ELSE NULL END AS reduced_chi2,
+                ds.main_p_value,
+                ds.main_q_value_fdr,
+                ds.reject_uniform_fdr_05,
+                hw.draw_mechanism_type,
+                hw.machine_manufacturer,
+                hw.machine_model,
+                hw.ball_material,
+                hw.ball_weight_grams,
+                hw.n_ball_sets_rotated,
+                hw.rng_migration_year,
+                hw.independent_audit_body
+            FROM draw_statistics ds
+            LEFT JOIN draw_hardware_and_rng hw ON ds.game_id = hw.game_id
+            ORDER BY ds.main_p_value ASC NULLS LAST
+        """)
     if not balls_df.empty:
         con.execute("CREATE OR REPLACE TABLE ball_frequencies AS SELECT * FROM read_parquet(?)", [(DATA_CURATED / "ball_frequencies.parquet").as_posix()])
     if not terms_df.empty:

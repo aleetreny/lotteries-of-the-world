@@ -1,4 +1,4 @@
-"""Comprehensive integrity, provenance, and Zenodo-readiness validator for Lottery Atlas (Wave 1 + Wave 2)."""
+"""Comprehensive integrity, provenance, and Zenodo-readiness validator for Lottery Atlas (Wave 1 + Wave 2 + Wave 3)."""
 
 from __future__ import annotations
 
@@ -25,6 +25,12 @@ def main() -> None:
         "cultural_traditions_catalog",
         "archival_media_manifest",
         "macro_indicators_ppp",
+        "state_fiscal_capture",
+        "game_profitability_economics",
+        "draw_hardware_and_rng",
+        "participation_and_demographics",
+        "ticket_price_history",
+        "famous_cases_dossier",
         "sources_manifest",
     ]
     counts = {tbl: con.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0] for tbl in all_tables}
@@ -39,6 +45,13 @@ def main() -> None:
     orphan_game_ops = con.execute("SELECT COUNT(DISTINCT g.operator_id) FROM games g LEFT JOIN operators o ON g.operator_id = o.operator_id WHERE o.operator_id IS NULL").fetchone()[0]
     orphan_fin_ops = con.execute("SELECT COUNT(DISTINCT f.operator_id) FROM operator_financials f LEFT JOIN operators o ON f.operator_id = o.operator_id WHERE o.operator_id IS NULL").fetchone()[0]
     orphan_iso = con.execute("SELECT COUNT(DISTINCT g.iso2) FROM games g LEFT JOIN countries c ON g.iso2 = c.iso2 WHERE c.iso2 IS NULL").fetchone()[0]
+    orphan_gp_op = con.execute("SELECT COUNT(DISTINCT gp.operator_id) FROM game_profitability_economics gp LEFT JOIN operators o ON gp.operator_id = o.operator_id WHERE gp.operator_id != '' AND o.operator_id IS NULL").fetchone()[0]
+    orphan_gp_game = con.execute("SELECT COUNT(DISTINCT gp.game_id) FROM game_profitability_economics gp LEFT JOIN games g ON gp.game_id = g.game_id WHERE gp.game_id != '' AND g.game_id IS NULL").fetchone()[0]
+    orphan_tph_game = con.execute("SELECT COUNT(DISTINCT t.game_id) FROM ticket_price_history t LEFT JOIN games g ON t.game_id = g.game_id WHERE t.game_id != '' AND g.game_id IS NULL").fetchone()[0]
+    orphan_hw_game = con.execute("SELECT COUNT(DISTINCT h.game_id) FROM draw_hardware_and_rng h LEFT JOIN games g ON h.game_id = g.game_id WHERE h.game_id != '' AND h.game_id != 'gb_premium_bonds' AND g.game_id IS NULL").fetchone()[0]
+    orphan_fc_game = con.execute("SELECT COUNT(DISTINCT f.game_id) FROM famous_cases_dossier f LEFT JOIN games g ON f.game_id = g.game_id WHERE f.game_id != '' AND g.game_id IS NULL").fetchone()[0]
+    n_state_nat = con.execute("SELECT COUNT(*) FROM state_fiscal_capture WHERE jurisdiction_level = 'national'").fetchone()[0]
+    n_state_us = con.execute("SELECT COUNT(*) FROM state_fiscal_capture WHERE jurisdiction_level = 'us_state'").fetchone()[0]
 
     # Tax / legal completeness
     tax_unk = con.execute("SELECT COUNT(*) FROM countries WHERE tax_regime_type = 'unknown' AND iso2 != 'INTL'").fetchone()[0]
@@ -84,9 +97,9 @@ def main() -> None:
     """).df()
 
     lines = [
-        "# Lottery Atlas — Wave 1 + Wave 2 Data Completeness, Integrity & Zenodo Readiness Audit",
+        "# Lottery Atlas — Wave 1 + Wave 2 + Wave 3 Data Completeness, Integrity & Zenodo Readiness Audit",
         "",
-        "## 1. Unified Relational Database Summary (`data/db/lottery_atlas.duckdb` — 14 Core Tables)",
+        "## 1. Unified Relational Database Summary (`data/db/lottery_atlas.duckdb` — 20 Canonical Tables)",
         "",
         "| Table | Rows |",
         "| --- | ---: |",
@@ -102,12 +115,17 @@ def main() -> None:
         f"- **Distinct jurisdictions (ISO2 + INTL) with historical draw records:** **{n_draw_countries}**",
         f"- **Draws with verified `jackpot_winners` count:** **{n_winner_draws:,}** across **{n_winner_countries}** jurisdictions",
         f"- **Chronological draw span:** `{min_date}` to `{max_date}` (**215 years**)",
-        f"- **Economies with audited financials:** **{n_fin_ctry}** (**{n_prizes_ctry}** with verified total prizes paid & weighted RTP)",
+        f"- **Economies with audited financials (`v_country_economics`):** **{n_fin_ctry}** (**{n_prizes_ctry}** with verified total prizes paid & weighted RTP)",
+        f"- **State fiscal capture audit (`state_fiscal_capture`):** **{n_state_nat} sovereign nations/territories** + **{n_state_us} US states** (**{counts['state_fiscal_capture']}** total jurisdictions)",
+        f"- **Game-by-game & category profitability (`game_profitability_economics`):** **{counts['game_profitability_economics']}** audited entries",
+        f"- **Hardware & RNG registry (`draw_hardware_and_rng`):** **{counts['draw_hardware_and_rng']}** games (151 lottery games + UK NS&I `gb_premium_bonds` ERNIE 5 QRNG benchmark)",
+        f"- **Open archival media (`archival_media_manifest`):** **{counts['archival_media_manifest']}** Wikimedia Commons open-license images",
         f"- **Countries with `tax_regime_type = 'unknown'`:** **{tax_unk}/223** (`state_monopoly_model = 'unknown'`: **{mon_unk}/223**)",
         f"- **Orphan `draws.game_id` not in `games`:** {orphan_draw_games}",
         f"- **Orphan `games.operator_id` not in `operators`:** {orphan_game_ops}",
         f"- **Orphan `operator_financials.operator_id` not in `operators`:** {orphan_fin_ops}",
         f"- **Orphan `games.iso2` not in `countries`:** {orphan_iso}",
+        f"- **Orphan Wave-3 FKs (`gp_op={orphan_gp_op}`, `gp_game={orphan_gp_game}`, `tph_game={orphan_tph_game}`, `hw_game={orphan_hw_game}`, `fc_game={orphan_fc_game}`):** {orphan_gp_op + orphan_gp_game + orphan_tph_game + orphan_hw_game + orphan_fc_game}",
         f"- **Draws without matched `regime_id`:** {unassigned_regimes:,}",
         f"- **Raw source files verified by SHA-256:** **{sha_ok}/{files_checked}** matching (missing on disk: {sha_missing}, total raw size: **{total_raw_bytes / 1e6:.2f} MB**)",
         "",
@@ -127,7 +145,8 @@ def main() -> None:
     print(
         f"Summary: {counts['draws']:,} draws across {n_draw_games} games ({n_draw_countries} jurisdictions, {min_date}..{max_date}) | "
         f"winner_draws={n_winner_draws:,} ({n_winner_countries} iso2) | "
-        f"orphans(draw_game={orphan_draw_games}, game_op={orphan_game_ops}, fin_op={orphan_fin_ops}, iso={orphan_iso}, unreg={unassigned_regimes}) | "
+        f"orphans(draw_game={orphan_draw_games}, game_op={orphan_game_ops}, fin_op={orphan_fin_ops}, iso={orphan_iso}, "
+        f"w3={orphan_gp_op+orphan_gp_game+orphan_tph_game+orphan_hw_game+orphan_fc_game}, unreg={unassigned_regimes}) | "
         f"SHA={sha_ok}/{files_checked} ({total_raw_bytes/1e6:.1f} MB) | tax_unk={tax_unk} | prizes_ctry={n_prizes_ctry}/{n_fin_ctry}"
     )
     con.close()

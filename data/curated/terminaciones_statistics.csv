@@ -1,24 +1,4 @@
 game_id,iso2,game_name,ending_digit,observed_count,expected_count,n_draws,share_pct,z_score
-au_cash_3,AU,Lotterywest Cash 3,0,1037,1027.0,10270,10.1,0.329
-au_cash_3,AU,Lotterywest Cash 3,1,1026,1027.0,10270,9.99,-0.033
-au_cash_3,AU,Lotterywest Cash 3,2,1029,1027.0,10270,10.02,0.066
-au_cash_3,AU,Lotterywest Cash 3,3,1010,1027.0,10270,9.83,-0.559
-au_cash_3,AU,Lotterywest Cash 3,4,973,1027.0,10270,9.47,-1.776
-au_cash_3,AU,Lotterywest Cash 3,5,1027,1027.0,10270,10.0,0.0
-au_cash_3,AU,Lotterywest Cash 3,6,1037,1027.0,10270,10.1,0.329
-au_cash_3,AU,Lotterywest Cash 3,7,1091,1027.0,10270,10.62,2.105
-au_cash_3,AU,Lotterywest Cash 3,8,1037,1027.0,10270,10.1,0.329
-au_cash_3,AU,Lotterywest Cash 3,9,1003,1027.0,10270,9.77,-0.789
-au_super_66,AU,Super 66 (Australia),0,208,209.4,2094,9.93,-0.102
-au_super_66,AU,Super 66 (Australia),1,228,209.4,2094,10.89,1.355
-au_super_66,AU,Super 66 (Australia),2,235,209.4,2094,11.22,1.865
-au_super_66,AU,Super 66 (Australia),3,211,209.4,2094,10.08,0.117
-au_super_66,AU,Super 66 (Australia),4,213,209.4,2094,10.17,0.262
-au_super_66,AU,Super 66 (Australia),5,181,209.4,2094,8.64,-2.069
-au_super_66,AU,Super 66 (Australia),6,217,209.4,2094,10.36,0.554
-au_super_66,AU,Super 66 (Australia),7,192,209.4,2094,9.17,-1.267
-au_super_66,AU,Super 66 (Australia),8,190,209.4,2094,9.07,-1.413
-au_super_66,AU,Super 66 (Australia),9,219,209.4,2094,10.46,0.699
 br_loteria_federal,BR,Loteria Federal,0,619,610.9,6109,10.13,0.345
 br_loteria_federal,BR,Loteria Federal,1,606,610.9,6109,9.92,-0.209
 br_loteria_federal,BR,Loteria Federal,2,592,610.9,6109,9.69,-0.806
@@ -29,46 +9,6 @@ br_loteria_federal,BR,Loteria Federal,6,630,610.9,6109,10.31,0.815
 br_loteria_federal,BR,Loteria Federal,7,587,610.9,6109,9.61,-1.019
 br_loteria_federal,BR,Loteria Federal,8,627,610.9,6109,10.26,0.687
 br_loteria_federal,BR,Loteria Federal,9,620,610.9,6109,10.15,0.388
-br_super_sete,BR,Super Sete,0,90,93.7,937,9.61,-0.403
-br_super_sete,BR,Super Sete,1,96,93.7,937,10.25,0.25
-br_super_sete,BR,Super Sete,2,96,93.7,937,10.25,0.25
-br_super_sete,BR,Super Sete,3,102,93.7,937,10.89,0.904
-br_super_sete,BR,Super Sete,4,86,93.7,937,9.18,-0.838
-br_super_sete,BR,Super Sete,5,97,93.7,937,10.35,0.359
-br_super_sete,BR,Super Sete,6,92,93.7,937,9.82,-0.185
-br_super_sete,BR,Super Sete,7,92,93.7,937,9.82,-0.185
-br_super_sete,BR,Super Sete,8,87,93.7,937,9.28,-0.73
-br_super_sete,BR,Super Sete,9,99,93.7,937,10.57,0.577
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),0,747,781.6,7816,9.56,-1.305
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),1,775,781.6,7816,9.92,-0.249
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),2,772,781.6,7816,9.88,-0.362
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),3,776,781.6,7816,9.93,-0.211
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),4,860,781.6,7816,11.0,2.956
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),5,763,781.6,7816,9.76,-0.701
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),6,771,781.6,7816,9.86,-0.4
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),7,752,781.6,7816,9.62,-1.116
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),8,790,781.6,7816,10.11,0.317
-cn_csl_pl3,CN,China Sports Lottery Arrange 3 (PaiLie 3),9,810,781.6,7816,10.36,1.071
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),0,736,781.6,7816,9.42,-1.719
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),1,773,781.6,7816,9.89,-0.324
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),2,826,781.6,7816,10.57,1.674
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),3,817,781.6,7816,10.45,1.335
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),4,777,781.6,7816,9.94,-0.173
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),5,784,781.6,7816,10.03,0.09
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),6,775,781.6,7816,9.92,-0.249
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),7,775,781.6,7816,9.92,-0.249
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),8,772,781.6,7816,9.88,-0.362
-cn_csl_pl5,CN,China Sports Lottery Arrange 5 (PaiLie 5),9,781,781.6,7816,9.99,-0.023
-cn_cwl_3d,CN,China Welfare Lottery 3D,0,911,884.9,8849,10.29,0.925
-cn_cwl_3d,CN,China Welfare Lottery 3D,1,879,884.9,8849,9.93,-0.209
-cn_cwl_3d,CN,China Welfare Lottery 3D,2,858,884.9,8849,9.7,-0.953
-cn_cwl_3d,CN,China Welfare Lottery 3D,3,873,884.9,8849,9.87,-0.422
-cn_cwl_3d,CN,China Welfare Lottery 3D,4,850,884.9,8849,9.61,-1.237
-cn_cwl_3d,CN,China Welfare Lottery 3D,5,907,884.9,8849,10.25,0.783
-cn_cwl_3d,CN,China Welfare Lottery 3D,6,844,884.9,8849,9.54,-1.449
-cn_cwl_3d,CN,China Welfare Lottery 3D,7,894,884.9,8849,10.1,0.322
-cn_cwl_3d,CN,China Welfare Lottery 3D,8,931,884.9,8849,10.52,1.634
-cn_cwl_3d,CN,China Welfare Lottery 3D,9,902,884.9,8849,10.19,0.606
 co_loteria_bogota,CO,Loteria de Bogota,0,34,29.4,294,11.56,0.894
 co_loteria_bogota,CO,Loteria de Bogota,1,31,29.4,294,10.54,0.311
 co_loteria_bogota,CO,Loteria de Bogota,2,25,29.4,294,8.5,-0.855
@@ -159,16 +99,6 @@ es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",6,1030,1027.
 es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",7,1001,1027.6,10276,9.74,-0.875
 es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",8,1054,1027.6,10276,10.26,0.868
 es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",9,1020,1027.6,10276,9.93,-0.25
-hu_joker,HU,Hungarian Joker,0,163,166.8,1668,9.77,-0.31
-hu_joker,HU,Hungarian Joker,1,165,166.8,1668,9.89,-0.147
-hu_joker,HU,Hungarian Joker,2,171,166.8,1668,10.25,0.343
-hu_joker,HU,Hungarian Joker,3,167,166.8,1668,10.01,0.016
-hu_joker,HU,Hungarian Joker,4,161,166.8,1668,9.65,-0.473
-hu_joker,HU,Hungarian Joker,5,177,166.8,1668,10.61,0.832
-hu_joker,HU,Hungarian Joker,6,158,166.8,1668,9.47,-0.718
-hu_joker,HU,Hungarian Joker,7,156,166.8,1668,9.35,-0.881
-hu_joker,HU,Hungarian Joker,8,175,166.8,1668,10.49,0.669
-hu_joker,HU,Hungarian Joker,9,175,166.8,1668,10.49,0.669
 in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),0,5,7.2,72,6.94,-0.864
 in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),1,5,7.2,72,6.94,-0.864
 in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),2,14,7.2,72,19.44,2.671
@@ -189,26 +119,6 @@ jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),6,6,10.5,105,5.7
 jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),7,16,10.5,105,15.24,1.789
 jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),8,10,10.5,105,9.52,-0.163
 jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),9,13,10.5,105,12.38,0.813
-jp_numbers_3,JP,Numbers 3,0,717,714.1,7141,10.04,0.114
-jp_numbers_3,JP,Numbers 3,1,706,714.1,7141,9.89,-0.32
-jp_numbers_3,JP,Numbers 3,2,730,714.1,7141,10.22,0.627
-jp_numbers_3,JP,Numbers 3,3,700,714.1,7141,9.8,-0.556
-jp_numbers_3,JP,Numbers 3,4,694,714.1,7141,9.72,-0.793
-jp_numbers_3,JP,Numbers 3,5,696,714.1,7141,9.75,-0.714
-jp_numbers_3,JP,Numbers 3,6,682,714.1,7141,9.55,-1.266
-jp_numbers_3,JP,Numbers 3,7,714,714.1,7141,10.0,-0.004
-jp_numbers_3,JP,Numbers 3,8,758,714.1,7141,10.61,1.732
-jp_numbers_3,JP,Numbers 3,9,744,714.1,7141,10.42,1.179
-jp_numbers_4,JP,Numbers 4,0,716,714.1,7141,10.03,0.075
-jp_numbers_4,JP,Numbers 4,1,751,714.1,7141,10.52,1.456
-jp_numbers_4,JP,Numbers 4,2,712,714.1,7141,9.97,-0.083
-jp_numbers_4,JP,Numbers 4,3,679,714.1,7141,9.51,-1.385
-jp_numbers_4,JP,Numbers 4,4,711,714.1,7141,9.96,-0.122
-jp_numbers_4,JP,Numbers 4,5,716,714.1,7141,10.03,0.075
-jp_numbers_4,JP,Numbers 4,6,694,714.1,7141,9.72,-0.793
-jp_numbers_4,JP,Numbers 4,7,688,714.1,7141,9.63,-1.03
-jp_numbers_4,JP,Numbers 4,8,711,714.1,7141,9.96,-0.122
-jp_numbers_4,JP,Numbers 4,9,763,714.1,7141,10.68,1.929
 mx_sorteo_mayor,MX,Sorteo Mayor,0,8,3.7,37,21.62,2.356
 mx_sorteo_mayor,MX,Sorteo Mayor,1,2,3.7,37,5.41,-0.932
 mx_sorteo_mayor,MX,Sorteo Mayor,2,2,3.7,37,5.41,-0.932
@@ -239,46 +149,6 @@ mx_sorteo_zodiaco,MX,Sorteo Zodíaco,6,8,3.7,37,21.62,2.356
 mx_sorteo_zodiaco,MX,Sorteo Zodíaco,7,2,3.7,37,5.41,-0.932
 mx_sorteo_zodiaco,MX,Sorteo Zodíaco,8,3,3.7,37,8.11,-0.384
 mx_sorteo_zodiaco,MX,Sorteo Zodíaco,9,4,3.7,37,10.81,0.164
-mx_tris,MX,Tris,0,3494,3420.9,34209,10.21,1.317
-mx_tris,MX,Tris,1,3386,3420.9,34209,9.9,-0.629
-mx_tris,MX,Tris,2,3453,3420.9,34209,10.09,0.579
-mx_tris,MX,Tris,3,3392,3420.9,34209,9.92,-0.521
-mx_tris,MX,Tris,4,3417,3420.9,34209,9.99,-0.07
-mx_tris,MX,Tris,5,3464,3420.9,34209,10.13,0.777
-mx_tris,MX,Tris,6,3396,3420.9,34209,9.93,-0.449
-mx_tris,MX,Tris,7,3409,3420.9,34209,9.97,-0.214
-mx_tris,MX,Tris,8,3450,3420.9,34209,10.09,0.524
-mx_tris,MX,Tris,9,3348,3420.9,34209,9.79,-1.314
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,0,39,40.5,405,9.63,-0.248
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,1,46,40.5,405,11.36,0.911
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,2,48,40.5,405,11.85,1.242
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,3,41,40.5,405,10.12,0.083
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,4,39,40.5,405,9.63,-0.248
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,5,52,40.5,405,12.84,1.905
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,6,46,40.5,405,11.36,0.911
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,7,28,40.5,405,6.91,-2.07
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,8,33,40.5,405,8.15,-1.242
-my_da_ma_cai_1plus3d,MY,Da Ma Cai 1+3D,9,33,40.5,405,8.15,-1.242
-my_magnum_4d,MY,Magnum 4D,0,628,685.7,6857,9.16,-2.323
-my_magnum_4d,MY,Magnum 4D,1,722,685.7,6857,10.53,1.461
-my_magnum_4d,MY,Magnum 4D,2,676,685.7,6857,9.86,-0.39
-my_magnum_4d,MY,Magnum 4D,3,668,685.7,6857,9.74,-0.713
-my_magnum_4d,MY,Magnum 4D,4,721,685.7,6857,10.51,1.421
-my_magnum_4d,MY,Magnum 4D,5,663,685.7,6857,9.67,-0.914
-my_magnum_4d,MY,Magnum 4D,6,719,685.7,6857,10.49,1.34
-my_magnum_4d,MY,Magnum 4D,7,705,685.7,6857,10.28,0.777
-my_magnum_4d,MY,Magnum 4D,8,678,685.7,6857,9.89,-0.31
-my_magnum_4d,MY,Magnum 4D,9,677,685.7,6857,9.87,-0.35
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,0,40,40.5,405,9.88,-0.083
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,1,47,40.5,405,11.6,1.077
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,2,35,40.5,405,8.64,-0.911
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,3,41,40.5,405,10.12,0.083
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,4,30,40.5,405,7.41,-1.739
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,5,37,40.5,405,9.14,-0.58
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,6,53,40.5,405,13.09,2.07
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,7,42,40.5,405,10.37,0.248
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,8,42,40.5,405,10.37,0.248
-my_sports_toto_4d,MY,Sports Toto 4D & Supreme Toto 6/58,9,38,40.5,405,9.38,-0.414
 pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),0,8,15.2,152,5.26,-1.947
 pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),1,19,15.2,152,12.5,1.027
 pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),2,16,15.2,152,10.53,0.216
@@ -289,76 +159,6 @@ pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),
 pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),7,12,15.2,152,7.89,-0.865
 pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),8,19,15.2,152,12.5,1.027
 pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),9,15,15.2,152,9.87,-0.054
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),0,496,475.8,4758,10.42,0.976
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),1,468,475.8,4758,9.84,-0.377
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),2,470,475.8,4758,9.88,-0.28
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),3,449,475.8,4758,9.44,-1.295
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),4,496,475.8,4758,10.42,0.976
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),5,442,475.8,4758,9.29,-1.633
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),6,500,475.8,4758,10.51,1.169
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),7,485,475.8,4758,10.19,0.445
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),8,481,475.8,4758,10.11,0.251
-ph_3d_swertres,PH,PCSO 3D Lotto (Swertres),9,471,475.8,4758,9.9,-0.232
-ph_4d_lotto,PH,PCSO 4D Lotto,0,81,75.5,755,10.73,0.667
-ph_4d_lotto,PH,PCSO 4D Lotto,1,75,75.5,755,9.93,-0.061
-ph_4d_lotto,PH,PCSO 4D Lotto,2,81,75.5,755,10.73,0.667
-ph_4d_lotto,PH,PCSO 4D Lotto,3,70,75.5,755,9.27,-0.667
-ph_4d_lotto,PH,PCSO 4D Lotto,4,94,75.5,755,12.45,2.244
-ph_4d_lotto,PH,PCSO 4D Lotto,5,65,75.5,755,8.61,-1.274
-ph_4d_lotto,PH,PCSO 4D Lotto,6,65,75.5,755,8.61,-1.274
-ph_4d_lotto,PH,PCSO 4D Lotto,7,84,75.5,755,11.13,1.031
-ph_4d_lotto,PH,PCSO 4D Lotto,8,79,75.5,755,10.46,0.425
-ph_4d_lotto,PH,PCSO 4D Lotto,9,61,75.5,755,8.08,-1.759
-ph_6d_lotto,PH,PCSO 6D Lotto,0,85,76.7,767,11.08,0.999
-ph_6d_lotto,PH,PCSO 6D Lotto,1,87,76.7,767,11.34,1.24
-ph_6d_lotto,PH,PCSO 6D Lotto,2,87,76.7,767,11.34,1.24
-ph_6d_lotto,PH,PCSO 6D Lotto,3,76,76.7,767,9.91,-0.084
-ph_6d_lotto,PH,PCSO 6D Lotto,4,83,76.7,767,10.82,0.758
-ph_6d_lotto,PH,PCSO 6D Lotto,5,55,76.7,767,7.17,-2.612
-ph_6d_lotto,PH,PCSO 6D Lotto,6,72,76.7,767,9.39,-0.566
-ph_6d_lotto,PH,PCSO 6D Lotto,7,75,76.7,767,9.78,-0.205
-ph_6d_lotto,PH,PCSO 6D Lotto,8,64,76.7,767,8.34,-1.529
-ph_6d_lotto,PH,PCSO 6D Lotto,9,83,76.7,767,10.82,0.758
-pr_pega_2,PR,Pega 2 (Puerto Rico),0,495,499.3,4993,9.91,-0.203
-pr_pega_2,PR,Pega 2 (Puerto Rico),1,484,499.3,4993,9.69,-0.722
-pr_pega_2,PR,Pega 2 (Puerto Rico),2,476,499.3,4993,9.53,-1.099
-pr_pega_2,PR,Pega 2 (Puerto Rico),3,544,499.3,4993,10.9,2.109
-pr_pega_2,PR,Pega 2 (Puerto Rico),4,496,499.3,4993,9.93,-0.156
-pr_pega_2,PR,Pega 2 (Puerto Rico),5,503,499.3,4993,10.07,0.175
-pr_pega_2,PR,Pega 2 (Puerto Rico),6,494,499.3,4993,9.89,-0.25
-pr_pega_2,PR,Pega 2 (Puerto Rico),7,495,499.3,4993,9.91,-0.203
-pr_pega_2,PR,Pega 2 (Puerto Rico),8,510,499.3,4993,10.21,0.505
-pr_pega_2,PR,Pega 2 (Puerto Rico),9,496,499.3,4993,9.93,-0.156
-pr_pega_3,PR,Pega 3 (Puerto Rico),0,494,500.0,5000,9.88,-0.283
-pr_pega_3,PR,Pega 3 (Puerto Rico),1,518,500.0,5000,10.36,0.849
-pr_pega_3,PR,Pega 3 (Puerto Rico),2,470,500.0,5000,9.4,-1.414
-pr_pega_3,PR,Pega 3 (Puerto Rico),3,504,500.0,5000,10.08,0.189
-pr_pega_3,PR,Pega 3 (Puerto Rico),4,477,500.0,5000,9.54,-1.084
-pr_pega_3,PR,Pega 3 (Puerto Rico),5,507,500.0,5000,10.14,0.33
-pr_pega_3,PR,Pega 3 (Puerto Rico),6,528,500.0,5000,10.56,1.32
-pr_pega_3,PR,Pega 3 (Puerto Rico),7,470,500.0,5000,9.4,-1.414
-pr_pega_3,PR,Pega 3 (Puerto Rico),8,515,500.0,5000,10.3,0.707
-pr_pega_3,PR,Pega 3 (Puerto Rico),9,517,500.0,5000,10.34,0.801
-pr_pega_4,PR,Pega 4 (Puerto Rico),0,496,484.6,4846,10.24,0.546
-pr_pega_4,PR,Pega 4 (Puerto Rico),1,483,484.6,4846,9.97,-0.077
-pr_pega_4,PR,Pega 4 (Puerto Rico),2,486,484.6,4846,10.03,0.067
-pr_pega_4,PR,Pega 4 (Puerto Rico),3,478,484.6,4846,9.86,-0.316
-pr_pega_4,PR,Pega 4 (Puerto Rico),4,469,484.6,4846,9.68,-0.747
-pr_pega_4,PR,Pega 4 (Puerto Rico),5,485,484.6,4846,10.01,0.019
-pr_pega_4,PR,Pega 4 (Puerto Rico),6,456,484.6,4846,9.41,-1.369
-pr_pega_4,PR,Pega 4 (Puerto Rico),7,527,484.6,4846,10.87,2.03
-pr_pega_4,PR,Pega 4 (Puerto Rico),8,483,484.6,4846,9.97,-0.077
-pr_pega_4,PR,Pega 4 (Puerto Rico),9,483,484.6,4846,9.97,-0.077
-sg_4d,SG,Singapore Pools 4D,0,551,557.7,5577,9.88,-0.299
-sg_4d,SG,Singapore Pools 4D,1,571,557.7,5577,10.24,0.594
-sg_4d,SG,Singapore Pools 4D,2,570,557.7,5577,10.22,0.549
-sg_4d,SG,Singapore Pools 4D,3,588,557.7,5577,10.54,1.352
-sg_4d,SG,Singapore Pools 4D,4,545,557.7,5577,9.77,-0.567
-sg_4d,SG,Singapore Pools 4D,5,585,557.7,5577,10.49,1.219
-sg_4d,SG,Singapore Pools 4D,6,571,557.7,5577,10.24,0.594
-sg_4d,SG,Singapore Pools 4D,7,525,557.7,5577,9.41,-1.46
-sg_4d,SG,Singapore Pools 4D,8,535,557.7,5577,9.59,-1.013
-sg_4d,SG,Singapore Pools 4D,9,536,557.7,5577,9.61,-0.969
 th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),0,65,76.4,764,8.51,-1.375
 th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),1,79,76.4,764,10.34,0.314
 th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),2,85,76.4,764,11.13,1.037
@@ -379,143 +179,3 @@ tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),6,15,14.2,
 tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),7,13,14.2,142,9.15,-0.336
 tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),8,15,14.2,142,10.56,0.224
 tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),9,21,14.2,142,14.79,1.902
-us_fl_pick_2,US,Florida Pick 2,0,789,759.0,7590,10.4,1.148
-us_fl_pick_2,US,Florida Pick 2,1,757,759.0,7590,9.97,-0.077
-us_fl_pick_2,US,Florida Pick 2,2,706,759.0,7590,9.3,-2.028
-us_fl_pick_2,US,Florida Pick 2,3,743,759.0,7590,9.79,-0.612
-us_fl_pick_2,US,Florida Pick 2,4,746,759.0,7590,9.83,-0.497
-us_fl_pick_2,US,Florida Pick 2,5,732,759.0,7590,9.64,-1.033
-us_fl_pick_2,US,Florida Pick 2,6,773,759.0,7590,10.18,0.536
-us_fl_pick_2,US,Florida Pick 2,7,808,759.0,7590,10.65,1.875
-us_fl_pick_2,US,Florida Pick 2,8,819,759.0,7590,10.79,2.296
-us_fl_pick_2,US,Florida Pick 2,9,717,759.0,7590,9.45,-1.607
-us_fl_pick_3,US,Florida Pick 3,0,2059,2090.3,20903,9.85,-0.722
-us_fl_pick_3,US,Florida Pick 3,1,2110,2090.3,20903,10.09,0.454
-us_fl_pick_3,US,Florida Pick 3,2,2090,2090.3,20903,10.0,-0.007
-us_fl_pick_3,US,Florida Pick 3,3,2088,2090.3,20903,9.99,-0.053
-us_fl_pick_3,US,Florida Pick 3,4,2169,2090.3,20903,10.38,1.814
-us_fl_pick_3,US,Florida Pick 3,5,2092,2090.3,20903,10.01,0.039
-us_fl_pick_3,US,Florida Pick 3,6,2050,2090.3,20903,9.81,-0.929
-us_fl_pick_3,US,Florida Pick 3,7,2034,2090.3,20903,9.73,-1.298
-us_fl_pick_3,US,Florida Pick 3,8,2093,2090.3,20903,10.01,0.062
-us_fl_pick_3,US,Florida Pick 3,9,2118,2090.3,20903,10.13,0.639
-us_fl_pick_4,US,Florida Pick 4,0,2075,1974.5,19745,10.51,2.384
-us_fl_pick_4,US,Florida Pick 4,1,1993,1974.5,19745,10.09,0.439
-us_fl_pick_4,US,Florida Pick 4,2,1946,1974.5,19745,9.86,-0.676
-us_fl_pick_4,US,Florida Pick 4,3,1975,1974.5,19745,10.0,0.012
-us_fl_pick_4,US,Florida Pick 4,4,1962,1974.5,19745,9.94,-0.297
-us_fl_pick_4,US,Florida Pick 4,5,1990,1974.5,19745,10.08,0.368
-us_fl_pick_4,US,Florida Pick 4,6,1998,1974.5,19745,10.12,0.557
-us_fl_pick_4,US,Florida Pick 4,7,1861,1974.5,19745,9.43,-2.692
-us_fl_pick_4,US,Florida Pick 4,8,1968,1974.5,19745,9.97,-0.154
-us_fl_pick_4,US,Florida Pick 4,9,1977,1974.5,19745,10.01,0.059
-us_fl_pick_5,US,Florida Pick 5,0,765,759.0,7590,10.08,0.23
-us_fl_pick_5,US,Florida Pick 5,1,761,759.0,7590,10.03,0.077
-us_fl_pick_5,US,Florida Pick 5,2,755,759.0,7590,9.95,-0.153
-us_fl_pick_5,US,Florida Pick 5,3,787,759.0,7590,10.37,1.071
-us_fl_pick_5,US,Florida Pick 5,4,752,759.0,7590,9.91,-0.268
-us_fl_pick_5,US,Florida Pick 5,5,783,759.0,7590,10.32,0.918
-us_fl_pick_5,US,Florida Pick 5,6,712,759.0,7590,9.38,-1.798
-us_fl_pick_5,US,Florida Pick 5,7,794,759.0,7590,10.46,1.339
-us_fl_pick_5,US,Florida Pick 5,8,774,759.0,7590,10.2,0.574
-us_fl_pick_5,US,Florida Pick 5,9,707,759.0,7590,9.31,-1.99
-us_ma_numbers_game,US,Massachusetts The Numbers Game,0,2479,2457.0,24570,10.09,0.468
-us_ma_numbers_game,US,Massachusetts The Numbers Game,1,2435,2457.0,24570,9.91,-0.468
-us_ma_numbers_game,US,Massachusetts The Numbers Game,2,2473,2457.0,24570,10.07,0.34
-us_ma_numbers_game,US,Massachusetts The Numbers Game,3,2504,2457.0,24570,10.19,0.999
-us_ma_numbers_game,US,Massachusetts The Numbers Game,4,2466,2457.0,24570,10.04,0.191
-us_ma_numbers_game,US,Massachusetts The Numbers Game,5,2412,2457.0,24570,9.82,-0.957
-us_ma_numbers_game,US,Massachusetts The Numbers Game,6,2444,2457.0,24570,9.95,-0.276
-us_ma_numbers_game,US,Massachusetts The Numbers Game,7,2427,2457.0,24570,9.88,-0.638
-us_ma_numbers_game,US,Massachusetts The Numbers Game,8,2496,2457.0,24570,10.16,0.829
-us_ma_numbers_game,US,Massachusetts The Numbers Game,9,2434,2457.0,24570,9.91,-0.489
-us_nc_pick_3,US,North Carolina Pick 3,0,1417,1407.1,14071,10.07,0.278
-us_nc_pick_3,US,North Carolina Pick 3,1,1412,1407.1,14071,10.03,0.138
-us_nc_pick_3,US,North Carolina Pick 3,2,1440,1407.1,14071,10.23,0.925
-us_nc_pick_3,US,North Carolina Pick 3,3,1412,1407.1,14071,10.03,0.138
-us_nc_pick_3,US,North Carolina Pick 3,4,1465,1407.1,14071,10.41,1.627
-us_nc_pick_3,US,North Carolina Pick 3,5,1468,1407.1,14071,10.43,1.711
-us_nc_pick_3,US,North Carolina Pick 3,6,1430,1407.1,14071,10.16,0.644
-us_nc_pick_3,US,North Carolina Pick 3,7,1358,1407.1,14071,9.65,-1.38
-us_nc_pick_3,US,North Carolina Pick 3,8,1326,1407.1,14071,9.42,-2.279
-us_nc_pick_3,US,North Carolina Pick 3,9,1343,1407.1,14071,9.54,-1.801
-us_nc_pick_4,US,North Carolina Pick 4,0,1225,1223.5,12235,10.01,0.045
-us_nc_pick_4,US,North Carolina Pick 4,1,1186,1223.5,12235,9.69,-1.13
-us_nc_pick_4,US,North Carolina Pick 4,2,1165,1223.5,12235,9.52,-1.763
-us_nc_pick_4,US,North Carolina Pick 4,3,1215,1223.5,12235,9.93,-0.256
-us_nc_pick_4,US,North Carolina Pick 4,4,1284,1223.5,12235,10.49,1.823
-us_nc_pick_4,US,North Carolina Pick 4,5,1267,1223.5,12235,10.36,1.311
-us_nc_pick_4,US,North Carolina Pick 4,6,1196,1223.5,12235,9.78,-0.829
-us_nc_pick_4,US,North Carolina Pick 4,7,1203,1223.5,12235,9.83,-0.618
-us_nc_pick_4,US,North Carolina Pick 4,8,1267,1223.5,12235,10.36,1.311
-us_nc_pick_4,US,North Carolina Pick 4,9,1227,1223.5,12235,10.03,0.105
-us_ny_numbers,US,New York Numbers,0,2575,2597.5,25975,9.91,-0.465
-us_ny_numbers,US,New York Numbers,1,2617,2597.5,25975,10.08,0.403
-us_ny_numbers,US,New York Numbers,2,2627,2597.5,25975,10.11,0.61
-us_ny_numbers,US,New York Numbers,3,2610,2597.5,25975,10.05,0.259
-us_ny_numbers,US,New York Numbers,4,2549,2597.5,25975,9.81,-1.003
-us_ny_numbers,US,New York Numbers,5,2599,2597.5,25975,10.01,0.031
-us_ny_numbers,US,New York Numbers,6,2595,2597.5,25975,9.99,-0.052
-us_ny_numbers,US,New York Numbers,7,2531,2597.5,25975,9.74,-1.375
-us_ny_numbers,US,New York Numbers,8,2676,2597.5,25975,10.3,1.624
-us_ny_numbers,US,New York Numbers,9,2596,2597.5,25975,9.99,-0.031
-us_ny_win4,US,New York Win 4,0,2552,2515.2,25152,10.15,0.773
-us_ny_win4,US,New York Win 4,1,2480,2515.2,25152,9.86,-0.74
-us_ny_win4,US,New York Win 4,2,2490,2515.2,25152,9.9,-0.53
-us_ny_win4,US,New York Win 4,3,2438,2515.2,25152,9.69,-1.623
-us_ny_win4,US,New York Win 4,4,2491,2515.2,25152,9.9,-0.509
-us_ny_win4,US,New York Win 4,5,2494,2515.2,25152,9.92,-0.446
-us_ny_win4,US,New York Win 4,6,2577,2515.2,25152,10.25,1.299
-us_ny_win4,US,New York Win 4,7,2559,2515.2,25152,10.17,0.921
-us_ny_win4,US,New York Win 4,8,2554,2515.2,25152,10.15,0.816
-us_ny_win4,US,New York Win 4,9,2517,2515.2,25152,10.01,0.038
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),0,1716,1753.8,17538,9.78,-0.951
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),1,1737,1753.8,17538,9.9,-0.423
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),2,1785,1753.8,17538,10.18,0.785
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),3,1735,1753.8,17538,9.89,-0.473
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),4,1700,1753.8,17538,9.69,-1.354
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),5,1828,1753.8,17538,10.42,1.868
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),6,1806,1753.8,17538,10.3,1.314
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),7,1763,1753.8,17538,10.05,0.232
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),8,1748,1753.8,17538,9.97,-0.146
-us_pa_pick_3,US,Pennsylvania Pick 3 (The Daily Number),9,1720,1753.8,17538,9.81,-0.851
-us_va_pick_3,US,Virginia Pick 3,0,2373,2382.7,23827,9.96,-0.209
-us_va_pick_3,US,Virginia Pick 3,1,2412,2382.7,23827,10.12,0.633
-us_va_pick_3,US,Virginia Pick 3,2,2401,2382.7,23827,10.08,0.395
-us_va_pick_3,US,Virginia Pick 3,3,2449,2382.7,23827,10.28,1.432
-us_va_pick_3,US,Virginia Pick 3,4,2312,2382.7,23827,9.7,-1.527
-us_va_pick_3,US,Virginia Pick 3,5,2346,2382.7,23827,9.85,-0.793
-us_va_pick_3,US,Virginia Pick 3,6,2351,2382.7,23827,9.87,-0.685
-us_va_pick_3,US,Virginia Pick 3,7,2432,2382.7,23827,10.21,1.065
-us_va_pick_3,US,Virginia Pick 3,8,2391,2382.7,23827,10.03,0.179
-us_va_pick_3,US,Virginia Pick 3,9,2360,2382.7,23827,9.9,-0.49
-us_va_pick_4,US,Virginia Pick 4,0,2391,2309.1,23091,10.35,1.797
-us_va_pick_4,US,Virginia Pick 4,1,2294,2309.1,23091,9.93,-0.331
-us_va_pick_4,US,Virginia Pick 4,2,2329,2309.1,23091,10.09,0.437
-us_va_pick_4,US,Virginia Pick 4,3,2274,2309.1,23091,9.85,-0.77
-us_va_pick_4,US,Virginia Pick 4,4,2346,2309.1,23091,10.16,0.809
-us_va_pick_4,US,Virginia Pick 4,5,2214,2309.1,23091,9.59,-2.086
-us_va_pick_4,US,Virginia Pick 4,6,2250,2309.1,23091,9.74,-1.296
-us_va_pick_4,US,Virginia Pick 4,7,2260,2309.1,23091,9.79,-1.077
-us_va_pick_4,US,Virginia Pick 4,8,2405,2309.1,23091,10.42,2.104
-us_va_pick_4,US,Virginia Pick 4,9,2328,2309.1,23091,10.08,0.415
-us_va_pick_5,US,Virginia Pick 5,0,244,259.2,2592,9.41,-0.995
-us_va_pick_5,US,Virginia Pick 5,1,274,259.2,2592,10.57,0.969
-us_va_pick_5,US,Virginia Pick 5,2,245,259.2,2592,9.45,-0.93
-us_va_pick_5,US,Virginia Pick 5,3,245,259.2,2592,9.45,-0.93
-us_va_pick_5,US,Virginia Pick 5,4,266,259.2,2592,10.26,0.445
-us_va_pick_5,US,Virginia Pick 5,5,276,259.2,2592,10.65,1.1
-us_va_pick_5,US,Virginia Pick 5,6,276,259.2,2592,10.65,1.1
-us_va_pick_5,US,Virginia Pick 5,7,259,259.2,2592,9.99,-0.013
-us_va_pick_5,US,Virginia Pick 5,8,257,259.2,2592,9.92,-0.144
-us_va_pick_5,US,Virginia Pick 5,9,250,259.2,2592,9.65,-0.602
-vn_vietlott_max_3d,VN,Vietlott Max 3D,0,123,117.4,1174,10.48,0.545
-vn_vietlott_max_3d,VN,Vietlott Max 3D,1,131,117.4,1174,11.16,1.323
-vn_vietlott_max_3d,VN,Vietlott Max 3D,2,111,117.4,1174,9.45,-0.623
-vn_vietlott_max_3d,VN,Vietlott Max 3D,3,101,117.4,1174,8.6,-1.595
-vn_vietlott_max_3d,VN,Vietlott Max 3D,4,120,117.4,1174,10.22,0.253
-vn_vietlott_max_3d,VN,Vietlott Max 3D,5,106,117.4,1174,9.03,-1.109
-vn_vietlott_max_3d,VN,Vietlott Max 3D,6,124,117.4,1174,10.56,0.642
-vn_vietlott_max_3d,VN,Vietlott Max 3D,7,126,117.4,1174,10.73,0.837
-vn_vietlott_max_3d,VN,Vietlott Max 3D,8,116,117.4,1174,9.88,-0.136
-vn_vietlott_max_3d,VN,Vietlott Max 3D,9,116,117.4,1174,9.88,-0.136

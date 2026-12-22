@@ -32,8 +32,10 @@ def main() -> None:
     # Statistical summary
     st = con.execute("SELECT * FROM draw_statistics").df()
     n_tested = len(st)
+    n_tested_games = int(st["game_id"].nunique()) if not st.empty else 0
     n_raw_main = int((st["main_p_value"] < 0.05).sum())
     n_fdr_main = int(st["reject_uniform_fdr_05"].sum())
+    fdr_regimes_list = ", ".join(f"`{r}`" for r in st.loc[st["reject_uniform_fdr_05"], "regime_id"].tolist())
     n_tested_bonus = int(st["bonus_p_value"].notna().sum())
     n_raw_bonus = int((st["bonus_p_value"] < 0.05).sum())
     n_fdr_bonus = int(st["reject_bonus_uniform_fdr_05"].sum())
@@ -197,15 +199,15 @@ def main() -> None:
         "",
         "---",
         "",
-        "## 1. Are National Lottery Draws Really Uniform? (283 Regime-Segmented Tests)",
+        f"## 1. Are National Lottery Draws Really Uniform? ({n_tested} Regime-Segmented Tests)",
         "",
-        "Every game with historical draws was strictly segmented by **`game_rule_regimes`** so matrix changes (e.g., Powerball's 7 regimes, UK Lotto `6/49→6/59`, EuroMillions `2/9→2/11→2/12`, Israel's 9 regimes, Peru's 6 regimes) are NEVER pooled. For every matrix draw of $k$ balls without replacement from $N$, we apply Joe's (1993) exact finite-population without-replacement variance correction $\\frac{N-1}{N-k}$ to Pearson's $\\chi^2$, and control false discoveries across all tested regimes using **Benjamini–Hochberg FDR** ($\\alpha = 0.05$).",
+        "Every game with historical draws was strictly segmented by **`game_rule_regimes`** so matrix changes (e.g., Powerball's 7 regimes, UK Lotto `6/49→6/59`, EuroMillions `2/9→2/11→2/12`, Israel's 9 regimes, Peru's 6 regimes) are NEVER pooled. For every matrix draw of $k$ balls without replacement from $N$, we apply Joe's (1993) exact finite-population without-replacement variance correction $\\frac{N-1}{N-k}$ to Pearson's $\\chi^2$ (with stratified 8-block exact $df=32$ for Japan `jp_bingo_5`), and control false discoveries across all tested regimes using **Benjamini–Hochberg FDR** ($\\alpha = 0.05$).",
         "",
         "### Headline Randomness Audit",
-        f"- **Main-ball / passive-digit regimes tested ($n \\ge 20$):** **{n_tested}** across **165 games**.",
+        f"- **Main-ball / passive-digit regimes tested ($n \\ge 20$):** **{n_tested}** across **{n_tested_games} games**.",
         f"- **Nominal $p < 0.05$ (before multiple-testing control):** **{n_raw_main}/{n_tested}** ({100*n_raw_main/n_tested:.1f}%, vs. 5.0% expected under pure global uniformity).",
-        f"- **Statistically significant after BH-FDR ($q < 0.05$):** **ONLY {n_fdr_main}/{n_tested}** (`cn_dlt_r01` and `br_lotofacil_r01`).",
-        f"- **Independent bonus-ball drums tested (separating Spanish dual-drum Reintegro and excluding Lototurf's live horse race):** **{n_tested_bonus}** regimes → **{n_raw_bonus}** with raw $p < 0.05$, **0/{n_tested_bonus} rejecting uniformity after BH-FDR ($q < 0.05$)**!",
+        f"- **Statistically significant after BH-FDR ($q < 0.05$):** **{n_fdr_main}/{n_tested}** ({fdr_regimes_list}).",
+        f"- **Independent bonus-ball drums tested (separating Spanish dual-drum Reintegro and excluding Lototurf's live horse race):** **{n_tested_bonus}** regimes → **{n_raw_bonus}** with raw $p < 0.05$, **{n_fdr_bonus}/{n_tested_bonus} rejecting uniformity after BH-FDR ($q < 0.05$)**!",
         f"- **Temporal independence (Lag-1 repeat test vs. exact $k^2/N$):** **{n_lag1_raw}/{n_lag1_tested}** at nominal $p < 0.05$ ({100*n_lag1_raw/max(n_lag1_tested,1):.1f}% — indistinguishable from pure i.i.d. independence).",
         f"- **Sum-of-balls hypergeometric mean test:** **{n_sum_raw}/{n_sum_tested}** at nominal $p < 0.05$.",
         "",
@@ -237,14 +239,16 @@ def main() -> None:
 
     lines += [
         "",
-        "### Case 2 — Newly Discovered Wave-2 Time-Localized Anomalies (Official APIs & Multi-Decade Archives)",
+        "### Case 2 — Independently Dual-Source Verified Time-Localized Anomalies (Full Forensic Report: `WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`)",
         "",
-        "Expanding the planetary census from 283 to **440 regimes across 253 games (`1.194M` draws)** uncovered **four additional time-localized, non-duplicate departures** that survive global BH-FDR ($q < 0.05$) — each accompanied by clean internal controls:",
+        f"Expanding the planetary census to **{n_tested} regimes across {n_tested_games} games (`{n_draws:,}` draws)** uncovered four additional time-localized departures that survive global BH-FDR ($q < 0.05$). In Wave 3, **all four were independently audited against secondary official/historical sources** (`research/WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`) — **ZERO are upstream scraper artifacts**:",
         "",
-        "- **Ivory Coast LONACI `Loto Bonheur 5/90` (`ci_loto_bonheur_5_90`, official `lotobonheur.ci` JSON API, $n=16,243$):** LONACI's **8,885 classic named physical draws** (`2020–2026`) are **100% uniform** ($\\chi^2_{89} = 92.66, p = 0.374$), as are `Monday Special` ($p=0.979$) and `Special Weekend` ($p=0.418, 0.533$). By contrast, LONACI's **Digital draws** (`Digital 21h`, `Digital 23h`, `Digital Reveil 7h`, `2022–2026`, $n=7,358$) strongly reject uniformity ($\\chi^2_{89} = 333.47$, **$p = 5.96 \\times 10^{-30}$**), with the **exact same numbers (`88` and `19`)** ranking #1/#2 hottest across multiple independent daily digital draws.",
-        "- **Australia Official Lotterywest `Super 66` (`au_super_66`, official Lotterywest CSV API, $n=2,094$):** Uniform in `1986–1990` ($p=0.690$), then shows a **15-year excess on digits `1` & `2` vs. `0` & `8` during `1991–2005`** ($n=783$, $p = 4.4 \\times 10^{-10}$), before returning to textbook uniformity for **20 straight years (`2006–2026`, $n=1,094, p=0.260$)**.",
-        "- **Lithuania `Jėga 6/30` (`lt_jega`, $n=8,808$) & Latvia `Keno 20/62` (`lv_keno`, $n=24,957$):** Both pass uniformity cleanly in early years and recent years, but exhibit sharp multi-year spikes (`lt_jega` `2006–2009`: $p = 1.45 \\times 10^{-37}$; `lv_keno` `2011–2016`: $p = 3.70 \\times 10^{-43}$). Because both series were sourced from a single third-party archive (`LotteryExtreme`), we flag them explicitly as **pending secondary-source cross-verification** against official *Olifėja* / *Latvijas Loto* records before attributing physical causes.",
-        "- **Borderline BH-FDR Monitors — Brazil `Lotofácil` ($q=0.018$) & Netherlands `Lotto r02` ($q=0.018$):** Both sit near the FDR boundary (`br_lotofacil`: uniform `2003–2020` $p=0.274$, dip in `2020–2026` $p=0.0023$; `nl_lotto_r02`: `n=586`, $p=0.00033$) and warrant ongoing monitoring rather than claims of structural bias.",
+        "- **Lithuania `Jėga 6/30` (`lt_jega`, `2006–2018`, peak `2006–2009` — `CONFIRMED_DUAL_SOURCE`):** **1,252/1,252 draws (8,764/8,764 balls, 0 mismatches)** verified identically against independent Lithuanian archive `loterijos.net`. Mechanistic signature: a **13-year 4-column vertical loading-rack / incomplete-mixing stratification** where Main-6 and Bonus-1 from the same 30-ball drum are strongly **anti-correlated** ($r = -0.840$, MAIN $p = 2.73 \\times 10^{-35}$, BONUS $p = 7.44 \\times 10^{-29}$), with a strict monotonic bonus-share gradient across `(ball-1) % 4` (`9.70% → 12.46% → 16.66% → 19.87%`). Resolved in late 2018; migrated to certified RNG Jan 21, 2025.",
+        "- **Latvia `Keno 20/62` (`lv_keno`, `2011–2016` — `CONFIRMED_DUAL_SOURCE`):** Stratified sample verified `400/400` balls directly against **official `latloto.lv`** (removing 1 isolated mirror duplicate `lv_keno_2014-06-15_2` yields exact $\\chi^2_{61} = 438.33$, $p = 1.78 \\times 10^{-58}$). Shows **10-ball block depletion** in `11–20` ($-8.53\\sigma$) and `31–40` ($-6.64\\sigma$) identically replicated across Morning, Day, and Evening sessions ($r = +0.66\\text{ to }+0.69$), ending abruptly upon Latvijas Loto's 2016–2017 machine/studio overhaul.",
+        "- **Ivory Coast LONACI `Loto Bonheur 5/90` Digital (`ci_loto_bonheur_5_90`, `2023–2026` — `CONFIRMED_OFFICIAL_API_NEEDS_INVESTIGATION`):** Direct official `lotobonheur.ci` JSON API with **three clean uniform controls** (LONACI Classic physical $p = 0.375$, LONACI Digital 2022 $p = 0.747$, Ghana NLA 5/90 physical $p = 0.267$). From `2023-Q2` through Nov 2026 ($n=5,412$), ALL-10 (`WIN + MACH`) rejects at $\\chi^2_{89} = 470.0$ ($p = 3.76 \\times 10^{-53}$, $r(\\text{WIN},\\text{MACH}) = +0.549$), with all 8 repdigits (`11..88`) in the top 19/90 balls (`10.92%` in 2025, $+8.74\\sigma$). Preliminary `entryHash: sha256` draws from Dec 4, 2026 dropped to `8.47%` repdigits; we recommend an independent cryptographic RNG audit.",
+        "- **Australia Official Lotterywest `Super 66` (`au_super_66`, `1990–2004` — `CONFIRMED_DUAL_SOURCE`):** Official Lotterywest CSV corroborated against NLA Trove (*The Canberra Times*) 1991/1995 records and 2010 archives. Exhibits a **6-barrel identical-batch digit bias** ($p = 5.05 \\times 10^{-11}$): all **15/15** inter-barrel pairs correlate positively ($\\bar{r} = +0.401$ vs. $+0.060$ post-2006) with `{1, 2, 9}` favored across all six separate 0–9 barrels, resolving cleanly for 21 straight years (`2006–2026`, $p = 0.208$).",
+        "- **Newly Flagged Wave-3 Expansion Signals (`ca_ontario_daily_keno` `2020–2024`, `de_spiel_77` `1999–2006`, `ca_quebec_banco`, `ua_keno`):** Adding 952k Wave-3 draws revealed two major time-localized phenomena with clean internal controls — **Ontario `Daily Keno` (`2020-Q2..2024-Q4`, $p = 1.62 \\times 10^{-40}$, Midday vs. Evening $r = +0.8268$, spot-verified 80/80 balls on `totimes.ca`/`newswire.ca`, returning to textbook uniformity `2025–2026` $p > 0.66$)** and **Official WestLotto `Spiel 77` (`1999–2006`, $p = 1.23 \\times 10^{-9}$, all 7/7 tubes simultaneously low on digits `2` & `9`, while sister `Super 6` on the exact same 735 dates is uniform $p = 0.402$)** — plus `ca_quebec_banco` (historical 1994–2013 era vs. uniform 2014–2026 $p>0.47$) and `ua_keno` (pending official UNL cross-check). Full hardware-vs-randomness tests appear in `research/WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md`.",
+        "- **Borderline BH-FDR Monitors — `us_az_fantasy_5_r01`, `br_lotofacil`, `nl_lotto_r02`, `tw_4_star`:** Sit near the global FDR boundary ($q \\in [0.013, 0.017]$) and warrant ongoing monitoring rather than claims of structural bias.",
         "",
         "### Case 3 — Spain's El Gordo de Navidad (`1812–2026`, 215 Draws) & Italy's 11 Ruote (`1939–2026`, 77,704 Draws)",
         "",
@@ -282,7 +286,7 @@ def main() -> None:
         "",
         tax_dist.to_markdown(index=False),
         "",
-        "### Game Mechanic Families Across World Regions (`games.csv`, 220 Games)",
+        f"### Game Mechanic Families Across World Regions (`games.csv`, {n_games} Games)",
         "",
         mech_piv.to_markdown(),
         "",
