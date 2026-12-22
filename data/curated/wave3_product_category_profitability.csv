@@ -1,8 +1,8 @@
 product_category,n_rows,n_countries,median_rtp_pct,median_ggr_pct,median_net_margin_pct,median_post_tax_take_pct,audited_sales_usd_B,direct_state_profit_usd_B
-daily_digits,14,5,50.0,50.0,40.2,41.43,4.77,2.08
-draw_lotto,68,25,50.0,50.0,37.52,39.95,76.44,27.9
+daily_digits,22,9,50.0,50.0,39.68,40.94,7.07,2.83
+draw_lotto,93,39,50.0,50.0,37.52,39.72,83.28,30.12
 annuity_and_addon,8,5,53.5,46.5,36.93,40.08,3.28,1.28
-keno_monitor,7,5,65.0,35.0,26.66,27.06,7.81,2.41
-passive_raffle,12,7,65.0,35.0,23.95,25.92,15.62,4.19
-instant_scratch,30,19,65.0,35.0,21.4,21.4,74.4,13.89
-sports_betting,16,13,80.0,20.0,12.29,12.29,102.76,13.14
+keno_monitor,11,7,65.0,35.0,26.53,27.03,8.67,2.56
+passive_raffle,17,9,55.0,45.0,23.7,28.33,22.28,6.3
+instant_scratch,41,24,65.0,35.0,20.6,22.0,88.41,16.0
+sports_betting,19,16,80.0,20.0,12.01,12.01,104.96,13.27

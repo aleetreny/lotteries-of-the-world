@@ -1,4 +1,4 @@
-"""Unify all Wave-1 + Wave-2 + Wave-3 staged agent tables (20 canonical tables) into DuckDB & curated files."""
+"""Unify all Wave 1–4 staged agent tables (24 canonical tables) into DuckDB & curated files."""
 
 from __future__ import annotations
 
@@ -349,13 +349,17 @@ def build_countries() -> pd.DataFrame:
         dfs,
         pk_cols=["iso2"],
         priority_agents=[
+            "agent_w4_regulation_anonymity_and_last_gaps",
             "agent_w2_tax_legal_world_audit",
             "agent_global_registry",
             "agent_africa_mena_draws",
             "agent_history_culture",
         ],
         pipe_union_cols={"source_urls"},
-        authoritative_agents={"agent_w2_tax_legal_world_audit"},
+        authoritative_agents={
+            "agent_w4_regulation_anonymity_and_last_gaps",
+            "agent_w2_tax_legal_world_audit",
+        },
         authoritative_clear_cols={
             "has_national_lottery",
             "state_monopoly_model",
@@ -393,6 +397,7 @@ def build_operators() -> pd.DataFrame:
             "agent_latam_draws",
             "agent_africa_mena_draws",
             "agent_europe_draws",
+            "agent_w4_world_new_countries_draws",
         ],
         pipe_union_cols={"source_urls"},
         comma_union_cols={"associations", "beneficiary_causes", "participating_iso2"},
@@ -444,6 +449,7 @@ def build_operator_financials(countries_df: pd.DataFrame) -> pd.DataFrame:
             "agent_latam_draws",
             "agent_africa_mena_draws",
             "agent_europe_draws",
+            "agent_w4_macro_longitudinal_recession_panel",
         ],
         authoritative_agents={"agent_w2_global_financials_ppp"},
         authoritative_clear_cols={
@@ -527,11 +533,15 @@ def build_games() -> pd.DataFrame:
             "agent_w2_prize_structure_and_jackpots",
             "agent_w3_global_draws_deepening_a",
             "agent_w3_global_draws_deepening_b",
+            "agent_w4_all_50_us_states_complete",
+            "agent_w4_world_new_countries_draws",
         ],
         pipe_union_cols={"source_urls"},
     )
     if df.empty:
         return pd.DataFrame(columns=SCHEMAS["games"])
+    # Exclude upstream-mixed LotteryGuru ba_loto_5 (Bosnia cleanly covered by ba_loto_6_39 & ba_loto_7_39)
+    df = df[df["game_id"] != "ba_loto_5"].copy()
     df["iso2"] = df["iso2"].astype(str).str.strip().str.upper()
     df = _to_numeric_cols(
         df,
@@ -578,10 +588,13 @@ def build_game_rule_regimes(games_df: pd.DataFrame | None = None) -> pd.DataFram
             "agent_w2_apac_africa_expansion",
             "agent_w3_global_draws_deepening_a",
             "agent_w3_global_draws_deepening_b",
+            "agent_w4_all_50_us_states_complete",
+            "agent_w4_world_new_countries_draws",
         ],
     )
     if df.empty:
         return pd.DataFrame(columns=SCHEMAS["game_rule_regimes"])
+    df = df[df["game_id"] != "ba_loto_5"].copy()
     df = _to_numeric_cols(
         df,
         float_cols=["ticket_price_local"],
@@ -699,7 +712,8 @@ def build_draws(regimes_df: pd.DataFrame) -> pd.DataFrame:
 
     # Remove verified upstream mirror copy-paste duplicate caught by Wave-3 forensic audit against official latloto.lv
     # (lv_keno_2014-06-15_2 duplicated Day session D balls into Evening session V; lv_keno_2014-06-15_4 is the true V draw)
-    all_draws = all_draws[all_draws["draw_id"] != "lv_keno_2014-06-15_2"].copy()
+    # and upstream-mixed LotteryGuru ba_loto_5 (1..10 & 1..35 mixed; Bosnia cleanly covered by ba_loto_6_39 & ba_loto_7_39)
+    all_draws = all_draws[(all_draws["draw_id"] != "lv_keno_2014-06-15_2") & (all_draws["game_id"] != "ba_loto_5")].copy()
 
     # Coalesce duplicate draw_ids so Wave-2 jackpot/winner enrichment merges cleanly into Wave-1 base rows!
     dup_mask = all_draws.duplicated(subset=["draw_id"], keep=False)
@@ -758,6 +772,7 @@ def build_simple_table(
     float_cols: list[str] | None = None,
     int_cols: list[str] | None = None,
     sort_cols: list[str] | None = None,
+    priority_agents: list[str] | None = None,
 ) -> pd.DataFrame:
     dfs = _load_staged(table_name)
     for _, df in dfs:
@@ -767,7 +782,7 @@ def build_simple_table(
             df["game_id"] = df["game_id"].map(lambda x: "" if _is_empty(x) else _canon_game(x))
         if "operator_id" in df.columns:
             df["operator_id"] = df["operator_id"].map(lambda x: "" if _is_empty(x) else _canon_op(x))
-    df = _coalesce_records(dfs, pk_cols=pk_cols)
+    df = _coalesce_records(dfs, pk_cols=pk_cols, priority_agents=priority_agents)
     if df.empty:
         return pd.DataFrame(columns=SCHEMAS[table_name])
     df = _to_numeric_cols(df, float_cols=float_cols or [], int_cols=int_cols or [])
@@ -780,7 +795,7 @@ def main() -> None:
     DATA_CURATED.mkdir(parents=True, exist_ok=True)
     DATA_DB.mkdir(parents=True, exist_ok=True)
 
-    print("Building unified Wave 1 + Wave 2 + Wave 3 tables (20 canonical tables) from data/staged/* ...")
+    print("Building unified Wave 1–4 tables (24 canonical tables) from data/staged/* ...")
     countries = build_countries()
     operators = build_operators()
     operator_financials = build_operator_financials(countries)
@@ -903,6 +918,10 @@ def main() -> None:
         ],
         int_cols=["survey_year", "retail_pos_count"],
         sort_cols=["iso2"],
+        priority_agents=[
+            "agent_w4_complete_hardware_participation_prices",
+            "agent_w3_participation_channels_prices",
+        ],
     )
 
     ticket_price_history = build_simple_table(
@@ -926,6 +945,64 @@ def main() -> None:
         sort_cols=["year", "case_id"],
     )
 
+    # Wave-4 Grand Finale tables (4 brand-new canonical tables -> 24 total!)
+    lottery_regulation = build_simple_table(
+        "lottery_regulation_and_governance",
+        pk_cols=["reg_id"],
+        int_cols=["min_legal_age", "claim_deadline_days", "wla_rg_certification_level"],
+        sort_cols=["jurisdiction_level", "iso2", "jurisdiction_name"],
+    )
+
+    unclaimed_prizes = build_simple_table(
+        "unclaimed_prizes_and_payout_rules",
+        pk_cols=["unclaimed_id"],
+        float_cols=["amount_local", "amount_usd", "pct_of_annual_prizes"],
+        int_cols=["claim_deadline_days"],
+        sort_cols=["record_type", "amount_usd"],
+    )
+    if not unclaimed_prizes.empty:
+        unclaimed_prizes = unclaimed_prizes.sort_values(
+            ["record_type", "amount_usd"], ascending=[True, False], na_position="last"
+        ).reset_index(drop=True)
+
+    macro_shock_panel = build_simple_table(
+        "macro_shock_longitudinal_panel",
+        pk_cols=["panel_id"],
+        float_cols=[
+            "lottery_sales_local",
+            "lottery_sales_usd",
+            "lottery_sales_real_2025_usd",
+            "yoy_nominal_local_growth_pct",
+            "real_gdp_growth_pct",
+            "unemployment_rate_pct",
+            "cpi_inflation_pct",
+            "gdp_nominal_usd",
+            "sales_pct_gdp",
+            "sales_per_capita_usd",
+        ],
+        int_cols=["fiscal_year", "population"],
+        sort_cols=["iso2", "fiscal_year"],
+    )
+
+    charity_postcodes = build_simple_table(
+        "charity_and_postcode_lotteries",
+        pk_cols=["charity_lot_id"],
+        float_cols=[
+            "annual_sales_local",
+            "annual_sales_usd",
+            "rtp_pct",
+            "charity_share_pct",
+            "annual_charity_raised_usd",
+            "cumulative_charity_raised_usd",
+        ],
+        int_cols=["founded_year", "fiscal_year"],
+        sort_cols=["cumulative_charity_raised_usd"],
+    )
+    if not charity_postcodes.empty:
+        charity_postcodes = charity_postcodes.sort_values(
+            ["cumulative_charity_raised_usd", "annual_charity_raised_usd"], ascending=[False, False], na_position="last"
+        ).reset_index(drop=True)
+
     tables = {
         "countries": countries,
         "operators": operators,
@@ -947,6 +1024,10 @@ def main() -> None:
         "participation_and_demographics": participation_demo,
         "ticket_price_history": ticket_price_history,
         "famous_cases_dossier": famous_cases,
+        "lottery_regulation_and_governance": lottery_regulation,
+        "unclaimed_prizes_and_payout_rules": unclaimed_prizes,
+        "macro_shock_longitudinal_panel": macro_shock_panel,
+        "charity_and_postcode_lotteries": charity_postcodes,
     }
 
     for name, df in tables.items():
@@ -1000,21 +1081,33 @@ def main() -> None:
     blended_sql = ", ".join(f"'{x}'" for x in sorted(BLENDED_CASINO_SPORTS_ISO2))
     con.execute(f"""
         CREATE OR REPLACE VIEW v_country_economics AS
-        WITH latest_op_fin AS (
-            SELECT
-                operator_id,
-                iso2,
-                fiscal_year,
-                accounting_basis,
-                gross_sales_usd,
-                prizes_paid_usd,
-                good_causes_usd,
-                payout_ratio_pct,
-                ROW_NUMBER() OVER (PARTITION BY operator_id ORDER BY fiscal_year DESC) AS rn
+        WITH op_max AS (
+            SELECT operator_id, MAX(fiscal_year) AS max_fy
             FROM operator_financials
-            WHERE NOT is_aggregate_entity
-              AND gross_sales_usd IS NOT NULL
-              AND gross_sales_usd > 0
+            WHERE NOT is_aggregate_entity AND gross_sales_usd IS NOT NULL AND gross_sales_usd > 0
+            GROUP BY operator_id
+        ),
+        latest_op_fin AS (
+            SELECT
+                f.operator_id,
+                f.iso2,
+                f.fiscal_year,
+                f.accounting_basis,
+                f.gross_sales_usd,
+                f.prizes_paid_usd,
+                f.good_causes_usd,
+                f.payout_ratio_pct,
+                ROW_NUMBER() OVER (
+                    PARTITION BY f.operator_id
+                    ORDER BY
+                        CASE WHEN f.prizes_paid_usd IS NOT NULL AND (m.max_fy - f.fiscal_year) <= 1 THEN 1 ELSE 0 END DESC,
+                        f.fiscal_year DESC
+                ) AS rn
+            FROM operator_financials f
+            JOIN op_max m ON f.operator_id = m.operator_id
+            WHERE NOT f.is_aggregate_entity
+              AND f.gross_sales_usd IS NOT NULL
+              AND f.gross_sales_usd > 0
         ),
         gross_country AS (
             SELECT

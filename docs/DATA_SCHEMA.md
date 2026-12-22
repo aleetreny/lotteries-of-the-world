@@ -267,6 +267,23 @@ Cross-national adult participation, online/digital sales shares, Quick-Pick vs. 
 Longitudinal nominal, CPI-adjusted real 2025-USD, and **wage-minutes affordability** ticket price milestones across **61 flagship games & 50 jurisdictions (1812–2026)** (`price_id`, `game_id`, `iso2`, `effective_year`, `effective_date`, `ticket_price_local`, `currency_code`, `ticket_price_usd_nominal`, `ticket_price_usd_2025_real`, `est_wage_minutes_to_buy`, `jackpot_odds_at_date`, `notes`, `source_url`).
 
 ### Table 21: `famous_cases_dossier`
-Curated living-museum dossiers of **76 verified scandals, syndicate exploits, physical anomalies, economic natural experiments, and cultural milestones** across **27 jurisdictions** (`case_id`, `iso2`, `game_id`, `event_id`, `year`, `exact_date`, `case_category`, `forensic_class`, `title`, `headline_stat`, `financial_impact_usd`, `narrative_summary`, `statistical_or_economic_lesson`, `academic_doi_or_ref`, `source_url`), with 70/76 backed by verified academic DOIs.
+Curated living-museum dossiers of **100 verified scandals, syndicate exploits, physical anomalies, economic natural experiments, and cultural milestones** across **29 jurisdictions** (`case_id`, `iso2`, `game_id`, `event_id`, `year`, `exact_date`, `case_category`, `forensic_class`, `title`, `headline_stat`, `financial_impact_usd`, `narrative_summary`, `statistical_or_economic_lesson`, `academic_doi_or_ref`, `source_url`), backed by live-verified academic DOIs.
+
+---
+
+## Wave 4 Grand Finale Tables (Tables 22–25 — Completing All 24 Canonical Source Tables + Derived Statistics)
+
+### Table 22: `lottery_regulation_and_governance`
+Global legal, governance, and player-protection census across **152 jurisdictions** (**106 sovereign/territories + all 46 active US lottery states & DC**): `reg_id`, `iso2`, `jurisdiction_name`, `jurisdiction_level`, `min_legal_age`, `winner_anonymity_rule`, `anonymity_notes`, `claim_deadline_days`, `unclaimed_prize_destination`, `online_lottery_legality`, `mandatory_player_id_or_limits`, `advertising_restriction_level`, `wla_rg_certification_level`, `regulator_name`, `key_statute_or_law`, `source_url`.
+
+### Table 23: `unclaimed_prizes_and_payout_rules`
+Audited annual expired-prize flows (`37` rows totaling `$3.12B–$3.97B/yr` floor) and all-time largest permanently unclaimed tickets (`35` records across 17 countries): `unclaimed_id`, `record_type`, `iso2`, `jurisdiction_name`, `game_id`, `operator_id`, `year_or_draw_date`, `amount_local`, `currency_code`, `amount_usd`, `pct_of_annual_prizes`, `claim_deadline_days`, `expired_funds_destination`, `payout_options_summary`, `notes`, `source_url`.
+
+### Table 24: `macro_shock_longitudinal_panel`
+Multi-decade annual national lottery sales panel (**594 audited country-years across 44 economies, `1973–2026`**) merged with World Bank real GDP growth, unemployment, CPI inflation, nominal GDP, population, and BLS CPI for exact 2025-USD deflation: `panel_id`, `iso2`, `country_name_en`, `fiscal_year`, `currency_code`, `lottery_sales_local`, `lottery_sales_usd`, `lottery_sales_real_2025_usd`, `yoy_nominal_local_growth_pct`, `scope_flag`, `accounting_basis`, `real_gdp_growth_pct`, `unemployment_rate_pct`, `cpi_inflation_pct`, `gdp_nominal_usd`, `population`, `sales_pct_gdp`, `sales_per_capita_usd`, `source_url`, `notes`.
+
+### Table 25: `charity_and_postcode_lotteries`
+Audited registry of **40 charity, postcode, class & prize-linked savings lotteries** across 14 countries (`Novamedia Postcode Lotteries`, `ONCE`, `Aktion Mensch`, `Deutsche Fernsehlotterie`, `UK NS&I Premium Bonds`, `Irish Hospitals' Sweepstake`, `Australia Art Unions`, `Canada Hospital Lotteries`): `charity_lot_id`, `iso2`, `country_name_en`, `lottery_name`, `operator_group`, `lottery_model`, `founded_year`, `status`, `fiscal_year`, `currency_code`, `annual_sales_local`, `annual_sales_usd`, `rtp_pct`, `charity_share_pct`, `annual_charity_raised_usd`, `cumulative_charity_raised_usd`, `primary_beneficiaries`, `cultural_and_economic_notes`, `source_url`.
+
 
 
