@@ -72,9 +72,9 @@ def analyze_state_fiscal_capture(con: duckdb.DuckDBPyConnection) -> dict[str, An
     us = sf[sf["jurisdiction_level"] == "us_state"].copy()
 
     nat_top_usd = nat.sort_values("total_state_capture_usd", ascending=False).head(15)
-    # Strictly exclude ggr_only_basis AND rows with null pct_sales (e.g., mixed gross+GGR Canada)
+    # Strictly exclude ggr_only_basis, Italy's mixed-withholding scope, AND rows with null pct_sales (e.g., mixed gross+GGR Canada)
     nat_gross = nat[
-        (nat["scope_flag"] != "ggr_only_basis")
+        (~nat["scope_flag"].isin(["ggr_only_basis", "pure_lottery_with_blended_winner_tax"]))
         & nat["total_state_capture_pct_sales"].notna()
     ].copy()
     nat_top_pct_sales = nat_gross.sort_values("total_state_capture_pct_sales", ascending=False).head(15)
@@ -96,12 +96,21 @@ def analyze_state_fiscal_capture(con: duckdb.DuckDBPyConnection) -> dict[str, An
         .head(15)
     )
 
-    # Exact US Census 45-state tax denominator vs 50-state figure
+    # Exact US Census 45-state tax denominator vs 50-state figure (computed from raw Census / DB without hardcoded literals, R17!)
     us_sum_usd = float(us["total_state_capture_usd"].sum())
     us_45_tax_denom = float(us["total_gov_tax_revenue_usd"].dropna().sum())
     us_45_pct = (100.0 * us_sum_usd / us_45_tax_denom) if us_45_tax_denom > 0 else np.nan
     us_nat_row = nat[nat["iso2"] == "US"]
     us_nat_pct_central = float(us_nat_row["lottery_pct_gov_tax_revenue"].iloc[0]) if len(us_nat_row) and pd.notna(us_nat_row["lottery_pct_gov_tax_revenue"].iloc[0]) else np.nan
+    # Compute Brazil CAIXA 2024 audited BRL figures directly from operator_financials (zero hardcoded literals, R17!)
+    br_op24 = con.execute("SELECT gross_sales_local, prizes_paid_local, good_causes_local FROM operator_financials WHERE operator_id='br_caixa_loterias' AND fiscal_year=2024").fetchone()
+    # Compute Italy direct lottery-only capture % directly from state_fiscal_capture (zero hardcoded 15.50%, R17!)
+    it_sf_row = nat[nat["iso2"] == "IT"]
+    it_direct_pct = (
+        100.0 * float(it_sf_row["direct_state_transfer_usd"].iloc[0]) / float(it_sf_row["gross_sales_usd"].iloc[0])
+        if len(it_sf_row) and pd.notna(it_sf_row["direct_state_transfer_usd"].iloc[0]) and float(it_sf_row["gross_sales_usd"].iloc[0]) > 0
+        else np.nan
+    )
 
     # Earmark comparison: US states vs Sovereign nations
     earmark_us = us["primary_beneficiary_earmark"].value_counts().reset_index()
@@ -153,6 +162,8 @@ def analyze_state_fiscal_capture(con: duckdb.DuckDBPyConnection) -> dict[str, An
         "sum_us_usd": us_sum_usd,
         "us_45_pct": us_45_pct,
         "us_nat_pct_central": us_nat_pct_central,
+        "it_direct_pct": it_direct_pct,
+        "br_op24": br_op24,
         "us_edu_n": us_edu_n,
         "nat_top_usd": nat_top_usd,
         "nat_top_pct_sales": nat_top_pct_sales,
@@ -519,7 +530,7 @@ def analyze_famous_cases_and_media(con: duckdb.DuckDBPyConnection) -> dict[str, 
 
     has_doi = fc["academic_doi_or_ref"].fillna("").str.contains(r"10\.\d{4,9}/", regex=True)
     top_impact = fc.dropna(subset=["financial_impact_usd"]).sort_values("financial_impact_usd", ascending=False).head(12)
-    nat_exp = fc[fc["case_category"] == "economic_natural_experiment"].sort_values("year")
+    nat_exp = fc[fc["case_category"] == "economic_natural_experiments"].sort_values("year")
     nat_exp_doi = int(nat_exp["academic_doi_or_ref"].fillna("").str.contains(r"10\.\d{4,9}/", regex=True).sum())
 
     med_by_cat = med["depicts_category"].value_counts().reset_index()
@@ -624,13 +635,17 @@ def main() -> None:
         fy = int(row["fiscal_year"]) if pd.notna(row.get("fiscal_year")) else ""
         caveat = ""
         if code == "IT":
-            caveat = " *(Note: ADM Libro Blu `Imposta DL 50/2017` withholding line includes VLT/slot winnings alongside lotteries; direct lottery-only capture is 15.50% of lottery turnover.)*"
+            caveat = f" *(Note: ADM Libro Blu `Imposta DL 50/2017` withholding line consolidates VLT/slot winnings alongside lotteries, so Italy is classified `pure_lottery_with_blended_winner_tax` and excluded from pure-lottery capture rankings; direct lottery-only capture is `{_fmt_num(sf['it_direct_pct'], 2, '%')}` of lottery turnover.)*"
         elif code == "ES":
             caveat = " *(Includes SELAE Treasury dividend, corporate income tax, AEAT 20% special prize tax, and ONCE social-mandate transfer; see `earmark_breakdown_notes` for statutory scope.)*"
         elif code == "BR":
-            caveat = " *(Reconciled to CAIXA DF 2024 audited financial statements p. 21: R$10,043.75M Law 13,756 transfers + R$2,059.57M IRRF winner tax on R$25,908.89M gross sales.)*"
+            if sf["br_op24"] and sf["br_op24"][0]:
+                s_m, p_m, g_m = [float(x) / 1e6 for x in sf["br_op24"]]
+                caveat = f" *(Reconciled to CAIXA DF 2024 audited financial statements p. 21: gross sales R${s_m:,.2f}M, gross pre-IRRF prizes R${p_m:,.2f}M, Law 13,756 direct social transfers R${g_m:,.2f}M + IRRF winner tax.)*"
+            else:
+                caveat = " *(Reconciled to CAIXA DF 2024 audited financial statements p. 21.)*"
         elif code == "CO":
-            caveat = " *(Computed from Coljuegos 2024 open-data ledger excluding non-lottery permanent betting and raffle codes.)*"
+            caveat = " *(Computed from Coljuegos 2024 open-data ledger across lottery codes `{1,2,3,5,9}`, excluding non-lottery permanent betting and raffle codes `{4,6,11}`.)*"
         sp_lines.append(
             f"- **{label} (`{code}`, FY{fy}):** Total capture **{tot}** ({pct_s} of sales; {pct_t} of gov tax) = direct transfer {direct} + operator tax {op_tax} + winner-tax clawback **{win_tax}**.{caveat}"
         )
@@ -660,7 +675,7 @@ def main() -> None:
         "",
         "## 1. How Much Money Does the State Really Capture? (Decomposed Fiscal Audit)",
         "",
-        f"Our `state_fiscal_capture` table audits **{sf['n_nat']} sovereign nations/territories** (spanning fiscal years `{sf['yr_span']}`, summing to **{_fmt_usd_short(sf['sum_nat_usd'])}** across latest available years) plus **all {sf['n_us']} active US lottery states** (**{_fmt_usd_short(sf['sum_us_usd'])}** in FY2024 = **2.01%** of all 50-state tax revenue, **{_fmt_num(sf['us_45_pct'], 2, '%')}** of the 45 lottery states' tax revenue, and **{_fmt_num(sf['us_nat_pct_central'], 2, '%')}** against the national federal+state baseline). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.",
+        f"Our `state_fiscal_capture` table audits **{sf['n_nat']} sovereign nations/territories** (spanning fiscal years `{sf['yr_span']}`, summing to **{_fmt_usd_short(sf['sum_nat_usd'])}** across latest available years) plus **all {sf['n_us']} active US lottery states** (**{_fmt_usd_short(sf['sum_us_usd'])}** in FY2024 = **{_fmt_num(sf['us_45_pct'], 2, '%')}** of the 45 lottery states' tax revenue from US Census FY2024 STC, and **{_fmt_num(sf['us_nat_pct_central'], 2, '%')}** against the World Bank US central-government tax revenue baseline; vs. 50-state Census tax denominator see `us_national_2024` notes). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.",
         "",
         "### Top 15 Sovereign Economies by Total Annual State Capture (USD, Mixed Latest FYs)",
         "",
@@ -747,7 +762,7 @@ def main() -> None:
         "",
         "## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Digital RNG",
         "",
-        f"Linking our **{hw['total_hw_catalog']}-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **{hw['hw_catalog_iso']} of {hw['total_draw_iso']} draw jurisdictions** in this database) to `draw_statistics` matches **{hw['n_matched_regimes']} of {hw['total_tested_regimes']} tested regimes** across **{hw['n_matched_games']} games** and **{hw['n_matched_iso']} jurisdictions ({hw['total_matched_draws']:,} primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*",
+        f"Linking our **{hw['total_hw_catalog']}-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **{hw['hw_catalog_iso']}** jurisdictions globally) to `draw_statistics` in this build matches **{hw['n_matched_regimes']} of {hw['total_tested_regimes']} tested regimes** across **{hw['n_matched_games']} games** and **{hw['n_matched_iso']} of {hw['total_draw_iso']} draw jurisdictions ({hw['total_matched_draws']:,} primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*",
         "",
         "### Empirical Uniformity by Raw Draw Mechanism Type",
         "",
@@ -782,14 +797,15 @@ def main() -> None:
         "",
         _clean_md(hw["by_vendor"]),
         "",
-        "### Forensic Verification Status Summary (Full Details: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))",
+        "### Forensic Verification Index (Full Primary-Query Dossiers: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))",
         "",
-        f"1. **China `cn_dlt` (`2007-05..2013-08`, $n=962$ through Draw `13101`, `2013-08-31`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, Super Lotto deposit `doi:10.5281/zenodo.23578009`); {cn_dlt_prov}; Rack 5 (`29–35`) exact hypergeometric $z = +14.58$ ($p = 3.81 \\times 10^{-45}$); post-2013 period (`2013-09..2026`, $n=2,002$) $p = 0.414$.",
-        "2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** `1,252/1,252` exact match vs. `loterijos.net`; Main-6 vs. Bonus-1 frequency $r = -0.840$ (Pearson $p = 6.54 \\times 10^{-9}$), monotonic `mod 4` bonus-share gradient (`9.70% -> 19.87%`).",
-        "3. **Latvia `lv_keno` (`2011–2016`, $n=6,549$) — `SINGLE_SOURCE_ARCHIVE_SPOT_CHECKED`:** Mirror archive (`LotteryExtreme`) with 10-ball block depletion (`11–20` exact hypergeometric $-9.23\\sigma$, `31–40` $-7.19\\sigma$); full archived second-source replay pending (prior manual spot-check summary removed from `sources_manifest`).",
-        "4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; pure LONACI Classic physical daytime draws (excluding overlapping Ghana draws, $n=7,511$) pass ($p = 0.76$), whereas Digital `2023–2026` ($n=5,412$) rejects at $p = 3.76 \\times 10^{-53}$ (`r(WIN,MACH) = +0.576`). Single official operator feed; cause undetermined without independent RNG audit.",
-        "5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API (`1990–2004` $p = 5.05 \\times 10^{-11}$, 15/15 positive inter-barrel pairs $\\bar{r}=+0.429$ [`1991–2005` $+0.401$]); `2006–2026` pooled $p = 0.208$. Archived full-window second-source verification for `1990–2004` is pending.",
-        "6. **Wave-4 Confirmed Dual-Source Signals:** **Canada Ontario `ca_ontario_daily_keno`** (`4,371/4,372` strict date+session match vs. `ca.lottonumbers.com`; pooled `2015–2019` already rejects at $p = 1.3 \\times 10^{-8}$, peaking `2020-Q2..2024-Q4` at $p = 5.54 \\times 10^{-52}$, returning to $p = 0.393$ in `2025–2026`), **Germany `de_spiel_77`** (`1,278/1,278` exact match vs. `dielottozahlende.net`; Wednesday `Pos 2–7` `2000–2012` $p = 1.29 \\times 10^{-31}$), **Canada Québec `ca_quebec_banco`** (`3,653/3,653` vs. official Loto-Québec; `1994–2013` $p = 2.00 \\times 10^{-11}$), and **Ukraine `ua_keno`** (`9,385/9,386` vs. `lotorezultaty.com.ua`, `Pos 1` $p = 1.60 \\times 10^{-24}$).",
+        f"Nine multi-year statistical anomalies surfaced across the full local archive (`local_full`) were individually investigated in dedicated forensic dossiers (note: some mirror-sourced games such as `cn_dlt`, `lt_jega`, `lv_keno`, and `ua_keno` are held out of `zenodo_core` draws under our licensing policy; see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`):",
+        f"1. **China `cn_dlt` (`2007-05..2013-08`, Draws `07001–13101`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23578009`); {cn_dlt_prov}.",
+        "2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** Full archived match against `loterijos.net` (see Wave-3 forensic dossier).",
+        "3. **Latvia `lv_keno` (`2011–2016`) — `SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`:** Single mirror archive; full archived second-source replay pending.",
+        "4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; cause undetermined without independent RNG audit.",
+        "5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API; archived full-window second-source verification for `1990–2004` pending.",
+        "6. **Wave-4 Dual-Source Verified Signals:** `ca_ontario_daily_keno`, `de_spiel_77`, `ca_quebec_banco`, and `ua_keno` — exact denominators and verification logs archived in [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).",
         "",
         "---",
         "",
@@ -842,6 +858,7 @@ def main() -> None:
         "",
     ]
 
+    args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote hardened Wave-3 report -> {args.report} ({len(lines)} lines)")
     print("Hardware tests:", hw["tests"])

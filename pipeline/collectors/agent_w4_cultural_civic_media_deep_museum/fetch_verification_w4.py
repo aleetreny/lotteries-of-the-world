@@ -263,7 +263,6 @@ EN_WIKI_TITLES: list[str] = [
     "Norsk Tipping",
     "Lotto Max",
     "Lotto 6/49",
-    "Joan R. Ginther",
     "Sydney Opera House",
     "South Carolina Education Lottery",
     "La Charada",

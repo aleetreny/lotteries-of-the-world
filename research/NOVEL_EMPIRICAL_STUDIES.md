@@ -1,54 +1,61 @@
 # Lottery Atlas v1.0 — Four Hardened Cross-National Empirical Studies
 
-Every table, sensitivity test, and regression below was computed reproducibly from `lottery_atlas.duckdb` following full pre-Zenodo audit remediation (zero non-disjoint bet menus, zero invented start dates, zero double-taxed Brazil RTP, zero regime pooling, and exact absorbed-leverage HC3 + game-clustered inference).
+Every table, sensitivity test, and regression below was computed reproducibly from `lottery_atlas.duckdb` following full pre-Zenodo audit remediation (zero non-disjoint bet menus, zero invented start dates, zero double-taxed Brazil RTP, strict `(game_id, regime_id)` unification excluding positive-only winner-reporting eras, and exact absorbed-leverage HC3 + game-clustered inference).
 
 ---
 
 ## Study 1 — The Global "Lottery Gini": Prize Concentration Across Single-Ticket National Lotteries
 
-Modeled prize-concentration coefficients computed across **92 certified single-ticket games** (15 games excluded for non-disjoint bet menus or missing Tier-1 odds, logged in `lottery_gini_exclusions.csv`), separating **Winner-Gini** from **All-Ticket Gini** ($G_{\text{all}} = (1 - H) + H \cdot G_{\text{winner}}$). Spain's `es_el_nino` is modeled via a 100,000-ticket joint overlapping-tier simulation accounting for its three independent reintegro draws.
+Prize-concentration coefficients computed across **92 eligible single-ticket games** (15 games excluded for non-disjoint bet menus or missing Tier-1 odds, logged in `lottery_gini_exclusions.csv`), explicitly separated by **`evidence_tier`**: **59 exact full-pool share tables**, **20 exact fixed-prize tables** (`79` exact statutory tables total), **1 deterministic 100,000-ticket conditioned enumeration (`es_el_nino`, exact €14.000M prize pool)**, and **12 partial-pool rescaled approximations** (flagged in `evidence_tier = 'partial_rescaled_approx'` because omitted lower-tier mass makes their Gini approximate). We separate **Winner-Gini** from **All-Ticket Gini** ($G_{\text{all}} = (1 - H) + H \cdot G_{\text{winner}}$).
 
-### Most Egalitarian Certified National Lotteries (Lowest All-Ticket Gini)
+### Most Egalitarian National Lotteries (Lowest All-Ticket Gini — Check `evidence_tier`)
 
-| iso2   | game_id             | game_name                                       | mechanic_family       | calc_method                  |   top_tier_odds |   overall_hit_rate_pct |   winner_gini |   all_ticket_gini |
-|:-------|:--------------------|:------------------------------------------------|:----------------------|:-----------------------------|----------------:|-----------------------:|--------------:|------------------:|
-| ES     | es_el_nino          | El Nino (Epiphany Extraordinary Lottery)        | passive_raffle_ticket | joint_overlapping_simulation |          100000 |                35.419  |        0.4551 |           0.80699 |
-| IL     | il_777              | Israel 777 (Mifal HaPayis)                      | keno_style            | fixed_table_exact            |           61640 |                34.8873 |        0.5499 |           0.84298 |
-| INTL   | eu_eurodreams       | EuroDreams                                      | annuity_matrix        | pool_share_exact             |        19191900 |                21.4658 |        0.5765 |           0.90908 |
-| LT     | lt_keno             | Lithuania Keno Loto (20/60)                     | keno_style            | fixed_table_exact            |          408074 |                20.5093 |        0.5749 |           0.91282 |
-| MX     | mx_sorteo_mayor     | Sorteo Mayor                                    | passive_raffle_ticket | fixed_table_exact            |           60000 |                20.9383 |        0.6092 |           0.91817 |
-| FR     | fr_loto             | FDJ Loto                                        | matrix_plus_bonus     | pool_share_rescaled_partial  |        19068840 |                16.7077 |        0.5776 |           0.92943 |
-| EE     | ee_keno             | Estonia Keno 20/64 (Eesti Loto)                 | keno_style            | fixed_table_exact            |          819855 |                16.989  |        0.6073 |           0.93328 |
-| LV     | lv_keno             | Latvia Keno 20/62 (Latvijas Loto)               | keno_style            | fixed_table_exact            |          581951 |                17.2368 |        0.6556 |           0.94064 |
-| SK     | sk_keno_10          | Slovakia TIPOS KENO 10 (20/80)                  | keno_style            | fixed_table_exact            |         8911711 |                11.0451 |        0.5035 |           0.94516 |
-| BR     | br_lotofacil        | Lotofacil                                       | matrix_draw           | pool_share_exact             |         3268760 |                10.5889 |        0.4927 |           0.94628 |
-| ES     | es_el_gordo_navidad | El Gordo de Navidad (Spanish Christmas Lottery) | passive_raffle_ticket | pool_share_exact             |          100000 |                15.304  |        0.6762 |           0.95044 |
-| GB     | gb_thunderball      | UK National Lottery Thunderball                 | matrix_plus_bonus     | pool_share_exact             |         8060598 |                 8.0752 |        0.4057 |           0.95201 |
-| BE     | be_keno             | Belgian Keno 20/70 (Loterie Nationale)          | keno_style            | fixed_table_exact            |         2147181 |                13.5441 |        0.6523 |           0.95291 |
-| MX     | mx_melate           | Melate                                          | matrix_plus_bonus     | pool_share_exact             |        32468436 |                11.9044 |        0.6075 |           0.95327 |
-| CY     | cy_lotto            | Cyprus Lotto (OPAP 6/49)                        | annuity_matrix        | fixed_table_exact            |        13983816 |                15.1016 |        0.6954 |           0.95399 |
+| iso2   | game_id             | game_name                                       | mechanic_family       | evidence_tier                 |   top_tier_odds |   overall_hit_rate_pct |   winner_gini |   all_ticket_gini |
+|:-------|:--------------------|:------------------------------------------------|:----------------------|:------------------------------|----------------:|-----------------------:|--------------:|------------------:|
+| ES     | es_el_nino          | El Nino (Epiphany Extraordinary Lottery)        | passive_raffle_ticket | exact_conditioned_enumeration |          100000 |                36.709  |        0.4422 |           0.79522 |
+| IL     | il_777              | Israel 777 (Mifal HaPayis)                      | keno_style            | exact_fixed_table             |           61640 |                34.8873 |        0.5499 |           0.84298 |
+| INTL   | eu_eurodreams       | EuroDreams                                      | annuity_matrix        | exact_full_pool               |        19191900 |                21.4658 |        0.5765 |           0.90908 |
+| LT     | lt_keno             | Lithuania Keno Loto (20/60)                     | keno_style            | exact_fixed_table             |          408074 |                20.5093 |        0.5749 |           0.91282 |
+| MX     | mx_sorteo_mayor     | Sorteo Mayor                                    | passive_raffle_ticket | exact_fixed_table             |           60000 |                20.9383 |        0.6092 |           0.91817 |
+| FR     | fr_loto             | FDJ Loto                                        | matrix_plus_bonus     | partial_rescaled_approx       |        19068840 |                16.7077 |        0.5776 |           0.92943 |
+| EE     | ee_keno             | Estonia Keno 20/64 (Eesti Loto)                 | keno_style            | exact_fixed_table             |          819855 |                16.989  |        0.6073 |           0.93328 |
+| LV     | lv_keno             | Latvia Keno 20/62 (Latvijas Loto)               | keno_style            | exact_fixed_table             |          581951 |                17.2368 |        0.6556 |           0.94064 |
+| SK     | sk_keno_10          | Slovakia TIPOS KENO 10 (20/80)                  | keno_style            | exact_fixed_table             |         8911711 |                11.0451 |        0.5035 |           0.94516 |
+| BR     | br_lotofacil        | Lotofacil                                       | matrix_draw           | exact_full_pool               |         3268760 |                10.5889 |        0.4927 |           0.94628 |
+| ES     | es_el_gordo_navidad | El Gordo de Navidad (Spanish Christmas Lottery) | passive_raffle_ticket | exact_full_pool               |          100000 |                15.304  |        0.6762 |           0.95044 |
+| GB     | gb_thunderball      | UK National Lottery Thunderball                 | matrix_plus_bonus     | exact_full_pool               |         8060598 |                 8.0752 |        0.4057 |           0.95201 |
+| BE     | be_keno             | Belgian Keno 20/70 (Loterie Nationale)          | keno_style            | exact_fixed_table             |         2147181 |                13.5441 |        0.6523 |           0.95291 |
+| MX     | mx_melate           | Melate                                          | matrix_plus_bonus     | exact_full_pool               |        32468436 |                11.9044 |        0.6075 |           0.95327 |
+| CY     | cy_lotto            | Cyprus Lotto (OPAP 6/49)                        | annuity_matrix        | exact_fixed_table             |        13983816 |                15.1016 |        0.6954 |           0.95399 |
 
-### Most Top-Concentrated National Lotteries (Highest Winner-Gini)
+### Most Top-Concentrated National Lotteries (Highest Winner-Gini — Check `evidence_tier`)
 
-| iso2   | game_id               | game_name            | mechanic_family   | calc_method                 |   top_tier_odds |   overall_hit_rate_pct |   winner_gini |   all_ticket_gini |
-|:-------|:----------------------|:---------------------|:------------------|:----------------------------|----------------:|-----------------------:|--------------:|------------------:|
-| AR     | ar_quini_6            | Quini 6              | matrix_draw       | pool_share_rescaled_partial |         9366819 |                 0.1275 |        0.9606 |           0.99995 |
-| TT     | tt_nlcb_lotto_plus    | NLCB Lotto Plus      | matrix_plus_bonus | pool_share_exact            |         3246320 |                 2.6371 |        0.9455 |           0.99856 |
-| PE     | pe_la_tinka           | La Tinka             | matrix_plus_bonus | pool_share_exact            |        22957480 |                 2.4763 |        0.9305 |           0.99828 |
-| MY     | my_sports_toto_655    | Power Toto 6/55      | matrix_draw       | pool_share_exact            |        28989675 |                 1.3329 |        0.9253 |           0.999   |
-| MY     | my_sports_toto_658    | Supreme Toto 6/58    | matrix_draw       | pool_share_exact            |        40475358 |                 1.1419 |        0.9155 |           0.99903 |
-| GR     | gr_tzoker             | Greek Tzoker         | matrix_plus_bonus | pool_share_exact            |        24435180 |                 2.9293 |        0.9075 |           0.99729 |
-| BR     | br_quina              | Quina                | matrix_draw       | pool_share_exact            |        24040016 |                 2.9259 |        0.8919 |           0.99684 |
-| VN     | vn_vietlott_power_655 | Vietlott Power 6/55  | matrix_plus_bonus | pool_share_exact            |        28989675 |                 1.3329 |        0.8764 |           0.99835 |
-| NZ     | nz_lotto_powerball    | Lotto NZ & Powerball | matrix_plus_bonus | pool_share_exact            |        53737320 |                 0.3911 |        0.8658 |           0.99948 |
-| US     | us_powerball          | Powerball            | matrix_plus_bonus | pool_share_exact            |       292201338 |                 4.0214 |        0.8383 |           0.9935  |
-| IE     | ie_lotto              | Irish Lotto          | matrix_plus_bonus | pool_share_rescaled_partial |        10737573 |                 3.4826 |        0.831  |           0.99411 |
-| UY     | uy_5_de_oro           | 5 de Oro             | matrix_plus_bonus | pool_share_exact            |         1712304 |                 7.7472 |        0.83   |           0.98683 |
-| CO     | co_baloto             | Baloto               | matrix_plus_bonus | pool_share_exact            |        15401568 |                 6.9533 |        0.8297 |           0.98816 |
-| HK     | hk_mark_six           | Hong Kong Mark Six   | matrix_plus_bonus | pool_share_rescaled_partial |        13983816 |                 1.8638 |        0.8292 |           0.99682 |
-| CA     | ca_lotto_649          | Lotto 6/49           | matrix_plus_bonus | pool_share_exact            |         5000000 |                15.1016 |        0.825  |           0.97357 |
+| iso2   | game_id               | game_name            | mechanic_family   | evidence_tier           |   top_tier_odds |   overall_hit_rate_pct |   winner_gini |   all_ticket_gini |
+|:-------|:----------------------|:---------------------|:------------------|:------------------------|----------------:|-----------------------:|--------------:|------------------:|
+| AR     | ar_quini_6            | Quini 6              | matrix_draw       | partial_rescaled_approx |         9366819 |                 0.1275 |        0.9606 |           0.99995 |
+| TT     | tt_nlcb_lotto_plus    | NLCB Lotto Plus      | matrix_plus_bonus | exact_full_pool         |         3246320 |                 2.6371 |        0.9455 |           0.99856 |
+| PE     | pe_la_tinka           | La Tinka             | matrix_plus_bonus | exact_full_pool         |        22957480 |                 2.4763 |        0.9305 |           0.99828 |
+| MY     | my_sports_toto_655    | Power Toto 6/55      | matrix_draw       | exact_full_pool         |        28989675 |                 1.3329 |        0.9253 |           0.999   |
+| MY     | my_sports_toto_658    | Supreme Toto 6/58    | matrix_draw       | exact_full_pool         |        40475358 |                 1.1419 |        0.9155 |           0.99903 |
+| GR     | gr_tzoker             | Greek Tzoker         | matrix_plus_bonus | exact_full_pool         |        24435180 |                 2.9293 |        0.9075 |           0.99729 |
+| BR     | br_quina              | Quina                | matrix_draw       | exact_full_pool         |        24040016 |                 2.9259 |        0.8919 |           0.99684 |
+| VN     | vn_vietlott_power_655 | Vietlott Power 6/55  | matrix_plus_bonus | exact_full_pool         |        28989675 |                 1.3329 |        0.8764 |           0.99835 |
+| NZ     | nz_lotto_powerball    | Lotto NZ & Powerball | matrix_plus_bonus | exact_full_pool         |        53737320 |                 0.3911 |        0.8658 |           0.99948 |
+| IE     | ie_lotto              | Irish Lotto          | matrix_plus_bonus | partial_rescaled_approx |         8145060 |                 3.3603 |        0.8437 |           0.99475 |
+| US     | us_powerball          | Powerball            | matrix_plus_bonus | exact_full_pool         |       292201338 |                 4.0214 |        0.8383 |           0.9935  |
+| UY     | uy_5_de_oro           | 5 de Oro             | matrix_plus_bonus | exact_full_pool         |         1712304 |                 7.7472 |        0.83   |           0.98683 |
+| CO     | co_baloto             | Baloto               | matrix_plus_bonus | exact_full_pool         |        15401568 |                 6.9533 |        0.8297 |           0.98816 |
+| HK     | hk_mark_six           | Hong Kong Mark Six   | matrix_plus_bonus | partial_rescaled_approx |        13983816 |                 1.8638 |        0.8292 |           0.99682 |
+| CA     | ca_lotto_649          | Lotto 6/49           | matrix_plus_bonus | exact_full_pool         |         5000000 |                15.1016 |        0.825  |           0.97357 |
 
-### By Mechanic Family (Median Gini & Hit Rate)
+### By Evidence Tier & Mechanic Family (Median Gini & Hit Rate)
+
+| evidence_tier                 |   n_games |   median_hit_rate_pct |   median_winner_gini |   median_all_ticket_gini |
+|:------------------------------|----------:|----------------------:|---------------------:|-------------------------:|
+| exact_conditioned_enumeration |         1 |               36.709  |               0.4422 |                   0.7952 |
+| exact_fixed_table             |        20 |               11.5225 |               0.6103 |                   0.9617 |
+| exact_full_pool               |        59 |                3.0952 |               0.7388 |                   0.9909 |
+| partial_rescaled_approx       |        12 |                4.9631 |               0.6465 |                   0.9815 |
 
 | mechanic_family       |   n_games |   median_top_share_pct |   median_hit_rate_pct |   median_winner_gini |   median_all_ticket_gini |
 |:----------------------|----------:|-----------------------:|----------------------:|---------------------:|-------------------------:|
@@ -63,9 +70,9 @@ Modeled prize-concentration coefficients computed across **92 certified single-t
 
 ## Study 2 — Multi-Decade Matrix Lottery Odds Evolution (1960–2026 & Fixed 1990 Cohort)
 
-Tracking **104 multi-regime matrix lotteries** across **494 dated matrix rule regimes** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes):
+Across **494 dated matrix rule regimes** spanning **283 matrix games** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes), exactly **104 multi-regime games** (accounting for **315 dated regimes**) underwent documented rule reforms:
 - **Expanded harder (odds raised):** 75 games
-- **Reduced easier (redesign / lower odds):** 14 games
+- **Reduced easier (redesign / lower odds):** 14 games *(note: Argentina `ar_loto_plus` 0.04× reflects a top-prize event redefinition from matching 6/42 + 2/10 Jackpot balls to matching 6/46 while the extra ball became a multiplier)*
 - **Unchanged jackpot odds across reforms:** 15 games
 
 ### Fixed 1990 Matrix Cohort Trajectory (Isolating Within-Game Escalation From Entry Composition)
@@ -100,7 +107,7 @@ Tracking **104 multi-regime matrix lotteries** across **494 dated matrix rule re
 
 | game_id            | iso2   | country_name_en               | region   | game_name                                          |   n_regimes |   first_year |   latest_regime_year | initial_matrix   | latest_matrix   |   initial_odds |   latest_odds |   odds_multiplier |   delta_log10_odds | direction       |
 |:-------------------|:-------|:------------------------------|:---------|:---------------------------------------------------|------------:|-------------:|---------------------:|:-----------------|:----------------|---------------:|--------------:|------------------:|-------------------:|:----------------|
-| tr_sayisal_loto    | TR     | Türkiye                       | Asia     | Turkey Çılgın Sayısal Loto (formerly Sayısal Loto) |           2 |         1996 |                 2020 | 6/49             | 6/90            |       13983816 |     622614630 |            44.524 |              1.649 | expanded_harder |
+| tr_sayisal_loto    | TR     | Turkiye                       | Asia     | Turkey Çılgın Sayısal Loto (formerly Sayısal Loto) |           2 |         1996 |                 2020 | 6/49             | 6/90            |       13983816 |     622614630 |            44.524 |              1.649 | expanded_harder |
 | ar_quini_6         | AR     | Argentina                     | Americas | Quini 6                                            |           4 |         1988 |                 2000 | 6/30             | 6/46            |         593775 |       9366819 |            15.775 |              1.198 | expanded_harder |
 | nz_lotto_powerball | NZ     | New Zealand                   | Oceania  | Lotto NZ & Powerball                               |           4 |         1987 |                 2026 | 6/40             | 6/40+1/14       |        3838380 |      53737320 |            14     |              1.146 | expanded_harder |
 | us_ma_megabucks    | US     | United States                 | Americas | Massachusetts Megabucks                            |           5 |         1982 |                 2023 | 6/30             | 6/44            |         593775 |       7059052 |            11.888 |              1.075 | expanded_harder |
@@ -110,30 +117,30 @@ Tracking **104 multi-regime matrix lotteries** across **494 dated matrix rule re
 | mx_melate          | MX     | Mexico                        | Americas | Melate                                             |           5 |         1984 |                 2007 | 6/39             | 6/56            |        3262623 |      32468436 |             9.952 |              0.998 | expanded_harder |
 | ch_swiss_lotto     | CH     | Switzerland                   | Europe   | Swiss Lotto                                        |           4 |         1970 |                 2013 | 6/40             | 6/42+1/6        |        3838380 |      31474716 |             8.2   |              0.914 | expanded_harder |
 | au_oz_lotto        | AU     | Australia                     | Oceania  | Oz Lotto                                           |           3 |         1994 |                 2022 | 6/45             | 7/47            |        8145060 |      62891499 |             7.721 |              0.888 | expanded_harder |
-| hk_mark_six        | HK     | Hong Kong                     | Asia     | Hong Kong Mark Six                                 |           6 |         1976 |                 2002 | 6/36             | 6/49            |        1947792 |      13983816 |             7.179 |              0.856 | expanded_harder |
+| hk_mark_six        | HK     | Hong Kong SAR, China          | Asia     | Hong Kong Mark Six                                 |           6 |         1976 |                 2002 | 6/36             | 6/49            |        1947792 |      13983816 |             7.179 |              0.856 | expanded_harder |
 | us_fl_fantasy_5    | US     | United States                 | Americas | Florida Fantasy 5                                  |           2 |         1995 |                 2001 | 5/26             | 5/36            |          65780 |        376992 |             5.731 |              0.758 | expanded_harder |
 | us_mega_millions   | US     | United States                 | Americas | Mega Millions                                      |           7 |         1996 |                 2025 | 5/50+1/25        | 5/70+1/24       |       52969000 |     290472336 |             5.484 |              0.739 | expanded_harder |
 | us_powerball       | US     | United States                 | Americas | Powerball                                          |           7 |         1992 |                 2015 | 5/45+1/45        | 5/69+1/26       |       54979155 |     292201338 |             5.315 |              0.725 | expanded_harder |
-| eu_vikinglotto     | INTL   | International / Supranational | Global   | Vikinglotto                                        |           4 |         1993 |                 2021 | 6/48             | 6/48+1/5        |       12271512 |      61357560 |             5     |              0.699 | expanded_harder |
+| eu_vikinglotto     | INTL   | Supranational / Multi-Country | Global   | Vikinglotto                                        |           4 |         1993 |                 2021 | 6/48             | 6/48+1/5        |       12271512 |      61357560 |             5     |              0.699 | expanded_harder |
 
 ---
 
-## Study 3 — Cross-Cultural "Conscious Selection" & Winner Crowding (Unified Primary-Draw Sample)
+## Study 3 — Cross-Cultural "Conscious Selection" & Winner Crowding (Strict Unified Single-Regime Sample)
 
-On the unified primary-draw sample (**75 eligible games** with single-regime $N \ge 35$, $n \ge 100$ draws, $\ge 25$ winning draws, strict calendar domain $1 \le x \le 31$, zero placeholder winner counts), we estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\ln(1 + \text{winners})$** and **positive-only $\ln(\text{winners} \mid w \ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values. Single-country samples are labeled explicitly as countries (`South Africa (ZA)`, `Israel (IL)`).
+Starting from `214,622` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excluding placeholder zeros and selective positive-only reporting eras `us_nj_pick_6 < 2015-03-09` and `pl_lotto < 2014-02-01`), both the per-game table and pooled fixed-effects models share the **exact same unified `(game_id, regime_id)` sample**: **75 single-regime games** totaling **`163,100` draws** before singleton cell removal (each regime has `>= 100` draws & `>= 25` winning draws; strict calendar domain `1 <= x <= 31`). We estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\ln(1 + \text{winners})$** and **positive-only $\ln(\text{winners} \mid w \ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values. *(Caution: spheres with `< 5` eligible games lack statistical power for cluster-level cultural generalization; single-country spheres are labeled explicitly.)*
 
 ### Pooled Within-FE Results by Cultural Region / Country
 
 | cultural_sphere   |   n_games |   n_countries |   n_all_draws_fe |   n_winning_draws_fe |   beta_cal_all_log1p |   p_cal_all_hc3 | p_cal_all_cluster   |   beta_cal_pos_logw |   pos_mult_0_to_100pct |   p_cal_pos_hc3 | p_cal_pos_cluster   |
 |:------------------|----------:|--------------:|-----------------:|---------------------:|---------------------:|----------------:|:--------------------|--------------------:|-----------------------:|----------------:|:--------------------|
+| Anglo-Pacific     |        19 |             4 |            46246 |                12461 |               0.2141 |       1.2e-118  | 0.0009              |              0.3709 |                   1.45 |        5.2e-51  | 0.0005              |
 | Latin America     |         8 |             5 |            23391 |                 4487 |               0.1901 |       1.23e-50  | 0.0312              |              0.3672 |                   1.44 |        5.91e-19 | 0.0012              |
-| Europe            |        32 |            19 |            84843 |                26738 |               0.1972 |       1.15e-142 | 0.0004              |              0.3351 |                   1.4  |        1.99e-66 | 0.0044              |
-| Anglo-Pacific     |        19 |             4 |            70333 |                19203 |               0.2025 |       4.21e-155 | 0.0001              |              0.3246 |                   1.38 |        1.95e-64 | 8.36e-05            |
-| Israel (IL)       |         1 |             1 |             1172 |                  362 |               0.4104 |       5.89e-07  | —                   |              0.2981 |                   1.35 |        0.0364   | —                   |
-| East & SE Asia    |        11 |             7 |            18287 |                 8907 |               0.2484 |       2.22e-29  | 0.0082              |              0.2925 |                   1.34 |        8.46e-13 | 0.0284              |
-| South Africa (ZA) |         4 |             1 |             6269 |                 3259 |               0.1493 |       5.49e-06  | 0.0250              |              0.1546 |                   1.17 |        0.0129   | 0.1948              |
+| Europe            |        32 |            19 |            71667 |                21418 |               0.1797 |       2.53e-104 | 0.0039              |              0.326  |                   1.39 |        1.74e-52 | 0.0279              |
+| East & SE Asia    |        11 |             7 |            16298 |                 7958 |               0.2374 |       3.04e-24  | 0.0182              |              0.2957 |                   1.34 |        3.55e-11 | 0.0516              |
+| South Africa (ZA) |         4 |             1 |             5113 |                 3118 |               0.1689 |       4.68e-05  | 0.0782              |              0.1613 |                   1.18 |        0.0148   | 0.2323              |
+| Israel (IL)       |         1 |             1 |              384 |                  141 |               0.4193 |       0.0025    | —                   |              0.1351 |                   1.14 |        0.4789   | —                   |
 
-- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast (positive FE, full HC3):** $\hat{\beta}_8 - \hat{\beta}_4 = 0.1939$ (SE = `0.0748`, two-sided $p = 0.0095$).
+- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast (positive FE, full HC3):** $\hat{\beta}_8 - \hat{\beta}_4 = 0.1899$ (SE = `0.08`, two-sided $p = 0.0177$).
 
 ### Per-Game Within-Single-Regime Calendar-Number (`1–31`) Sharing Ratios (Top 20)
 
@@ -169,7 +176,7 @@ On the unified primary-draw sample (**75 eligible games** with single-regime $N 
 - **Pure-Lottery Observed Realized Gross RTP vs. Income Gini (`n=15`):** Pearson $r = -0.487$ ($p = 0.06586$), Spearman $\rho = -0.268$ ($p = 0.33444$).
   - *Leave-one-out sensitivity excluding Brazil (`n=14`):* Pearson $r = -0.311$ ($p = 0.27854$), Spearman $\rho = -0.099$ ($p = 0.73659$).
 - **Pure-Lottery Top-Rate Statutory Post-Tax Scenario RTP vs. Income Gini (`n=15`):** Pearson $r = -0.574$ ($p = 0.02511$), Spearman $\rho = -0.546$ ($p = 0.03507$); *excluding Brazil (`n=14`):* $r = -0.362$ ($p = 0.20335$).
-- **PPP Income Scaling (Pure-Lottery Gross Core, `n=39`):** PPP GDP/capita correlates positively with PPP lottery spend/capita (Spearman $\rho = 0.503$, $p = 0.001105$), while no statistically significant association is detected with `sales_pct_gdp` ($\rho = 0.086$, $p = 0.6034$; non-rejection does not establish exact invariance).
+- **PPP Income Scaling (Pure-Lottery Gross Core, `n=38`):** PPP GDP/capita correlates positively with PPP lottery spend/capita (Spearman $\rho = 0.526$, $p = 0.000686$), while no statistically significant association is detected with `sales_pct_gdp` ($\rho = 0.147$, $p = 0.3786$; non-rejection does not establish exact invariance).
 
 ### Tax & Annuity Haircuts Across Single-Jackpot Records (Excl. Multi-Series National Pools like *El Gordo*)
 

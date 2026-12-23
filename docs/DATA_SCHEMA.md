@@ -1,6 +1,6 @@
 # Canonical Data Schema & Zenodo Codebook Blueprint (`lottery-atlas`)
 
-> **v1.0.0 Contract Note:** This document specifies the **collector staging contract** for the 24 canonical source tables (note: section numbering reaches 25 because Table 9 `draw_statistics` is derived rather than staged). For the **exact live curated column contract** — including curated-only columns (`regime_id`, `is_primary_record`, `shared_draw_group_id`, `jackpot_winners_status`, `accounting_basis`, `is_aggregate_entity`, `is_nested_subcomponent`, `entity_type`, `event_status`), all 51 `draw_statistics` columns, `ball_frequencies`, `terminaciones_statistics`, all 5 SQL views, observed enums, and the Namibia `iso2="NA"` CSV warning — see the machine-generated **[`docs/CODEBOOK.md`](CODEBOOK.md)**.
+> **v1.0.0 Contract Note:** This document specifies the **collector staging contract** for the 24 canonical source tables (note: section numbering reaches 25 because Table 9 `draw_statistics` is derived rather than staged). For the **exact live curated column contract** — including curated-only columns (`regime_id`, `is_primary_record`, `shared_draw_group_id`, `jackpot_winners_status`, `accounting_basis`, `is_aggregate_entity`, `is_nested_subcomponent`, `entity_type`, `event_status`, `components_sum_usd`, `capture_identity_status`, `draw_reconciliation_status`), all 59 `draw_statistics` columns, `ball_frequencies`, `terminaciones_statistics` (CSV + Parquet), all 5 SQL views, observed enums, and the Namibia `iso2="NA"` CSV warning — see the machine-generated **[`docs/CODEBOOK.md`](CODEBOOK.md)**.
 
 All specialist collector agents MUST emit staged tables matching these exact schemas inside `data/staged/<agent_slug>/<table_name>.csv` (or `.parquet` for `draws`). Every raw downloaded artifact MUST be stored in `data/raw/<agent_slug>/` and registered in `data/staged/<agent_slug>/sources_manifest.csv`.
 
@@ -191,12 +191,12 @@ Harmonized individual historical draw outcomes across all collected games. Prima
 | `draw_date` | string | ISO date `YYYY-MM-DD` |
 | `draw_year` | int | Integer year |
 | `draw_number` | string | Official draw/concurso/edition identifier if provided |
-| `main_numbers` | string | JSON array of integers sorted ascending (e.g. `[4,15,23,31,42]`), or empty for pure passive tickets |
+| `main_numbers` | string | JSON array of integers — sorted ascending for unordered matrix/keno draws (e.g. `[4,15,23,31,42]`), or **positional draw order preserved** for ordered digits games (`Pick 2/3/4/5`, `Cash 3/4`, `4D`, `Super 66`, `Spiel 77`), or empty for pure passive tickets |
 | `main_numbers_drawn_order` | string | JSON array in original draw order if known, else empty |
 | `bonus_numbers` | string | JSON array of bonus/star/powerball/reintegro integers (e.g. `[7,11]`) |
 | `ticket_number_str` | string | Zero-padded ticket number string for passive raffles (e.g. `"05490"`, `"79432"`) |
 | `extra_label` | string | Extra metadata JSON (e.g. `{"power_play": 3, "city": "Madrid", "wheel": "Milano", "serie": 12}`) |
-| `jackpot_local` | float | Advertised/paid jackpot in local currency (nullable) |
+| `jackpot_local` | float | Advertised or realized top-tier jackpot in `jackpot_currency` (nullable; check operator/source notes for advertised vs cash-paid basis) |
 | `jackpot_currency` | string | ISO 4217 (nullable) |
 | `jackpot_winners` | int | Count of top-tier winners (nullable) |
 | `total_prize_pool_local` | float | Total prize pool distributed in draw (nullable) |
@@ -218,7 +218,7 @@ Provenance, checksum, and licensing registry for every raw source downloaded. Pr
 | `file_bytes` | int | File size in bytes |
 | `accessed_at` | string | ISO-8601 UTC timestamp |
 | `license_or_terms` | string | Explicit license (e.g. `Public Domain`, `CC0`, `CC BY 4.0`, `NY Open Data`, `MIT`, `Official Public Draw Results (Facts)`, `Unspecified`) |
-| `zenodo_tier` | enum | `open_public_domain`, `open_cc`, `public_facts_only`, `needs_review` |
+| `zenodo_tier` | enum | `open_public_domain`, `open_cc`, `open_cc_by_sa`, `open_odbl`, `public_facts_only`, `needs_review` |
 | `record_count` | int | Number of records extracted from this source |
 | `notes` | string | Caveats or parsing notes |
 
@@ -279,7 +279,7 @@ Curated living-museum dossiers of **100 verified scandals, syndicate exploits, p
 Global legal, governance, and player-protection census across **152 jurisdictions** (**106 sovereign/territories + all 46 active US lottery states & DC**): `reg_id`, `iso2`, `jurisdiction_name`, `jurisdiction_level`, `min_legal_age`, `winner_anonymity_rule`, `anonymity_notes`, `claim_deadline_days`, `unclaimed_prize_destination`, `online_lottery_legality`, `mandatory_player_id_or_limits`, `advertising_restriction_level`, `wla_rg_certification_level`, `regulator_name`, `key_statute_or_law`, `source_url`.
 
 ### Table 23: `unclaimed_prizes_and_payout_rules`
-Audited annual expired-prize flows (`37` rows totaling `$3.12B–$3.97B/yr` floor) and all-time largest permanently unclaimed tickets (`33` permanently expired + `2` active claimable records across 14 jurisdictions): `unclaimed_id`, `record_type`, `iso2`, `jurisdiction_name`, `game_id`, `operator_id`, `year_or_draw_date`, `amount_local`, `currency_code`, `amount_usd`, `pct_of_annual_prizes`, `claim_deadline_days`, `expired_funds_destination`, `payout_options_summary`, `notes`, `source_url`.
+Audited annual expired-prize flows (`37` rows yielding a `$3.12B` mixed-vintage scenario estimate combining `uncl_agg_us_national` + non-US rows, excluding US state sub-rows; heterogeneous fiscal years, not a single-year global floor) and all-time largest permanently unclaimed tickets (`33` permanently expired + `2` active claimable records across 14 jurisdictions): `unclaimed_id`, `record_type`, `iso2`, `jurisdiction_name`, `game_id`, `operator_id`, `year_or_draw_date`, `amount_local`, `currency_code`, `amount_usd`, `pct_of_annual_prizes`, `claim_deadline_days`, `expired_funds_destination`, `payout_options_summary`, `notes`, `source_url`.
 
 ### Table 24: `macro_shock_longitudinal_panel`
 Multi-decade annual national lottery sales panel (**594 audited country-years across 44 economies, `1973–2026`**) merged with World Bank real GDP growth, unemployment, CPI inflation, nominal GDP, population, and BLS CPI for exact 2025-USD deflation: `panel_id`, `iso2`, `country_name_en`, `fiscal_year`, `currency_code`, `lottery_sales_local`, `lottery_sales_usd`, `lottery_sales_real_2025_usd`, `yoy_nominal_local_growth_pct`, `scope_flag`, `accounting_basis`, `real_gdp_growth_pct`, `unemployment_rate_pct`, `cpi_inflation_pct`, `gdp_nominal_usd`, `population`, `sales_pct_gdp`, `sales_per_capita_usd`, `source_url`, `notes`.

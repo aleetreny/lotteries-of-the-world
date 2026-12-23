@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -207,8 +208,14 @@ def download_new_jersey(manifest: list[dict[str, Any]]) -> None:
 
 def download_georgia(manifest: list[dict[str, Any]]) -> None:
     print("\n=== 3. GEORGIA LOTTERY OFFICIAL JSON API (4 ACTIVE GAMES) ===", flush=True)
-    # Public API key embedded in https://www.galottery.com/en-us/winning-numbers.html
-    ga_headers = {**HEADERS, "x-esa-api-key": "pMI6ooicQ6aXCYY54xZyyNnyzfaKRp3LG"}
+    # Require external API header configuration (zero embedded key literals in repository code).
+    ga_key = os.environ.get("GA_LOTTERY_ESA_API_KEY", "").strip()
+    if not ga_key:
+        raise RuntimeError(
+            "GA_LOTTERY_ESA_API_KEY environment variable is required to re-download live Georgia Lottery API feeds "
+            "(not needed for staging-only database rebuilds)."
+        )
+    ga_headers = {**HEADERS, "x-esa-api-key": ga_key}
     ga_games = [
         ("w5_ga_cash_3", "ga_cash_3.json", "CASH 3", 2003, 1, "Georgia Lottery — Official Cash 3 API (2003-present)"),
         ("w5_ga_cash_4", "ga_cash_4.json", "CASH 4", 2003, 1, "Georgia Lottery — Official Cash 4 API (2003-present)"),

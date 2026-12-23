@@ -1,7 +1,7 @@
 {
   "mode": "local_full",
   "remediated_sources_manifest": {
-    "entries_reclassified": 785,
+    "entries_reclassified": 884,
     "sha256_tier_conflicts_resolved": 4
   },
   "countries_added_jg_aggregate": true,
@@ -17,7 +17,7 @@
     "VE"
   ],
   "countries_fx_er_api_nulled": [],
-  "countries_open_m49_wb_taxonomy_verified": 224,
+  "countries_open_m49_wb_taxonomy_verified": 223,
   "remediated_operators_financials": {
     "added_gb_nsandi": true,
     "vn_xskt_restored_non_aggregate": true,
@@ -26,9 +26,11 @@
   },
   "remediated_draws": {
     "initial_rows": 3055247,
-    "final_rows": 3049141,
+    "final_rows": 3049139,
     "za_daily_lotto_plus_phantom_deleted": 204,
     "us_ga_cash_4_night_phantom_deleted": 5885,
+    "us_lotto_america_tue_phantom_deleted": 1,
+    "us_co_cash_5_xmas_dup_deleted": 1,
     "za_lotto_plus_2_dup_deleted": 1,
     "ph_cross_source_dups_deleted": 11,
     "eu_eurojackpot_veikkaus_winners_reloaded": 1017,
@@ -47,6 +49,7 @@
       "jp_numbers_4:1994-01-01..1996-06-11": 162,
       "us_mega_millions:2000-06-01..2002-05-14": 199
     },
+    "selective_positive_only_era_rows_flagged": 561,
     "ar_loto_plus_truncated_bonus_cleared": 252,
     "sorted_drawn_order_cleared": 3485,
     "shared_secondary_draws_flagged": 15785
@@ -58,12 +61,13 @@
     "invented_1995_dates_nulled": 87
   },
   "zenodo_core_filter": {
-    "local_full_draws": 3049141,
-    "zenodo_core_draws": 1778101,
-    "excluded_draws": 1271040,
-    "zenodo_core_games": 267,
-    "zenodo_core_jurisdictions": 35,
-    "excluded_source_ids": 472
+    "input_draws_before_core_postcheck": 3049139,
+    "zenodo_core_draws": 1346072,
+    "canada_hf_restricted_rows_dropped": 76,
+    "zenodo_core_games": 215,
+    "zenodo_core_jurisdictions": 33,
+    "excluded_source_ids_catalogued": 634,
+    "excluded_source_ids_with_draws_in_input": 552
   },
   "remediated_timeline": {
     "operator_fks_resolved": 0,
@@ -94,6 +98,34 @@
     "media_html_credits_cleaned": 2,
     "media_pd_license_urls_filled": 29,
     "unclaimed_active_tickets_relabeled": 2,
-    "game_prof_nested_colombia_flagged": 3
+    "game_prof_nested_colombia_flagged": 3,
+    "colombia_note_reconciled": 1,
+    "italy_vlt_withholding_scope_reclassified": 1
+  },
+  "remediated_prize_tiers_and_records": {
+    "ie_lotto_645_tiers_updated": 8,
+    "eu_eurojackpot_2017_tickets_fixed_to_2": 1,
+    "jackpot_records_reconciliation_breakdown": {
+      "matched": 129,
+      "draw_present_winner_count_unreported": 32,
+      "draw_not_in_build": 21,
+      "scope_or_tier_difference": 10
+    }
+  },
+  "provenance_homepage_urls_upgraded": {
+    "operators": 3,
+    "operator_financials": 21,
+    "games": 4,
+    "game_rule_regimes": 30,
+    "historical_timeline": 5,
+    "prize_tiers": 46,
+    "jackpot_records": 5,
+    "state_fiscal_capture": 11,
+    "game_profitability_economics": 1,
+    "draw_hardware_and_rng": 24,
+    "participation_and_demographics": 7,
+    "ticket_price_history": 34,
+    "lottery_regulation_and_governance": 17,
+    "macro_shock_longitudinal_panel": 14
   }
 }

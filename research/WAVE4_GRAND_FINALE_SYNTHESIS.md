@@ -1,6 +1,6 @@
 # Lottery Atlas — Econometric, Governance, Unclaimed Economy & Hardware Synthesis
 
-Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables**, **3,049,141 draw records** [`3,033,356` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,903 draws with verified `jackpot_winners`** across **44 jurisdictions**, **755 regime-segmented statistical tests** [`13` main BH-FDR rejections], **92 clean disjoint Lottery Gini games**, **82 sovereign nations + 45 US states** in state fiscal capture, **225 game profitability lines**, **262 hardware-mapped games** across **78 jurisdictions**, **100 museum dossiers**, **193 geolocated civic monuments**, and **343 Wikimedia Commons metadata pointers**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables**, **3,049,139 draw records** [`3,033,354` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,903 draws with verified `jackpot_winners`** across **44 jurisdictions**, **759 regime-segmented statistical tests** [`13` main BH-FDR rejections], **92 clean disjoint Lottery Gini games**, **82 sovereign nations + 45 US states** in state fiscal capture, **225 game profitability lines**, **262 hardware-mapped games** across **78 jurisdictions**, **100 museum dossiers**, **193 geolocated civic monuments**, and **343 Wikimedia Commons metadata pointers**).
 
 ---
 
@@ -69,7 +69,7 @@ Using `macro_shock_longitudinal_panel` (**594 audited country-years across 44 ec
 
 ## 2. Unclaimed Prize Economy (Mixed-Vintage Scenario Estimate)
 
-Auditing **37 annual unclaimed prize records** (`24` with USD amounts), **33 permanently expired record tickets**, and **2 still-active unclaimed jackpot records** across 22 countries yields a **mixed-vintage scenario estimate** of **$3.52B** combining the national US audit benchmark (**$2.44B**, 2013–2017 audit range up to $2.89B/yr in press reports; individual US state rows are excluded from this sum to prevent double counting) plus **17 non-US operators** (**$1.08B** across heterogeneous fiscal years).
+Auditing **37 annual unclaimed prize records** (`24` with USD amounts), **33 permanently expired record tickets**, and **2 still-active unclaimed jackpot records** across 22 countries yields a **mixed-vintage scenario estimate** of **$3.12B** combining the national US audit benchmark (**$2.04B**, 2013–2017 audit range up to $2.89B/yr in press reports; individual US state rows are excluded from this sum to prevent double counting) plus **17 non-US operators** (**$1.08B** across heterogeneous fiscal years).
 - **Exploratory Claim-Window Association (`n = 9` reporting jurisdictions, incl. US states):** Spearman $\rho = -0.624$ ($p = 0.0727$); directional only and not significant at $\alpha=0.05$.
 
 ### Top 12 Annual Unclaimed Prize Records Worldwide
@@ -108,11 +108,11 @@ Auditing **37 annual unclaimed prize records** (`24` with USD amounts), **33 per
 
 ---
 
-## 3. Charity & Postcode Lotteries vs. State Fiscal Monopolies
+## 3. Charity & Postcode Lotteries vs. Gross-Sales National Lottery Markets
 
-Comparing **40 audited charity, postcode, class & prize-linked savings records** (`charity_and_postcode_lotteries.csv`) against matched **gross-sales observed-RTP state monopolies** (`prizes_coverage_pct >= 80%` for RTP; gross-sales sovereigns for direct & total transfers):
-- **Prize Payout (RTP):** Charity/postcode lotteries (`n=8`, median **`39.36%`**) have lower median RTP than observed gross-sales state monopolies (`n=25`, median **`63.58%`**, difference `-24.22` pp, two-sided Mann-Whitney $p = 0.0002$).
-- **Charity / Direct Good-Causes Share of Gross Sales:** Charity/postcode lotteries (`n=16`, median **`33.02%`**) allocate **`+17.52` pp** more of gross sales directly to beneficiaries than state monopolies' direct transfers (`n=53`, median **`15.51%`**, two-sided Mann-Whitney $p = 1.93e-05$), and **`+10.69` pp** relative to total state fiscal capture including gaming/winner taxes (`n=58`, median **`22.33%`**, two-sided $p = 0.0017$). *(Note: sample compositions and multi-country operator groups overlap; tests are descriptive.)*
+Descriptive comparison of **40 audited charity, postcode, class & prize-linked savings records** (`charity_and_postcode_lotteries.csv`) against **gross-sales national lottery markets** (`prizes_coverage_pct >= 80%` for observed RTP across multiple institutional models: `{'state_owned_corp': 7, 'single_concession': 6, 'subnational_monopolies': 5, 'state_agency': 4, 'multi_operator_licensed': 3}`; gross-sales sovereigns excluding `ggr_only_basis` and Italy's mixed-withholding scope for direct & total transfers — descriptive cross-sectional comparison, not 1:1 country-year matched):
+- **Prize Payout (RTP):** Charity/postcode lotteries (`n=8`, median **`39.36%`**) have lower median RTP than observed gross-sales national lottery markets (`n=25`, median **`63.58%`**, difference `-24.22` pp, two-sided Mann-Whitney $p = 0.0002$).
+- **Charity / Direct Good-Causes Share of Gross Sales:** Charity/postcode lotteries (`n=16`, median **`33.02%`**) allocate **`+17.36` pp** more of gross sales directly to beneficiaries than national lottery direct transfers (`n=52`, median **`15.66%`**, two-sided Mann-Whitney $p = 2.20e-05$), and **`+10.61` pp** relative to total state fiscal capture including gaming/winner taxes (`n=57`, median **`22.41%`**, two-sided $p = 0.0018$). *(Note: sample compositions and multi-country operator groups overlap; tests are descriptive.)*
 - **Non-Overlapping Cumulative Charity Raised:** **$30.57B** retaining the consolidated `INTL` Novamedia group row while excluding its 5 national subsidiaries (or **$28.40B** summing country-level rows only).
 - **Prize-Linked Savings Benchmark:** UK **NS&I Premium Bonds** preserve 100% of depositors' principal and distribute an annual interest-equivalent prize fund — economically distinct from ticket-consumption RTP.
 
@@ -137,7 +137,7 @@ Comparing **40 audited charity, postcode, class & prize-linked savings records**
 
 ## 4. Global Law, Winner Anonymity & Governance Census
 
-Our `lottery_regulation_and_governance` table covers **152 jurisdictions** (**106 national/territories + 46 US lottery jurisdictions**), alongside **225 catalog entries** (`224` sovereign/territories + `INTL`) in `countries.csv`.
+Our `lottery_regulation_and_governance` table covers **152 jurisdictions** (**106 national/territories + 46 US lottery jurisdictions**), alongside **225 catalog entries** (`223` sovereign states/territories + `INTL` supranational + `JG` World Bank Channel Islands aggregate) in `countries.csv`.
 
 ### Winner Anonymity Rules: Sovereign Nations vs. US States
 
@@ -187,41 +187,41 @@ Across **343,903 draws with verified `jackpot_winners` in `44` jurisdictions**, 
 
 | cultural_sphere   |   n_games |   n_countries |   n_all_draws_fe |   n_winning_draws_fe |   beta_cal_all_log1p |   p_cal_all_hc3 |   p_cal_all_cluster |   beta_cal_any_win |   beta_cal_pos_logw |   pos_mult_0_to_100pct |   p_cal_pos_hc3 |   p_cal_pos_cluster |   beta_digit8_pos |   p_digit8_hc3 |   beta_digit4_pos |   p_digit4_hc3 |   beta_consec_pos |
 |:------------------|----------:|--------------:|-----------------:|---------------------:|---------------------:|----------------:|--------------------:|-------------------:|--------------------:|-----------------------:|----------------:|--------------------:|------------------:|---------------:|------------------:|---------------:|------------------:|
-| Latin America     |         8 |             5 |            23391 |                 4487 |               0.1901 |    1.22858e-50  |         0.0311742   |             0.1567 |              0.3672 |                   1.44 |     5.90973e-19 |         0.00124277  |           -0.0344 |      0.580516  |           -0.0098 |      0.868532  |           -0.0187 |
-| Europe            |        32 |            19 |            84843 |                26738 |               0.1972 |    1.15252e-142 |         0.000385395 |             0.1381 |              0.3351 |                   1.4  |     1.98908e-66 |         0.00443916  |            0.0144 |      0.609373  |            0.0108 |      0.688087  |           -0.0669 |
-| Anglo-Pacific     |        19 |             4 |            70333 |                19203 |               0.2025 |    4.20613e-155 |         0.000116933 |             0.1741 |              0.3246 |                   1.38 |     1.95195e-64 |         8.35769e-05 |           -0.0312 |      0.264765  |           -0.0561 |      0.0368625 |           -0.0269 |
-| Israel (IL)       |         1 |             1 |             1172 |                  362 |               0.4104 |    5.88835e-07  |                     |             0.3942 |              0.2981 |                   1.35 |     0.0363628   |                     |           -0.1109 |      0.64005   |           -0.2807 |      0.133285  |           -0.0078 |
-| East & SE Asia    |        11 |             7 |            18287 |                 8907 |               0.2484 |    2.22069e-29  |         0.00822775  |             0.1645 |              0.2925 |                   1.34 |     8.45993e-13 |         0.0284243   |            0.1099 |      0.0631638 |           -0.084  |      0.123958  |            0.0132 |
-| South Africa (ZA) |         4 |             1 |             6269 |                 3259 |               0.1493 |    5.48909e-06  |         0.024958    |             0.1147 |              0.1546 |                   1.17 |     0.0129001   |         0.194827    |           -0.0287 |      0.737997  |            0.0303 |      0.716029  |           -0.0695 |
+| Anglo-Pacific     |        19 |             4 |            46246 |                12461 |               0.2141 |    1.19943e-118 |         0.000901898 |             0.1795 |              0.3709 |                   1.45 |     5.20426e-51 |         0.000487367 |           -0.0206 |       0.571006 |           -0.079  |       0.021309 |           -0.0328 |
+| Latin America     |         8 |             5 |            23391 |                 4487 |               0.1901 |    1.22858e-50  |         0.0311742   |             0.1567 |              0.3672 |                   1.44 |     5.90973e-19 |         0.00124277  |           -0.0344 |       0.580516 |           -0.0098 |       0.868532 |           -0.0187 |
+| Europe            |        32 |            19 |            71667 |                21418 |               0.1797 |    2.52781e-104 |         0.00393952  |             0.1239 |              0.326  |                   1.39 |     1.74383e-52 |         0.0279112   |            0.0147 |       0.632548 |            0.0216 |       0.460121 |           -0.06   |
+| East & SE Asia    |        11 |             7 |            16298 |                 7958 |               0.2374 |    3.04003e-24  |         0.0181971   |             0.1519 |              0.2957 |                   1.34 |     3.55241e-11 |         0.051585    |            0.0814 |       0.197745 |           -0.1084 |       0.064207 |            0.0181 |
+| South Africa (ZA) |         4 |             1 |             5113 |                 3118 |               0.1689 |    4.67821e-05  |         0.0782015   |             0.1137 |              0.1613 |                   1.18 |     0.0147532   |         0.232276    |           -0.0357 |       0.686447 |            0.0285 |       0.740263 |           -0.0767 |
+| Israel (IL)       |         1 |             1 |              384 |                  141 |               0.4193 |    0.00251422   |                     |             0.4487 |              0.1351 |                   1.14 |     0.478872    |                     |           -0.022  |       0.940872 |           -0.1    |       0.714926 |            0.0478 |
 
 ### Exploratory Cross-National Check: Manual-Pick Share vs. Median Calendar Slope (`n = 8` Overlapping Countries of `9` with Quick-Pick Data)
-- Pearson $r = 0.518$ ($p = 0.1884$), Spearman $\rho = 0.561$ ($p = 0.1479$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*
+- Pearson $r = 0.515$ ($p = 0.1913$), Spearman $\rho = 0.415$ ($p = 0.3069$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*
 
 | iso2   | country_name_en   |   quick_pick_share_pct |   manual_pick_share_pct |   n_games |   n_regimes |   total_winning_draws |   median_cal_ratio |   median_ols_beta_cal |   median_spearman_rho |
 |:-------|:------------------|-----------------------:|------------------------:|----------:|------------:|----------------------:|-------------------:|----------------------:|----------------------:|
-| AT     | Austria           |                   50   |                    50   |         1 |           1 |                  1837 |              1.71  |                 0.255 |                 0.094 |
-| FR     | France            |                   50   |                    50   |         1 |           1 |                  3911 |              3.48  |                 0.989 |                 0.212 |
-| PL     | Poland            |                   50   |                    50   |         4 |           4 |                  4714 |              1.365 |                 0.104 |                 0.058 |
-| GB     | United Kingdom    |                   52.5 |                    47.5 |         2 |           2 |                  1860 |              1.88  |                 0.374 |                 0.143 |
-| CA     | Canada            |                   56.5 |                    43.5 |         2 |           2 |                  1215 |              1.68  |                 0.213 |                 0.069 |
-| NZ     | New Zealand       |                   61   |                    39   |         1 |           1 |                   145 |              1.45  |                 0.271 |                 0.032 |
-| KR     | South Korea       |                   67   |                    29   |         1 |           1 |                  1165 |              1.14  |                 0.018 |                 0.015 |
-| US     | United States     |                   75   |                    25   |        12 |          12 |                  8254 |              2     |                 0.103 |                 0.077 |
+| AT     | Austria           |                   50   |                    50   |         1 |           1 |                  1837 |               1.71 |                 0.255 |                 0.094 |
+| FR     | France            |                   50   |                    50   |         1 |           1 |                  3911 |               3.48 |                 0.989 |                 0.212 |
+| PL     | Poland            |                   50   |                    50   |         4 |           4 |                  4282 |               1.45 |                 0.104 |                 0.061 |
+| GB     | United Kingdom    |                   52.5 |                    47.5 |         2 |           2 |                  1860 |               1.88 |                 0.374 |                 0.143 |
+| CA     | Canada            |                   56.5 |                    43.5 |         2 |           2 |                  1215 |               1.68 |                 0.213 |                 0.069 |
+| NZ     | New Zealand       |                   61   |                    39   |         1 |           1 |                   145 |               1.45 |                 0.271 |                 0.032 |
+| KR     | South Korea       |                   67   |                    29   |         1 |           1 |                  1165 |               1.14 |                 0.018 |                 0.015 |
+| US     | United States     |                   75   |                    25   |        12 |          12 |                  8144 |               2    |                 0.107 |                 0.062 |
 
 ---
 
-## 6. Planetary Hardware-vs.-Randomness Census (`262` Mapped Games Across `78` of `120` Draw Jurisdictions)
+## 6. Planetary Hardware-vs.-Randomness Census (`262` Mapped Games Globally Across `78` Jurisdictions; `255` Matched Tested Games in This Build)
 
-Joining `draw_hardware_and_rng` (`262` games across `78` of `120` draw jurisdictions in this build) to `draw_statistics` matches **`425` of `755` tested regimes** (1,838,743 primary draws):
-- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`11.59%` nominal $p<0.05$, `n=207`) vs. Gravity-Pick (`8.57%`, `n=105`, two-sided Fisher $p = 0.4444$) and vs. Era-Resolved Digital/Quantum RNG (`8.33%`, `n=60`, two-sided Fisher $p = 0.6384$). Neither difference is statistically significant at $\alpha=0.05$, and regimes within the same game are not independent.
-- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **five to six** (`lt_jega`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`, `ca_ontario_daily_keno`, plus `cn_dlt` once its `500.com` mirror is archived) have full archived dual-source verification, whereas **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).
+Our global hardware registry (`draw_hardware_and_rng`) covers **`262` games across `78` jurisdictions** (`78` overlapping with this build's `120` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`429` of `759` tested regimes** across **`255` games** and **`74` jurisdictions** (1,838,720 primary draws):
+- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`11.59%` nominal $p<0.05$, `n=207`) vs. Gravity-Pick (`8.49%`, `n=106`, two-sided Fisher $p = 0.4430$) and vs. Era-Resolved Digital/Quantum RNG (`8.33%`, `n=60`, two-sided Fisher $p = 0.6384$). Neither difference is statistically significant at $\alpha=0.05$, and regimes within the same game are not independent.
+- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **six** (`cn_dlt` (archived 500.com 962/962), `lt_jega`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`, `ca_ontario_daily_keno`) have full archived dual-source outcome verification, whereas **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).
 
 | draw_mechanism_type         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   pct_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|------------------:|---------------:|
-| wooden_boxwood_brass_drum   |           3 |         3 |           371 |                1.4444 |             33.33 |              0 |
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |             25    |              0 |
+| wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |             16.67 |              0 |
 | hybrid_physical_to_rng      |          57 |        28 |        276496 |                1.0372 |             15.79 |              5 |
 | pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |             11.59 |              6 |
-| digital_rng                 |          47 |        39 |        264892 |                0.9772 |             10.64 |              1 |
-| gravity_pick_drum           |         105 |        53 |        162047 |                0.9917 |              8.57 |              1 |
+| digital_rng                 |          47 |        39 |        264891 |                0.9772 |             10.64 |              1 |
+| gravity_pick_drum           |         106 |        53 |        162047 |                0.9905 |              8.49 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              0    |              0 |

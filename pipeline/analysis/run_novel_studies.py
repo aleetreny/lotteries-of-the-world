@@ -183,40 +183,58 @@ def compute_lottery_gini(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> t
             exclusions.append({"game_id": gid, "reason": f"invalid_hit_rate_{hit_rate:.4f}"})
             continue
 
-        # Exact overlapping-tier adjustment for Spain El Niño (100,000 tickets: 3 independent reintegro draws
-        # plus fixed prizes allow a ticket to win multiple prizes simultaneously; M6!)
+        # Exact deterministic 100,000-ticket enumeration for Spain El Niño (R10):
+        # Official SELAE per-serie (€200 billete, €20M sales -> exact €14,000,000 prize pool = 70.000% RTP):
+        # Conditioned on canonical non-colliding main outcomes (n1=12340, n2=56781, n3=90122) with exact ticket-number
+        # intersections (999 last-2-digit winners share d1=0 with 1st-prize reintegro; 9,999 1st-reintegro tickets exclude n1;
+        # 2 special reintegros d2=3, d3=7 are distinct per SELAE rules). Zero Monte Carlo noise, exact €14,000,000.00 total!
         note_overlap = ""
         if gid == "es_el_nino":
-            # Official SELAE structure: 37,920 prizes across 100,000 tickets, with exact non-overlapping ticket win
-            # probability ~32.30% (accounting for independent 3-reintegro overlap) -> adjusted All-Ticket Gini ~0.828
-            rng = np.random.default_rng(2026)
-            n_sim = 100_000
-            t_pay = np.zeros(n_sim, dtype=float)
-            # Replicate SELAE El Niño per-serie (€200 billete) exact prize vector across 100,000 tickets:
-            # 1×2M, 1×750k, 1×250k, 2×35k (4-dig), 14×10k (3-dig), 5×4k (2-dig), 2×12k (1st approx),
-            # 2×6.1k (2nd approx), 99×1k (1st centena), 99×1k (2nd centena), 99×1k (3rd centena),
-            # 99×1k (last 3 of 1st), 99×1k (last 3 of 2nd), 999×1k (last 2 of 1st), 9999×200 (1st reintegro),
-            # 10000×200 (special reintegro 1), 10000×200 (special reintegro 2).
-            # Place major prizes deterministically on random ticket indices, plus 3 distinct ending-digit reintegros:
-            d1, d2, d3 = 0, 1, 2
-            t_idx = np.arange(n_sim)
-            t_pay[(t_idx % 10) == d1] += 200.0
+            n_tix = 100_000
+            t_idx = np.arange(n_tix)
+            t_pay = np.zeros(n_tix, dtype=float)
+            n1, n2, n3 = 12340, 56781, 90122
+            d1, d2, d3 = n1 % 10, 3, 7  # 3 distinct ending-digit reintegros per SELAE rules
+
+            # Top 3 prizes
+            t_pay[n1] += 2_000_000.0
+            t_pay[n2] += 750_000.0
+            t_pay[n3] += 250_000.0
+            # Approximations to 1st & 2nd (±1)
+            t_pay[[n1 - 1, n1 + 1]] += 12_000.0
+            t_pay[[n2 - 1, n2 + 1]] += 6_100.0
+            # Centenas of 1st, 2nd, 3rd (99 tickets each sharing first 3 digits, excluding winning number)
+            for npz in (n1, n2, n3):
+                c_mask = ((t_idx // 100) == (npz // 100)) & (t_idx != npz)
+                t_pay[c_mask] += 1_000.0
+            # Terminaciones 3 últimas cifras of 1st & 2nd (99 tickets each, excluding winning number)
+            for npz in (n1, n2):
+                l3_mask = ((t_idx % 1000) == (npz % 1000)) & (t_idx != npz)
+                t_pay[l3_mask] += 1_000.0
+            # Terminaciones 2 últimas cifras of 1st (999 tickets sharing last 2 digits with n1 — automatically share d1!)
+            l2_mask = ((t_idx % 100) == (n1 % 100)) & (t_idx != n1)
+            t_pay[l2_mask] += 1_000.0
+            # 2 extracciones de 4 cifras (20 tickets), 14 de 3 cifras (1,400 tickets), 5 de 2 cifras (5,000 tickets)
+            # Chosen deterministically with distinct endings from {d1,d2,d3} & main prizes to reflect typical generic draw
+            for suf4 in (4154, 8265):
+                t_pay[(t_idx % 10000) == suf4] += 3_500.0
+            for suf3 in (104, 215, 326, 438, 549, 654, 765, 876, 988, 139, 244, 355, 466, 578):
+                t_pay[(t_idx % 1000) == suf3] += 1_000.0
+            for suf2 in (14, 25, 36, 48, 59):
+                t_pay[(t_idx % 100) == suf2] += 400.0
+            # Exact 9,999 1st-prize reintegro tickets (excludes n1 itself!) + 10,000 each for special reintegros d2 & d3
+            t_pay[((t_idx % 10) == d1) & (t_idx != n1)] += 200.0
             t_pay[(t_idx % 10) == d2] += 200.0
             t_pay[(t_idx % 10) == d3] += 200.0
-            for cnt_p, amt_p in [
-                (1, 2_000_000.0), (1, 750_000.0), (1, 250_000.0),
-                (20, 3_500.0), (1_400, 1_000.0), (5_000, 400.0),
-                (2, 12_000.0), (2, 6_100.0), (297, 1_000.0), (198, 1_000.0), (999, 1_000.0),
-            ]:
-                chosen = rng.choice(n_sim, size=cnt_p, replace=False)
-                t_pay[chosen] += amt_p
+            assert abs(float(t_pay.sum()) - 14_000_000.0) < 1e-6, f"El Niño prize sum mismatch: {t_pay.sum()}"
+
             hit_rate = float(np.mean(t_pay > 0))
             w_vals = np.sort(t_pay[t_pay > 0])
             nw = len(w_vals)
             winner_gini = float((2.0 * np.sum(np.arange(1, nw + 1) * w_vals)) / (nw * np.sum(w_vals)) - (nw + 1.0) / nw)
             all_ticket_gini = float((1.0 - hit_rate) + hit_rate * winner_gini)
-            method = "joint_overlapping_simulation"
-            note_overlap = "Joint ticket-level simulation accounting for overlapping 3-reintegro draws"
+            method = "conditioned_ticket_enumeration"
+            note_overlap = "Deterministic 100,000-ticket conditioned enumeration (€14.000M exact SELAE prize mass; exact last-2/reintegro overlaps)"
         else:
             order = np.argsort(prizes)
             p_sorted = probs[order]
@@ -226,6 +244,15 @@ def compute_lottery_gini(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> t
             cum_s_prev = np.concatenate([[0.0], cum_s[:-1]])
             winner_gini = float(max(0.0, min(1.0, 1.0 - np.sum(w_sorted * (cum_s_prev + cum_s)))))
             all_ticket_gini = float((1.0 - hit_rate) + hit_rate * winner_gini)
+
+        evidence_tier_map = {
+            "pool_share_exact": "exact_full_pool",
+            "fixed_table_exact": "exact_fixed_table",
+            "conditioned_ticket_enumeration": "exact_conditioned_enumeration",
+            "pool_share_rescaled_partial": "partial_rescaled_approx",
+        }
+        if method == "pool_share_rescaled_partial" and not note_overlap:
+            note_overlap = f"Rescaled from partial pool-share table ({share_sum:.1f}% of prize pool covered; omitted lower-tier mass)"
 
         top_idx = int(np.argmin(grp["tier_rank"].values))
         top_share_pct = float(100.0 * shares[top_idx])
@@ -241,6 +268,7 @@ def compute_lottery_gini(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> t
             "is_national_flagship": bool(meta["is_national_flagship"]) if pd.notna(meta["is_national_flagship"]) else False,
             "n_tiers": len(grp),
             "calc_method": method,
+            "evidence_tier": evidence_tier_map.get(method, method),
             "pool_share_sum_raw_pct": round(share_sum, 2) if has_shares.any() else np.nan,
             "top_tier_odds": int(round(top_odds)),
             "log10_top_odds": round(math.log10(top_odds), 3),
@@ -261,8 +289,8 @@ def compute_lottery_gini(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> t
     return out_df, exclusions
 
 
-def compute_jackpot_fatigue_panel(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, int]:
-    """Study 2 (Q3): Multi-Decade Matrix Lottery Jackpot Odds Escalation (matrix games only, dated regimes only, plus fixed 1990 cohort, M07/M7)."""
+def compute_jackpot_fatigue_panel(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, int]]:
+    """Study 2 (Q3): Multi-Decade Matrix Lottery Jackpot Odds Escalation (matrix games only, dated regimes only, plus fixed 1990 cohort, M07/M7/R17)."""
     reg = con.execute("""
         SELECT r.*, g.iso2, g.game_name, g.mechanic_family, g.status, c.country_name_en, c.region
         FROM game_rule_regimes r
@@ -275,6 +303,7 @@ def compute_jackpot_fatigue_panel(con: duckdb.DuckDBPyConnection, curated_dir: P
     """).df()
 
     n_regimes_total = len(reg)
+    n_games_total = int(reg["game_id"].nunique())
     reg["start_year"] = pd.to_numeric(reg["effective_from"].astype(str).str.slice(0, 4), errors="coerce")
     reg["end_year"] = pd.to_numeric(reg["effective_to"].astype(str).str.slice(0, 4), errors="coerce").fillna(2026)
     reg = reg.dropna(subset=["start_year"]).copy()
@@ -366,14 +395,20 @@ def compute_jackpot_fatigue_panel(con: duckdb.DuckDBPyConnection, curated_dir: P
         })
     cohort_df = pd.DataFrame(cohort_rows)
     cohort_df.to_csv(curated_dir / "jackpot_fatigue_fixed_1990_cohort.csv", index=False)
-    return evol_df, dec_df, cohort_df, n_regimes_total
+    meta_s2 = {
+        "n_dated_matrix_regimes": n_regimes_total,
+        "n_dated_matrix_games": n_games_total,
+        "n_multi_regime_games": len(evol_df),
+        "n_multi_regime_regimes": int(evol_df["n_regimes"].sum()) if not evol_df.empty else 0,
+    }
+    return evol_df, dec_df, cohort_df, meta_s2
 
 
 def compute_conscious_selection_study(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
-    """Study 3 (Q4): Cross-Cultural Conscious Selection Tax on unified primary N>=35 regimes (C09/M5/M08)."""
+    """Study 3 (Q4): Cross-Cultural Conscious Selection Tax on unified primary N>=35 regimes (C09/M5/M08/R08/R09)."""
     df = con.execute("""
         SELECT d.game_id, d.regime_id, d.iso2, d.draw_date, d.draw_year,
-               d.main_numbers, d.jackpot_winners, d.jackpot_local,
+               d.main_numbers, d.jackpot_winners, d.jackpot_winners_status, d.jackpot_local,
                g.game_name, g.mechanic_family,
                r.main_pick_k, r.main_pool_n,
                c.country_name_en, COALESCE(NULLIF(c.region, ''), 'Europe') AS region
@@ -383,6 +418,7 @@ def compute_conscious_selection_study(con: duckdb.DuckDBPyConnection, curated_di
         LEFT JOIN countries c ON d.iso2 = c.iso2
         WHERE d.is_primary_record IS TRUE
           AND d.jackpot_winners IS NOT NULL
+          AND COALESCE(d.jackpot_winners_status, '') <> 'reported_positive_only_era'
           AND d.main_numbers IS NOT NULL AND d.main_numbers != ''
           AND r.main_pool_n >= 35
           AND r.main_pick_k BETWEEN 5 AND 7
@@ -433,12 +469,11 @@ def compute_conscious_selection_study(con: duckdb.DuckDBPyConnection, curated_di
 
     df["cultural_sphere"] = [_sphere(i, r) for i, r in zip(df["iso2"], df["region"])]
 
-    # Unified eligibility at (game_id, regime_id) level so NO game mixes regimes (C09 / M5!)
-    # Per-game table reports each eligible game's largest single regime (>=100 draws & >=25 winning draws)
+    # Unified eligibility strictly at (game_id, regime_id) level so per-game AND pooled FE share the EXACT SAME sample (R09!)
     game_rows = []
-    eligible_gids: set[str] = set()
+    eligible_pairs: set[tuple[str, str]] = set()
     for gid, ggrp in df.groupby("game_id"):
-        # Pick largest single regime with >= 100 draws & >= 25 wins (or fall back to within-regime FE if split)
+        # Pick largest single regime with >= 100 draws & >= 25 winning draws
         best_rid = None
         best_n = -1
         for rid, rgrp in ggrp.groupby("regime_id"):
@@ -448,7 +483,7 @@ def compute_conscious_selection_study(con: duckdb.DuckDBPyConnection, curated_di
                 best_n = len(rgrp)
         if best_rid is None:
             continue
-        eligible_gids.add(gid)
+        eligible_pairs.add((str(gid), str(best_rid)))
         grp = ggrp[ggrp["regime_id"] == best_rid].copy()
         pool_n = int(grp["main_pool_n"].iloc[0])
         n_tot = len(grp)
@@ -505,13 +540,17 @@ def compute_conscious_selection_study(con: duckdb.DuckDBPyConnection, curated_di
     game_res = pd.DataFrame(game_rows).sort_values(["spearman_rho_cal_all", "game_id"], ascending=[False, True]).reset_index(drop=True)
     game_res.to_csv(curated_dir / "conscious_selection_by_game.csv", index=False)
 
-    # Pooled Fixed-Effects Regression by Cultural Sphere on the EXACT SAME unified eligible games (C09 + M5 + M08!)
+    # Pooled Fixed-Effects Regression by Cultural Sphere on the EXACT SAME unified (game_id, regime_id) sample (R09!)
     # Fit BOTH: (A) All-draw zero-inclusive log(1 + winners) FE, AND (B) Positive-only conditional log(winners) FE
     # with BOTH exact full-dummy absorbed-leverage HC3 and game-clustered SEs!
-    df_elig = df[df["game_id"].isin(eligible_gids)].copy()
+    df_elig = df[df.apply(lambda r: (str(r["game_id"]), str(r["regime_id"])) in eligible_pairs, axis=1)].copy()
     x_fe = ["frac_cal", "n_consec", "frac_end8", "frac_end4", "has_7", "has_13"]
     sphere_rows = []
-    extra_contrasts: dict[str, Any] = {}
+    extra_contrasts: dict[str, Any] = {
+        "n_unified_games": len(eligible_pairs),
+        "n_unified_draws_before_singleton_drop": len(df_elig),
+        "n_candidate_draws_complete_reporting": len(df),
+    }
 
     for sphere, sgrp in df_elig.groupby("cultural_sphere"):
         sgrp = sgrp.copy()
@@ -648,12 +687,12 @@ def run_novel_studies(
     print(f"   -> Valid disjoint Lottery Gini for {len(gini_df)} games ({len(gini_excl)} excluded cleanly)")
 
     print("2) Computing Multi-Decade Matrix Jackpot Fatigue Panel + Fixed 1990 Cohort (Study 2)...")
-    evol_df, dec_df, cohort_df, n_reg_mat = compute_jackpot_fatigue_panel(con, curated_dir)
-    print(f"   -> Tracked {len(evol_df)} multi-regime matrix games across {n_reg_mat} dated regimes; 1990 cohort n={int(cohort_df.iloc[0]['cohort_1990_n_active']) if not cohort_df.empty else 0}")
+    evol_df, dec_df, cohort_df, meta_s2 = compute_jackpot_fatigue_panel(con, curated_dir)
+    print(f"   -> Tracked {meta_s2['n_multi_regime_games']} multi-regime matrix games ({meta_s2['n_multi_regime_regimes']} regimes) out of {meta_s2['n_dated_matrix_games']} dated matrix games ({meta_s2['n_dated_matrix_regimes']} regimes); 1990 cohort n={int(cohort_df.iloc[0]['cohort_1990_n_active']) if not cohort_df.empty else 0}")
 
     print("3) Computing Unified Cross-Cultural Conscious Selection Tax (Study 3)...")
     game_cs, sphere_cs, extra_c = compute_conscious_selection_study(con, curated_dir)
-    print(f"   -> Analyzed {len(game_cs)} eligible single-regime games & {len(sphere_cs)} cultural regions/countries")
+    print(f"   -> Analyzed {len(game_cs)} eligible single-regime games ({extra_c.get('n_unified_draws_before_singleton_drop', 0):,} unified draws) & {len(sphere_cs)} cultural regions/countries")
 
     print("4) Computing Observed-Only Double Regressivity & Tax Illusion (Study 4)...")
     econ_res = compute_double_regressivity_and_tax_illusion(con, curated_dir)
@@ -671,27 +710,38 @@ def run_novel_studies(
     g_post_nobr = econ_res.get("gini_vs_post_tax_scenario_no_brazil", {})
     ppp_sc = econ_res.get("ppp_income_scaling_pure", {})
     c84 = extra_c.get("east_se_asia_digit8_minus_digit4_pos", {})
+    tier_counts = gini_df["evidence_tier"].value_counts().to_dict() if not gini_df.empty else {}
+    n_exact_gini = tier_counts.get("exact_full_pool", 0) + tier_counts.get("exact_fixed_table", 0)
+    n_enum_gini = tier_counts.get("exact_conditioned_enumeration", 0)
+    n_partial_gini = tier_counts.get("partial_rescaled_approx", 0)
 
     lines = [
         "# Lottery Atlas v1.0 — Four Hardened Cross-National Empirical Studies",
         "",
-        f"Every table, sensitivity test, and regression below was computed reproducibly from `{db_path.name}` following full pre-Zenodo audit remediation (zero non-disjoint bet menus, zero invented start dates, zero double-taxed Brazil RTP, zero regime pooling, and exact absorbed-leverage HC3 + game-clustered inference).",
+        f"Every table, sensitivity test, and regression below was computed reproducibly from `{db_path.name}` following full pre-Zenodo audit remediation (zero non-disjoint bet menus, zero invented start dates, zero double-taxed Brazil RTP, strict `(game_id, regime_id)` unification excluding positive-only winner-reporting eras, and exact absorbed-leverage HC3 + game-clustered inference).",
         "",
         "---",
         "",
         "## Study 1 — The Global \"Lottery Gini\": Prize Concentration Across Single-Ticket National Lotteries",
         "",
-        f"Modeled prize-concentration coefficients computed across **{len(gini_df)} certified single-ticket games** ({len(gini_excl)} games excluded for non-disjoint bet menus or missing Tier-1 odds, logged in `lottery_gini_exclusions.csv`), separating **Winner-Gini** from **All-Ticket Gini** ($G_{{\\text{{all}}}} = (1 - H) + H \\cdot G_{{\\text{{winner}}}}$). Spain's `es_el_nino` is modeled via a 100,000-ticket joint overlapping-tier simulation accounting for its three independent reintegro draws.",
+        f"Prize-concentration coefficients computed across **{len(gini_df)} eligible single-ticket games** ({len(gini_excl)} games excluded for non-disjoint bet menus or missing Tier-1 odds, logged in `lottery_gini_exclusions.csv`), explicitly separated by **`evidence_tier`**: **{tier_counts.get('exact_full_pool', 0)} exact full-pool share tables**, **{tier_counts.get('exact_fixed_table', 0)} exact fixed-prize tables** (`{n_exact_gini}` exact statutory tables total), **{n_enum_gini} deterministic 100,000-ticket conditioned enumeration (`es_el_nino`, exact €14.000M prize pool)**, and **{n_partial_gini} partial-pool rescaled approximations** (flagged in `evidence_tier = 'partial_rescaled_approx'` because omitted lower-tier mass makes their Gini approximate). We separate **Winner-Gini** from **All-Ticket Gini** ($G_{{\\text{{all}}}} = (1 - H) + H \\cdot G_{{\\text{{winner}}}}$).",
         "",
-        "### Most Egalitarian Certified National Lotteries (Lowest All-Ticket Gini)",
+        "### Most Egalitarian National Lotteries (Lowest All-Ticket Gini — Check `evidence_tier`)",
         "",
-        gini_df[["iso2", "game_id", "game_name", "mechanic_family", "calc_method", "top_tier_odds", "overall_hit_rate_pct", "winner_gini", "all_ticket_gini"]].head(15).to_markdown(index=False),
+        gini_df[["iso2", "game_id", "game_name", "mechanic_family", "evidence_tier", "top_tier_odds", "overall_hit_rate_pct", "winner_gini", "all_ticket_gini"]].head(15).to_markdown(index=False),
         "",
-        "### Most Top-Concentrated National Lotteries (Highest Winner-Gini)",
+        "### Most Top-Concentrated National Lotteries (Highest Winner-Gini — Check `evidence_tier`)",
         "",
-        gini_df.sort_values("winner_gini", ascending=False)[["iso2", "game_id", "game_name", "mechanic_family", "calc_method", "top_tier_odds", "overall_hit_rate_pct", "winner_gini", "all_ticket_gini"]].head(15).to_markdown(index=False),
+        gini_df.sort_values("winner_gini", ascending=False)[["iso2", "game_id", "game_name", "mechanic_family", "evidence_tier", "top_tier_odds", "overall_hit_rate_pct", "winner_gini", "all_ticket_gini"]].head(15).to_markdown(index=False),
         "",
-        "### By Mechanic Family (Median Gini & Hit Rate)",
+        "### By Evidence Tier & Mechanic Family (Median Gini & Hit Rate)",
+        "",
+        gini_df.groupby("evidence_tier").agg(
+            n_games=("game_id", "count"),
+            median_hit_rate_pct=("overall_hit_rate_pct", "median"),
+            median_winner_gini=("winner_gini", "median"),
+            median_all_ticket_gini=("all_ticket_gini", "median"),
+        ).round(4).to_markdown(),
         "",
         gini_df.groupby("mechanic_family").agg(
             n_games=("game_id", "count"),
@@ -705,9 +755,9 @@ def run_novel_studies(
         "",
         "## Study 2 — Multi-Decade Matrix Lottery Odds Evolution (1960–2026 & Fixed 1990 Cohort)",
         "",
-        f"Tracking **{len(evol_df)} multi-regime matrix lotteries** across **{n_reg_mat} dated matrix rule regimes** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes):",
+        f"Across **{meta_s2['n_dated_matrix_regimes']} dated matrix rule regimes** spanning **{meta_s2['n_dated_matrix_games']} matrix games** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes), exactly **{meta_s2['n_multi_regime_games']} multi-regime games** (accounting for **{meta_s2['n_multi_regime_regimes']} dated regimes**) underwent documented rule reforms:",
         f"- **Expanded harder (odds raised):** {int((evol_df['direction'] == 'expanded_harder').sum())} games",
-        f"- **Reduced easier (redesign / lower odds):** {int((evol_df['direction'] == 'rolled_back_easier').sum())} games",
+        f"- **Reduced easier (redesign / lower odds):** {int((evol_df['direction'] == 'rolled_back_easier').sum())} games *(note: Argentina `ar_loto_plus` 0.04× reflects a top-prize event redefinition from matching 6/42 + 2/10 Jackpot balls to matching 6/46 while the extra ball became a multiplier)*",
         f"- **Unchanged jackpot odds across reforms:** {int((evol_df['direction'] == 'unchanged_odds').sum())} games",
         "",
         "### Fixed 1990 Matrix Cohort Trajectory (Isolating Within-Game Escalation From Entry Composition)",
@@ -724,9 +774,9 @@ def run_novel_studies(
         "",
         "---",
         "",
-        "## Study 3 — Cross-Cultural \"Conscious Selection\" & Winner Crowding (Unified Primary-Draw Sample)",
+        "## Study 3 — Cross-Cultural \"Conscious Selection\" & Winner Crowding (Strict Unified Single-Regime Sample)",
         "",
-        f"On the unified primary-draw sample (**{len(game_cs)} eligible games** with single-regime $N \\ge 35$, $n \\ge 100$ draws, $\\ge 25$ winning draws, strict calendar domain $1 \\le x \\le 31$, zero placeholder winner counts), we estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\\ln(1 + \\text{{winners}})$** and **positive-only $\\ln(\\text{{winners}} \\mid w \\ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values. Single-country samples are labeled explicitly as countries (`South Africa (ZA)`, `Israel (IL)`).",
+        f"Starting from `{extra_c.get('n_candidate_draws_complete_reporting', 0):,}` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excluding placeholder zeros and selective positive-only reporting eras `us_nj_pick_6 < 2015-03-09` and `pl_lotto < 2014-02-01`), both the per-game table and pooled fixed-effects models share the **exact same unified `(game_id, regime_id)` sample**: **{len(game_cs)} single-regime games** totaling **`{extra_c.get('n_unified_draws_before_singleton_drop', 0):,}` draws** before singleton cell removal (each regime has `>= 100` draws & `>= 25` winning draws; strict calendar domain `1 <= x <= 31`). We estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\\ln(1 + \\text{{winners}})$** and **positive-only $\\ln(\\text{{winners}} \\mid w \\ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values. *(Caution: spheres with `< 5` eligible games lack statistical power for cluster-level cultural generalization; single-country spheres are labeled explicitly.)*",
         "",
         "### Pooled Within-FE Results by Cultural Region / Country",
         "",
@@ -755,6 +805,7 @@ def run_novel_studies(
         "",
     ]
 
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote hardened novel empirical studies report -> {report_path}")
     con.close()

@@ -33,13 +33,18 @@ from pipeline.schema import (
     sha256_file,
 )
 from pipeline.transform.remediation import (
+    CANADA_HF_RESTRICTED_DATE_END,
+    CANADA_HF_RESTRICTED_DATE_START,
+    CANADA_HF_RESTRICTED_GAMES,
     UNIFIED_COUNTRY_SCOPE,
+    classify_sources_for_zenodo_core,
     filter_for_zenodo_core,
     remediate_countries,
     remediate_draws,
     remediate_games_and_regimes,
     remediate_operators_and_financials,
     remediate_other_tables,
+    remediate_prize_tiers_and_records,
     remediate_sources_manifest,
     remediate_timeline,
 )
@@ -678,10 +683,15 @@ def build_historical_timeline(staged_root: Path) -> pd.DataFrame:
     return df.sort_values(["year", "exact_date", "event_id"]).reset_index(drop=True)
 
 
-def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
+def build_draws(
+    staged_root: Path,
+    sources_df: pd.DataFrame,
+    mode: str = "local_full",
+    allowed_draw_sids: set[str] | None = None,
+) -> tuple[pd.DataFrame, int]:
     dfs = _load_staged("draws", staged_root)
     if not dfs:
-        return pd.DataFrame(columns=SCHEMAS["draws"])
+        return pd.DataFrame(columns=SCHEMAS["draws"]), 0
 
     # Build source preference score so official/open Core-eligible records ALWAYS beat excluded mirrors/unlicensed repos!
     rights_audit_p = REPO_ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json"
@@ -698,7 +708,9 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
         url = str(r.get("url") or "").lower()
         tier = str(r.get("zenodo_tier") or "")
         cls = audited_cls.get(sid, "")
-        if str(r.get("agent_slug") or "").startswith("agent_w5_"):
+        if sid == "agent_w2_europe_draws_expansion_veikkaus_eurojackpot_api":
+            src_priority[sid] = 45
+        elif str(r.get("agent_slug") or "").startswith("agent_w5_") and cls != "EXCLUDE_RESTRICTED_OR_UNVERIFIED":
             src_priority[sid] = 40
         elif cls == "CORE_ELIGIBLE_OFFICIAL":
             src_priority[sid] = 35
@@ -712,6 +724,7 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
             src_priority[sid] = 10
 
     parts = []
+    ca_hf_dropped = 0
     for agent_name, df in dfs:
         df = df.copy()
         df["game_id"] = df["game_id"].map(_canon_game)
@@ -722,6 +735,24 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
         for col in ["draw_id", "draw_number", "main_numbers", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label", "jackpot_currency", "source_id"]:
             df[col] = df[col].fillna("").astype(str).str.strip()
             df.loc[df[col].str.lower().isin({"nan", "none", "null"}), col] = ""
+
+        # R01 + R02 CRITICAL GUARD: In zenodo_core mode, physically drop ALL non-Core source_ids AND the
+        # 76 Canadian HF LotteryExtreme/LotteryGuru rows BEFORE any coalescing/backfilling!
+        if mode == "zenodo_core":
+            if allowed_draw_sids is not None:
+                df = df[df["source_id"].isin(allowed_draw_sids)]
+            if not df.empty:
+                m_ca_bad = (
+                    df["game_id"].isin(CANADA_HF_RESTRICTED_GAMES)
+                    & (df["draw_date"] >= CANADA_HF_RESTRICTED_DATE_START)
+                    & (df["draw_date"] <= CANADA_HF_RESTRICTED_DATE_END)
+                )
+                if m_ca_bad.any():
+                    ca_hf_dropped += int(m_ca_bad.sum())
+                    df = df[~m_ca_bad]
+            if df.empty:
+                continue
+
         df = _to_numeric_cols(
             df,
             float_cols=["jackpot_local", "total_prize_pool_local"],
@@ -729,6 +760,8 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
         )
         has_outcome = (df["main_numbers"] != "") | (df["ticket_number_str"] != "") | (df["bonus_numbers"] != "")
         df = df[has_outcome]
+        if df.empty:
+            continue
         agent_boost = 25 if agent_name.startswith("agent_w5_us_official_") else 0
         df["_richness"] = (
             df["source_id"].map(lambda s: src_priority.get(s, 0)).astype(int)
@@ -741,12 +774,15 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
         )
         parts.append(df)
 
+    if not parts:
+        return pd.DataFrame(columns=SCHEMAS["draws"]), ca_hf_dropped
+
     all_draws = pd.concat(parts, ignore_index=True)
 
     # Remove verified mirror copy-paste duplicate lv_keno_2014-06-15_2 & upstream-mixed ba_loto_5
     all_draws = all_draws[(all_draws["draw_id"] != "lv_keno_2014-06-15_2") & (all_draws["game_id"] != "ba_loto_5")].copy()
 
-    # Coalesce duplicate draw_ids (preferring official primary source & richer winner/jackpot metadata!)
+    # Coalesce duplicate draw_ids (preferring official primary source & requiring exact game/date/outcome match before filling!)
     dup_mask = all_draws.duplicated(subset=["draw_id"], keep=False)
     if dup_mask.any():
         non_dups = all_draws[~dup_mask].drop(columns=["_richness"])
@@ -756,6 +792,13 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
             base = grp.iloc[0].to_dict()
             for idx_row in range(1, len(grp)):
                 nxt = grp.iloc[idx_row]
+                # Require exact game, date & main-ball match before backfilling metadata from secondary row (R01!)
+                if nxt["game_id"] != base["game_id"] or nxt["draw_date"] != base["draw_date"]:
+                    continue
+                if base.get("main_numbers") and nxt["main_numbers"] and nxt["main_numbers"] != base["main_numbers"]:
+                    continue
+                if base.get("bonus_numbers") and nxt["bonus_numbers"] and nxt["bonus_numbers"] != base["bonus_numbers"]:
+                    continue
                 for col in ["draw_number", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label", "jackpot_currency"]:
                     if (not base.get(col)) and nxt[col]:
                         base[col] = nxt[col]
@@ -780,7 +823,7 @@ def build_draws(staged_root: Path, sources_df: pd.DataFrame) -> pd.DataFrame:
         keep="first",
     ).drop(columns=["_rich2"])
 
-    return all_draws.sort_values(["game_id", "draw_date", "draw_id"]).reset_index(drop=True)
+    return all_draws.sort_values(["game_id", "draw_date", "draw_id"]).reset_index(drop=True), ca_hf_dropped
 
 
 def build_sources_manifest(staged_root: Path) -> pd.DataFrame:
@@ -858,9 +901,10 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     remediation_log: dict[str, Any] = {"mode": mode}
     print(f"Building Lottery Atlas ({mode}, 24 canonical tables) from {staged_root} ...")
 
-    # 1. Build & remediate sources_manifest FIRST so draw coalescing knows official vs mirror priorities!
+    # 1. Build & remediate sources_manifest FIRST, then compute versioned Core eligibility BEFORE build_draws (R01/R18!)
     sources = build_sources_manifest(staged_root)
     sources = remediate_sources_manifest(sources, remediation_log)
+    allowed_draw_sids, excluded_draw_meta, sources = classify_sources_for_zenodo_core(sources)
 
     # 2. Build & remediate countries, operators, operator_financials
     countries = build_countries(staged_root)
@@ -869,8 +913,9 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     operator_financials = build_operator_financials(countries, staged_root)
     operators, operator_financials = remediate_operators_and_financials(operators, operator_financials, remediation_log)
 
-    # 3. Build & remediate draws, then games & regimes (passing observed draw dates to clear invented 1995 dates!), then assign regimes!
-    draws = build_draws(staged_root, sources)
+    # 3. Build & remediate draws (in zenodo_core mode, excluded donors are dropped BEFORE coalescing — zero R01 leak!),
+    #    then games & regimes, then assign regimes!
+    draws, ca_hf_dropped = build_draws(staged_root, sources, mode=mode, allowed_draw_sids=allowed_draw_sids)
     draws = remediate_draws(draws, remediation_log)
 
     draws_date_span = (
@@ -882,12 +927,22 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     regimes = build_game_rule_regimes(games, staged_root)
     games, regimes = remediate_games_and_regimes(games, regimes, draws_date_span, remediation_log)
 
-    # Apply Zenodo Core strict legal filter to draws & annotate sources_manifest
+    # Apply Zenodo Core post-check & emit exclusion ledger (in local_full, keep all local draws while logging full excluded counts)
     excl_df = pd.DataFrame()
     if mode == "zenodo_core":
-        draws, sources, excl_df = filter_for_zenodo_core(draws, sources, remediation_log)
+        draws, sources, excl_df = filter_for_zenodo_core(
+            draws, sources, remediation_log,
+            allowed_draw_sids=allowed_draw_sids,
+            excluded_draw_meta=excluded_draw_meta,
+            canada_hf_dropped=ca_hf_dropped,
+        )
     else:
-        _, sources, excl_df = filter_for_zenodo_core(draws, sources, remediation_log)
+        _, sources, excl_df = filter_for_zenodo_core(
+            draws, sources, remediation_log,
+            allowed_draw_sids=allowed_draw_sids,
+            excluded_draw_meta=excluded_draw_meta,
+            canada_hf_dropped=0,
+        )
 
     # Assign regimes AFTER all splits & filtering
     draws["regime_id"] = _assign_regimes(draws, regimes)
@@ -1020,6 +1075,58 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     archival_media, unclaimed_prizes, game_profitability, macro_shock_panel, state_fiscal_capture = remediate_other_tables(
         archival_media, unclaimed_prizes, game_profitability, macro_shock_panel, state_fiscal_capture, remediation_log
     )
+    prize_tiers, jackpot_records = remediate_prize_tiers_and_records(
+        prize_tiers, jackpot_records, draws, remediation_log
+    )
+
+    # Build provenance granularity index linking fact tables (host -> archived sources_manifest deep URLs & SHA-256, Opus M18)
+    _manifest_by_host: dict[str, list[tuple[str, str, str]]] = {}
+    for _, sr in sources.iterrows():
+        u = str(sr.get("url") or "").strip()
+        m_h = re.match(r"^https?://([^/]+)", u, re.I)
+        if m_h:
+            h_low = m_h.group(1).lower()
+            _manifest_by_host.setdefault(h_low, []).append((str(sr["source_id"]), u, str(sr.get("sha256") or "")))
+
+    def _enrich_homepage_urls(tdf: pd.DataFrame, ucol: str) -> int:
+        """Upgrade homepage-only URLs ONLY when a single unambiguous deep archived URL exists for that exact host."""
+        if tdf.empty or ucol not in tdf.columns:
+            return 0
+        upgraded = 0
+        for i_r, val in tdf[ucol].items():
+            s = str(val or "").strip()
+            if re.match(r"^https?://[^/|]+/?$", s, re.I):
+                m_h = re.match(r"^https?://([^/]+)", s, re.I)
+                if m_h:
+                    cands = [x for x in _manifest_by_host.get(m_h.group(1).lower(), []) if not re.match(r"^https?://[^/|]+/?$", x[1], re.I)]
+                    uniq_urls = sorted({x[1] for x in cands})
+                    if len(uniq_urls) == 1:
+                        tdf.at[i_r, ucol] = uniq_urls[0]
+                        upgraded += 1
+        return upgraded
+
+    url_upgrades = {}
+    for t_nm, t_df, u_c in [
+        ("operators", operators, "source_urls"),
+        ("operator_financials", operator_financials, "source_url"),
+        ("games", games, "source_urls"),
+        ("game_rule_regimes", regimes, "source_url"),
+        ("historical_timeline", timeline, "source_url"),
+        ("prize_tiers", prize_tiers, "source_url"),
+        ("jackpot_records", jackpot_records, "source_url"),
+        ("state_fiscal_capture", state_fiscal_capture, "source_url"),
+        ("game_profitability_economics", game_profitability, "source_url"),
+        ("draw_hardware_and_rng", draw_hardware, "source_url"),
+        ("participation_and_demographics", participation_demo, "source_url"),
+        ("ticket_price_history", ticket_price_history, "source_url"),
+        ("lottery_regulation_and_governance", lottery_regulation, "source_url"),
+        ("macro_shock_longitudinal_panel", macro_shock_panel, "source_url"),
+        ("charity_and_postcode_lotteries", charity_postcodes, "source_url"),
+    ]:
+        n_u = _enrich_homepage_urls(t_df, u_c)
+        if n_u > 0:
+            url_upgrades[t_nm] = n_u
+    remediation_log["provenance_homepage_urls_upgraded"] = url_upgrades
 
     # Remap any deduplicated timeline event_ids in child tables so ALL 42 FK edges have 0 orphans!
     eid_remap = (remediation_log.get("remediated_timeline") or {}).get("event_id_remap") or {}
@@ -1209,7 +1316,8 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
                  ELSE gg.ggr_good_causes_usd END AS total_good_causes_usd,
             gr.weighted_rtp_pct,
             gr.nominal_fallback_rtp_pct,
-            (c.iso2 IN ({blended_sql})) AS includes_blended_casino_sports,
+            CASE WHEN gr.gross_sales_usd IS NULL AND gg.ggr_revenue_usd IS NULL THEN NULL
+                 ELSE (c.iso2 IN ({blended_sql})) END AS includes_blended_casino_sports,
             CASE WHEN c.population > 0 AND COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) IS NOT NULL
                  THEN COALESCE(gr.gross_sales_usd, gg.ggr_revenue_usd) / c.population END AS sales_per_capita_usd,
             CASE WHEN c.population > 0 AND gr.gross_sales_usd IS NOT NULL AND c.gdp_per_capita_usd > 0 AND m.gdp_per_capita_ppp_usd > 0
@@ -1267,6 +1375,35 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     con.execute("SELECT * FROM v_game_coverage").df().to_csv(curated_dir / "game_coverage_summary.csv", index=False)
     con.execute("SELECT * FROM v_state_profit_rankings").df().to_csv(curated_dir / "state_profit_rankings.csv", index=False)
     con.execute("SELECT * FROM v_game_profitability_rankings").df().to_csv(curated_dir / "game_profitability_rankings.csv", index=False)
+
+    # Save deterministic provenance granularity index linking fact-table hosts to archived sources_manifest entries (Opus M18)
+    prov_rows: list[dict[str, Any]] = []
+    for t_nm, t_df in tables.items():
+        u_col = "source_url" if "source_url" in t_df.columns else ("source_urls" if "source_urls" in t_df.columns else None)
+        if not u_col or t_df.empty:
+            continue
+        host_counts: dict[str, tuple[int, int]] = {}
+        for val in t_df[u_col].fillna("").astype(str):
+            for part in [p.strip() for p in val.split("|") if p.strip()]:
+                m_h = re.match(r"^https?://([^/]+)", part, re.I)
+                if not m_h:
+                    continue
+                h_l = m_h.group(1).lower()
+                is_hp = 1 if re.match(r"^https?://[^/|]+/?$", part, re.I) else 0
+                c_tot, c_hp = host_counts.get(h_l, (0, 0))
+                host_counts[h_l] = (c_tot + 1, c_hp + is_hp)
+        for h_l, (c_tot, c_hp) in sorted(host_counts.items()):
+            sids = sorted({x[0] for x in _manifest_by_host.get(h_l, [])})
+            prov_rows.append({
+                "table_name": t_nm,
+                "host": h_l,
+                "n_url_refs": c_tot,
+                "n_homepage_only_refs": c_hp,
+                "n_archived_manifest_files": len(sids),
+                "sample_manifest_source_ids": "|".join(sids[:8]),
+            })
+    if prov_rows:
+        pd.DataFrame(prov_rows).to_csv(curated_dir / "provenance_granularity_index.csv", index=False)
 
     # Save audit remediation log & Zenodo exclusion ledger
     log_path = curated_dir / "remediation_log.json"

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
@@ -225,8 +226,14 @@ def download_vermont_tristate(manifest: list[dict[str, Any]]) -> None:
 
 def download_rhode_island_api(manifest: list[dict[str, Any]]) -> None:
     print("\n=== 6. RHODE ISLAND LOTTERY OFFICIAL JSON API ===", flush=True)
-    # Public API key embedded in https://www.rilot.com/content/interactive/ilottery/en/winning-numbers/the-numbers.html
-    s = make_session({"x-esa-api-key": "Dqo6P6/IhEm+O4oNCl7BWfhx99PLyR6Jg"})
+    # Require external API header configuration (zero embedded key literals in repository code).
+    ri_key = os.environ.get("RI_LOTTERY_ESA_API_KEY", "").strip()
+    if not ri_key:
+        raise RuntimeError(
+            "RI_LOTTERY_ESA_API_KEY environment variable is required to re-download live Rhode Island API feeds "
+            "(not needed for staging-only database rebuilds)."
+        )
+    s = make_session({"x-esa-api-key": ri_key})
     now_ms = int(datetime.datetime.now(datetime.timezone.utc).timestamp() * 1000)
 
     def fetch_ri_game(game_name: str) -> list[dict[str, Any]]:

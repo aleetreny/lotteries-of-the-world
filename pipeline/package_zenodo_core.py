@@ -116,8 +116,8 @@ def main() -> None:
     core_research = PKG_DIR / "research"
     core_research.mkdir(parents=True, exist_ok=True)
 
-    # 2. Query cleared Core draw source_ids, preserve the full exclusion ledger, copy ONLY Core-cleared
-    #    staged files, and rebuild directly from Core-only staged files so clean-room rebuild is 100% byte-identical!
+    # 2. Preserve full local->core origin audit log & exclusion ledger separately (R21), copy ONLY Core-cleared
+    #    staged files, and rebuild directly from Core-only staged files so clean-room rebuild is 100% reproducible!
     con = duckdb.connect(str(core_db), read_only=True)
     allowed_sids = {
         r[0] for r in con.execute(
@@ -125,9 +125,14 @@ def main() -> None:
         ).fetchall()
     }
     con.close()
-    saved_excl_csv = core_curated / "zenodo_core_excluded_draw_sources.csv"
-    saved_excl_bytes = saved_excl_csv.read_bytes() if saved_excl_csv.exists() else None
-    saved_remed_json = (core_curated / "remediation_log.json").read_text(encoding="utf-8")
+    # Read local_full draw counts for excluded sources from the full local DB if available (so exclusion ledger shows exact local counts!)
+    local_db = REPO_ROOT / "data" / "db" / "lottery_atlas.duckdb"
+    saved_excl_bytes = None
+    if (REPO_ROOT / "data" / "curated" / "zenodo_core_excluded_draw_sources.csv").exists():
+        saved_excl_bytes = (REPO_ROOT / "data" / "curated" / "zenodo_core_excluded_draw_sources.csv").read_bytes()
+    elif (core_curated / "zenodo_core_excluded_draw_sources.csv").exists():
+        saved_excl_bytes = (core_curated / "zenodo_core_excluded_draw_sources.csv").read_bytes()
+    saved_origin_log = (core_curated / "remediation_log.json").read_text(encoding="utf-8")
 
     st_stats = copy_clean_core_staged(core_db, allowed_sids, PKG_DIR / "data" / "staged")
     print("Core staged filter stats:", st_stats)
@@ -139,10 +144,10 @@ def main() -> None:
         "--staged-dir", str(PKG_DIR / "data" / "staged"),
         "--out-dir", str(PKG_DIR),
     ])
-    # Restore the full pre-filter exclusion ledger & local->core remediation summary for docs/EXCLUSIONS_AND_LICENSE_AUDIT.md
+    # Preserve creation-time local->core provenance separately from clean-room remediation_log.json (R21!)
+    (core_curated / "build_origin_audit_log.json").write_text(saved_origin_log, encoding="utf-8")
     if saved_excl_bytes is not None:
-        saved_excl_csv.write_bytes(saved_excl_bytes)
-    (core_curated / "remediation_log.json").write_text(saved_remed_json, encoding="utf-8")
+        (core_curated / "zenodo_core_excluded_draw_sources.csv").write_bytes(saved_excl_bytes)
 
     # 3. Copy clean code (`pipeline/`), top-level metadata (`LICENSE`, `CITATION.cff`, `.zenodo.json`, `requirements.txt`),
     #    docs (`docs/DATA_SCHEMA.md`), and cleaned literature + forensic markdown reports (excluding internal `AUDIT_*.md`!)

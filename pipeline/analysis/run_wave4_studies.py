@@ -226,8 +226,8 @@ def study_unclaimed_and_charity(con: duckdb.DuckDBPyConnection) -> dict[str, Any
     rec = unc[unc["record_type"] == "notable_unclaimed_jackpot"].copy()
     act = unc[unc["record_type"] == "active_unclaimed_jackpot"].copy()
 
-    # Non-overlapping annual unclaimed scenario (US national audit + non-US rows, excluding US state sub-rows)
-    us_nat_unc = ann[(ann["iso2"] == "US") & (ann["jurisdiction_name"].str.contains("National|United States", case=False, na=False))]
+    # Non-overlapping annual unclaimed scenario (EXACT US national audit ID + non-US rows, strictly excluding US state sub-rows, R11!)
+    us_nat_unc = ann[ann["unclaimed_id"] == "uncl_agg_us_national"]
     non_us_unc = ann[(ann["iso2"] != "US") & ann["amount_usd"].notna()]
     us_nat_amt = float(us_nat_unc["amount_usd"].sum()) if len(us_nat_unc) else 0.0
     non_us_amt = float(non_us_unc["amount_usd"].sum()) if len(non_us_unc) else 0.0
@@ -240,11 +240,11 @@ def study_unclaimed_and_charity(con: duckdb.DuckDBPyConnection) -> dict[str, Any
         deadline_corr = {"n": len(ann_pct), "spearman_rho": round(float(rho), 3), "p": float(p)}
 
     ch = con.execute("SELECT * FROM charity_and_postcode_lotteries").df()
-    # Matched gross-sales state comparators ONLY (excluding GGR-only & mixed Canada; observed RTP coverage >= 80%)
+    # Observed-RTP gross-sales national lottery markets (excluding GGR-only & Italy's mixed-withholding scope, R13/R17!)
     sf_gross = con.execute("""
         SELECT * FROM state_fiscal_capture
         WHERE jurisdiction_level = 'national'
-          AND scope_flag != 'ggr_only_basis'
+          AND scope_flag NOT IN ('ggr_only_basis', 'pure_lottery_with_blended_winner_tax')
           AND gross_sales_usd > 0
           AND total_state_capture_pct_sales IS NOT NULL
     """).df()
@@ -254,6 +254,7 @@ def study_unclaimed_and_charity(con: duckdb.DuckDBPyConnection) -> dict[str, Any
           AND weighted_rtp_pct IS NOT NULL
           AND prizes_coverage_pct >= 80
     """).df()
+    model_mix = ec_obs["state_monopoly_model"].value_counts().to_dict() if not ec_obs.empty else {}
 
     ch_indiv = ch[
         (~ch["lottery_model"].str.contains("prize_linked_savings|consolidated", case=False, na=False))
@@ -314,6 +315,7 @@ def study_unclaimed_and_charity(con: duckdb.DuckDBPyConnection) -> dict[str, Any
         "cum_nonoverlap_no_intl": cum_nonoverlap_no_intl,
         "top_charity": ch.dropna(subset=["cumulative_charity_raised_usd"]).sort_values("cumulative_charity_raised_usd", ascending=False).head(12),
         "comp_tests": comp_tests,
+        "ec_obs_model_mix": model_mix,
     }
 
 
@@ -426,7 +428,9 @@ def main() -> None:
     n_media = int(con.execute("SELECT COUNT(*) FROM archival_media_manifest").fetchone()[0])
     n_civic = int(con.execute("SELECT COUNT(*) FROM civic_projects_funded").fetchone()[0])
     n_countries = int(con.execute("SELECT COUNT(*) FROM countries").fetchone()[0])
-    n_countries_sov = int(con.execute("SELECT COUNT(*) FROM countries WHERE iso2 <> 'INTL'").fetchone()[0])
+    n_countries_sov = int(con.execute("SELECT COUNT(*) FROM countries WHERE entity_type = 'sovereign_or_territory'").fetchone()[0])
+    n_hw_in_draw_iso = int(con.execute("SELECT COUNT(DISTINCT h.iso2) FROM draw_hardware_and_rng h WHERE h.iso2 IN (SELECT DISTINCT iso2 FROM draws)").fetchone()[0])
+    has_500 = int(con.execute("SELECT COUNT(*) FROM sources_manifest WHERE url LIKE '%500.com%'").fetchone()[0]) > 0
 
     # Hardware-vs-uniformity snapshot using the SAME era-resolved comparator as Wave 3!
     hw_df = con.execute("SELECT * FROM v_hardware_vs_uniformity WHERE draw_mechanism_type IS NOT NULL AND draw_mechanism_type != ''").df()
@@ -577,11 +581,11 @@ def main() -> None:
         "",
         "---",
         "",
-        "## 3. Charity & Postcode Lotteries vs. State Fiscal Monopolies",
+        "## 3. Charity & Postcode Lotteries vs. Gross-Sales National Lottery Markets",
         "",
-        f"Comparing **{uc['n_charity']} audited charity, postcode, class & prize-linked savings records** (`charity_and_postcode_lotteries.csv`) against matched **gross-sales observed-RTP state monopolies** (`prizes_coverage_pct >= 80%` for RTP; gross-sales sovereigns for direct & total transfers):",
-        f"- **Prize Payout (RTP):** Charity/postcode lotteries (`n={c_rtp.get('charity_n')}`, median **`{c_rtp.get('charity_median')}%`**) have lower median RTP than observed gross-sales state monopolies (`n={c_rtp.get('state_n')}`, median **`{c_rtp.get('state_median')}%`**, difference `{c_rtp.get('diff_pp'):+.2f}` pp, two-sided Mann-Whitney $p = {_fmt_p(c_rtp.get('mw_p_twosided'))}$).",
-        f"- **Charity / Direct Good-Causes Share of Gross Sales:** Charity/postcode lotteries (`n={c_gc.get('charity_n')}`, median **`{c_gc.get('charity_median')}%`**) allocate **`{c_gc.get('diff_vs_direct_pp'):+.2f}` pp** more of gross sales directly to beneficiaries than state monopolies' direct transfers (`n={c_gc.get('state_direct_n')}`, median **`{c_gc.get('state_direct_median')}%`**, two-sided Mann-Whitney $p = {_fmt_p(c_gc.get('mw_p_direct_twosided'))}$), and **`{c_gc.get('diff_vs_total_pp'):+.2f}` pp** relative to total state fiscal capture including gaming/winner taxes (`n={c_gc.get('state_total_n')}`, median **`{c_gc.get('state_total_median')}%`**, two-sided $p = {_fmt_p(c_gc.get('mw_p_total_twosided'))}$). *(Note: sample compositions and multi-country operator groups overlap; tests are descriptive.)*",
+        f"Descriptive comparison of **{uc['n_charity']} audited charity, postcode, class & prize-linked savings records** (`charity_and_postcode_lotteries.csv`) against **gross-sales national lottery markets** (`prizes_coverage_pct >= 80%` for observed RTP across multiple institutional models: `{uc.get('ec_obs_model_mix')}`; gross-sales sovereigns excluding `ggr_only_basis` and Italy's mixed-withholding scope for direct & total transfers — descriptive cross-sectional comparison, not 1:1 country-year matched):",
+        f"- **Prize Payout (RTP):** Charity/postcode lotteries (`n={c_rtp.get('charity_n')}`, median **`{c_rtp.get('charity_median')}%`**) have lower median RTP than observed gross-sales national lottery markets (`n={c_rtp.get('state_n')}`, median **`{c_rtp.get('state_median')}%`**, difference `{c_rtp.get('diff_pp'):+.2f}` pp, two-sided Mann-Whitney $p = {_fmt_p(c_rtp.get('mw_p_twosided'))}$).",
+        f"- **Charity / Direct Good-Causes Share of Gross Sales:** Charity/postcode lotteries (`n={c_gc.get('charity_n')}`, median **`{c_gc.get('charity_median')}%`**) allocate **`{c_gc.get('diff_vs_direct_pp'):+.2f}` pp** more of gross sales directly to beneficiaries than national lottery direct transfers (`n={c_gc.get('state_direct_n')}`, median **`{c_gc.get('state_direct_median')}%`**, two-sided Mann-Whitney $p = {_fmt_p(c_gc.get('mw_p_direct_twosided'))}$), and **`{c_gc.get('diff_vs_total_pp'):+.2f}` pp** relative to total state fiscal capture including gaming/winner taxes (`n={c_gc.get('state_total_n')}`, median **`{c_gc.get('state_total_median')}%`**, two-sided $p = {_fmt_p(c_gc.get('mw_p_total_twosided'))}$). *(Note: sample compositions and multi-country operator groups overlap; tests are descriptive.)*",
         f"- **Non-Overlapping Cumulative Charity Raised:** **{_fmt_usd(uc['cum_nonoverlap_with_intl'])}** retaining the consolidated `INTL` Novamedia group row while excluding its 5 national subsidiaries (or **{_fmt_usd(uc['cum_nonoverlap_no_intl'])}** summing country-level rows only).",
         "- **Prize-Linked Savings Benchmark:** UK **NS&I Premium Bonds** preserve 100% of depositors' principal and distribute an annual interest-equivalent prize fund — economically distinct from ticket-consumption RTP.",
         "",
@@ -596,7 +600,7 @@ def main() -> None:
         "",
         "## 4. Global Law, Winner Anonymity & Governance Census",
         "",
-        f"Our `lottery_regulation_and_governance` table covers **{reg['n_total']} jurisdictions** (**{reg['n_nat']} national/territories + {reg['n_us']} US lottery jurisdictions**), alongside **{n_countries} catalog entries** (`{n_countries_sov}` sovereign/territories + `INTL`) in `countries.csv`.",
+        f"Our `lottery_regulation_and_governance` table covers **{reg['n_total']} jurisdictions** (**{reg['n_nat']} national/territories + {reg['n_us']} US lottery jurisdictions**), alongside **{n_countries} catalog entries** (`{n_countries_sov}` sovereign states/territories + `INTL` supranational + `JG` World Bank Channel Islands aggregate) in `countries.csv`.",
         "",
         "### Winner Anonymity Rules: Sovereign Nations vs. US States",
         "",
@@ -627,16 +631,17 @@ def main() -> None:
         "",
         "---",
         "",
-        f"## 6. Planetary Hardware-vs.-Randomness Census (`{n_hw}` Mapped Games Across `{n_hw_iso}` of `{n_iso_d}` Draw Jurisdictions)",
+        f"## 6. Planetary Hardware-vs.-Randomness Census (`{n_hw}` Mapped Games Globally Across `{n_hw_iso}` Jurisdictions; `{int(hw_df['game_id'].nunique())}` Matched Tested Games in This Build)",
         "",
-        f"Joining `draw_hardware_and_rng` (`{n_hw}` games across `{n_hw_iso}` of `{n_iso_d}` draw jurisdictions in this build) to `draw_statistics` matches **`{len(hw_df)}` of `{n_stats}` tested regimes** ({int(hw_df['n_draws'].sum()):,} primary draws):",
+        f"Our global hardware registry (`draw_hardware_and_rng`) covers **`{n_hw}` games across `{n_hw_iso}` jurisdictions** (`{n_hw_in_draw_iso}` overlapping with this build's `{n_iso_d}` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`{len(hw_df)}` of `{n_stats}` tested regimes** across **`{int(hw_df['game_id'].nunique())}` games** and **`{int(hw_df['iso2'].nunique())}` jurisdictions** ({int(hw_df['n_draws'].sum()):,} primary draws):",
         f"- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`{round(100*(pneu['main_p_value']<0.05).mean(), 2) if len(pneu) else 0}%` nominal $p<0.05$, `n={len(pneu)}`) vs. Gravity-Pick (`{round(100*(grav['main_p_value']<0.05).mean(), 2) if len(grav) else 0}%`, `n={len(grav)}`, two-sided Fisher $p = {_fmt_p(fp_pg_2s)}$) and vs. Era-Resolved Digital/Quantum RNG (`{round(100*(drng['main_p_value']<0.05).mean(), 2) if len(drng) else 0}%`, `n={len(drng)}`, two-sided Fisher $p = {_fmt_p(fp_pd_2s)}$). Neither difference is statistically significant at $\\alpha=0.05$, and regimes within the same game are not independent.",
-        "- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **five to six** (`lt_jega`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`, `ca_ontario_daily_keno`, plus `cn_dlt` once its `500.com` mirror is archived) have full archived dual-source verification, whereas **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).",
+        f"- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **{'six' if has_500 else 'five'}** (`cn_dlt` ({'archived 500.com 962/962' if has_500 else 'pending 500.com archive'}), `lt_jega`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`, `ca_ontario_daily_keno`) have full archived dual-source outcome verification, whereas **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).",
         "",
         _clean_md(hw_by_mech),
         "",
     ]
 
+    args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote hardened Wave-4 report -> {args.report} ({len(lines)} lines)")
     print("FE macro:", mac["fe_results"])

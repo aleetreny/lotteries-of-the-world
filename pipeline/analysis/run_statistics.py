@@ -362,6 +362,7 @@ def analyze_matrix_regime(
         "main_p_value": p_main_exact,
         "main_p_value_naive": p_main_naive,
         "min_expected_cell_count": round(float(exp), 3),
+        "chi2_asymptotic_valid": bool(exp >= 5.0),
         "hottest_ball": int(balls_range[hottest_idx]),
         "hottest_count": int(obs[hottest_idx]),
         "hottest_z": round(float(z_balls[hottest_idx]), 3),
@@ -391,17 +392,19 @@ def analyze_matrix_regime(
         "bonus_pool_b": bonus_pool_b,
         "bonus_chi2_exact": round(float(bonus_chi2), 4) if pd.notna(bonus_chi2) else np.nan,
         "bonus_p_value": bonus_p,
+        "bonus_chi2_asymptotic_valid": bool(bonus_n_draws > 0 and bonus_pool_b > 0 and (bonus_n_draws * bonus_m / bonus_pool_b) >= 5.0) if pd.notna(bonus_p) else None,
     }
     return stat_row, ball_freq_rows
 
 
 def analyze_passive_tickets(
     game_id: str,
+    regime_id: str,
     iso2: str,
     game_name: str,
     sub_df: pd.DataFrame,
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
-    """Analyze ending digits (terminaciones 0-9) and exact repeats for passive raffles (uniform 0-9 ending digit across pool sizes)."""
+    """Analyze ending digits (terminaciones 0-9) strictly segmented by (game_id, regime_id) (R16)."""
     tickets = [str(x).strip() for x in sub_df["ticket_number_str"] if str(x).strip().isdigit()]
     if len(tickets) < 20:
         return None, []
@@ -422,6 +425,7 @@ def analyze_passive_tickets(
     for d in range(10):
         term_rows.append({
             "game_id": game_id,
+            "regime_id": regime_id,
             "iso2": iso2,
             "game_name": game_name,
             "ending_digit": d,
@@ -436,7 +440,7 @@ def analyze_passive_tickets(
     coldest_d = int(np.argmin(obs))
     summary = {
         "game_id": game_id,
-        "regime_id": f"{game_id}_all_terminaciones",
+        "regime_id": regime_id,
         "iso2": iso2,
         "game_name": game_name,
         "analysis_type": "passive_ending_digit",
@@ -455,6 +459,7 @@ def analyze_passive_tickets(
         "main_p_value": p_val,
         "main_p_value_naive": p_val,
         "min_expected_cell_count": round(float(exp), 3),
+        "chi2_asymptotic_valid": bool(exp >= 5.0),
         "hottest_ball": hottest_d,
         "hottest_count": int(obs[hottest_d]),
         "hottest_z": round(float(z_vals[hottest_d]), 3),
@@ -484,6 +489,7 @@ def analyze_passive_tickets(
         "bonus_pool_b": 0,
         "bonus_chi2_exact": np.nan,
         "bonus_p_value": np.nan,
+        "bonus_chi2_asymptotic_valid": None,
     }
     return summary, term_rows
 
@@ -518,11 +524,12 @@ def run_stats(db_path: Path = DATA_DB / "lottery_atlas.duckdb", curated_dir: Pat
                 ball_rows.extend(bfrows)
 
         passive_draws = draws[(draws["ticket_number_str"].fillna("").str.strip() != "") & (draws["game_id"].isin(passive_gids))]
-        for gid, grp in passive_draws.groupby("game_id"):
+        for (gid, rid), grp in passive_draws.groupby(["game_id", "regime_id"], dropna=False):
+            rid_str = str(rid) if pd.notna(rid) and str(rid).strip() else f"{gid}_unassigned"
             gmeta = game_lookup.get(gid, {})
             iso2 = str(gmeta.get("iso2") or grp["iso2"].iloc[0])
             gname = str(gmeta.get("game_name") or gid)
-            srow, trows = analyze_passive_tickets(gid, iso2, gname, grp)
+            srow, trows = analyze_passive_tickets(gid, rid_str, iso2, gname, grp)
             if srow is not None:
                 stat_rows.append(srow)
                 term_rows.extend(trows)
@@ -554,6 +561,7 @@ def run_stats(db_path: Path = DATA_DB / "lottery_atlas.duckdb", curated_dir: Pat
     balls_df.to_csv(curated_dir / "ball_frequencies.csv", index=False)
     balls_df.to_parquet(curated_dir / "ball_frequencies.parquet", index=False)
     terms_df.to_csv(curated_dir / "terminaciones_statistics.csv", index=False)
+    terms_df.to_parquet(curated_dir / "terminaciones_statistics.parquet", index=False)
 
     if not stats_df.empty:
         con.execute("CREATE OR REPLACE TABLE draw_statistics AS SELECT * FROM read_parquet(?)", [(curated_dir / "draw_statistics.parquet").as_posix()])
@@ -574,7 +582,7 @@ def run_stats(db_path: Path = DATA_DB / "lottery_atlas.duckdb", curated_dir: Pat
     if not balls_df.empty:
         con.execute("CREATE OR REPLACE TABLE ball_frequencies AS SELECT * FROM read_parquet(?)", [(curated_dir / "ball_frequencies.parquet").as_posix()])
     if not terms_df.empty:
-        con.execute("CREATE OR REPLACE TABLE terminaciones_statistics AS SELECT * FROM read_csv_auto(?)", [(curated_dir / "terminaciones_statistics.csv").as_posix()])
+        con.execute("CREATE OR REPLACE TABLE terminaciones_statistics AS SELECT * FROM read_parquet(?)", [(curated_dir / "terminaciones_statistics.parquet").as_posix()])
 
     print(f"Analyzed {len(stats_df)} primary game-regimes across {stats_df['game_id'].nunique() if not stats_df.empty else 0} games.")
     if not stats_df.empty:

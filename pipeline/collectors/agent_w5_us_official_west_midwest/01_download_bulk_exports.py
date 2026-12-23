@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -236,10 +237,18 @@ def download_wisconsin() -> None:
 def download_ohio() -> None:
     print("\n=== 6. OHIO LOTTERY OFFICIAL ANNUAL CSV EXPORTS (2000-2026) ===", flush=True)
     s = make_session()
-    # Obtain official public website guest Bearer token (same endpoint called by ohiolottery.com/dist/js/app.js)
+    # Read external credentials from environment (zero embedded credentials in repository code).
+    # Users authorized to query ohiolottery.com must supply OH_LOTTERY_GUEST_USER and OH_LOTTERY_GUEST_PASSWORD.
+    oh_user = os.environ.get("OH_LOTTERY_GUEST_USER", "").strip()
+    oh_pass = os.environ.get("OH_LOTTERY_GUEST_PASSWORD", "").strip()
+    if not oh_user or not oh_pass:
+        raise RuntimeError(
+            "OH_LOTTERY_GUEST_USER and OH_LOTTERY_GUEST_PASSWORD environment variables are required "
+            "to download fresh Ohio Lottery annual exports (not needed for staging-only database rebuilds)."
+        )
     rlog = s.post(
         "https://authapi-solutions.ohiolottery.com/1.0/Authentication/Login",
-        json={"userName": "mobilepublic@mtllc.com", "password": "R7V5Sz8@"},
+        json={"userName": oh_user, "password": oh_pass},
         headers={"Content-Type": "application/json-patch+json"},
         timeout=20,
     )

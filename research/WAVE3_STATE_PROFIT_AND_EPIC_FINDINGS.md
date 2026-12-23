@@ -1,32 +1,32 @@
 # Lottery Atlas — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings
 
-Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,049,141 draw records** [`3,033,356` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,903 draws with verified `jackpot_winners`**, and **755 regime-segmented statistical tests**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,049,139 draw records** [`3,033,354` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,903 draws with verified `jackpot_winners`**, and **759 regime-segmented statistical tests**).
 
 ---
 
 ## 1. How Much Money Does the State Really Capture? (Decomposed Fiscal Audit)
 
-Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (spanning fiscal years `2022–2026`, summing to **$104.40B** across latest available years) plus **all 45 active US lottery states** (**$29.66B** in FY2024 = **2.01%** of all 50-state tax revenue, **2.10%** of the 45 lottery states' tax revenue, and **0.94%** against the national federal+state baseline). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.
+Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (spanning fiscal years `2022–2026`, summing to **$104.40B** across latest available years) plus **all 45 active US lottery states** (**$29.66B** in FY2024 = **2.10%** of the 45 lottery states' tax revenue from US Census FY2024 STC, and **0.94%** against the World Bank US central-government tax revenue baseline; vs. 50-state Census tax denominator see `us_national_2024` notes). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.
 
 ### Top 15 Sovereign Economies by Total Annual State Capture (USD, Mixed Latest FYs)
 
-| ISO2   | Country        |   FY | Total Capture   | Direct Transfer   | Operator Tax   | Winner Tax   | % of Sales   | % of Gov Tax   | Scope                 |
-|:-------|:---------------|-----:|:----------------|:------------------|:---------------|:-------------|:-------------|:---------------|:----------------------|
-| US     | United States  | 2024 | $29.66B         | $29.66B           | —              | —            | 28.33%       | 0.94%          | blended_casino_sports |
-| CN     | China          | 2024 | $22.37B         | $22.37B           | —              | —            | 25.83%       | 1.70%          | pure_lottery          |
-| FR     | France         | 2024 | $5.09B          | $216.5M           | $4.87B         | $0           | 20.70%       | 0.71%          | pure_lottery          |
-| IT     | Italy          | 2024 | $4.97B          | $3.80B            | —              | $1.16B       | 20.24%       | 0.81%          | pure_lottery          |
-| ES     | Spain          | 2024 | $3.95B          | $2.73B            | $878.9M        | $340.9M      | 27.61%       | 1.53%          | pure_lottery          |
-| DE     | Germany        | 2025 | $3.73B          | $1.71B            | $2.02B         | $0           | 39.76%       | 0.68%          | pure_lottery          |
-| GB     | United Kingdom | 2026 | $3.48B          | $2.22B            | $1.25B         | $0           | 33.28%       | 0.32%          | pure_lottery          |
-| CA     | Canada         | 2025 | $3.39B          | $3.39B            | —              | $0           | —            | 1.07%          | blended_casino_sports |
-| BR     | Brazil         | 2024 | $2.25B          | $1.86B            | —              | $382.3M      | 46.71%       | 0.67%          | pure_lottery          |
-| SG     | Singapore      | 2025 | $2.18B          | $440.0M           | $1.74B         | $0           | 22.48%       | 2.67%          | blended_casino_sports |
-| KR     | South Korea    | 2025 | $2.18B          | $2.18B            | —              | —            | 40.56%       | 0.88%          | pure_lottery          |
-| VN     | Vietnam        | 2024 | $1.96B          | $1.96B            | —              | —            | 32.21%       | 2.85%          | pure_lottery          |
-| JP     | Japan          | 2024 | $1.82B          | $1.82B            | —              | $0           | 36.19%       | 0.37%          | pure_lottery          |
-| TH     | Thailand       | 2025 | $1.54B          | $1.54B            | —              | —            | 30.17%       | 1.75%          | pure_lottery          |
-| AU     | Australia      | 2025 | $1.34B          | $245.0M           | $1.10B         | $0           | 20.13%       | 0.32%          | pure_lottery          |
+| ISO2   | Country        |   FY | Total Capture   | Direct Transfer   | Operator Tax   | Winner Tax   | % of Sales   | % of Gov Tax   | Scope                                |
+|:-------|:---------------|-----:|:----------------|:------------------|:---------------|:-------------|:-------------|:---------------|:-------------------------------------|
+| US     | United States  | 2024 | $29.66B         | $29.66B           | —              | —            | 28.33%       | 0.94%          | blended_casino_sports                |
+| CN     | China          | 2024 | $22.37B         | $22.37B           | —              | —            | 25.83%       | 1.70%          | pure_lottery                         |
+| FR     | France         | 2024 | $5.09B          | $216.5M           | $4.87B         | $0           | 20.70%       | 0.71%          | pure_lottery                         |
+| IT     | Italy          | 2024 | $4.97B          | $3.80B            | —              | $1.16B       | 20.24%       | 0.81%          | pure_lottery_with_blended_winner_tax |
+| ES     | Spain          | 2024 | $3.95B          | $2.73B            | $878.9M        | $340.9M      | 27.61%       | 1.53%          | pure_lottery                         |
+| DE     | Germany        | 2025 | $3.73B          | $1.71B            | $2.02B         | $0           | 39.76%       | 0.68%          | pure_lottery                         |
+| GB     | United Kingdom | 2026 | $3.48B          | $2.22B            | $1.25B         | $0           | 33.28%       | 0.32%          | pure_lottery                         |
+| CA     | Canada         | 2025 | $3.39B          | $3.39B            | —              | $0           | —            | 1.07%          | blended_casino_sports                |
+| BR     | Brazil         | 2024 | $2.25B          | $1.86B            | —              | $382.3M      | 46.71%       | 0.67%          | pure_lottery                         |
+| SG     | Singapore      | 2025 | $2.18B          | $440.0M           | $1.74B         | $0           | 22.48%       | 2.67%          | blended_casino_sports                |
+| KR     | South Korea    | 2025 | $2.18B          | $2.18B            | —              | —            | 40.56%       | 0.88%          | pure_lottery                         |
+| VN     | Vietnam        | 2024 | $1.96B          | $1.96B            | —              | —            | 32.21%       | 2.85%          | pure_lottery                         |
+| JP     | Japan          | 2024 | $1.82B          | $1.82B            | —              | $0           | 36.19%       | 0.37%          | pure_lottery                         |
+| TH     | Thailand       | 2025 | $1.54B          | $1.54B            | —              | —            | 30.17%       | 1.75%          | pure_lottery                         |
+| AU     | Australia      | 2025 | $1.34B          | $245.0M           | $1.10B         | $0           | 20.13%       | 0.32%          | pure_lottery                         |
 
 ### Steepest Fiscal Extraction on Gross Sales (Excl. GGR-Only & Mixed-Denominator Reporters)
 
@@ -86,9 +86,9 @@ Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (sp
 ### Audited Winner-Tax Clawback Spotlights & Institutional Earmark Divide
 
 - **Spain (`ES`, FY2024):** Total capture **$3.95B** (27.61% of sales; 1.53% of gov tax) = direct transfer $2.73B + operator tax $878.9M + winner-tax clawback **$340.9M**. *(Includes SELAE Treasury dividend, corporate income tax, AEAT 20% special prize tax, and ONCE social-mandate transfer; see `earmark_breakdown_notes` for statutory scope.)*
-- **Brazil (`BR`, FY2024):** Total capture **$2.25B** (46.71% of sales; 0.67% of gov tax) = direct transfer $1.86B + operator tax — + winner-tax clawback **$382.3M**. *(Reconciled to CAIXA DF 2024 audited financial statements p. 21: R$10,043.75M Law 13,756 transfers + R$2,059.57M IRRF winner tax on R$25,908.89M gross sales.)*
-- **Italy (`IT`, FY2024):** Total capture **$4.97B** (20.24% of sales; 0.81% of gov tax) = direct transfer $3.80B + operator tax — + winner-tax clawback **$1.16B**. *(Note: ADM Libro Blu `Imposta DL 50/2017` withholding line includes VLT/slot winnings alongside lotteries; direct lottery-only capture is 15.50% of lottery turnover.)*
-- **Colombia (`CO`, FY2024):** Total capture **$62.6M** (28.33% of sales; 0.10% of gov tax) = direct transfer $36.9M + operator tax $11.2M + winner-tax clawback **$14.4M**. *(Computed from Coljuegos 2024 open-data ledger excluding non-lottery permanent betting and raffle codes.)*
+- **Brazil (`BR`, FY2024):** Total capture **$2.25B** (46.71% of sales; 0.67% of gov tax) = direct transfer $1.86B + operator tax — + winner-tax clawback **$382.3M**. *(Reconciled to CAIXA DF 2024 audited financial statements p. 21: gross sales R$25,908.89M, gross pre-IRRF prizes R$10,909.28M, Law 13,756 direct social transfers R$10,043.75M + IRRF winner tax.)*
+- **Italy (`IT`, FY2024):** Total capture **$4.97B** (20.24% of sales; 0.81% of gov tax) = direct transfer $3.80B + operator tax — + winner-tax clawback **$1.16B**. *(Note: ADM Libro Blu `Imposta DL 50/2017` withholding line consolidates VLT/slot winnings alongside lotteries, so Italy is classified `pure_lottery_with_blended_winner_tax` and excluded from pure-lottery capture rankings; direct lottery-only capture is `15.50%` of lottery turnover.)*
+- **Colombia (`CO`, FY2024):** Total capture **$62.6M** (28.33% of sales; 0.10% of gov tax) = direct transfer $36.9M + operator tax $11.2M + winner-tax clawback **$14.4M**. *(Computed from Coljuegos 2024 open-data ledger across lottery codes `{1,2,3,5,9}`, excluding non-lottery permanent betting and raffle codes `{4,6,11}`.)*
 - **Structural Earmark Divide:** **23 of 45 US lottery states (51.1%)** earmark proceeds primarily to **Education**, whereas sovereign nations predominantly route funds to **General Treasury** and **Health & Social Welfare**.
 
 | primary_beneficiary_earmark   |   sovereign_nations |   us_states |
@@ -180,39 +180,39 @@ Auditing **225 game & product-category lines** across **42 countries and 68 cano
 
 ## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Digital RNG
 
-Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78 of 120 draw jurisdictions** in this database) to `draw_statistics` matches **425 of 755 tested regimes** across **255 games** and **74 jurisdictions (1,838,743 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
+Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78** jurisdictions globally) to `draw_statistics` in this build matches **429 of 759 tested regimes** across **255 games** and **74 of 120 draw jurisdictions (1,838,720 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
 
 ### Empirical Uniformity by Raw Draw Mechanism Type
 
 | draw_mechanism_type         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   mean_reduced_chi2 |   pct_nominal_p05 |   n_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|--------------------:|------------------:|----------------:|---------------:|
-| wooden_boxwood_brass_drum   |           3 |         3 |           371 |                1.4444 |              1.6553 |             33.33 |               1 |              0 |
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |              1.0564 |             25    |               1 |              0 |
+| wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |              1.271  |             16.67 |               1 |              0 |
 | hybrid_physical_to_rng      |          57 |        28 |        276496 |                1.0372 |              1.2624 |             15.79 |               9 |              5 |
 | pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |              1.0771 |             11.59 |              24 |              6 |
-| digital_rng                 |          47 |        39 |        264892 |                0.9772 |              1.1607 |             10.64 |               5 |              1 |
-| gravity_pick_drum           |         105 |        53 |        162047 |                0.9917 |              1.0736 |              8.57 |               9 |              1 |
+| digital_rng                 |          47 |        39 |        264891 |                0.9772 |              1.1606 |             10.64 |               5 |              1 |
+| gravity_pick_drum           |         106 |        53 |        162047 |                0.9905 |              1.0697 |              8.49 |               9 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              1.065  |              0    |               0 |              0 |
 
 ### Era-Resolved Uniformity (Splitting Hybrid Games into Pre-RNG Physical vs. Post-RNG Digital Regimes)
 
 | effective_mechanism         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   pct_nominal_p05 |   n_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|------------------:|----------------:|---------------:|
-| wooden_boxwood_brass_drum   |           3 |         3 |           371 |                1.4444 |             33.33 |               1 |              0 |
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |             25    |               1 |              0 |
 | hybrid_spans_transition     |          22 |        22 |        186482 |                1.1799 |             22.73 |               5 |              4 |
 | hybrid_pre_rng_physical     |          16 |         6 |         23140 |                1.112  |             18.75 |               3 |              1 |
+| wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |             16.67 |               1 |              0 |
 | hybrid_mixed_span           |           8 |         6 |         62380 |                0.9782 |             12.5  |               1 |              0 |
 | pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |             11.59 |              24 |              6 |
-| digital_rng                 |          47 |        39 |        264892 |                0.9772 |             10.64 |               5 |              1 |
-| gravity_pick_drum           |         105 |        53 |        162047 |                0.9917 |              8.57 |               9 |              1 |
+| digital_rng                 |          47 |        39 |        264891 |                0.9772 |             10.64 |               5 |              1 |
+| gravity_pick_drum           |         106 |        53 |        162047 |                0.9905 |              8.49 |               9 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              0    |               0 |              0 |
 | hybrid_post_rng_digital     |          11 |         7 |          4494 |                0.8416 |              0    |               0 |              0 |
 
 ### Non-Parametric Comparisons Across Hardware Classes (Consistent Era-Resolved Comparator)
 
-- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=105`, `8.57%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.5843$ (one-sided $p = 0.2921$); Fisher exact two-sided $p = 0.4444$ (one-sided $p = 0.2696$).
-- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n=60`, `8.33%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** Mann-Whitney two-sided $p = 0.7911$ (one-sided $p = 0.3956$); Fisher exact two-sided $p = 0.6384$ (one-sided $p = 0.3261$).
+- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=106`, `8.49%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.5469$ (one-sided $p = 0.2734$); Fisher exact two-sided $p = 0.4430$ (one-sided $p = 0.2608$).
+- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n=60`, `8.33%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** Mann-Whitney two-sided $p = 0.7882$ (one-sided $p = 0.3941$); Fisher exact two-sided $p = 0.6384$ (one-sided $p = 0.3261$).
 
 ### Uniformity by Hardware Manufacturer / Vendor Class
 
@@ -220,20 +220,21 @@ Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, c
 |:------------------------|------------:|----------:|----------------------:|------------------:|---------------:|
 | Smartplay International |         198 |       105 |                0.9993 |              7.58 |              4 |
 | Undisclosed / Other     |          86 |        52 |                1.0128 |             13.95 |              3 |
-| Other Verified Vendor   |          81 |        69 |                0.9826 |             18.52 |              5 |
+| Other Verified Vendor   |          82 |        69 |                0.9819 |             18.29 |              5 |
 | Ryo Catteau             |          32 |        14 |                1.0423 |              3.12 |              0 |
 | Akanis / WinTV / Editec |          24 |        11 |                1.0207 |             20.83 |              1 |
-| SELAE Artisanal Brass   |           2 |         2 |                1.7607 |             50    |              0 |
+| SELAE Artisanal Brass   |           5 |         2 |                1.4138 |             20    |              0 |
 | Szrek2Solutions (RNG)   |           2 |         2 |                1.1442 |              0    |              0 |
 
-### Forensic Verification Status Summary (Full Details: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))
+### Forensic Verification Index (Full Primary-Query Dossiers: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))
 
-1. **China `cn_dlt` (`2007-05..2013-08`, $n=962$ through Draw `13101`, `2013-08-31`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, Super Lotto deposit `doi:10.5281/zenodo.23578009`); 962/962 dual-source verified (`17500.cn` vs. archived `500.com`); Rack 5 (`29–35`) exact hypergeometric $z = +14.58$ ($p = 3.81 \times 10^-45$); post-2013 period (`2013-09..2026`, $n=2,002$) $p = 0.414$.
-2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** `1,252/1,252` exact match vs. `loterijos.net`; Main-6 vs. Bonus-1 frequency $r = -0.840$ (Pearson $p = 6.54 \times 10^{-9}$), monotonic `mod 4` bonus-share gradient (`9.70% -> 19.87%`).
-3. **Latvia `lv_keno` (`2011–2016`, $n=6,549$) — `SINGLE_SOURCE_ARCHIVE_SPOT_CHECKED`:** Mirror archive (`LotteryExtreme`) with 10-ball block depletion (`11–20` exact hypergeometric $-9.23\sigma$, `31–40` $-7.19\sigma$); full archived second-source replay pending (prior manual spot-check summary removed from `sources_manifest`).
-4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; pure LONACI Classic physical daytime draws (excluding overlapping Ghana draws, $n=7,511$) pass ($p = 0.76$), whereas Digital `2023–2026` ($n=5,412$) rejects at $p = 3.76 \times 10^{-53}$ (`r(WIN,MACH) = +0.576`). Single official operator feed; cause undetermined without independent RNG audit.
-5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API (`1990–2004` $p = 5.05 \times 10^{-11}$, 15/15 positive inter-barrel pairs $\bar{r}=+0.429$ [`1991–2005` $+0.401$]); `2006–2026` pooled $p = 0.208$. Archived full-window second-source verification for `1990–2004` is pending.
-6. **Wave-4 Confirmed Dual-Source Signals:** **Canada Ontario `ca_ontario_daily_keno`** (`4,371/4,372` strict date+session match vs. `ca.lottonumbers.com`; pooled `2015–2019` already rejects at $p = 1.3 \times 10^{-8}$, peaking `2020-Q2..2024-Q4` at $p = 5.54 \times 10^{-52}$, returning to $p = 0.393$ in `2025–2026`), **Germany `de_spiel_77`** (`1,278/1,278` exact match vs. `dielottozahlende.net`; Wednesday `Pos 2–7` `2000–2012` $p = 1.29 \times 10^{-31}$), **Canada Québec `ca_quebec_banco`** (`3,653/3,653` vs. official Loto-Québec; `1994–2013` $p = 2.00 \times 10^{-11}$), and **Ukraine `ua_keno`** (`9,385/9,386` vs. `lotorezultaty.com.ua`, `Pos 1` $p = 1.60 \times 10^{-24}$).
+Nine multi-year statistical anomalies surfaced across the full local archive (`local_full`) were individually investigated in dedicated forensic dossiers (note: some mirror-sourced games such as `cn_dlt`, `lt_jega`, `lv_keno`, and `ua_keno` are held out of `zenodo_core` draws under our licensing policy; see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`):
+1. **China `cn_dlt` (`2007-05..2013-08`, Draws `07001–13101`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23578009`); 962/962 dual-source verified (`17500.cn` vs. archived `500.com`).
+2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** Full archived match against `loterijos.net` (see Wave-3 forensic dossier).
+3. **Latvia `lv_keno` (`2011–2016`) — `SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`:** Single mirror archive; full archived second-source replay pending.
+4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; cause undetermined without independent RNG audit.
+5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API; archived full-window second-source verification for `1990–2004` pending.
+6. **Wave-4 Dual-Source Verified Signals:** `ca_ontario_daily_keno`, `de_spiel_77`, `ca_quebec_banco`, and `ua_keno` — exact denominators and verification logs archived in [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).
 
 ---
 
@@ -343,9 +344,9 @@ Across **78 countries** in `participation_and_demographics.csv` and **336 histor
 
 ---
 
-## 5. The Living Museum: 100 Curated Dossiers, 0 Natural Experiments & 343 Wikimedia Commons Metadata Records
+## 5. The Living Museum: 100 Curated Dossiers, 26 Natural Experiments & 343 Wikimedia Commons Metadata Records
 
-- **Curated Story & Forensic Archive (`famous_cases_dossier.csv`):** **100 dossiers** across **29 jurisdictions** (**88/100 = 88.0%** contain DOI references), including **0** economic natural-experiment entries (**0/0** with DOI citations).
+- **Curated Story & Forensic Archive (`famous_cases_dossier.csv`):** **100 dossiers** across **29 jurisdictions** (**88/100 = 88.0%** contain DOI references), including **26** economic natural-experiment entries (**24/26** with DOI citations).
 - **Archival Media Metadata Index (`archival_media_manifest.csv`):** **343 Wikimedia Commons metadata pointers (`1558–2026` across 89 jurisdictions)** — stored as attribution/license metadata only (zero third-party image bytes bundled; verify individual license/CC BY-SA terms before reuse).
 
 ### Dossier Breakdown by Category

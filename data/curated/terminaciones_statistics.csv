@@ -1,231 +1,271 @@
-game_id,iso2,game_name,ending_digit,observed_count,expected_count,n_draws,share_pct,z_score
-br_loteria_federal,BR,Loteria Federal,0,619,610.9,6109,10.13,0.345
-br_loteria_federal,BR,Loteria Federal,1,606,610.9,6109,9.92,-0.209
-br_loteria_federal,BR,Loteria Federal,2,592,610.9,6109,9.69,-0.806
-br_loteria_federal,BR,Loteria Federal,3,599,610.9,6109,9.81,-0.508
-br_loteria_federal,BR,Loteria Federal,4,600,610.9,6109,9.82,-0.465
-br_loteria_federal,BR,Loteria Federal,5,629,610.9,6109,10.3,0.772
-br_loteria_federal,BR,Loteria Federal,6,630,610.9,6109,10.31,0.815
-br_loteria_federal,BR,Loteria Federal,7,587,610.9,6109,9.61,-1.019
-br_loteria_federal,BR,Loteria Federal,8,627,610.9,6109,10.26,0.687
-br_loteria_federal,BR,Loteria Federal,9,620,610.9,6109,10.15,0.388
-co_loteria_bogota,CO,Loteria de Bogota,0,34,29.4,294,11.56,0.894
-co_loteria_bogota,CO,Loteria de Bogota,1,31,29.4,294,10.54,0.311
-co_loteria_bogota,CO,Loteria de Bogota,2,25,29.4,294,8.5,-0.855
-co_loteria_bogota,CO,Loteria de Bogota,3,29,29.4,294,9.86,-0.078
-co_loteria_bogota,CO,Loteria de Bogota,4,32,29.4,294,10.88,0.505
-co_loteria_bogota,CO,Loteria de Bogota,5,20,29.4,294,6.8,-1.827
-co_loteria_bogota,CO,Loteria de Bogota,6,26,29.4,294,8.84,-0.661
-co_loteria_bogota,CO,Loteria de Bogota,7,39,29.4,294,13.27,1.866
-co_loteria_bogota,CO,Loteria de Bogota,8,31,29.4,294,10.54,0.311
-co_loteria_bogota,CO,Loteria de Bogota,9,27,29.4,294,9.18,-0.467
-co_loteria_boyaca,CO,Loteria de Boyaca,0,26,29.4,294,8.84,-0.661
-co_loteria_boyaca,CO,Loteria de Boyaca,1,31,29.4,294,10.54,0.311
-co_loteria_boyaca,CO,Loteria de Boyaca,2,27,29.4,294,9.18,-0.467
-co_loteria_boyaca,CO,Loteria de Boyaca,3,24,29.4,294,8.16,-1.05
-co_loteria_boyaca,CO,Loteria de Boyaca,4,30,29.4,294,10.2,0.117
-co_loteria_boyaca,CO,Loteria de Boyaca,5,34,29.4,294,11.56,0.894
-co_loteria_boyaca,CO,Loteria de Boyaca,6,31,29.4,294,10.54,0.311
-co_loteria_boyaca,CO,Loteria de Boyaca,7,33,29.4,294,11.22,0.7
-co_loteria_boyaca,CO,Loteria de Boyaca,8,25,29.4,294,8.5,-0.855
-co_loteria_boyaca,CO,Loteria de Boyaca,9,33,29.4,294,11.22,0.7
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,0,20,18.9,189,10.58,0.267
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,1,15,18.9,189,7.94,-0.946
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,2,23,18.9,189,12.17,0.994
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,3,19,18.9,189,10.05,0.024
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,4,15,18.9,189,7.94,-0.946
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,5,14,18.9,189,7.41,-1.188
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,6,20,18.9,189,10.58,0.267
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,7,21,18.9,189,11.11,0.509
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,8,17,18.9,189,8.99,-0.461
-co_loteria_cruz_roja,CO,Loteria de la Cruz Roja Colombiana,9,25,18.9,189,13.23,1.479
-co_loteria_medellin,CO,Loteria de Medellin,0,102,102.4,1024,9.96,-0.042
-co_loteria_medellin,CO,Loteria de Medellin,1,107,102.4,1024,10.45,0.479
-co_loteria_medellin,CO,Loteria de Medellin,2,110,102.4,1024,10.74,0.792
-co_loteria_medellin,CO,Loteria de Medellin,3,87,102.4,1024,8.5,-1.604
-co_loteria_medellin,CO,Loteria de Medellin,4,95,102.4,1024,9.28,-0.771
-co_loteria_medellin,CO,Loteria de Medellin,5,103,102.4,1024,10.06,0.062
-co_loteria_medellin,CO,Loteria de Medellin,6,99,102.4,1024,9.67,-0.354
-co_loteria_medellin,CO,Loteria de Medellin,7,100,102.4,1024,9.77,-0.25
-co_loteria_medellin,CO,Loteria de Medellin,8,116,102.4,1024,11.33,1.417
-co_loteria_medellin,CO,Loteria de Medellin,9,105,102.4,1024,10.25,0.271
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),0,182,191.2,1912,9.52,-0.701
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),1,180,191.2,1912,9.41,-0.854
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),2,191,191.2,1912,9.99,-0.015
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),3,186,191.2,1912,9.73,-0.396
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),4,219,191.2,1912,11.45,2.119
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),5,189,191.2,1912,9.88,-0.168
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),6,199,191.2,1912,10.41,0.595
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),7,196,191.2,1912,10.25,0.366
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),8,188,191.2,1912,9.83,-0.244
-co_loterias_departamentales,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),9,182,191.2,1912,9.52,-0.701
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,0,24,20.0,200,12.0,0.943
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,1,22,20.0,200,11.0,0.471
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,2,22,20.0,200,11.0,0.471
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,3,12,20.0,200,6.0,-1.886
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,4,15,20.0,200,7.5,-1.179
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,5,17,20.0,200,8.5,-0.707
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,6,28,20.0,200,14.0,1.886
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,7,25,20.0,200,12.5,1.179
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,8,22,20.0,200,11.0,0.471
-ec_loteria_nacional,EC,Loteria Nacional de Ecuador,9,13,20.0,200,6.5,-1.65
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),0,24,21.5,215,11.16,0.568
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),1,8,21.5,215,3.72,-3.069
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),2,14,21.5,215,6.51,-1.705
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),3,21,21.5,215,9.77,-0.114
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),4,27,21.5,215,12.56,1.25
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),5,32,21.5,215,14.88,2.387
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),6,26,21.5,215,12.09,1.023
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),7,22,21.5,215,10.23,0.114
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),8,25,21.5,215,11.63,0.796
-es_el_gordo_navidad,ES,El Gordo de Navidad (Spanish Christmas Lottery),9,16,21.5,215,7.44,-1.25
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),0,21,11.9,119,17.65,2.781
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),1,9,11.9,119,7.56,-0.886
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),2,10,11.9,119,8.4,-0.581
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),3,8,11.9,119,6.72,-1.192
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),4,13,11.9,119,10.92,0.336
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),5,12,11.9,119,10.08,0.031
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),6,10,11.9,119,8.4,-0.581
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),7,14,11.9,119,11.76,0.642
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),8,9,11.9,119,7.56,-0.886
-es_el_nino,ES,El Nino (Epiphany Extraordinary Lottery),9,13,11.9,119,10.92,0.336
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",0,1003,1027.6,10276,9.76,-0.809
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",1,985,1027.6,10276,9.59,-1.401
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",2,1052,1027.6,10276,10.24,0.802
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",3,1039,1027.6,10276,10.11,0.375
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",4,1078,1027.6,10276,10.49,1.657
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",5,1014,1027.6,10276,9.87,-0.447
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",6,1030,1027.6,10276,10.02,0.079
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",7,1001,1027.6,10276,9.74,-0.875
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",8,1054,1027.6,10276,10.26,0.868
-es_once_cupon,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",9,1020,1027.6,10276,9.93,-0.25
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),0,5,2.5,25,20.0,1.667
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),1,3,2.5,25,12.0,0.333
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),2,2,2.5,25,8.0,-0.333
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),3,4,2.5,25,16.0,1.0
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),4,1,2.5,25,4.0,-1.0
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),5,6,2.5,25,24.0,2.333
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),6,1,2.5,25,4.0,-1.0
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),7,2,2.5,25,8.0,-0.333
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),8,0,2.5,25,0.0,-1.667
-gt_loteria_santa_lucia,GT,Loteria Santa Lucia (Guatemala),9,1,2.5,25,4.0,-1.0
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),0,5,7.2,72,6.94,-0.864
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),1,5,7.2,72,6.94,-0.864
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),2,14,7.2,72,19.44,2.671
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),3,8,7.2,72,11.11,0.314
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),4,7,7.2,72,9.72,-0.079
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),5,12,7.2,72,16.67,1.886
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),6,4,7.2,72,5.56,-1.257
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),7,5,7.2,72,6.94,-0.864
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),8,5,7.2,72,6.94,-0.864
-in_kerala_state_lottery,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),9,7,7.2,72,9.72,-0.079
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),0,12,10.5,105,11.43,0.488
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),1,8,10.5,105,7.62,-0.813
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),2,5,10.5,105,4.76,-1.789
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),3,10,10.5,105,9.52,-0.163
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),4,11,10.5,105,10.48,0.163
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),5,14,10.5,105,13.33,1.139
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),6,6,10.5,105,5.71,-1.464
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),7,16,10.5,105,15.24,1.789
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),8,10,10.5,105,9.52,-0.163
-jp_nenmatsu_jumbo,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),9,13,10.5,105,12.38,0.813
-mx_sorteo_mayor,MX,Sorteo Mayor,0,8,3.7,37,21.62,2.356
-mx_sorteo_mayor,MX,Sorteo Mayor,1,2,3.7,37,5.41,-0.932
-mx_sorteo_mayor,MX,Sorteo Mayor,2,2,3.7,37,5.41,-0.932
-mx_sorteo_mayor,MX,Sorteo Mayor,3,6,3.7,37,16.22,1.26
-mx_sorteo_mayor,MX,Sorteo Mayor,4,3,3.7,37,8.11,-0.384
-mx_sorteo_mayor,MX,Sorteo Mayor,5,1,3.7,37,2.7,-1.48
-mx_sorteo_mayor,MX,Sorteo Mayor,6,5,3.7,37,13.51,0.712
-mx_sorteo_mayor,MX,Sorteo Mayor,7,5,3.7,37,13.51,0.712
-mx_sorteo_mayor,MX,Sorteo Mayor,8,4,3.7,37,10.81,0.164
-mx_sorteo_mayor,MX,Sorteo Mayor,9,1,3.7,37,2.7,-1.48
-mx_sorteo_superior,MX,Sorteo Superior,0,2,3.4,34,5.88,-0.8
-mx_sorteo_superior,MX,Sorteo Superior,1,5,3.4,34,14.71,0.915
-mx_sorteo_superior,MX,Sorteo Superior,2,3,3.4,34,8.82,-0.229
-mx_sorteo_superior,MX,Sorteo Superior,3,4,3.4,34,11.76,0.343
-mx_sorteo_superior,MX,Sorteo Superior,4,2,3.4,34,5.88,-0.8
-mx_sorteo_superior,MX,Sorteo Superior,5,3,3.4,34,8.82,-0.229
-mx_sorteo_superior,MX,Sorteo Superior,6,4,3.4,34,11.76,0.343
-mx_sorteo_superior,MX,Sorteo Superior,7,2,3.4,34,5.88,-0.8
-mx_sorteo_superior,MX,Sorteo Superior,8,4,3.4,34,11.76,0.343
-mx_sorteo_superior,MX,Sorteo Superior,9,5,3.4,34,14.71,0.915
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,0,3,3.7,37,8.11,-0.384
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,1,1,3.7,37,2.7,-1.48
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,2,1,3.7,37,2.7,-1.48
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,3,4,3.7,37,10.81,0.164
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,4,6,3.7,37,16.22,1.26
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,5,5,3.7,37,13.51,0.712
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,6,8,3.7,37,21.62,2.356
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,7,2,3.7,37,5.41,-0.932
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,8,3,3.7,37,8.11,-0.384
-mx_sorteo_zodiaco,MX,Sorteo Zodíaco,9,4,3.7,37,10.81,0.164
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,0,28,16.3,163,17.18,3.055
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,1,10,16.3,163,6.13,-1.645
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,2,15,16.3,163,9.2,-0.339
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,3,8,16.3,163,4.91,-2.167
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,4,16,16.3,163,9.82,-0.078
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,5,20,16.3,163,12.27,0.966
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,6,11,16.3,163,6.75,-1.384
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,7,19,16.3,163,11.66,0.705
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,8,16,16.3,163,9.82,-0.078
-ni_loteria_nacional,NI,Loteria Nacional de Nicaragua,9,20,16.3,163,12.27,0.966
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),0,8,15.2,152,5.26,-1.947
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),1,19,15.2,152,12.5,1.027
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),2,16,15.2,152,10.53,0.216
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),3,18,15.2,152,11.84,0.757
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),4,25,15.2,152,16.45,2.65
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),5,14,15.2,152,9.21,-0.324
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),6,6,15.2,152,3.95,-2.487
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),7,12,15.2,152,7.89,-0.865
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),8,19,15.2,152,12.5,1.027
-pa_loteria_nacional_billetes,PA,Loteria Nacional de Panama (Billetes & Chances),9,15,15.2,152,9.87,-0.054
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),0,24,24.8,248,9.68,-0.169
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),1,28,24.8,248,11.29,0.677
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),2,21,24.8,248,8.47,-0.804
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),3,20,24.8,248,8.06,-1.016
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),4,23,24.8,248,9.27,-0.381
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),5,23,24.8,248,9.27,-0.381
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),6,22,24.8,248,8.87,-0.593
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),7,26,24.8,248,10.48,0.254
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),8,30,24.8,248,12.1,1.101
-pt_lotaria_classica,PT,Lotaria Classica (Portuguese Classic Lottery),9,31,24.8,248,12.5,1.312
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),0,17,15.3,153,11.11,0.458
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),1,19,15.3,153,12.42,0.997
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),2,19,15.3,153,12.42,0.997
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),3,11,15.3,153,7.19,-1.159
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),4,19,15.3,153,12.42,0.997
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),5,9,15.3,153,5.88,-1.698
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),6,12,15.3,153,7.84,-0.889
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),7,20,15.3,153,13.07,1.267
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),8,15,15.3,153,9.8,-0.081
-sv_lotra,SV,LOTRA (Loteria Tradicional El Salvador),9,12,15.3,153,7.84,-0.889
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),0,65,76.4,764,8.51,-1.375
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),1,79,76.4,764,10.34,0.314
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),2,85,76.4,764,11.13,1.037
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),3,81,76.4,764,10.6,0.555
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),4,93,76.4,764,12.17,2.002
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),5,73,76.4,764,9.55,-0.41
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),6,76,76.4,764,9.95,-0.048
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),7,100,76.4,764,13.09,2.846
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),8,64,76.4,764,8.38,-1.495
-th_glo_lottery,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),9,48,76.4,764,6.28,-3.425
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),0,9,14.2,142,6.34,-1.455
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),1,9,14.2,142,6.34,-1.455
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),2,15,14.2,142,10.56,0.224
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),3,15,14.2,142,10.56,0.224
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),4,14,14.2,142,9.86,-0.056
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),5,16,14.2,142,11.27,0.504
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),6,15,14.2,142,10.56,0.224
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),7,13,14.2,142,9.15,-0.336
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),8,15,14.2,142,10.56,0.224
-tr_milli_piyango,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),9,21,14.2,142,14.79,1.902
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),0,74,79.6,796,9.3,-0.662
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),1,81,79.6,796,10.18,0.165
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),2,67,79.6,796,8.42,-1.489
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),3,85,79.6,796,10.68,0.638
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),4,82,79.6,796,10.3,0.284
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),5,82,79.6,796,10.3,0.284
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),6,76,79.6,796,9.55,-0.425
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),7,76,79.6,796,9.55,-0.425
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),8,82,79.6,796,10.3,0.284
-vn_xo_so_kien_thiet,VN,Xo so kien thiet (Traditional Provincial Lottery),9,91,79.6,796,11.43,1.347
+game_id,regime_id,iso2,game_name,ending_digit,observed_count,expected_count,n_draws,share_pct,z_score
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,0,619,610.9,6109,10.13,0.345
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,1,606,610.9,6109,9.92,-0.209
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,2,592,610.9,6109,9.69,-0.806
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,3,599,610.9,6109,9.81,-0.508
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,4,600,610.9,6109,9.82,-0.465
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,5,629,610.9,6109,10.3,0.772
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,6,630,610.9,6109,10.31,0.815
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,7,587,610.9,6109,9.61,-1.019
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,8,627,610.9,6109,10.26,0.687
+br_loteria_federal,br_loteria_federal_r01,BR,Loteria Federal,9,620,610.9,6109,10.15,0.388
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,0,34,29.4,294,11.56,0.894
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,1,31,29.4,294,10.54,0.311
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,2,25,29.4,294,8.5,-0.855
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,3,29,29.4,294,9.86,-0.078
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,4,32,29.4,294,10.88,0.505
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,5,20,29.4,294,6.8,-1.827
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,6,26,29.4,294,8.84,-0.661
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,7,39,29.4,294,13.27,1.866
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,8,31,29.4,294,10.54,0.311
+co_loteria_bogota,co_loteria_bogota_r01,CO,Loteria de Bogota,9,27,29.4,294,9.18,-0.467
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,0,26,29.4,294,8.84,-0.661
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,1,31,29.4,294,10.54,0.311
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,2,27,29.4,294,9.18,-0.467
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,3,24,29.4,294,8.16,-1.05
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,4,30,29.4,294,10.2,0.117
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,5,34,29.4,294,11.56,0.894
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,6,31,29.4,294,10.54,0.311
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,7,33,29.4,294,11.22,0.7
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,8,25,29.4,294,8.5,-0.855
+co_loteria_boyaca,co_loteria_boyaca_r01,CO,Loteria de Boyaca,9,33,29.4,294,11.22,0.7
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,0,20,18.9,189,10.58,0.267
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,1,15,18.9,189,7.94,-0.946
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,2,23,18.9,189,12.17,0.994
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,3,19,18.9,189,10.05,0.024
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,4,15,18.9,189,7.94,-0.946
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,5,14,18.9,189,7.41,-1.188
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,6,20,18.9,189,10.58,0.267
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,7,21,18.9,189,11.11,0.509
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,8,17,18.9,189,8.99,-0.461
+co_loteria_cruz_roja,co_loteria_cruz_roja_r01,CO,Loteria de la Cruz Roja Colombiana,9,25,18.9,189,13.23,1.479
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,0,102,102.4,1024,9.96,-0.042
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,1,107,102.4,1024,10.45,0.479
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,2,110,102.4,1024,10.74,0.792
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,3,87,102.4,1024,8.5,-1.604
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,4,95,102.4,1024,9.28,-0.771
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,5,103,102.4,1024,10.06,0.062
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,6,99,102.4,1024,9.67,-0.354
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,7,100,102.4,1024,9.77,-0.25
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,8,116,102.4,1024,11.33,1.417
+co_loteria_medellin,co_loteria_medellin_r01,CO,Loteria de Medellin,9,105,102.4,1024,10.25,0.271
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),0,182,191.2,1912,9.52,-0.701
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),1,180,191.2,1912,9.41,-0.854
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),2,191,191.2,1912,9.99,-0.015
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),3,186,191.2,1912,9.73,-0.396
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),4,219,191.2,1912,11.45,2.119
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),5,189,191.2,1912,9.88,-0.168
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),6,199,191.2,1912,10.41,0.595
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),7,196,191.2,1912,10.25,0.366
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),8,188,191.2,1912,9.83,-0.244
+co_loterias_departamentales,co_loterias_departamentales_r01,CO,Colombian Regional Traditional Lotteries (Coljuegos Registry),9,182,191.2,1912,9.52,-0.701
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,0,24,20.0,200,12.0,0.943
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,1,22,20.0,200,11.0,0.471
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,2,22,20.0,200,11.0,0.471
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,3,12,20.0,200,6.0,-1.886
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,4,15,20.0,200,7.5,-1.179
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,5,17,20.0,200,8.5,-0.707
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,6,28,20.0,200,14.0,1.886
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,7,25,20.0,200,12.5,1.179
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,8,22,20.0,200,11.0,0.471
+ec_loteria_nacional,ec_loteria_nacional_r01,EC,Loteria Nacional de Ecuador,9,13,20.0,200,6.5,-1.65
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),0,16,15.8,158,10.13,0.053
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),1,5,15.8,158,3.16,-2.864
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),2,11,15.8,158,6.96,-1.273
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),3,17,15.8,158,10.76,0.318
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),4,22,15.8,158,13.92,1.644
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),5,25,15.8,158,15.82,2.44
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),6,16,15.8,158,10.13,0.053
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),7,17,15.8,158,10.76,0.318
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),8,17,15.8,158,10.76,0.318
+es_el_gordo_navidad,es_el_gordo_navidad_r01,ES,El Gordo de Navidad (Spanish Christmas Lottery),9,12,15.8,158,7.59,-1.008
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),0,3,3.5,35,8.57,-0.282
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),1,2,3.5,35,5.71,-0.845
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),2,2,3.5,35,5.71,-0.845
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),3,3,3.5,35,8.57,-0.282
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),4,4,3.5,35,11.43,0.282
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),5,5,3.5,35,14.29,0.845
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),6,8,3.5,35,22.86,2.535
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),7,1,3.5,35,2.86,-1.409
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),8,3,3.5,35,8.57,-0.282
+es_el_gordo_navidad,es_el_gordo_navidad_r02,ES,El Gordo de Navidad (Spanish Christmas Lottery),9,4,3.5,35,11.43,0.282
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),0,7,3.3,33,21.21,2.147
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),1,0,3.3,33,0.0,-1.915
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),2,2,3.3,33,6.06,-0.754
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),3,2,3.3,33,6.06,-0.754
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),4,5,3.3,33,15.15,0.986
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),5,3,3.3,33,9.09,-0.174
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),6,2,3.3,33,6.06,-0.754
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),7,4,3.3,33,12.12,0.406
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),8,2,3.3,33,6.06,-0.754
+es_el_nino,es_el_nino_r01,ES,El Nino (Epiphany Extraordinary Lottery),9,6,3.3,33,18.18,1.567
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),0,7,2.9,29,24.14,2.538
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),1,5,2.9,29,17.24,1.3
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),2,2,2.9,29,6.9,-0.557
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),3,1,2.9,29,3.45,-1.176
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),4,3,2.9,29,10.34,0.062
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),5,2,2.9,29,6.9,-0.557
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),6,4,2.9,29,13.79,0.681
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),7,3,2.9,29,10.34,0.062
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),8,2,2.9,29,6.9,-0.557
+es_el_nino,es_el_nino_r02,ES,El Nino (Epiphany Extraordinary Lottery),9,0,2.9,29,0.0,-1.795
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),0,7,5.7,57,12.28,0.574
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),1,4,5.7,57,7.02,-0.751
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),2,6,5.7,57,10.53,0.132
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),3,5,5.7,57,8.77,-0.309
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),4,5,5.7,57,8.77,-0.309
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),5,7,5.7,57,12.28,0.574
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),6,4,5.7,57,7.02,-0.751
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),7,7,5.7,57,12.28,0.574
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),8,5,5.7,57,8.77,-0.309
+es_el_nino,es_el_nino_r03,ES,El Nino (Epiphany Extraordinary Lottery),9,7,5.7,57,12.28,0.574
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",0,1003,1027.6,10276,9.76,-0.809
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",1,985,1027.6,10276,9.59,-1.401
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",2,1052,1027.6,10276,10.24,0.802
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",3,1039,1027.6,10276,10.11,0.375
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",4,1078,1027.6,10276,10.49,1.657
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",5,1014,1027.6,10276,9.87,-0.447
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",6,1030,1027.6,10276,10.02,0.079
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",7,1001,1027.6,10276,9.74,-0.875
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",8,1054,1027.6,10276,10.26,0.868
+es_once_cupon,es_once_cupon_r01,ES,"ONCE Cupón (Cupón Diario, Cuponazo & Sueldazo)",9,1020,1027.6,10276,9.93,-0.25
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),0,5,2.5,25,20.0,1.667
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),1,3,2.5,25,12.0,0.333
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),2,2,2.5,25,8.0,-0.333
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),3,4,2.5,25,16.0,1.0
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),4,1,2.5,25,4.0,-1.0
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),5,6,2.5,25,24.0,2.333
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),6,1,2.5,25,4.0,-1.0
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),7,2,2.5,25,8.0,-0.333
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),8,0,2.5,25,0.0,-1.667
+gt_loteria_santa_lucia,gt_loteria_santa_lucia_r01,GT,Loteria Santa Lucia (Guatemala),9,1,2.5,25,4.0,-1.0
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),0,5,7.2,72,6.94,-0.864
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),1,5,7.2,72,6.94,-0.864
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),2,14,7.2,72,19.44,2.671
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),3,8,7.2,72,11.11,0.314
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),4,7,7.2,72,9.72,-0.079
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),5,12,7.2,72,16.67,1.886
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),6,4,7.2,72,5.56,-1.257
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),7,5,7.2,72,6.94,-0.864
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),8,5,7.2,72,6.94,-0.864
+in_kerala_state_lottery,in_kerala_state_lottery_r01,IN,Kerala State Lottery (Weekly & Thiruvonam Bumper),9,7,7.2,72,9.72,-0.079
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),0,12,10.5,105,11.43,0.488
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),1,8,10.5,105,7.62,-0.813
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),2,5,10.5,105,4.76,-1.789
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),3,10,10.5,105,9.52,-0.163
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),4,11,10.5,105,10.48,0.163
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),5,14,10.5,105,13.33,1.139
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),6,6,10.5,105,5.71,-1.464
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),7,16,10.5,105,15.24,1.789
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),8,10,10.5,105,9.52,-0.163
+jp_nenmatsu_jumbo,jp_nenmatsu_jumbo_r01,JP,Nenmatsu Jumbo Takarakuji (Year-End Jumbo),9,13,10.5,105,12.38,0.813
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,0,8,3.7,37,21.62,2.356
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,1,2,3.7,37,5.41,-0.932
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,2,2,3.7,37,5.41,-0.932
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,3,6,3.7,37,16.22,1.26
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,4,3,3.7,37,8.11,-0.384
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,5,1,3.7,37,2.7,-1.48
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,6,5,3.7,37,13.51,0.712
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,7,5,3.7,37,13.51,0.712
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,8,4,3.7,37,10.81,0.164
+mx_sorteo_mayor,mx_sorteo_mayor_r01,MX,Sorteo Mayor,9,1,3.7,37,2.7,-1.48
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,0,2,3.4,34,5.88,-0.8
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,1,5,3.4,34,14.71,0.915
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,2,3,3.4,34,8.82,-0.229
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,3,4,3.4,34,11.76,0.343
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,4,2,3.4,34,5.88,-0.8
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,5,3,3.4,34,8.82,-0.229
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,6,4,3.4,34,11.76,0.343
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,7,2,3.4,34,5.88,-0.8
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,8,4,3.4,34,11.76,0.343
+mx_sorteo_superior,mx_sorteo_superior_r01,MX,Sorteo Superior,9,5,3.4,34,14.71,0.915
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,0,3,3.7,37,8.11,-0.384
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,1,1,3.7,37,2.7,-1.48
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,2,1,3.7,37,2.7,-1.48
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,3,4,3.7,37,10.81,0.164
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,4,6,3.7,37,16.22,1.26
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,5,5,3.7,37,13.51,0.712
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,6,8,3.7,37,21.62,2.356
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,7,2,3.7,37,5.41,-0.932
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,8,3,3.7,37,8.11,-0.384
+mx_sorteo_zodiaco,mx_sorteo_zodiaco_r01,MX,Sorteo Zodíaco,9,4,3.7,37,10.81,0.164
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,0,28,16.3,163,17.18,3.055
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,1,10,16.3,163,6.13,-1.645
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,2,15,16.3,163,9.2,-0.339
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,3,8,16.3,163,4.91,-2.167
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,4,16,16.3,163,9.82,-0.078
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,5,20,16.3,163,12.27,0.966
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,6,11,16.3,163,6.75,-1.384
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,7,19,16.3,163,11.66,0.705
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,8,16,16.3,163,9.82,-0.078
+ni_loteria_nacional,ni_loteria_nacional_r01,NI,Loteria Nacional de Nicaragua,9,20,16.3,163,12.27,0.966
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),0,8,15.2,152,5.26,-1.947
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),1,19,15.2,152,12.5,1.027
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),2,16,15.2,152,10.53,0.216
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),3,18,15.2,152,11.84,0.757
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),4,25,15.2,152,16.45,2.65
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),5,14,15.2,152,9.21,-0.324
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),6,6,15.2,152,3.95,-2.487
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),7,12,15.2,152,7.89,-0.865
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),8,19,15.2,152,12.5,1.027
+pa_loteria_nacional_billetes,pa_loteria_nacional_billetes_r01,PA,Loteria Nacional de Panama (Billetes & Chances),9,15,15.2,152,9.87,-0.054
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),0,24,24.8,248,9.68,-0.169
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),1,28,24.8,248,11.29,0.677
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),2,21,24.8,248,8.47,-0.804
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),3,20,24.8,248,8.06,-1.016
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),4,23,24.8,248,9.27,-0.381
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),5,23,24.8,248,9.27,-0.381
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),6,22,24.8,248,8.87,-0.593
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),7,26,24.8,248,10.48,0.254
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),8,30,24.8,248,12.1,1.101
+pt_lotaria_classica,pt_lotaria_classica_r01,PT,Lotaria Classica (Portuguese Classic Lottery),9,31,24.8,248,12.5,1.312
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),0,17,15.3,153,11.11,0.458
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),1,19,15.3,153,12.42,0.997
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),2,19,15.3,153,12.42,0.997
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),3,11,15.3,153,7.19,-1.159
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),4,19,15.3,153,12.42,0.997
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),5,9,15.3,153,5.88,-1.698
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),6,12,15.3,153,7.84,-0.889
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),7,20,15.3,153,13.07,1.267
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),8,15,15.3,153,9.8,-0.081
+sv_lotra,sv_lotra_r01,SV,LOTRA (Loteria Tradicional El Salvador),9,12,15.3,153,7.84,-0.889
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),0,44,49.5,495,8.89,-0.824
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),1,55,49.5,495,11.11,0.824
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),2,56,49.5,495,11.31,0.974
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),3,50,49.5,495,10.1,0.075
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),4,63,49.5,495,12.73,2.023
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),5,43,49.5,495,8.69,-0.974
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),6,48,49.5,495,9.7,-0.225
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),7,66,49.5,495,13.33,2.472
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),8,45,49.5,495,9.09,-0.674
+th_glo_lottery,th_glo_lottery_r01,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),9,25,49.5,495,5.05,-3.671
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),0,21,26.9,269,7.81,-1.199
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),1,24,26.9,269,8.92,-0.589
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),2,29,26.9,269,10.78,0.427
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),3,31,26.9,269,11.52,0.833
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),4,30,26.9,269,11.15,0.63
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),5,30,26.9,269,11.15,0.63
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),6,28,26.9,269,10.41,0.224
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),7,34,26.9,269,12.64,1.443
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),8,19,26.9,269,7.06,-1.606
+th_glo_lottery,th_glo_lottery_r02,TH,Thai Government Lottery (Salak Kin Baeng Rattaban),9,23,26.9,269,8.55,-0.793
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),0,9,14.2,142,6.34,-1.455
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),1,9,14.2,142,6.34,-1.455
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),2,15,14.2,142,10.56,0.224
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),3,15,14.2,142,10.56,0.224
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),4,14,14.2,142,9.86,-0.056
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),5,16,14.2,142,11.27,0.504
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),6,15,14.2,142,10.56,0.224
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),7,13,14.2,142,9.15,-0.336
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),8,15,14.2,142,10.56,0.224
+tr_milli_piyango,tr_milli_piyango_r01,TR,Milli Piyango (incl. Yılbaşı Özel Çekilişi),9,21,14.2,142,14.79,1.902
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),0,74,79.6,796,9.3,-0.662
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),1,81,79.6,796,10.18,0.165
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),2,67,79.6,796,8.42,-1.489
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),3,85,79.6,796,10.68,0.638
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),4,82,79.6,796,10.3,0.284
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),5,82,79.6,796,10.3,0.284
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),6,76,79.6,796,9.55,-0.425
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),7,76,79.6,796,9.55,-0.425
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),8,82,79.6,796,10.3,0.284
+vn_xo_so_kien_thiet,vn_xo_so_kien_thiet_r01,VN,Xo so kien thiet (Traditional Provincial Lottery),9,91,79.6,796,11.43,1.347

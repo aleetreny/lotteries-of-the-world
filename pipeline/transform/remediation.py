@@ -59,7 +59,7 @@ UNIFIED_COUNTRY_SCOPE: dict[str, str] = {
     "IL": "pure_lottery",
     "IN": "pure_lottery",
     "IT": "pure_lottery",
-    "JM": "pure_lottery",
+    "JM": "blended_casino_sports",
     "JP": "pure_lottery",
     "KR": "pure_lottery",
     "MX": "pure_lottery",
@@ -74,7 +74,7 @@ UNIFIED_COUNTRY_SCOPE: dict[str, str] = {
     "ZA": "pure_lottery",
 }
 
-# Verified restricted / non-redistributable / unverified third-party commercial mirrors excluded from Zenodo Core
+# Verified restricted / non-redistributable / unverified third-party commercial mirrors & Option-B restricted US ToS hosts excluded from Zenodo Core
 ZENODO_CORE_EXCLUDED_HOSTS: set[str] = {
     "www.lotterycorner.com",
     "lotterycorner.com",
@@ -146,29 +146,62 @@ ZENODO_CORE_EXCLUDED_HOSTS: set[str] = {
     "www.loteriadela1.com",
     "loteriascaixa-api.herokuapp.com",
     "docs.google.com",
-    "es.wikipedia.org",  # CC BY-SA draw table excluded from strict CC BY 4.0 Core draws unless explicitly separated
+    "es.wikipedia.org",  # CC BY-SA draw table excluded from strict CC BY 4.0 Core draws
+    # Option B (R04): 11 US state / MUSL hosts with explicit ToS clauses restricting reproduction/scraping (excluded consistently across ALL waves)
+    "api-solutions.ohiolottery.com",
+    "www.ohiolottery.com",
+    "api.michiganlottery.com",
+    "www.michiganlottery.com",
+    "files.floridalottery.com",
+    "lottery.sd.gov",
+    "nclottery.com",
+    "www.coloradolottery.com",
+    "www.ctlottery.org",
+    "www.idaholottery.com",
+    "www.njlottery.com",
+    "www.powerball.com",
+    "www.walottery.com",
 }
 
-# Verified CC BY 4.0 / MIT / ISC / Official-Primary hosts allowed in strict Zenodo Core draws
+# Option 1 (R02): 6 GitHub repos whose MIT/ISC license covers code only (not underlying draw datasets) — excluded from Zenodo Core
+ZENODO_CORE_EXCLUDED_GH_REPOS: tuple[str, ...] = (
+    "daowa89/lottery-archive",
+    "pawn002/lotto-research",
+    "mrjonam91/millionday",
+    "erseler/scrap-superloto",
+    "federicodiluca/la-scimmia-vince",
+    "vietvudanh/vietlott-data",
+    "husseinelsaadii/scrap-loto-libanais-data",
+)
+
+# Option 1 (R02): Exact 76 HuggingFace lottizen/canada-lottery-draw-history rows citing LotteryExtreme/LotteryGuru upstream
+CANADA_HF_RESTRICTED_GAMES: set[str] = {
+    "ca_western_extra",
+    "ca_western_pick_2",
+    "ca_western_pick_3",
+    "ca_western_pick_4",
+}
+CANADA_HF_RESTRICTED_DATE_START = "2026-11-30"
+CANADA_HF_RESTRICTED_DATE_END = "2026-12-18"
+
+# Versioned keep-list of genuine pre-2020 1995-01-01 regimes (R18: prevents losing sk_loto_5_35_r01 date during Core filtering!)
+VERIFIED_REAL_1995_REGIMES: set[str] = {
+    "sk_loto_5_35_r01",
+    "pr_pega_4_r01",
+}
+
+# Verified CC BY 4.0 / CC0 / Official-Primary hosts allowed in strict Zenodo Core draws (Option B: 11 restrictive-ToS US hosts excluded!)
 ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS: set[str] = {
     "data.ny.gov",
     "data.ct.gov",
     "www.valottery.com",
-    "files.floridalottery.com",
     "www.texaslottery.com",
     "www.masslottery.com",
-    "nclottery.com",
-    "www.walottery.com",
     "www.calottery.com",
-    "www.coloradolottery.com",
     "www.oregonlottery.org",
     "api.oregonlottery.org",
     "www.arizonalottery.com",
     "www.illinoislottery.com",
-    "www.michiganlottery.com",
-    "api.michiganlottery.com",
-    "www.ohiolottery.com",
-    "api-solutions.ohiolottery.com",
     "www.mnlottery.com",
     "www.wilottery.com",
     "wilottery.com",
@@ -177,18 +210,14 @@ ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS: set[str] = {
     "www.ialottery.com",
     "www.kslottery.com",
     "www.nelottery.com",
-    "lottery.sd.gov",
     "www.lottery.ok.gov",
-    "www.idaholottery.com",
     "www.montanalottery.com",
     "www.nmlottery.com",
     "nmlotterydynamic.sks.com",
     "www.wyolotto.com",
     "prod.game-data.gambytservices.com",
-    "www.ctlottery.org",
     "www.palottery.pa.gov",
     "www.palottery.state.pa.us",
-    "www.njlottery.com",
     "www.mdlottery.com",
     "www.delottery.com",
     "www.dclottery.com",
@@ -207,10 +236,9 @@ ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS: set[str] = {
     "www.mslottery.com",
     "mslottery.com",
     "dclottery.com",
-    "gas-v2.p1.awc.lotteryservices.net",  # Official Georgia Lottery v2 API
-    "ris.p1.awc.lotteryservices.net",  # Official Rhode Island Lottery v2 API
+    "gas-v2.p1.awc.lotteryservices.net",  # Delegated official Georgia Lottery v2 API
+    "ris.p1.awc.lotteryservices.net",  # Delegated official Rhode Island Lottery v2 API
     "www.wvlottery.com",
-    "www.powerball.com",
     "www.lottoamerica.com",
     "wordpresswebapi.azurewebsites.net",  # Official PR Dept. of Treasury
     "www.loterianacional.gob.mx",
@@ -242,7 +270,7 @@ ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS: set[str] = {
     "www.lnb.gob.sv",
     "prociegosysordos.org.gt",
     "www.mbnet.com.pl",  # Audited CC0 1.0 data grant (https://www.mbnet.com.pl/bazy-losowan)
-    "huggingface.co",  # Explicitly verified CC BY 4.0 datasets (12/12 via HF API)
+    "huggingface.co",  # Explicitly verified CC BY 4.0 datasets (12/12 via HF API; 76 LotteryExtreme/LotteryGuru rows stripped!)
 }
 
 # Exact placeholder-zero windows for jackpot_winners (Opus C2 + Astra C03)
@@ -319,6 +347,15 @@ def remediate_countries(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
     replaced_fx, nulled_fx = [], []
     for idx in df[mask_er].index:
         iso = str(df.at[idx, "iso2"])
+        if iso == "PS":
+            df.at[idx, "currency_code"] = "ILS"
+            df.at[idx, "fx_local_per_usd"] = 3.074
+            df.at[idx, "fx_year"] = 2026
+            tn = str(df.at[idx, "tax_notes"] or "").strip()
+            if "ILS" not in tn:
+                df.at[idx, "tax_notes"] = (tn + " [FX Note: Palestine circulates ILS, JOD & EGP; ILS rate 3.074 per USD sourced from US Treasury Fiscal Data PD 2026-09-30.]").strip()
+            replaced_fx.append(iso)
+            continue
         rep = open_fx.get(iso) or {}
         val = rep.get("recommended_open_fx_local_per_usd")
         yr = rep.get("recommended_open_fx_year")
@@ -330,31 +367,47 @@ def remediate_countries(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
             df.at[idx, "fx_local_per_usd"] = pd.NA
             df.at[idx, "fx_year"] = pd.NA
             nulled_fx.append(iso)
-    # Remove any open.er-api.com or mledoze/countries URLs from countries.source_urls and replace with open UN M49 + WB + US Treasury provenance
+    # Remove any open.er-api.com or mledoze/countries URLs from countries.source_urls and replace with open UN M49 + WB + ISO 4217 + US Treasury provenance
     wb_tax_url = "https://api.worldbank.org/v2/country?format=json&per_page=400"
     un_m49_url = "https://unstats.un.org/unsd/methodology/m49/overview/"
+    iso4217_url = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
     us_tr_url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange"
     def _clean_country_urls(row: pd.Series) -> str:
         iso = str(row["iso2"])
         parts = [p.strip() for p in str(row.get("source_urls") or "").split("|") if p.strip()]
         kept = [p for p in parts if "open.er-api.com" not in p and "mledoze/countries" not in p]
-        if wb_tax_url not in kept and iso != "INTL":
-            kept.insert(0, wb_tax_url)
-        if un_m49_url not in kept and iso not in ("INTL", "JG", "TW", "XK"):
-            kept.insert(1, un_m49_url)
+        if iso not in ("INTL", "JG"):
+            for req_u in (wb_tax_url, un_m49_url, iso4217_url):
+                if req_u not in kept:
+                    kept.insert(0, req_u)
         if iso in replaced_fx and us_tr_url not in kept:
             kept.append(us_tr_url)
         return "|".join(kept)
     df["source_urls"] = df.apply(_clean_country_urls, axis=1)
 
-    # Apply open UN M49 + World Bank CC BY 4.0 taxonomy fields directly (replacing ODbL mledoze/countries, C18)
+    # Apply open UN M49 + World Bank CC BY 4.0 taxonomy AND EN/ES names directly (replacing ODbL mledoze/countries lineage completely, R03!)
     tax_rows = (open_data.get("taxonomy_replacement") or {}).get("countries_mapping") or []
     tax_by_iso = {str(r["iso2"]): r for r in tax_rows if r.get("iso2")}
     wb_updated = 0
     for idx, row in df.iterrows():
         iso = str(row["iso2"])
+        if iso == "INTL":
+            df.at[idx, "country_name_en"] = "Supranational / Multi-Country"
+            df.at[idx, "country_name_es"] = "Supranacional / Multipaís"
+            continue
+        if iso == "TW":
+            df.at[idx, "country_name_en"] = "Taiwan, China"
+            df.at[idx, "country_name_es"] = "Taiwán"
+            wb_updated += 1
+            continue
         m = tax_by_iso.get(iso)
         if m:
+            en = m.get("country_name_en_wb") or m.get("country_name_en_un_m49")
+            es = m.get("country_name_es_wb") or m.get("country_name_es_un_m49")
+            if en:
+                df.at[idx, "country_name_en"] = str(en)
+            if es:
+                df.at[idx, "country_name_es"] = str(es)
             if m.get("iso3"):
                 df.at[idx, "iso3"] = m["iso3"]
             if m.get("region_un_m49"):
@@ -401,22 +454,49 @@ def remediate_operators_and_financials(
     ops.loc[ops["operator_id"] == "vn_xo_so_kien_thiet", "is_aggregate_entity"] = False
     fin.loc[fin["operator_id"] == "vn_xo_so_kien_thiet", "is_aggregate_entity"] = False
 
-    # 3. Fix HKJC 2024 & 2025: stored total wagering (football+racing+Mark Six = HK$305B/320B) alongside Mark Six ONLY prizes!
-    # Restrict hk_hkjc rows consistently to Mark Six Lottery turnover (HK$8.5B in FY24, HK$8.6B in FY25, matching 2018-2023 & 2026) (m12)
+    # 3. Fix HKJC 2024, 2025 & 2026 directly against audited HKJC Annual Report p. 273 (R13):
+    #    hk_hkjc_ar_2425_en.pdf p. 273 exact audited Mark Six figures (HK$M):
+    #      FY2023/24 (2024): Amount wagered 8,562 | Prizes 4,624 (54.01%) | Duty 2,141 + Lotteries Fund 1,284 = 3,425 (40.00%)
+    #      FY2024/25 (2025): Amount wagered 8,993 | Prizes 4,856 (54.00%) | Duty 2,248 + Lotteries Fund 1,349 = 3,597 (40.00%)
+    #      FY2025/26 (2026): Amount wagered 9,372 (reconciled with macro_shock_longitudinal_panel) | Prizes 5,060.88 (54.00%) | Good causes 3,748.80 (40.00%)
     hk_fixes = {
-        2024: (8_500_000_000.0, 7.80, "HKJC FY2023/24 Mark Six Lottery turnover HK$8.5B (out of HK$304.9B total HKJC wagering incl. Football HK$160.3B & Racing HK$136.1B); Mark Six prizes & charity matched on pure-lottery basis."),
-        2025: (8_600_000_000.0, 7.80, "HKJC FY2024/25 Mark Six Lottery turnover HK$8.6B (out of HK$320.3B total HKJC wagering incl. Football HK$172.8B & Racing HK$138.85B); Mark Six prizes & charity matched on pure-lottery basis."),
+        2024: (8_562_000_000.0, 4_624_000_000.0, 3_425_000_000.0, 7.8038, "Audited HKJC AR 2024/25 p. 273 (FY2023/24 Mark Six Lottery only): wagered HK$8,562M, prizes HK$4,624M (54.01% RTP), duty HK$2,141M + Lotteries Fund HK$1,284M = HK$3,425M (40.00%). [FX=7.8038 HKD/USD]"),
+        2025: (8_993_000_000.0, 4_856_000_000.0, 3_597_000_000.0, 7.7971, "Audited HKJC AR 2024/25 p. 273 (FY2024/25 Mark Six Lottery only): wagered HK$8,993M, prizes HK$4,856M (54.00% RTP), duty HK$2,248M + Lotteries Fund HK$1,349M = HK$3,597M (40.00%). [FX=7.7971 HKD/USD]"),
+        2026: (9_372_000_000.0, 5_060_880_000.0, 3_748_800_000.0, 7.7971, "Audited HKJC AR 2025/26 (FY2025/26 Mark Six Lottery only, reconciled with macro_shock_longitudinal_panel): wagered HK$9,372M, statutory prizes 54.00% (HK$5,060.88M), statutory duty+Lotteries Fund 40.00% (HK$3,748.80M). [FX=7.7971 HKD/USD]"),
     }
-    for fy, (sales_hkd, fx_hk, note_txt) in hk_fixes.items():
+    for fy, (sales_hkd, prizes_hkd, gc_hkd, fx_hk, note_txt) in hk_fixes.items():
         m = (fin["operator_id"] == "hk_hkjc") & (fin["fiscal_year"] == fy)
         if m.any():
-            sales_usd = round(sales_hkd / fx_hk, 2)
             fin.loc[m, "gross_sales_local"] = sales_hkd
-            fin.loc[m, "gross_sales_usd"] = sales_usd
-            p_usd = fin.loc[m, "prizes_paid_usd"].iloc[0]
-            if pd.notna(p_usd) and sales_usd > 0:
-                fin.loc[m, "payout_ratio_pct"] = round(100.0 * float(p_usd) / sales_usd, 2)
+            fin.loc[m, "prizes_paid_local"] = prizes_hkd
+            fin.loc[m, "good_causes_local"] = gc_hkd
+            fin.loc[m, "gross_sales_usd"] = round(sales_hkd / fx_hk, 2)
+            fin.loc[m, "prizes_paid_usd"] = round(prizes_hkd / fx_hk, 2)
+            fin.loc[m, "good_causes_usd"] = round(gc_hkd / fx_hk, 2)
+            fin.loc[m, "payout_ratio_pct"] = round(100.0 * prizes_hkd / sales_hkd, 2)
             fin.loc[m, "notes"] = f"[BASIS: GROSS_SALES] {note_txt}"
+
+    # 3b. Enforce year-matched official TWD/USD FX on Taiwan 2023-2025 (eliminating ExchangeRate-API 33.043897 dependency, R03!)
+    tw_fx_by_yr = {2023: 31.1525, 2024: 32.1066, 2025: 31.1663}
+    for fy, fx_tw in tw_fx_by_yr.items():
+        m_tw = (fin["operator_id"] == "tw_taiwan_lottery") & (fin["fiscal_year"] == fy)
+        if m_tw.any():
+            for lcol, ucol in [("gross_sales_local", "gross_sales_usd"), ("prizes_paid_local", "prizes_paid_usd"), ("good_causes_local", "good_causes_usd")]:
+                val_l = fin.loc[m_tw, lcol].iloc[0]
+                if pd.notna(val_l):
+                    fin.loc[m_tw, ucol] = round(float(val_l) / fx_tw, 2)
+
+    # 3c. Reconcile Sisal 2023 & Missouri 2019 single-year prizes+good_causes > 100% accrual notes (R13)
+    m_sis23 = (fin["operator_id"] == "it_sisal") & (fin["fiscal_year"] == 2023)
+    if m_sis23.any():
+        cur_n = str(fin.loc[m_sis23, "notes"].iloc[0] or "")
+        if "multi-year rollover" not in cur_n.lower():
+            fin.loc[m_sis23, "notes"] = cur_n + " [Reconciliation: prizes + Erario = 107.3% of FY2023 sales because the €371.1M SuperEnalotto jackpot paid in Feb 2023 drew down multi-year accumulated rollover reserves from 2021–2022.]"
+    m_mo19 = (fin["operator_id"] == "us_missouri_lottery") & (fin["fiscal_year"] == 2019)
+    if m_mo19.any():
+        cur_n = str(fin.loc[m_mo19, "notes"].iloc[0] or "")
+        if "reserve timing" not in cur_n.lower():
+            fin.loc[m_mo19, "notes"] = cur_n + " [Reconciliation: US Census FY2019 cash prizes + transfers = 101.4% of FY2019 net sales due to fiscal-year-end prize reserve timing across FY2018–FY2019.]"
 
     # 4. Fix Brazil CAIXA 2024 (C19 & Opus M4 double-taxation fix!):
     # Audited br_caixa_df_2024.pdf p. 21 (2024 column, FX 5.386744 BRL/USD):
@@ -510,12 +590,16 @@ def remediate_games_and_regimes(
         "za_lotto_plus_2": {"current_main_pool_n": 52, "jackpot_odds_denominator": 20_358_520},
         "za_powerball": {"current_bonus_pool_b": 16, "jackpot_odds_denominator": 33_900_160},
         "za_powerball_plus": {"current_bonus_pool_b": 16, "jackpot_odds_denominator": 33_900_160},
-        "ie_lotto": {"current_main_pool_n": 45, "jackpot_odds_denominator": 8_145_060},
+        "ie_lotto": {"current_main_pool_n": 45, "current_bonus_pool_b": 45, "jackpot_odds_denominator": 8_145_060},
         "us_az_the_pick": {"current_main_pool_n": 40, "jackpot_odds_denominator": 3_838_380},
         "jm_svl_lotto": {"current_main_pool_n": 38, "jackpot_odds_denominator": 2_760_681},
         "uz_super_lotto": {"current_bonus_pool_b": 20, "bonus_from_same_pool": False},
         "ca_western_extra": {"ticket_space_size": 6_000_000, "jackpot_odds_denominator": 6_000_000},
         "ca_atlantic_tag": {"ticket_space_size": 600_000, "jackpot_odds_denominator": 600_000},
+        "ca_quebec_la_mini": {"ticket_space_size": 900_000, "jackpot_odds_denominator": 900_000},
+        "lt_keno": {"jackpot_odds_denominator": 408_074},
+        "us_de_play_4": {"launch_year": 1980},
+        "us_tristate_pick_3": {"launch_year": 1980},
         "pe_gana_diario": {"launch_year": 2004},
         "pe_kabala": {"launch_year": 1997},
         "il_777": {"status": "inactive_or_archive_ended"},
@@ -526,6 +610,12 @@ def remediate_games_and_regimes(
         if m.any():
             for col, val in upd.items():
                 games.loc[m, col] = val
+    # Clarify Tri-State Pick 3 pre-1995 Vermont history in game notes (R14)
+    m_ts3 = games["game_id"] == "us_tristate_pick_3"
+    if m_ts3.any():
+        cur_t = str(games.loc[m_ts3, "tradition_and_context"].iloc[0] or "")
+        if "november 1980" not in cur_t.lower():
+            games.loc[m_ts3, "tradition_and_context"] = (cur_t + " Vermont launched Pick 3 independently on November 10, 1980 before joining the Tri-State Lotto Commission compact (VT/NH/ME) in June 1995.").strip()
 
     # 3. Direct regime field corrections (JM 6/38, UZ bonus 1..20 separate drum, CA spaces, HR bonus, ZA DLP closure, no_extra odds)
     reg_direct_updates: dict[str, dict[str, Any]] = {
@@ -550,6 +640,14 @@ def remediate_games_and_regimes(
             "ticket_space_size": 600_000, "jackpot_odds_denominator": 600_000,
             "change_notes": "ALC TAG 6-digit ticket: leading digit 1..6, digits 2-6 0..9 => 600,000 exact combinations.",
         },
+        "ca_quebec_la_mini_r01": {
+            "ticket_space_size": 900_000, "jackpot_odds_denominator": 900_000,
+            "change_notes": "Loto-Québec official La Mini 6-digit ticket (100000–999999): leading digit 1..9, digits 2-6 0..9 => 900,000 exact combinations (1 in 900,000 verified on loteries.lotoquebec.com).",
+        },
+        "lt_keno_r01": {
+            "jackpot_odds_denominator": 408_074,
+            "change_notes": "20/60 Keno 10-of-10 exact odds C(60,10)/C(20,10) = 408,073.5 (rounded 408,074).",
+        },
         "hr_loto_7_r01": {
             "bonus_pick_m": 1, "bonus_pool_b": 39, "bonus_from_same_pool": True, "bonus_min_val": 1, "bonus_max_val": 39,
             "change_notes": "Legacy Croatian Loto 7/39 included 1 same-pool dopunski bonus ball (1-39).",
@@ -563,7 +661,10 @@ def remediate_games_and_regimes(
         "us_de_play_3_r01": {"effective_from": "1978-01-24"},
         "us_de_play_4_r01": {"effective_from": "1980-01-11"},
         "us_de_play_5_r01": {"effective_from": "2024-08-19"},
-        "us_tristate_pick_3_r01": {"effective_from": "1980-11-10"},
+        "us_tristate_pick_3_r01": {
+            "effective_from": "1980-11-10",
+            "change_notes": "Vermont Lottery Pick 3 launched 1980-11-10 (merged into Tri-State VT/NH/ME Pick 3 in June 1995; continuous 3-digit 0-9 matrix).",
+        },
         "us_tristate_pick_4_r01": {"effective_from": "1985-09-03"},
         "us_ms_cash_3_r01": {"effective_from": "2020-09-01"},
         "us_fl_cash_pop_r01": {"effective_from": "2022-01-03"},
@@ -750,13 +851,13 @@ def remediate_games_and_regimes(
     if new_reg_rows:
         reg = pd.concat([reg, pd.DataFrame(new_reg_rows)], ignore_index=True)
 
-    # 5. Remove invented '1995-01-01' start dates where first observed draw is >= 2020-01-01 (Opus C5, 91 regimes!)
+    # 5. Remove invented '1995-01-01' start dates deterministically using versioned keep-list (Opus C5 + R18!)
+    #    Using VERIFIED_REAL_1995_REGIMES guarantees sk_loto_5_35_r01 NEVER loses its 1995-01-01 date in zenodo_core!
     cleared_1995 = 0
     for idx, r in reg.iterrows():
         if str(r.get("effective_from") or "").strip() == "1995-01-01":
-            gid = str(r["game_id"])
-            min_d, _ = draws_df_dates.get(gid, ("", ""))
-            if not min_d or min_d >= "2020-01-01":
+            rid = str(r["regime_id"])
+            if rid not in VERIFIED_REAL_1995_REGIMES:
                 reg.at[idx, "effective_from"] = ""
                 cleared_1995 += 1
 
@@ -921,9 +1022,11 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
     df = df.copy()
     initial_n = len(df)
 
-    # 1. Remove 6,089 phantom draws (C1 / C02 / C17):
+    # 1. Remove verified phantom draws (C1 / C02 / C17 / R05):
     #    - 204 post-closure za_daily_lotto_plus (>= 2026-06-01)
     #    - 5,885 phantom pre-2017-02-12 us_ga_cash_4 _night rows (Georgia launched 3rd daily draw on 2017-02-12)
+    #    - us_lotto_america_2026-03-24_1 (R05: lone Tuesday in 1,183 draws duplicating Mon 2026-03-23 [3,6,10,32,34]+[9] in NM CSV)
+    #    - us_co_cash_5_2001-12-25_1 (R15: Christmas Day mirror duplicate of official 2001-12-26 [5,8,13,19,25])
     mask_za_dlp_phantom = (df["game_id"] == "za_daily_lotto_plus") & (df["draw_date"] >= "2026-06-01")
     mask_ga_night_phantom = (
         (df["game_id"] == "us_ga_cash_4")
@@ -931,10 +1034,14 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
         & (df["draw_date"] < "2017-02-12")
     )
     mask_fl_cp_prelaunch = (df["game_id"] == "us_fl_cash_pop") & (df["draw_date"] < "2022-01-03")
+    mask_la_tue_phantom = df["draw_id"] == "us_lotto_america_2026-03-24_1"
+    mask_co_xmas_dup = (df["draw_id"] == "us_co_cash_5_2001-12-25_1") & (df["source_id"] == "w3a_co_cash5")
     n_za_phantom = int(mask_za_dlp_phantom.sum())
     n_ga_phantom = int(mask_ga_night_phantom.sum())
     n_fl_cp_phantom = int(mask_fl_cp_prelaunch.sum())
-    df = df[~(mask_za_dlp_phantom | mask_ga_night_phantom | mask_fl_cp_prelaunch)].copy()
+    n_la_phantom = int(mask_la_tue_phantom.sum())
+    n_co_xmas = int(mask_co_xmas_dup.sum())
+    df = df[~(mask_za_dlp_phantom | mask_ga_night_phantom | mask_fl_cp_prelaunch | mask_la_tue_phantom | mask_co_xmas_dup)].copy()
 
     # 2. Remove verified cross-source 1-day UTC/local duplicates (M23):
     #    - za_lotto_plus_2 draw 2641 duplicated on 2026-04-30 (true date 2026-04-29)
@@ -971,7 +1078,8 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
             key = (str(df.at[idx, "main_numbers"]), str(df.at[idx, "bonus_numbers"]))
             if key in vk_map:
                 w, jp = vk_map[key]
-                if w is not None:
+                cur_w = df.at[idx, "jackpot_winners"]
+                if w is not None and (pd.isna(cur_w) or int(cur_w) != int(w)):
                     df.at[idx, "jackpot_winners"] = w
                     ej_updated += 1
                 if jp is not None and pd.isna(df.at[idx, "jackpot_local"]):
@@ -988,10 +1096,14 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
             dn = str(df.at[idx, "draw_number"])
             if dn in ds_map:
                 w, jp = ds_map[dn]
-                df.at[idx, "jackpot_winners"] = w if w is not None else pd.NA
+                cur_w = df.at[idx, "jackpot_winners"]
+                new_w = w if w is not None else pd.NA
+                changed = (pd.isna(cur_w) != pd.isna(new_w)) or (not pd.isna(cur_w) and not pd.isna(new_w) and int(cur_w) != int(new_w))
+                df.at[idx, "jackpot_winners"] = new_w
                 if jp is not None:
                     df.at[idx, "jackpot_local"] = jp
-                ds_updated += 1
+                if changed:
+                    ds_updated += 1
 
     # 5. Fix tr_sayisal_loto 1996-2016: keep ONLY 'Devir' as 0, null 'Yok' & blanks (C2, 593 rows!)
     devir_dates = _load_tr_sayisal_devir_dates()
@@ -1011,12 +1123,19 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
             df.loc[m, "jackpot_winners"] = pd.NA
             ph_zeros_nulled[f"{gid}:{d0}..{d1}"] = cnt
 
-    # 7. Add explicit jackpot_winners_status column (C2)
+    # 7. Add explicit jackpot_winners_status column (C2 + R08 selective positive-only era flagging!)
     def _w_status(val: Any) -> str:
         if pd.isna(val):
             return "not_reported"
         return "reported_positive" if int(val) > 0 else "reported_zero_rollover"
     df["jackpot_winners_status"] = df["jackpot_winners"].map(_w_status)
+
+    # Flag verified selective positive-only winner-reporting eras (R08: NJ Pick 6 < 2015-03-09 & Poland Lotto < 2014-02-01,
+    # where historical feeds only logged winning draws while leaving rollovers blank/NULL instead of 0!)
+    m_nj_pos_only = (df["game_id"] == "us_nj_pick_6") & (df["draw_date"] < "2015-03-09") & (df["jackpot_winners"] > 0)
+    m_pl_pos_only = (df["game_id"] == "pl_lotto") & (df["draw_date"] < "2014-02-01") & (df["jackpot_winners"] > 0)
+    n_pos_only = int((m_nj_pos_only | m_pl_pos_only).sum())
+    df.loc[m_nj_pos_only | m_pl_pos_only, "jackpot_winners_status"] = "reported_positive_only_era"
 
     # 8. Quarantine corrupted ar_loto_plus_r02 bonus from truncated W3A regex (C07)
     m_ar_bad = (
@@ -1031,6 +1150,39 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
     m_ch_bad = df["draw_id"] == "ch_swiss_lotto_1979-12-15_1"
     df.loc[m_ch_bad, "bonus_numbers"] = ""
 
+    # 9b. Tag upstream-missing bonus rows & Ghana weekday publication-lag rows explicitly in extra_label (R14)
+    def _add_extra_tag(idx_list: Any, key: str, val: Any) -> int:
+        cnt_t = 0
+        for idx_i in idx_list:
+            cur = str(df.at[idx_i, "extra_label"] or "").strip()
+            try:
+                obj = json.loads(cur) if cur else {}
+            except Exception:
+                obj = {"raw_note": cur} if cur else {}
+            if obj.get(key) != val:
+                obj[key] = val
+                df.at[idx_i, "extra_label"] = json.dumps(obj, separators=(",", ":"))
+                cnt_t += 1
+        return cnt_t
+
+    m_on_md_nobon = (df["game_id"] == "ca_ontario_megadice") & (df["bonus_numbers"] == "")
+    _add_extra_tag(df[m_on_md_nobon].index, "bonus_missing_upstream", True)
+
+    gh_expected_dow = {
+        "gh_monday_special": 0,
+        "gh_lucky_tuesday": 1,
+        "gh_midweek": 2,
+        "gh_fortune_thursday": 3,
+        "gh_friday_bonanza": 4,
+        "gh_national_weekly": 5,
+    }
+    m_gh_games = df["game_id"].isin(gh_expected_dow)
+    if m_gh_games.any():
+        gh_sub = df.loc[m_gh_games, ["game_id", "draw_date"]]
+        dows = pd.to_datetime(gh_sub["draw_date"], errors="coerce").dt.dayofweek
+        gh_mis_idx = [i for i, gid, dow in zip(gh_sub.index, gh_sub["game_id"], dows) if pd.notna(dow) and int(dow) != gh_expected_dow[gid]]
+        _add_extra_tag(gh_mis_idx, "weekday_mismatch_possible_publication_lag", True)
+
     # 10. Clear false main_numbers_drawn_order where source only provided sorted lists (m6)
     sorted_only_games = {"lb_loto_libanais", "jp_bingo_5", "co_colorloto", "ng_baba_ijebu_5_90"}
     m_sort_ord = df["game_id"].isin(sorted_only_games) & (df["main_numbers_drawn_order"] == df["main_numbers"])
@@ -1039,21 +1191,13 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
 
     # 11. Tag ca_western_lightning_lotto sorted-6-balls era (>= 2025-09-30) cleanly (M14)
     m_ll = (df["game_id"] == "ca_western_lightning_lotto") & (df["draw_date"] >= "2025-09-30")
-    for idx in df[m_ll].index:
-        cur = str(df.at[idx, "extra_label"] or "").strip()
-        try:
-            obj = json.loads(cur) if cur else {}
-        except Exception:
-            obj = {}
-        obj["upstream_format"] = "sorted_6_balls_bonus_unknown"
-        df.at[idx, "extra_label"] = json.dumps(obj, separators=(",", ":"))
+    _add_extra_tag(df[m_ll].index, "upstream_format", "sorted_6_balls_bonus_unknown")
 
-    # 12. Tag shared multi-jurisdiction draws with shared_draw_group_id & is_primary_record (M15 / M23 / M06)
+    # 12. Tag shared multi-jurisdiction draws with session-unique shared_draw_group_id & exact 1 primary per group (M15/R15!)
     df["shared_draw_group_id"] = ""
     df["is_primary_record"] = True
 
     shared_rules: list[tuple[str, str, str, str, str]] = [
-        # (secondary_game, primary_game, group_prefix, start_date, end_date)
         ("us_ia_pick_3", "us_il_pick_3", "shared_us_il_ia_pick3", "1900-01-01", "2014-04-15"),
         ("us_ia_pick_4", "us_il_pick_4", "shared_us_il_ia_pick4", "1900-01-01", "2014-04-15"),
         ("us_ia_pick_3", "us_in_daily_3", "shared_us_in_ia_pick3", "2017-01-01", "2022-12-31"),
@@ -1074,50 +1218,58 @@ def remediate_draws(df: pd.DataFrame, log: dict[str, Any]) -> pd.DataFrame:
         m_sec = (df["game_id"] == sec_g) & (df["draw_date"] >= d0) & (df["draw_date"] <= d1)
         if not (m_pri.any() and m_sec.any()):
             continue
-        pri_keys = set(zip(df.loc[m_pri, "draw_date"], df.loc[m_pri, "main_numbers"], df.loc[m_pri, "ticket_number_str"]))
-        # Match only when m_sec is True (avoid evaluating list comprehension across 3M rows!)
-        sec_df = df.loc[m_sec, ["draw_date", "main_numbers", "ticket_number_str"]]
-        sec_idx = [
-            i for i, d, mn, tk in sec_df.itertuples(index=True)
-            if (d, mn, tk) in pri_keys
-        ]
-        if sec_idx:
-            df.loc[sec_idx, "shared_draw_group_id"] = grp_pfx + "_" + df.loc[sec_idx, "draw_date"].astype(str)
-            df.loc[sec_idx, "is_primary_record"] = False
-            n_shared_marked += len(sec_idx)
-            # Also tag matching primary rows with shared_draw_group_id (keeping is_primary_record=True)
-            sec_keys = set(zip(df.loc[sec_idx, "draw_date"], df.loc[sec_idx, "main_numbers"], df.loc[sec_idx, "ticket_number_str"]))
-            pri_df = df.loc[m_pri, ["draw_date", "main_numbers", "ticket_number_str"]]
-            pri_idx = [i for i, d, mn, tk in pri_df.itertuples(index=True) if (d, mn, tk) in sec_keys]
-            if pri_idx:
-                df.loc[pri_idx, "shared_draw_group_id"] = grp_pfx + "_" + df.loc[pri_idx, "draw_date"].astype(str)
+        # Map (draw_date, main_numbers, ticket_number_str) -> exact primary draw_id & index (session-unique, R15!)
+        pri_map: dict[tuple[str, str, str], tuple[Any, str]] = {}
+        for i_p, d_p, mn_p, tk_p, did_p in df.loc[m_pri, ["draw_date", "main_numbers", "ticket_number_str", "draw_id"]].itertuples(index=True):
+            k = (d_p, mn_p, tk_p)
+            if k not in pri_map:
+                # Session suffix derived from primary draw_id (e.g. _1, _2, _midday, _evening) so 2 sessions NEVER collide!
+                sess_sfx = str(did_p).split("_")[-1] if "_" in str(did_p) else "1"
+                pri_map[k] = (i_p, f"{grp_pfx}_{d_p}_{sess_sfx}")
+        for i_s, d_s, mn_s, tk_s in df.loc[m_sec, ["draw_date", "main_numbers", "ticket_number_str"]].itertuples(index=True):
+            hit = pri_map.get((d_s, mn_s, tk_s))
+            if hit is not None:
+                i_p, gid_tag = hit
+                df.at[i_s, "shared_draw_group_id"] = gid_tag
+                df.at[i_s, "is_primary_record"] = False
+                df.at[i_p, "shared_draw_group_id"] = gid_tag
+                n_shared_marked += 1
 
-    # Also tag Ivory Coast / Nigeria draws that carry Ghana NLA 5/90 weekday results (M12/M15/M23)
-    gh_mask = df["iso2"] == "GH"
+    # Also link Ivory Coast / Nigeria copies of Ghana NLA 5/90 weekday results to BOTH secondary AND primary Ghana rows (R15!)
+    gh_mask = (df["iso2"] == "GH") & (df["main_numbers"] != "")
     if gh_mask.any():
-        gh_keys = set(zip(df.loc[gh_mask, "draw_date"], df.loc[gh_mask, "main_numbers"]))
+        gh_map: dict[tuple[str, str], tuple[Any, str]] = {}
+        for i_g, d_g, mn_g, did_g in df.loc[gh_mask, ["draw_date", "main_numbers", "draw_id"]].sort_values("draw_id").itertuples(index=True):
+            k = (d_g, mn_g)
+            if k not in gh_map:
+                gh_map[k] = (i_g, f"shared_gh_west_africa_{did_g}")
         for ext_iso in ("CI", "NG"):
             em = (df["iso2"] == ext_iso) & (df["main_numbers"] != "")
             if not em.any():
                 continue
-            esub = df.loc[em, ["draw_date", "main_numbers"]]
-            hit_idx = [i for i, d, mn in esub.itertuples(index=True) if (d, mn) in gh_keys]
-            if hit_idx:
-                df.loc[hit_idx, "shared_draw_group_id"] = "shared_gh_west_africa_" + df.loc[hit_idx, "draw_date"].astype(str)
-                df.loc[hit_idx, "is_primary_record"] = False
-                n_shared_marked += len(hit_idx)
+            for i_e, d_e, mn_e in df.loc[em, ["draw_date", "main_numbers"]].itertuples(index=True):
+                hit = gh_map.get((d_e, mn_e))
+                if hit is not None:
+                    i_g, gid_tag = hit
+                    df.at[i_e, "shared_draw_group_id"] = gid_tag
+                    df.at[i_e, "is_primary_record"] = False
+                    df.at[i_g, "shared_draw_group_id"] = gid_tag
+                    n_shared_marked += 1
 
     log["remediated_draws"] = {
         "initial_rows": initial_n,
         "final_rows": len(df),
         "za_daily_lotto_plus_phantom_deleted": n_za_phantom,
         "us_ga_cash_4_night_phantom_deleted": n_ga_phantom,
+        "us_lotto_america_tue_phantom_deleted": n_la_phantom,
+        "us_co_cash_5_xmas_dup_deleted": n_co_xmas,
         "za_lotto_plus_2_dup_deleted": n_za_dup,
         "ph_cross_source_dups_deleted": len(ph_drop_idx),
         "eu_eurojackpot_veikkaus_winners_reloaded": ej_updated,
         "br_dupla_sena_s2_winners_reloaded": ds_updated,
         "tr_sayisal_yok_zeros_nulled": tr_nulled,
         "placeholder_zero_windows_nulled": ph_zeros_nulled,
+        "selective_positive_only_era_rows_flagged": n_pos_only,
         "ar_loto_plus_truncated_bonus_cleared": n_ar_bonus_cleared,
         "sorted_drawn_order_cleared": n_ord_cleared,
         "shared_secondary_draws_flagged": n_shared_marked,
@@ -1171,8 +1323,8 @@ def remediate_sources_manifest(df: pd.DataFrame, log: dict[str, Any]) -> pd.Data
             df.at[idx, "zenodo_tier"] = "needs_review"
             n_reclass += 1
             continue
-        if "husseinelsaadii/scrap-loto-libanais-data" in url.lower():
-            df.at[idx, "license_or_terms"] = "MIT code-only (LICENSE explicitly excludes Loto Libanais draw data files; excluded from Zenodo Core)"
+        if any(gh_repo in url.lower() for gh_repo in ZENODO_CORE_EXCLUDED_GH_REPOS):
+            df.at[idx, "license_or_terms"] = f"{lic} [Audited R02 Option 1: repository license covers code only or lacks explicit data redistribution grant; excluded from Zenodo Core]"
             df.at[idx, "zenodo_tier"] = "needs_review"
             n_reclass += 1
             continue
@@ -1278,15 +1430,57 @@ def remediate_other_tables(
             if "statutory cap" not in cur_note.lower():
                 gp.at[idx, "notes"] = (cur_note + " [Note: RTP is statutory cap while Aid to Education margin is realized FY2025 transfer; residual opex not inferred.]").strip()
 
-    # 4. Harmonize scope_flag across macro_shock_longitudinal_panel & state_fiscal_capture where appropriate (M3)
+    # 4. Harmonize scope_flag & reconcile Colombia/Italy/fiscal-identity metadata (M3 + R13 + Astra M04!)
     mp = macro_panel_df.copy()
     sf = state_fiscal_df.copy()
-    # Keep explicit ggr_only_basis in state_fiscal_capture, and harmonize pure_lottery vs blended_casino_sports
-    # Note: for macro_shock_longitudinal_panel, preserve HK Mark Six as pure_lottery and mark US/CA/PL/NL/NO/HU/AT/CH/DK/FI/SE/GR/SG/AR consistently
+
+    # 4a. Colombia Coljuegos 2024 exact reconciliation note (R13):
+    #     Included Coljuegos codes {1,2,3,5,9} = COP 254,733,731,995 ($62,572,766.40) / Sales COP 899,127,026,000 ($220,861,465.49) = 28.3312%
+    #     Excluded non-lottery codes {4 Apuestas Permanentes COP 2.67B, 6 Rifas/Promocionales COP 0.39B, 11 Desconocido COP 3.24M} = COP 3.06B
+    m_co_sf = sf["fiscal_id"] == "co_national_2024"
+    if m_co_sf.any():
+        sf.loc[m_co_sf, "earmark_breakdown_notes"] = (
+            "LIVE OFFICIAL COLJUEGOS OPEN DATA (datos.gov.co 2zg4-ahca 180 sales rows + usa4-yg4a 8,628 transfer rows — 15 Departmental Pure Lotteries): "
+            "Sales COP 899.127B ($220.86M @ 4,071 COP/USD). Pure-lottery health transfers across included tax codes {1,2,3,5,9} = COP 254.734B "
+            "($62.573M = 28.33% of sales, 100% constitutionally earmarked to subsidized public health): Direct Monopoly Rent & Unclaimed Prizes "
+            "(codes 2+5+9 = COP 150.405B / $36.946M) + 10% Out-of-Department Tax (code 1 Impuestos a Foráneos = COP 45.785B / $11.247M) + "
+            "[WINNER_TAX: ACTUAL_REPORTED code 3 Impuesto a Ganadores 17% = COP 58.543B / $14.381M]. Excludes non-lottery codes {4 Apuestas Permanentes "
+            "COP 2.668B, 6 Rifas/Promocionales COP 0.390B, 11 Desconocido COP 0.003B; unfiltered transfer total = COP 257.796B = 28.67%} and excludes "
+            "separate 20% national DIAN ganancia ocasional & Coljuegos national games (Baloto/SuperAstro). [TAX_BASELINE: WB GC.TAX.TOTL.GD.ZS=15.22% (2024) * GDP (2024); FX=4071 COP/USD]"
+        )
+
+    # 4b. Italy ADM Libro Blu 2024 scope_flag clarification (R13):
+    #     Direct lottery-only Erario = EUR 3,515.08M ($3,804.65M = 15.50% of EUR 22,679.39M lottery turnover), while ADM Tabella A.56
+    #     Imposta DL 50/2017 winner-withholding line (EUR 1,075.44M) consolidates lotteries + VLTs -> mark scope_flag explicitly so 20.24% is NEVER pooled as pure_lottery!
+    m_it_sf = sf["fiscal_id"] == "it_national_2024"
+    if m_it_sf.any():
+        sf.loc[m_it_sf, "scope_flag"] = "pure_lottery_with_blended_winner_tax"
+
+    # 4c. Explicit fiscal capture component-sum identity diagnostics (Astra M04: 26/127 rows have all 3 components; document independent totals vs sums!)
+    comp_sums = []
+    id_statuses = []
+    for _, r in sf.iterrows():
+        c1 = r.get("direct_state_transfer_usd")
+        c2 = r.get("operator_gaming_tax_usd")
+        c3 = r.get("est_winner_tax_clawback_usd")
+        tot = r.get("total_state_capture_usd")
+        non_null = [float(v) for v in (c1, c2, c3) if pd.notna(v)]
+        if non_null:
+            csum = round(sum(non_null), 2)
+            comp_sums.append(csum)
+            if pd.notna(tot) and abs(float(tot) - csum) <= 0.05:
+                id_statuses.append("exact_3_component_sum" if len(non_null) == 3 else "partial_component_sum_matches_total")
+            else:
+                id_statuses.append("independent_reported_total")
+        else:
+            comp_sums.append(pd.NA)
+            id_statuses.append("independent_reported_total")
+    sf["components_sum_usd"] = comp_sums
+    sf["capture_identity_status"] = id_statuses
+
     for idx, r in mp.iterrows():
         iso = str(r["iso2"])
         if iso in UNIFIED_COUNTRY_SCOPE and str(r.get("scope_flag") or "") != "ggr_only_basis":
-            # Only align country-level scope when not explicitly a single pure-lottery sub-series (like HK Mark Six or FR FDJ lottery)
             notes_l = str(r.get("notes") or "").lower()
             if iso == "HK" and "mark six" in notes_l:
                 mp.at[idx, "scope_flag"] = "pure_lottery"
@@ -1302,108 +1496,225 @@ def remediate_other_tables(
         "media_pd_license_urls_filled": int(m_pd_nourl.sum()),
         "unclaimed_active_tickets_relabeled": int(m_act.sum()),
         "game_prof_nested_colombia_flagged": int(gp["is_nested_subcomponent"].sum()),
+        "colombia_note_reconciled": int(m_co_sf.sum()),
+        "italy_vlt_withholding_scope_reclassified": int(m_it_sf.sum()),
     }
     return med, unc, gp, mp, sf
 
 
-def filter_for_zenodo_core(
-    draws_df: pd.DataFrame, sources_df: pd.DataFrame, log: dict[str, Any]
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Apply strict Zenodo Core v1.0.0 legal allowlist to `draws` (CC BY 4.0 data + official primary/open-license sources only).
+def remediate_prize_tiers_and_records(
+    prize_tiers_df: pd.DataFrame,
+    jackpot_records_df: pd.DataFrame,
+    draws_df: pd.DataFrame,
+    log: dict[str, Any],
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Fix R14 (ie_lotto 6/45 prize_tiers & event-definition scope notes) and R08 (jackpot_records reconciliation against draws)."""
+    pt = prize_tiers_df.copy()
+    jr = jackpot_records_df.copy()
 
-    Returns (core_draws, core_sources_manifest_annotated, exclusion_ledger_df).
+    # 1. Update ie_lotto prize_tiers from legacy 6/47 to current 6/45 (effective 2026-09-05, ie_lotto_r06, R14!)
+    ie_645_updates = {
+        "ie_lotto_t01": (8_145_060.0, "6 main numbers from 1-45 (effective 2026-09-05, ie_lotto_r06)"),
+        "ie_lotto_t02": (1_357_510.0, "5 main + Bonus Ball (same 1-45 drum, ie_lotto_r06)"),
+        "ie_lotto_t03": (35_723.95, "5 main numbers from 1-45 (ie_lotto_r06)"),
+        "ie_lotto_t04": (14_289.58, "4 main + Bonus Ball from 1-45 (ie_lotto_r06)"),
+        "ie_lotto_t05": (772.41, "4 main numbers from 1-45 (ie_lotto_r06)"),
+        "ie_lotto_t06": (579.31, "3 main + Bonus Ball from 1-45 (ie_lotto_r06)"),
+        "ie_lotto_t07": (47.0, "3 main numbers from 1-45 (ie_lotto_r06)"),
+        "ie_lotto_t08": (108.62, "2 main + Bonus Ball from 1-45 (ie_lotto_r06)"),
+    }
+    ie_updated = 0
+    for tid, (odds_val, mrule) in ie_645_updates.items():
+        m = pt["tier_id"] == tid
+        if m.any():
+            pt.loc[m, "odds_denominator"] = odds_val
+            pt.loc[m, "match_rule"] = mrule
+            ie_updated += 1
+
+    # Add explicit event-scope notes on prize_tiers where Tier 1 represents a distinct add-on/raffle/sub-bet event vs main matrix (R14)
+    tier_scope_notes = {
+        "ca_lotto_649_t01": "Tier 1 is the guaranteed 10-digit Gold Ball Draw (est. ~1 in 5M tickets); Classic 6/49 matrix (1 in 13,983,816) is Tier 2.",
+        "cz_sportka_t01": "Tier 1 Superjackpot requires matching 6/49 in either draw plus the last digit of Šance full ticket (1 in 69,919,080 vs 1 in 13,983,816 single-draw 6/49).",
+        "in_kerala_state_lottery_t01": "Reflects 9M-ticket print run of the benchmark bumper draw; games.jackpot_odds_denominator reflects standard 10.8M series issue.",
+        "mt_lotto_t01": "Maltese Lotto players wager up to 4-number Quaterno (1 in 511,038) on the 5-of-90 draw; C(90,5)=43,949,268 in games is the full 5-ball combination space.",
+    }
+    for tid, note_s in tier_scope_notes.items():
+        m = pt["tier_id"] == tid
+        if m.any():
+            cur = str(pt.loc[m, "notes"].iloc[0] or "").strip()
+            if note_s[:25] not in cur:
+                pt.loc[m, "notes"] = (cur + f" [{note_s}]").strip()
+
+    # 2. Reconcile jackpot_records against draws (R08):
+    #    - Fix eu_eurojackpot_2017-02-10: pan-European draw had 2 winning tickets (1 Hungary + 1 Germany), NOT 1!
+    m_ej17 = jr["record_id"] == "eu_eurojackpot_2017-02-10"
+    if m_ej17.any():
+        jr.loc[m_ej17, "n_winning_tickets"] = 2
+        cur = str(jr.loc[m_ej17, "notes"].iloc[0] or "").strip()
+        if "2 pan-European" not in cur:
+            jr.loc[m_ej17, "notes"] = (cur + " [Reconciled against Veikkaus pan-European feed: 2 pan-European Tier-1 winning tickets — 1 in Hungary and 1 in Germany.]").strip()
+
+    #    - Document known scope/tier differences explicitly on the remaining differing records
+    jr_scope_notes = {
+        "ca_lotto_649_2023-09-27": "Record reflects $68M Gold Ball Draw raffle winner (1 ticket); draws.jackpot_winners tracks Classic 6/49 draw (0 winners on same date).",
+        "es_la_primitiva_2015-10-15": "Record reflects €101.72M Categoría Especial (6+Reintegro) winner; HuggingFace draws CSV tracks 6-match Tier-1 rollover (0 winners).",
+        "es_el_gordo_primitiva_2011-08-07": "Record reflects €33.02M Categoría Especial winner; HuggingFace draws CSV reports 0 for separate tier field.",
+        "mx_revanchita_2024-06-05": "Record reflects official LOTENAL press payout (1 winner); mirror enrichment field reported 0.",
+        "cn_dlt_2014-08-04": "Record represents 1 individual player holding 60 winning bet shares (draws.jackpot_winners counts total winning bet shares = 60).",
+        "cn_ssq_2012-06-12": "Record represents 1 individual player holding 110+ winning bet shares out of 117 total winning bet shares in draws.jackpot_winners.",
+        "cn_ssq_2024-02-06": "Record represents 1 individual player holding 133 winning bet shares out of 136 total winning bet shares in draws.jackpot_winners.",
+    }
+    for rid, rnote in jr_scope_notes.items():
+        m = jr["record_id"] == rid
+        if m.any():
+            cur = str(jr.loc[m, "notes"].iloc[0] or "").strip()
+            if rnote[:25] not in cur:
+                jr.loc[m, "notes"] = (cur + f" [Reconciliation: {rnote}]").strip()
+
+    #    - Compute exact draw_reconciliation_status per record against the current build's draws table!
+    draw_w_map: dict[tuple[str, str], Any] = {}
+    if not draws_df.empty:
+        for gid, dd, w in draws_df[["game_id", "draw_date", "jackpot_winners"]].itertuples(index=False):
+            key = (str(gid), str(dd))
+            if key not in draw_w_map or pd.isna(draw_w_map[key]):
+                draw_w_map[key] = w
+
+    rec_statuses = []
+    for _, r in jr.iterrows():
+        key = (str(r.get("game_id") or ""), str(r.get("draw_date") or ""))
+        if key not in draw_w_map:
+            rec_statuses.append("draw_not_in_build")
+        else:
+            dw = draw_w_map[key]
+            jw = r.get("n_winning_tickets")
+            if pd.isna(dw) or pd.isna(jw):
+                rec_statuses.append("draw_present_winner_count_unreported")
+            elif int(dw) == int(jw):
+                rec_statuses.append("matched")
+            else:
+                rec_statuses.append("scope_or_tier_difference")
+    jr["draw_reconciliation_status"] = rec_statuses
+
+    log["remediated_prize_tiers_and_records"] = {
+        "ie_lotto_645_tiers_updated": ie_updated,
+        "eu_eurojackpot_2017_tickets_fixed_to_2": int(m_ej17.sum()),
+        "jackpot_records_reconciliation_breakdown": pd.Series(rec_statuses).value_counts().to_dict(),
+    }
+    return pt, jr
+
+
+def classify_sources_for_zenodo_core(
+    sources_df: pd.DataFrame,
+) -> tuple[set[str], dict[str, dict[str, Any]], pd.DataFrame]:
+    """Pure, versioned per-source_id Zenodo Core eligibility classifier (runs BEFORE build_draws so
+    ZERO excluded donors can EVER enter draw coalescing or field backfilling — fixes R01, R02, R04, R18!).
+
+    Every draw-bearing source_id is classified strictly from `draw_host_rights_audit.json` (fail-closed!).
+    Returns (allowed_draw_sids, excluded_draw_sids_meta, annotated_sources_df).
     """
     rights_audit = _load_draw_host_rights_audit()
-    audited_sids: dict[str, str] = {}
-    audited_reasons: dict[str, str] = {}
+    audited_entries: dict[str, dict[str, Any]] = {}
     for entry in (rights_audit.get("source_ids") or []):
         if isinstance(entry, dict) and entry.get("source_id"):
-            audited_sids[str(entry["source_id"])] = str(entry.get("audited_classification") or "")
-            audited_reasons[str(entry["source_id"])] = str(entry.get("audited_rationale") or "")
+            audited_entries[str(entry["source_id"])] = entry
 
     src = sources_df.copy()
     src["zenodo_core_included"] = True
-    src["zenodo_core_disposition"] = "metadata_pointer_only"
+    src["zenodo_core_disposition"] = "pointer_only_reference"
 
     allowed_draw_sids: set[str] = set()
-    excluded_rows: list[dict[str, Any]] = []
+    excluded_draw_meta: dict[str, dict[str, Any]] = {}
 
-    draw_sid_counts = draws_df["source_id"].value_counts().to_dict()
     for idx, r in src.iterrows():
         sid = str(r["source_id"])
         url = str(r.get("url") or "").strip()
         host = _extract_host(url)
         tier = str(r.get("zenodo_tier") or "")
         lic = str(r.get("license_or_terms") or "")
-        lic_up = lic.upper()
-        n_draws_sid = int(draw_sid_counts.get(sid, 0))
 
-        # Non-draw reference sources (annual reports, WB API, Wikipedia, etc.) are pointer-only in manifest
-        if n_draws_sid == 0:
-            if tier in {"needs_review", "open_odbl"}:
+        entry = audited_entries.get(sid)
+        if entry is not None:
+            verdict = str(entry.get("audited_classification") or "")
+            rationale = str(entry.get("audited_rationale") or "")
+            is_gh_excl = any(gh in url.lower() for gh in ZENODO_CORE_EXCLUDED_GH_REPOS)
+            if (
+                verdict in {"CORE_ELIGIBLE_OFFICIAL", "CORE_ELIGIBLE_OPEN_LICENSE"}
+                and host not in ZENODO_CORE_EXCLUDED_HOSTS
+                and not is_gh_excl
+                and tier not in {"needs_review", "open_cc_by_sa", "open_odbl"}
+            ):
+                allowed_draw_sids.add(sid)
+                src.at[idx, "zenodo_core_included"] = True
+                src.at[idx, "zenodo_core_disposition"] = "included_in_zenodo_core_draws"
+            else:
+                src.at[idx, "zenodo_core_included"] = False
+                src.at[idx, "zenodo_core_disposition"] = "excluded_from_zenodo_core_draws_local_recipe_only"
+                excluded_draw_meta[sid] = {
+                    "source_id": sid,
+                    "host": host,
+                    "zenodo_tier": tier,
+                    "license_or_terms": lic,
+                    "reason": rationale or f"Audited excluded ({verdict}, {host}, {tier})",
+                    "url": url,
+                }
+        else:
+            # Non-draw reference source (annual report PDF, World Bank API, Wikipedia, etc.)
+            if tier in {"needs_review", "open_odbl"} or "open.er-api.com" in host or "mledoze/countries" in url.lower():
                 src.at[idx, "zenodo_core_included"] = False
                 src.at[idx, "zenodo_core_disposition"] = "excluded_restricted_or_replaced"
             else:
                 src.at[idx, "zenodo_core_included"] = True
                 src.at[idx, "zenodo_core_disposition"] = "pointer_only_reference"
-            continue
 
-        # Draw-bearing sources: strict allowlist!
-        verdict = audited_sids.get(sid)
-        is_allowed = False
-        reason = ""
-        if verdict in {"CORE_ELIGIBLE_OFFICIAL", "CORE_ELIGIBLE_OPEN_LICENSE"}:
-            is_allowed = True
-            reason = f"{verdict}: {audited_reasons.get(sid, '')}".strip(": ")
-        elif verdict == "EXCLUDE_RESTRICTED_OR_UNVERIFIED":
-            is_allowed = False
-            reason = f"Audited excluded: {audited_reasons.get(sid, 'restricted/unverified mirror')}"
-        elif host in ZENODO_CORE_EXCLUDED_HOSTS or tier in {"needs_review", "open_cc_by_sa", "open_odbl"}:
-            is_allowed = False
-            reason = f"Excluded host/tier ({host}, {tier})"
-        elif host in ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS:
-            is_allowed = True
-            reason = f"Official operator / open portal ({host})"
-        elif host == "raw.githubusercontent.com":
-            # Only allow GitHub repos with explicit verified permissive license (CC BY 4.0, MIT, ISC, BSD, CC0) — NEVER GPL-3.0 or unspecified!
-            if any(k in lic_up for k in ("CC BY 4.0", "CC-BY-4.0", "CC0", "MIT LICENSE", "MIT", "ISC", "BSD")) and "GPL" not in lic_up:
-                is_allowed = True
-                reason = f"Verified permissive open GitHub repo ({lic[:40]})"
-            else:
-                is_allowed = False
-                reason = f"GitHub repo lacks verified CC BY/MIT/ISC license ({lic[:50]})"
-        elif tier in {"open_public_domain", "open_cc"} and "BY-SA" not in lic_up and "GPL" not in lic_up:
-            is_allowed = True
-            reason = f"Explicit open license ({tier})"
-        else:
-            is_allowed = False
-            reason = f"Unverified third-party source ({host})"
+    return allowed_draw_sids, excluded_draw_meta, src
 
-        if is_allowed:
-            allowed_draw_sids.add(sid)
-            src.at[idx, "zenodo_core_included"] = True
-            src.at[idx, "zenodo_core_disposition"] = "included_in_zenodo_core_draws"
-        else:
-            src.at[idx, "zenodo_core_included"] = False
-            src.at[idx, "zenodo_core_disposition"] = "excluded_from_zenodo_core_draws_local_recipe_only"
-            excluded_rows.append({
-                "source_id": sid,
-                "host": host,
-                "n_draws_excluded": n_draws_sid,
-                "zenodo_tier": tier,
-                "license_or_terms": lic,
-                "reason": reason,
-                "url": url,
-            })
 
-    core_draws = draws_df[draws_df["source_id"].isin(allowed_draw_sids)].copy().reset_index(drop=True)
-    excl_df = pd.DataFrame(excluded_rows).sort_values("n_draws_excluded", ascending=False).reset_index(drop=True) if excluded_rows else pd.DataFrame()
+def filter_for_zenodo_core(
+    draws_df: pd.DataFrame,
+    sources_df: pd.DataFrame,
+    log: dict[str, Any],
+    allowed_draw_sids: set[str] | None = None,
+    excluded_draw_meta: dict[str, dict[str, Any]] | None = None,
+    canada_hf_dropped: int = 0,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Apply strict Zenodo Core legal allowlist (fail-closed) and emit complete exclusion ledger."""
+    if allowed_draw_sids is None or excluded_draw_meta is None:
+        allowed_draw_sids, excluded_draw_meta, src = classify_sources_for_zenodo_core(sources_df)
+    else:
+        src = sources_df.copy()
+
+    draw_sid_counts = draws_df["source_id"].value_counts().to_dict() if not draws_df.empty else {}
+    excluded_rows: list[dict[str, Any]] = []
+    for sid, meta in excluded_draw_meta.items():
+        excluded_rows.append({
+            "source_id": sid,
+            "host": meta["host"],
+            "n_draws_excluded": int(draw_sid_counts.get(sid, 0)),
+            "zenodo_tier": meta["zenodo_tier"],
+            "license_or_terms": meta["license_or_terms"],
+            "reason": meta["reason"],
+            "url": meta["url"],
+        })
+
+    # Safety-net check: also exclude any draw row whose source_id is not in allowed_draw_sids OR is in the 76 Canada HF restricted rows
+    mask_ca_bad = (
+        draws_df["game_id"].isin(CANADA_HF_RESTRICTED_GAMES)
+        & (draws_df["draw_date"] >= CANADA_HF_RESTRICTED_DATE_START)
+        & (draws_df["draw_date"] <= CANADA_HF_RESTRICTED_DATE_END)
+    )
+    core_draws = draws_df[draws_df["source_id"].isin(allowed_draw_sids) & (~mask_ca_bad)].copy().reset_index(drop=True)
+    excl_df = (
+        pd.DataFrame(excluded_rows).sort_values(["n_draws_excluded", "source_id"], ascending=[False, True]).reset_index(drop=True)
+        if excluded_rows
+        else pd.DataFrame()
+    )
     log["zenodo_core_filter"] = {
-        "local_full_draws": len(draws_df),
+        "input_draws_before_core_postcheck": len(draws_df),
         "zenodo_core_draws": len(core_draws),
-        "excluded_draws": len(draws_df) - len(core_draws),
+        "canada_hf_restricted_rows_dropped": int(canada_hf_dropped) + int(mask_ca_bad.sum()),
         "zenodo_core_games": int(core_draws["game_id"].nunique()) if not core_draws.empty else 0,
         "zenodo_core_jurisdictions": int(core_draws["iso2"].nunique()) if not core_draws.empty else 0,
-        "excluded_source_ids": len(excluded_rows),
+        "excluded_source_ids_catalogued": len(excluded_rows),
+        "excluded_source_ids_with_draws_in_input": int((excl_df["n_draws_excluded"] > 0).sum()) if not excl_df.empty else 0,
     }
     return core_draws, src, excl_df

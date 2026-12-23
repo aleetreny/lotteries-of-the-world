@@ -110,6 +110,23 @@ def generate_report(
         rack5_cnt = racks_pre[4][1]
         rack5_sd = math.sqrt(n_pre * 5.0 * 0.2 * 0.8 * (30.0 / 34.0))
         rack5_z = (rack5_cnt - n_pre) / rack5_sd
+        # Dynamically compute back-drum 2/12 p-value over exact same 962 draws AND cn_ssq control over exact same date window (P09/R17!)
+        back_pre = [b for x in dlt_pre["bonus_numbers"].dropna() for b in json.loads(x)]
+        b_vc = Counter(back_pre)
+        b_obs = np.array([b_vc.get(v, 0) for v in range(1, 13)], dtype=float)
+        b_exp = n_pre * 2.0 / 12.0
+        p_back_pre = float(stats.chi2.sf(float(np.sum((b_obs - b_exp) ** 2 / b_exp)) * 11.0 / 10.0, 11))
+
+        ssq_win = con.execute("SELECT main_numbers FROM draws WHERE game_id='cn_ssq' AND draw_date BETWEEN '2007-05-30' AND '2013-08-31'").df()
+        n_ssq_win = len(ssq_win)
+        p_ssq_win = np.nan
+        if n_ssq_win >= 20:
+            s_flat = [b for x in ssq_win["main_numbers"] for b in json.loads(x)]
+            s_vc = Counter(s_flat)
+            s_obs = np.array([s_vc.get(v, 0) for v in range(1, 34)], dtype=float)
+            s_exp = n_ssq_win * 6.0 / 33.0
+            p_ssq_win = float(stats.chi2.sf(float(np.sum((s_obs - s_exp) ** 2 / s_exp)) * 32.0 / 27.0, 32))
+
         dlt_section_lines = [
             "### Case 1 — China Sports Lottery Super Lotto (`cn_dlt`, Daletou 5/35): Confirmation of a Historical Rack-5 Anomaly (2007–2013)",
             "",
@@ -117,15 +134,15 @@ def generate_report(
             "",
             f"- **Pre-September 2013 (`2007-05-30` to `2013-08-31`, $n = {n_pre}$ draws through Draw `13101`):** Finite-population $\\chi^2_{{34}} = {chi_pre:.2f}$ (**$p = {p_pre:.2e}$**). Rack 5 (`29–35`) totals `{rack5_cnt:,}` appearances vs. `{n_pre:.1f}` expected (**exact hypergeometric $z = +{rack5_z:.2f}$, exact tail $p = 3.81 \\times 10^{{-45}}$**), with individual Rack-5 ball counts ~+38% to +74% above the mean of balls `01–28` and zero overlap between `01–28` and `29–35`.",
             f"- **Post-September 2013 (`2013-09-02` to `2026-12-21`, $n = {n_post}$ draws):** Finite-population $\\chi^2_{{34}} = {chi_post:.2f}$ (**$p = {p_post:.4f}$ — consistent with uniformity for 13 straight years**).",
-            "- **Internal Controls:** Over the exact same 962 draws (`2007–2013`), `cn_dlt`'s separate `2/12` back drum ($p = 0.309$) and sister game `cn_ssq` 6/33 ($n = 1,593, p = 0.256$) show no departure from uniformity.",
+            f"- **Internal Controls (Exact Matched Window `2007-05-30..2013-08-31`):** Over the exact same `{n_pre}` draws, `cn_dlt`'s separate `2/12` back drum ($p = {p_back_pre:.4f}$) and sister game `cn_ssq` 6/33 over the exact matched date window ($n = {n_ssq_win}, p = {p_ssq_win:.4f}$) show no departure from uniformity.",
             "",
             "| 7-Ball Rack (`5×7 = 35`) | 2007–2013 Count | 2007–2013 Obs/Exp | 2013–2026 Count | 2013–2026 Obs/Exp |",
             "| :--- | ---: | ---: | ---: | ---: |",
         ] + [f"| Balls `{lbl}` | {c1:,} | **{r1:.3f}×** | {c2:,} | {r2:.3f}× |" for (lbl, c1, r1), (_, c2, r2) in zip(racks_pre, racks_post)] + [""]
 
-    # El Gordo & Italy sections (dynamically computed if present in this DB build)
-    eg_term = con.execute("SELECT ending_digit, observed_count, expected_count, share_pct, z_score FROM terminaciones_statistics WHERE game_id='es_el_gordo_navidad' ORDER BY observed_count DESC").df()
-    eg_rows = st[st["game_id"] == "es_el_gordo_navidad"]
+    # El Gordo & Italy sections (dynamically computed if present in this DB build — strictly per-regime + mod-10 invariant sensitivity, R16!)
+    eg_draws_all = con.execute("SELECT draw_date, regime_id, ticket_number_str FROM draws WHERE game_id='es_el_gordo_navidad' AND is_primary_record IS TRUE ORDER BY draw_date").df()
+    eg_rows = st[st["game_id"] == "es_el_gordo_navidad"].sort_values("first_draw_date")
     it = con.execute("SELECT draw_date, main_numbers, extra_label FROM draws WHERE game_id='it_lotto_ruote'").df()
     wheel_rows = []
     if not it.empty:
@@ -198,6 +215,11 @@ def generate_report(
         ORDER BY jackpot_odds_denominator DESC LIMIT 15
     """).df().astype(object).fillna("—")
 
+    n_tested_draws = int(st["n_draws"].sum()) if not st.empty else 0
+    n_untested_primary = n_primary_draws - n_tested_draws
+    n_small_exp_main = int((st["min_expected_cell_count"] < 5.0).sum()) if not st.empty else 0
+    n_small_exp_bonus = int(((st["bonus_n_draws"] > 0) & (st["bonus_chi2_asymptotic_valid"] == False)).sum()) if ("bonus_chi2_asymptotic_valid" in st.columns and not st.empty) else 0
+
     lines = [
         "# Lottery Atlas v1.0 — Global Statistical, Economic & Comparative Findings",
         "",
@@ -207,10 +229,11 @@ def generate_report(
         "",
         f"## 1. Are National Lottery Draws Uniform? ({n_tested} Primary Regime-Segmented Tests)",
         "",
-        "Every game is strictly segmented by `game_rule_regimes` (including all 15 pre-Zenodo audit regime splits across South Africa, Ireland, Arizona, Portugal, Belgium, Illinois, Nebraska, Malta, and Paraguay) and restricted to `is_primary_record = TRUE` (excluding shared multi-jurisdiction copies). We apply Joe's (1993) exact finite-population without-replacement variance factor $(N-1)/(N-k)$ (asymptotic $\\chi^2$ survival probability; stratified 8-block exact $df=32$ for `jp_bingo_5`) and control false discoveries using **Benjamini–Hochberg FDR** ($\\alpha = 0.05$) separately across main, bonus, sum-of-balls, and lag-1 families.",
+        "Every game (including passive-raffle ending digits `terminaciones`) is strictly segmented by `game_rule_regimes` (including all 15 pre-Zenodo audit regime splits across South Africa, Ireland, Arizona, Portugal, Belgium, Illinois, Nebraska, Malta, and Paraguay; note Malta and Paraguay split dates are empirically localized pending official bulletin dates) and restricted to `is_primary_record = TRUE` (excluding shared multi-jurisdiction copies). We apply Joe's (1993) exact finite-population without-replacement variance factor $(N-1)/(N-k)$ (asymptotic $\\chi^2$ survival probability; stratified 8-block exact $df=32$ for `jp_bingo_5`; length-86 television-format conditioning disclosed for `ru_russian_lotto_r01`) and control false discoveries using **Benjamini–Hochberg FDR** ($\\alpha = 0.05$) separately across main, bonus, sum-of-balls, and lag-1 families.",
         "",
-        "### Headline Randomness Audit (All Four Test Families Disclosed)",
-        f"- **Main-ball / passive-digit regimes tested ($n \\ge 20$):** **{n_tested}** across **{n_tested_games} games**.",
+        "### Headline Randomness Audit (All Four Test Families & Calibration Caveats Disclosed)",
+        f"- **Main-ball / passive-digit regimes tested ($n \\ge 20$):** **{n_tested}** across **{n_tested_games} games** covering **{n_tested_draws:,}** of **{n_primary_draws:,}** primary draws (`{n_untested_primary:,}` primary draws fall in regimes with `< 20` draws or excluded stopping-rule lengths).",
+        f"- **Asymptotic $\\chi^2$ calibration flags:** `{n_small_exp_main}` main regimes and `{n_small_exp_bonus}` bonus regimes have `min_expected_cell_count < 5` (flagged via `chi2_asymptotic_valid = FALSE` in `draw_statistics`).",
         f"- **Main nominal $p < 0.05$:** **{n_raw_main}/{n_tested}** ({100*n_raw_main/max(n_tested,1):.1f}%; note residual excess over 5% after excluding the top anomalies warrants caution regarding multi-regime dependence and archive heterogeneity).",
         f"- **Main BH-FDR ($q < 0.05$):** **{n_fdr_main}/{n_tested}** ({fdr_regimes_list if fdr_regimes_list else 'none'}).",
         f"- **Independent bonus-ball drums tested:** **{n_tested_bonus}** regimes → **{n_raw_bonus}** nominal $p < 0.05$, **{n_fdr_bonus}/{n_tested_bonus} rejecting after BH-FDR ($q < 0.05$)** (following quarantine of the truncated Argentina `w3a_ar_loto_plus` regex field).",
@@ -237,11 +260,29 @@ def generate_report(
         "",
     ] + dlt_section_lines
 
-    if not eg_rows.empty:
-        eg_row = eg_rows.iloc[0]
+    if not eg_draws_all.empty:
+        tix = [str(x).strip() for x in eg_draws_all["ticket_number_str"] if str(x).strip().isdigit()]
+        ld = [int(t[-1]) for t in tix]
+        n_eg = len(tix)
+        vc_eg = Counter(ld)
+        obs_eg = np.array([vc_eg.get(d, 0) for d in range(10)], dtype=float)
+        exp_eg = n_eg / 10.0
+        chi_eg = float(np.sum((obs_eg - exp_eg) ** 2 / exp_eg))
+        p_eg = float(stats.chi2.sf(chi_eg, 9))
+        eg_term = pd.DataFrame([{
+            "ending_digit": d, "observed_count": int(obs_eg[d]), "expected_count": round(exp_eg, 2),
+            "share_pct": round(100.0 * obs_eg[d] / n_eg, 2),
+            "z_score": round(float((obs_eg[d] - exp_eg) / math.sqrt(n_eg * 0.09)), 3),
+        } for d in range(10)]).sort_values("observed_count", ascending=False)
+        eg_reg_tbl = eg_rows[["regime_id", "first_draw_date", "last_draw_date", "n_draws", "main_chi2_exact", "main_p_value", "main_q_value_fdr"]].copy() if not eg_rows.empty else pd.DataFrame()
+        if not eg_reg_tbl.empty:
+            eg_reg_tbl["main_p_value"] = eg_reg_tbl["main_p_value"].map(_fmt_p)
+            eg_reg_tbl["main_q_value_fdr"] = eg_reg_tbl["main_q_value_fdr"].map(_fmt_q)
         lines += [
-            f"### Spain's El Gordo de Navidad (`1812–2026`, $n = {int(eg_row['n_draws'])}$) — Ending Digits",
-            f"Nominal $\\chi^2_9 = {eg_row['main_chi2_exact']:.2f}$ ($p = {eg_row['main_p_value']:.4f}$, BH-FDR $q = {eg_row['main_q_value_fdr']:.3f}$ — not significant after multiple-testing control). Exactly 2 five-digit numbers repeated (`15640` in 1956 & 1978; `20297` in 1903 & 2006).",
+            f"### Spain's El Gordo de Navidad (`1812–2026`, $n = {n_eg}$) — Ending Digits (Per-Regime + Mod-10 Invariant Sensitivity)",
+            f"Each El Gordo ticket-space regime (`r01`–`r05`, all exact multiples of 10) is tested strictly separately in `draw_statistics`; because the ending digit mod 10 is invariant across multiples of 10, the pooled 215-year sensitivity yields $\\chi^2_9 = {chi_eg:.2f}$ ($p = {p_eg:.4f}$ — not significant under multiple-testing control). Exactly 2 five-digit numbers repeated (`15640` in 1956 & 1978; `20297` in 1903 & 2006).",
+            "",
+            eg_reg_tbl.to_markdown(index=False) if not eg_reg_tbl.empty else "",
             "",
             eg_term.to_markdown(index=False),
             "",
@@ -298,6 +339,7 @@ def generate_report(
         "",
     ]
 
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote hardened findings report -> {out_path} ({len(lines)} lines)")
     con.close()

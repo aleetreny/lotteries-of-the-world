@@ -1,26 +1,26 @@
 # Lottery Atlas v1.0.0 — Third-Party Notices & Attributions
 
-In compliance with **CC BY 4.0 §3**, **CC0 1.0**, **MIT**, **ISC**, and public-sector open-data terms, this file documents all upstream open-licensed and public-domain sources incorporated into the **Lottery Atlas Zenodo Core v1.0.0** release.
+In compliance with **CC BY 4.0 §3**, **CC0 1.0**, and public-sector open-data terms, this file documents all upstream open-licensed, public-domain, and official public-facts sources incorporated into the **Lottery Atlas Zenodo Core v1.0.0** release. **License Scope:** Our **CC BY 4.0** grant applies strictly to our original database compilation, relational schema, analytical code outputs, and documentation; we do not assert copyright over or sublicense third-party government/agency terms for historical winning-number facts.
 
 ## 1. Macroeconomic, Country Taxonomy & Foreign-Exchange Sources
 
-- **World Bank Open Data API** (`CC BY 4.0`): Country metadata, GDP, GDP per capita, population, PPP indicators, Gini index (`SI.POV.GINI`), unemployment, CPI inflation, and official FX (`PA.NUS.FCRF`). Source: https://data.worldbank.org/
-- **United Nations Statistics Division (UNSD) M49 Standard Country/Area Codes**: Multilingual EN/ES region, subregion, and ISO code mappings replacing `mledoze/countries` (ODbL 1.0). Source: https://unstats.un.org/unsd/methodology/m49/overview/
+- **World Bank Open Data API** (`CC BY 4.0`): Country names (EN/ES), ISO codes, GDP, GDP per capita, population, PPP indicators, Gini index (`SI.POV.GINI`), unemployment, CPI inflation, and official FX (`PA.NUS.FCRF`). Source: https://data.worldbank.org/
+- **United Nations Statistics Division (UNSD) M49 Standard Country/Area Codes**: Multilingual EN/ES names, regions, subregions, and ISO mappings replacing `mledoze/countries` (ODbL 1.0) in both staged and curated tables. Source: https://unstats.un.org/unsd/methodology/m49/overview/
 - **ISO 4217 Maintenance Agency (SIX Group)**: Official currency codes. Source: https://www.six-group.com/en/products-services/financial-information/data-standards.html
-- **U.S. Department of the Treasury — Fiscal Data API (`rates_of_exchange`)** (`US Federal Public Domain, 17 U.S.C. § 105`): Open FX replacements for non-World-Bank currencies (replacing non-redistributable ExchangeRate-API). Source: https://fiscaldata.treasury.gov/
+- **U.S. Department of the Treasury — Fiscal Data API (`rates_of_exchange`)** (`US Federal Public Domain, 17 U.S.C. § 105`): Open FX replacements (as of `2026-09-30`) for non-World-Bank currencies (replacing non-redistributable ExchangeRate-API in both staged and curated files; Palestine uses circulating `ILS = 3.074`). Source: https://fiscaldata.treasury.gov/
 - **U.S. Census Bureau — Annual Survey of State Government Finances (`GS00STATEFIN02`) & State Government Tax Collections (`STC T00`)** (`US Federal Public Domain, 17 U.S.C. § 105`). Source: https://www.census.gov/
 - **U.S. Bureau of Labor Statistics (BLS) CPI-U (`CUUR0000SA0`)** (`US Federal Public Domain, 17 U.S.C. § 105`).
 - **European Central Bank (ECB) Euro Foreign Exchange Reference Rates** (`ECB Reuse Policy`).
 
-## 2. Official National & State Lottery Open-Data Portals
+## 2. Official National & State Lottery Open-Data Portals (`public_facts_only` / Open Public Domain)
 
-Official historical draw records included in Zenodo Core originate directly from state/national lottery agencies and government open-data portals (including `data.ny.gov`, `data.ct.gov`, `datos.gov.co`, Virginia, Texas, Florida, Massachusetts, North Carolina, Washington, California, Colorado, Oregon, Illinois, Ohio, Missouri, Indiana, Kansas, Nebraska, New Jersey, Maryland, Delaware, DC, Maine, Georgia, South Carolina, Tennessee, Kentucky, Louisiana, Puerto Rico, Brightstar/ADM Italy, FDJ France, Veikkaus Finland, Szerencsejáték Hungary, WestLotto & Lotto Bayern Germany, ONCE Spain, Norsk Tipping Norway, Win2day Austria, Loterija Slovenije, Swisslos Switzerland, Santa Casa Portugal, Lotterywest Australia, Singapore Pools, Donghaeng Korea, LONACI Ivory Coast, NLA Ghana, LONATO Togo, LONASE Senegal, LOTENAL Mexico, etc.). Official winning-number sequences are uncopyrightable public historical facts.
+Official historical draw records included in Zenodo Core originate directly from government open-data portals (`data.ny.gov`, `data.ct.gov`, `datos.gov.co`) and official state/national lottery agencies whose terms contain no prohibitive copying/redistribution clause for factual winning numbers (including Virginia, Texas, Massachusetts, California, Oregon, Arizona, Illinois, Minnesota, Wisconsin, Missouri, Indiana, Iowa, Kansas, Nebraska, Oklahoma, Montana, Pennsylvania, Maryland, Delaware, DC, Maine, Vermont/Tri-State, Louisiana, Arkansas, Mississippi, West Virginia, South Carolina, Tennessee, Kentucky, Puerto Rico; delegated official vendor APIs linked directly from Georgia [`gas-v2.p1.awc.lotteryservices.net`], Rhode Island [`ris.p1.awc.lotteryservices.net`], New Mexico [`nmlotterydynamic.sks.com`], and Wyoming [`prod.game-data.gambytservices.com`]; plus international official agencies Brightstar/ADM Italy, FDJ France, Veikkaus Finland, Szerencsejáték Hungary, WestLotto & Lotto Bayern Germany, ONCE Spain, Norsk Tipping Norway, Win2day Austria, Loterija Slovenije, Swisslos Switzerland, Santa Casa Portugal, Lotterywest Australia, Singapore Pools, Donghaeng Korea, LONACI Ivory Coast, NLA Ghana, LONATO Togo, LONASE Senegal, LOTENAL Mexico, etc.). Under our Option-B conservative policy, 11 US state/MUSL hosts with restrictive ToS copying clauses (`OH, MI, FL, SD, NC, CO, CT, ID, NJ, MUSL, WA`) are excluded from Zenodo Core draws across all waves (see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`).
 
-## 3. Open-Licensed Community Draw Datasets (CC0 / CC BY 4.0 / MIT / ISC)
+## 3. Open-Licensed Community Draw Datasets (CC0 / CC BY 4.0 Explicit Data Grants)
 
 - **MBNet Poland (`www.mbnet.com.pl/bazy-losowan`)** — Explicit **`CC0 1.0`** (*"Dane na licencji CC0: wolno je pobierać i wykorzystywać bez ograniczeń"*), 40,823 Polish draw records.
 
-### Hugging Face Datasets (`CC BY 4.0` verified via HuggingFace API)
+### Hugging Face Datasets (`CC BY 4.0` verified via HuggingFace API; 76 LotteryExtreme/LotteryGuru rows stripped from `lottizen`)
 
 | Dataset                                         | License   | URL                                                                           |
 |:------------------------------------------------|:----------|:------------------------------------------------------------------------------|
@@ -37,17 +37,11 @@ Official historical draw records included in Zenodo Core originate directly from
 | `lottopredictions/powerball-results`            | cc-by-4.0 | https://huggingface.co/datasets/lottopredictions/powerball-results            |
 | `lottotayo/pcso-lotto-results`                  | cc-by-4.0 | https://huggingface.co/datasets/lottotayo/pcso-lotto-results                  |
 
-### Permissive Open-License GitHub Repositories (Verified License Covering Data)
+### Open-License GitHub Repositories (Explicit Data-Covering License Only; 6 Code-Only MIT/ISC Repos Excluded)
 
-| Repository                                | License   | URL                                                        |
-|:------------------------------------------|:----------|:-----------------------------------------------------------|
-| `MRJonam91/millionday`                    |           | https://github.com/MRJonam91/millionday                    |
-| `daowa89/lottery-archive`                 |           | https://github.com/daowa89/lottery-archive                 |
-| `erseler/scrap-superloto`                 |           | https://github.com/erseler/scrap-superloto                 |
-| `federicodiluca/la-scimmia-vince`         |           | https://github.com/federicodiluca/la-scimmia-vince         |
-| `pawn002/lotto-research`                  |           | https://github.com/pawn002/lotto-research                  |
-| `remo65588-boop/lottolens-ph-public-data` |           | https://github.com/remo65588-boop/lottolens-ph-public-data |
-| `vietvudanh/vietlott-data`                |           | https://github.com/vietvudanh/vietlott-data                |
+| Repository                                | License   | Attribution & Modifications (CC BY 4.0 §3)                                                        | URL                                                        |
+|:------------------------------------------|:----------|:--------------------------------------------------------------------------------------------------|:-----------------------------------------------------------|
+| `remo65588-boop/lottolens-ph-public-data` | CC-BY-4.0 | PCSO verified snapshot normalized to canonical 16-column `draws` schema; no draw numbers altered. | https://github.com/remo65588-boop/lottolens-ph-public-data |
 
 ## 4. Bibliographic & Archival Media Metadata Pointers
 

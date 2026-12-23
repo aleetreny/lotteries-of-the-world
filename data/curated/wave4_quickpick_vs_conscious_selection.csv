@@ -1,9 +1,9 @@
 iso2,country_name_en,quick_pick_share_pct,manual_pick_share_pct,n_games,n_regimes,total_winning_draws,median_cal_ratio,median_ols_beta_cal,median_spearman_rho
 AT,Austria,50.0,50.0,1,1,1837,1.71,0.255,0.0942
 FR,France,50.0,50.0,1,1,3911,3.48,0.989,0.2116
-PL,Poland,50.0,50.0,4,4,4714,1.365,0.10400000000000001,0.0584
+PL,Poland,50.0,50.0,4,4,4282,1.45,0.10400000000000001,0.060700000000000004
 GB,United Kingdom,52.5,47.5,2,2,1860,1.88,0.3745,0.14315
 CA,Canada,56.5,43.5,2,2,1215,1.6800000000000002,0.213,0.0688
 NZ,New Zealand,61.0,39.0,1,1,145,1.45,0.271,0.032
 KR,South Korea,67.0,29.0,1,1,1165,1.14,0.018,0.0146
-US,United States,75.0,25.0,12,12,8254,2.0,0.10250000000000001,0.07680000000000001
+US,United States,75.0,25.0,12,12,8144,2.0,0.107,0.062
