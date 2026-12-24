@@ -8,16 +8,16 @@ By [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481) (University C
 
 > **Release Status (Local Full Research Build v1.0.0 (Full Archive + Zenodo Core Packaging Ready)):** **0 foreign-key violations across all 42 audited FK edges** spanning **24 canonical tables**, **0 unassigned regimes**, **0 out-of-range main or bonus balls**, **0 known phantom draws passing automated calendar guards**, **0 placeholder-zero winner windows**, **0 SHA-256 tier conflicts**, and **fail-loud automated validation (`pipeline/validate.py`, exit code 0)**. Original compilation, schema, curated tables & documentation are released under **CC BY 4.0**; pipeline & analytical code under **MIT** (see [`LICENSE`](../LICENSE), [`docs/THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), and [`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`](EXCLUSIONS_AND_LICENSE_AUDIT.md)).
 
-## Database Snapshot (`data/db/lottery_atlas.duckdb` — 129.8 MB, 24 Canonical Tables + 3 Derived Statistical Tables + 5 SQL Views)
+## Database Snapshot (`data/db/lottery_atlas.duckdb` — 134.2 MB, 24 Canonical Tables + 3 Derived Statistical Tables + 5 SQL Views)
 
 | Table | Verified Rows | Coverage |
 | --- | ---: | --- |
-| `draws` | **3,132,849** | **3,117,073** primary non-duplicate draws across **573** games and **120** jurisdictions (`1812-12-18` to `2026-12-24`); **355,165** draws with audited `jackpot_winners` across **44** jurisdictions (`jackpot_winners_status` separates complete rollover eras from positive-only historical eras; `is_primary_record` & session-unique `shared_draw_group_id` link shared draws) |
+| `draws` | **3,209,274** | **3,193,442** primary non-duplicate draws across **573** games and **120** jurisdictions (`1812-12-18` to `2026-12-24`); **358,918** draws with audited `jackpot_winners` across **45** jurisdictions (`jackpot_winners_status` separates complete rollover eras from positive-only historical eras; `is_primary_record` & session-unique `shared_draw_group_id` link shared draws) |
 | `countries` | **225** | **223** sovereign states/territories + `INTL` supranational + `JG` World Bank Channel Islands aggregate (`UN M49` + `World Bank CC BY 4.0` EN/ES taxonomy + `ISO 4217` + `US Treasury PD` FX; Namibia `iso2="NA"` — always use `keep_default_na=False` in pandas!) |
 | `operators` | **276** | National, subnational flagship, US state, and supranational lottery operators (incl. `gb_nsandi` benchmark) |
 | `operator_financials` | **1,146** | Multi-year audited sales, prizes paid, good causes & RTP across **64** economies (`GROSS_SALES`, `GGR_REVENUE`, and `SURPLUS_ONLY` strictly separated) |
 | `games` | **583** | Active & historical national/subnational lotteries across all 6 inhabited continents |
-| `game_rule_regimes` | **819** | Historical ball-matrix and ticket-pool windows with audited splits (unknown start dates stored as empty/NULL rather than invented) |
+| `game_rule_regimes` | **822** | Historical ball-matrix and ticket-pool windows with audited splits (unknown start dates stored as empty/NULL rather than invented) |
 | `historical_timeline` | **460** | Global milestones (`-205` to `2028`, with `event_status` separating historical records from scheduled 2028 policy commitments) across **113** jurisdictions |
 | `state_fiscal_capture` | **127** | Decomposed state fiscal capture (**82** sovereign nations/territories + **45** US states; never add sovereign US and 45 state rows together; `capture_identity_status` documents decomposed vs independent totals) |
 | `game_profitability_economics` | **225** | Game & product-category profitability across **42** countries and **68** operators (`is_nested_subcomponent` flagged to prevent double counting) |
@@ -35,8 +35,8 @@ By [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481) (University C
 | `cultural_traditions_catalog` | **190** | Structured national rituals, super-draws, dream-book numerology & superstitions across **126** jurisdictions |
 | `archival_media_manifest` | **343** | Wikimedia Commons open-license **metadata pointers only** (`1558–2026`, **89** jurisdictions; zero image bytes bundled) |
 | `macro_indicators_ppp` | **217** | World Bank PPP GDP/capita, PPP conversion factors, income Gini coefficients, adult & urban demographics |
-| `sources_manifest` | **2,385** | Provenance, SHA-256 checksum & license registry (raw third-party files are pointer-only in Zenodo Core) |
-| *Derived: `draw_statistics`* | **766** | Regime-segmented uniformity, sum & lag-1 diagnostics (`13` main, `0` bonus, `4` sum, `0` lag-1 BH-FDR rejections) |
+| `sources_manifest` | **2,647** | Provenance, SHA-256 checksum & license registry (raw third-party files are pointer-only in Zenodo Core) |
+| *Derived: `draw_statistics`* | **776** | Regime-segmented uniformity, sum & lag-1 diagnostics (`13` main, `2` bonus, `4` sum, `0` lag-1 BH-FDR rejections) |
 | *Bibliography CSV* | **296** | API-verified scholarly corpus (`1954–2026`: 249 journal articles, 38 preprints, 9 books/other; `abstract_snippet` removed for copyright compliance) |
 
 ## Documentation & Research Reports

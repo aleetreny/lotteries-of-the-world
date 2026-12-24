@@ -50,8 +50,32 @@ RULES = [  # game_id, regime_id, desde, hasta, k, n
     ("lk_jayoda", "r00", "2021-04-05", "2023-06-26", 4, 70), ("lk_jayoda", "r01", "2023-06-27", "", 4, 68),
     ("lk_super_ball", "r00", "2021-04-01", "2025-02-20", 4, 77), ("lk_super_ball", "r01", "2025-02-21", "", 4, 80),
     ("us_or_megabucks", "r00", "1989-11-01", "1990-01-05", 6, 42), ("us_or_megabucks", "r01", "1990-01-06", "2001-06-04", 6, 44),
+    ("co_baloto_revancha", "r00", "2012-10-20", "2017-04-19", 6, 45), ("co_baloto_revancha", "r01", "2017-04-20", "", 5, 43),
+    ("us_mn_gopher_5", "r00", "2005-08-30", "2005-09-22", 5, 42), ("us_mn_gopher_5", "r01", "2005-09-23", "", 5, 47),
+    ("us_sc_palmetto_cash_5", "r00", "2002-06-21", "2005-02-13", 5, 36), ("us_sc_palmetto_cash_5", "r01", "2005-02-14", "2024-03-17", 5, 38),
+    ("uy_5_de_oro", "r02", "1998-01-01", "2014-03-18", 5, 44), ("uy_5_de_oro", "r03", "2014-03-19", "", 5, 48),
+    ("do_leidsa_loto_mas", "r01", "1997-11-01", "2024-02-09", 6, 38), ("do_leidsa_loto_mas", "r02", "2024-02-10", "", 6, 40),
     ("us_id_weekly_grand", "r01", "2011-08-20", "2024-06-22", 5, 32),
 ]
+
+
+def no_echoes(df, old, digits):
+    """Quita los sorteos nuevos que solo repiten el de uno a tres días antes: webs que enseñan el último resultado los días sin sorteo."""
+    seen = defaultdict(set)
+    for r in old.values():
+        seen[r[1], tuple(sorted(nums(r[3])))].add(str(r[2])[:10])
+    for g, m, d in zip(df.game_id, df.main_numbers, df.draw_date):
+        seen[g, tuple(sorted(nums(m)))].add(d)
+    echo = []
+    for i, did, g, m, d in zip(df.index, df.draw_id, df.game_id, df.main_numbers, df.draw_date):
+        k = tuple(sorted(nums(m)))
+        if did in old or g in digits or len(k) < 5:
+            continue
+        day = date.fromisoformat(d)
+        if any(str(day - timedelta(x)) in seen[g, k] for x in (1, 2, 3)):
+            echo.append(i)
+    print("ecos del sorteo anterior, fuera:", df.loc[echo].groupby("game_id").size().to_dict())
+    return df.drop(index=echo)
 
 
 def rules_and_years(con, df):
@@ -76,7 +100,10 @@ def rules_and_years(con, df):
         lo = x.draw_date.min()
         if first and lo < first:
             top = max((max(nums(m), default=0) for m, d in zip(x.main_numbers, x.draw_date) if d < first), default=0)
-            longer.append((g, first, lo, top, rs.main_max_val.iloc[0]))
+            kn = sum(len(nums(m)) for m, d in zip(x.main_numbers, x.draw_date) if d < first)
+            pool = float(rs.main_max_val.iloc[0]) if pd.notna(rs.main_max_val.iloc[0]) else 0
+            chance = (top / pool) ** kn if pool and fam.mechanic_family.get(g) != "digits_draw" else 1      # ¿es normal no haber visto los más altos?
+            longer.append((g, first, lo, top, pool, "OJO: quizá otra fórmula" if chance < .01 else ""))
             reg.loc[rs.index[0], "effective_from"] = lo
             out.append({"regime_id": rs.regime_id.iloc[0], "game_id": g, "effective_from": lo, "effective_to": rs.effective_to.iloc[0]})
             rs = reg[reg.game_id == g].sort_values("effective_from")
@@ -110,6 +137,8 @@ def main():
     con = duckdb.connect(str(BASE), read_only=True)
     banned = banned_sources()
     url = dict(con.execute("select source_id,url from sources_manifest").fetchall())
+    drawn = {r[0] for r in con.execute("select distinct source_id from draws").fetchall()}
+    banned_hosts = {host_of(url.get(s, "")).removeprefix("www.") for s in banned if s in drawn}
     digits = {g for (g,) in con.execute("select game_id from games where mechanic_family='digits_draw'").fetchall()}
     key = lambda g, m, t: (nums(m) if g in digits else tuple(sorted(nums(m)))) or tuple(nums(t))
     cand = []
@@ -118,10 +147,20 @@ def main():
         m = pd.read_csv(p / "sources_manifest.csv", dtype=str, keep_default_na=False)
         rights = {str(r.iloc[0]).removeprefix("www."): r.iloc[1] for _, r in pd.read_csv(p / "rights.csv", dtype=str, keep_default_na=False).iterrows()}
         u = dict(zip(m.source_id, m.url))
+        info = m.set_index("source_id")
+        out = set()
         for s in d.source_id.unique():
             h = host_of(u[s])
-            if rights.get(h.removeprefix("www.")) == "restricted" or s in banned:
+            if s in banned:
                 raise SystemExit(f"{p.name}: {s} viene de una fuente que prohíbe republicar ({h})")
+            if rights.get(h.removeprefix("www.")) == "restricted" or h.removeprefix("www.") in banned_hosts:
+                # una copia de archivo de cuando la web aún no tenía esa prohibición sí vale; el colector lo deja escrito y probado en license_or_terms
+                old_page = "web.archive.org" in u[s] and info.zenodo_tier[s] == "public_facts_only" and "silent_or_unclear" in info.license_or_terms[s]
+                if not old_page:
+                    out.add(s)
+        if out:
+            print(p.name, "fuera, su fuente prohíbe republicar:", d[d.source_id.isin(out)].groupby("game_id").size().to_dict())
+            d = d[~d.source_id.isin(out)]
         rank = {s: 2 if any(t in host_of(u[s]) for t in THIRD) else 0 for s in d.source_id.unique()}
         cand.append((p.name, d.assign(_rank=d.source_id.map(rank), _url=d.source_id.map(u)), m))
     al = pd.concat([d for _, d, _ in cand], ignore_index=True)
@@ -145,8 +184,18 @@ def main():
     stats = defaultdict(Counter)
     groups = defaultdict(list)
     cols = list(al.columns)
+    I, G, D, M, T, L = (cols.index(c) for c in ("draw_id", "game_id", "draw_date", "main_numbers", "ticket_number_str", "extra_label"))
+    moved = Counter()
     for t in zip(*(al[c].tolist() for c in cols)):
-        groups[t[cols.index("draw_id")]].append(t)
+        # cada fuente numera a su manera los sorteos de un mismo día: si esa combinación ya está ese día con otro número de orden, es esa fila
+        if t[G] not in digits and t[G] not in SESSION_FIXED:
+            k = key(t[G], t[M], t[T])
+            e, same = old.get(t[I]), at.get((t[G], str(t[D])[:10], k))
+            if len(k) >= 4 and same and same[0] != t[I] and (e is None or key(t[G], e[3], e[5]) != k):
+                moved[t[G]] += 1
+                t = t[:I] + (same[0],) + t[I + 1:]
+        groups[t[I]].append(t)
+    print("emparejados por sus números y no por el orden:", dict(moved))
     for did, ts in groups.items():
         recs = [dict(zip(cols, t)) for t in ts]
         r = recs[0]
@@ -204,12 +253,21 @@ def main():
     other = (df.jackpot_currency != "") & (df.jackpot_currency != df.game_id.map(money)) & (df.draw_date >= "2009")
     df.loc[other, ["jackpot_local", "jackpot_currency"]] = [float("nan"), ""]      # el bote en la moneda de otro país participante
     print("botes en otra moneda, fuera:", df[other].groupby("game_id").size().to_dict())
+    df = no_echoes(df, old, digits)
+    same = {r for (r,) in con.execute("select game_id from game_rule_regimes where bonus_pick_m>0 group by 1 having bool_and(bonus_from_same_pool)").fetchall()}
+    twice = [g in same and bool(set(nums(m)) & set(nums(b))) for g, m, b in zip(df.game_id, df.main_numbers, df.bonus_numbers)]
+    df.loc[twice, "bonus_numbers"] = ""      # del mismo bombo no puede salir dos veces: la bola extra está mal
     df, regimes, years = rules_and_years(con, df)
     man = pd.concat([m for _, _, m in cand], ignore_index=True).drop_duplicates("source_id")
     man = man[man.source_id.isin(set(df.source_id))]
     OUT.mkdir(parents=True, exist_ok=True)
     df[SCHEMAS["draws"]].to_parquet(OUT / "draws.parquet", index=False)
     man[SCHEMAS["sources_manifest"]].assign(agent_slug=OUT.name).to_csv(OUT / "sources_manifest.csv", index=False)
+    # filas de la base que son de otro juego: Illinois Lotto 7 (7 de 39, miércoles) copiado como Lotto con una bola menos
+    lotto = {x[:10] for x in df[(df.game_id == "us_il_lotto") & df.source_id.str.startswith("w6_wb_")].draw_date}
+    wrong = [r[0] for r in old.values() if r[1] == "us_il_lotto" and lotto and "1987-04-22" <= str(r[2])[:10] <= "1988-05-04" and str(r[2])[:10] not in lotto]
+    pd.DataFrame({"draw_id": wrong, "motivo": "no es de este juego: falta en el archivo oficial de esos años"}).to_csv(OUT / "remove_draws.csv", index=False)
+    print("filas de la base que sobran:", len(wrong))
     regimes.reindex(columns=SCHEMAS["game_rule_regimes"]).to_csv(OUT / "game_rule_regimes.csv", index=False)
     years.reindex(columns=SCHEMAS["games"]).to_csv(OUT / "games.csv", index=False)
     pd.DataFrame(conflicts, columns="draw_id que_pasa fuente_anterior antes fuente_nueva ahora".split()).to_csv(OUT / "conflicts.csv", index=False)

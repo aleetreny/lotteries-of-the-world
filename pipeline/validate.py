@@ -211,8 +211,9 @@ def run_validation(
                   OR (
                       d.regime_id NOT IN (
                           'ar_loto_plus_r01','ar_loto_plus_r02','hr_loto_7_r01','es_bonoloto_r02',
-                          'do_leidsa_loto_mas_r02','il_lotto_r05','il_lotto_r09','ca_ontario_megadice_r01',
-                          'es_lototurf_r02','us_ri_wild_money_r01','ch_swiss_lotto_r02','vn_vietlott_power_655_r01'
+                          'do_leidsa_loto_mas_r01','do_leidsa_loto_mas_r02','il_lotto_r05','il_lotto_r09','ca_ontario_megadice_r01',
+                          'es_lototurf_r02','us_ri_wild_money_r01','ch_swiss_lotto_r02','vn_vietlott_power_655_r01',
+                          'aw_lotto_5_r01','aw_mini_mega_r01'  -- la prensa de Aruba no siempre publicaba la bola extra (2016-2026)
                       )
                       AND (d.bonus_numbers IS NULL OR d.bonus_numbers = ''
                            OR try_cast(d.bonus_numbers AS INT[]) IS NULL

@@ -1,8 +1,8 @@
 draw_mechanism_type,n_regimes,n_games,total_draws,median_reduced_chi2,mean_reduced_chi2,pct_nominal_p05,n_nominal_p05,n_fdr_reject
 manual_blind_urn_historical,4,2,108753,1.066,1.0564,25.0,1,0
-hybrid_physical_to_rng,57,28,338540,1.099,1.2922,17.54,10,4
+hybrid_physical_to_rng,57,28,339757,1.099,1.2919,19.3,11,4
 wooden_boxwood_brass_drum,6,3,349,1.4156,1.271,16.67,1,0
-pneumatic_air_mix,210,128,1018266,1.0129,1.0763,11.43,24,6
-digital_rng,47,39,264969,0.9699,1.1585,10.64,5,1
-gravity_pick_drum,106,53,163184,0.9946,1.0716,7.55,8,1
+pneumatic_air_mix,213,128,1025720,1.0212,1.0788,11.27,24,6
+digital_rng,48,39,265250,0.9736,1.1568,10.42,5,1
+gravity_pick_drum,107,54,166168,0.9917,1.0727,7.48,8,1
 hardware_quantum_rng,2,2,16060,1.0704,1.0704,0.0,0,0

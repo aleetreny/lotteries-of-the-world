@@ -16,7 +16,7 @@ Every national lottery in the world: its games, its history, its customs, its mo
 | --- | --- |
 | **223** countries and territories | who runs the lottery, since when, and where it is banned |
 | **583** games | rules, odds, prices and how they changed |
-| **3,117,073** draws counted | from 1812 to today, checked for lucky numbers (there are none) |
+| **3,193,442** draws counted | from 1812 to today, checked for lucky numbers (there are none) |
 | **460** moments in history | from Han China to the present |
 | **190** customs | dream books, singing children, unlucky numbers |
 | **100** famous cases | frauds, flukes and people who did the maths |
@@ -70,7 +70,7 @@ Made by [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481), Univers
 ## The data, and what differs from place to place
 
 - **Zenodo** holds the version to cite and reuse: the full database with the 681,054 draws from 118 games that can be redistributed freely.
-- **The website** shows figures worked out from all 3,117,073 draws, and lists 2,997,193 of them one by one. The rest come from sources that forbid republishing their results, so those games show their statistics and a link to the source.
+- **The website** shows figures worked out from all 3,193,442 draws, and lists 3,147,029 of them one by one. The rest come from sources that forbid republishing their results, so those games show their statistics and a link to the source.
 - **[`data/curated/`](data/curated)** has the tables as CSV, without the individual draws.
 
 Tables, checks and known limits are in the [dataset guide](docs/DATASET.md), the [codebook](docs/CODEBOOK.md) and the [data card](docs/DATACARD.md). How each source was judged is in the [licence audit](docs/EXCLUSIONS_AND_LICENSE_AUDIT.md).

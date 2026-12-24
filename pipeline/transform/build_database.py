@@ -817,6 +817,11 @@ def build_draws(
     # Remove verified mirror copy-paste duplicate lv_keno_2014-06-15_2 & upstream-mixed ba_loto_5
     all_draws = all_draws[(all_draws["draw_id"] != "lv_keno_2014-06-15_2") & (all_draws["game_id"] != "ba_loto_5")].copy()
 
+    # Filas que el archivo oficial desmiente (las lista agent_w6_official_recovery/build_staged.py)
+    wrong_csv = staged_root / "agent_w6_official_recovery" / "remove_draws.csv"
+    if wrong_csv.exists():
+        all_draws = all_draws[~all_draws["draw_id"].isin(set(pd.read_csv(wrong_csv)["draw_id"]))].copy()
+
     # Coalesce duplicate draw_ids (preferring official primary source, requiring exact game/date/outcome/currency match,
     # and explicitly logging every field-level donor source_id in supplemental_source_ids — R01 + M07!)
     dup_mask = all_draws.duplicated(subset=["draw_id"], keep=False)

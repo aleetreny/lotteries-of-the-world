@@ -5,44 +5,44 @@
 - **Creator:** Alejandro Treny Ortega (University College London, ORCID `0009-0006-5270-0481`).
 - **Version & Release Date:** `1.0.0` (`2026-12-22`).
 - **Licenses:** Curated dataset tables & documentation under **CC BY 4.0**; pipeline & analytical code under **MIT** (see `LICENSE` and `docs/THIRD_PARTY_NOTICES.md`).
-- **Build Mode:** `local_full` (`3,132,849` draw rows [`3,117,073` primary non-duplicate draws] across `573` games and `120` jurisdictions, `1812-12-18` to `2026-12-24`; `355,165` draws with non-null `jackpot_winners` across `44` jurisdictions).
+- **Build Mode:** `local_full` (`3,209,274` draw rows [`3,193,442` primary non-duplicate draws] across `573` games and `120` jurisdictions, `1812-12-18` to `2026-12-24`; `358,918` draws with non-null `jackpot_winners` across `45` jurisdictions).
 
 ## 2. Geographic Coverage & Sampling Skew
 
 Users should account for strong geographic concentration in the historical draw archive:
-- **United States Share:** US federal/multi-state and state lotteries account for **`1,972,577` draws (`63.0%` of total rows)** because daily multi-session Pick 3 / Pick 4 / Keno games generate 365–1,095 draws/year and US states publish long open-data archives.
-- **Thin-Coverage Jurisdictions & Games:** `24` of `120` draw jurisdictions have `<= 100` draws in this build, and `60` of `573` games have `<= 31` draws. Cross-country statistical summaries should weight or stratify by game/regime rather than pooling raw draw counts.
+- **United States Share:** US federal/multi-state and state lotteries account for **`1,977,706` draws (`61.6%` of total rows)** because daily multi-session Pick 3 / Pick 4 / Keno games generate 365–1,095 draws/year and US states publish long open-data archives.
+- **Thin-Coverage Jurisdictions & Games:** `19` of `120` draw jurisdictions have `<= 100` draws in this build, and `41` of `573` games have `<= 31` draws. Cross-country statistical summaries should weight or stratify by game/regime rather than pooling raw draw counts.
 - **Single-Source vs. Dual-Source Draw Verification:** Routine historical draw series generally rest on a single official or open-license feed; independent second-source checks have been executed for major statistical anomalies (`ca_ontario_daily_keno` vs `ca.lottonumbers.com` [7,964/7,966], plus a **partial sampled-window** check of `ca_quebec_banco` vs official Loto-Québec [`2,923 / 7,305` draws across 8 sampled years inside `1994–2013` (`1994, 1995, 2000, 2005, 2008, 2010, 2012, 2013`) plus `730` post-window draws in `2015` and `2018` = `3,653 / 3,653` exact matches — partial-window check, not full-window coverage]). Additional forensic dossiers in `research/WAVE3_ANOMALY_FORENSIC_VERIFICATION.md` and `research/WAVE4_NEW_ANOMALIES_FORENSICS.md` covering held-out local-only draw series (`de_spiel_77` vs `dielottozahlende.net` [1,278/1,278], `cn_dlt` vs archived `500.com` [962/962], `lt_jega` vs `loterijos.net`, `ua_keno` vs `lotorezultaty.com.ua` [9,385/9,386], and single-source `au_super_66`, `ci_loto_bonheur_5_90`, and `lv_keno`) require the local research archive (`local_full`) for direct row-level reproduction.
 
 ### Top 25 Jurisdictions by Draw Volume in This Build
 
 | iso2   |   n_draws |   n_games |   pct_of_draws | first_draw   | last_draw   |
 |:-------|----------:|----------:|---------------:|:-------------|:------------|
-| US     |   1972577 |       183 |          62.96 | 1975-05-22   | 2026-12-24  |
-| CA     |    169652 |        39 |           5.42 | 1982-06-12   | 2026-12-19  |
-| IT     |    116891 |         4 |           3.73 | 1871-01-07   | 2026-12-21  |
-| MX     |     61145 |        12 |           1.95 | 1984-08-19   | 2026-12-23  |
-| PL     |     50682 |         7 |           1.62 | 1957-01-27   | 2026-12-22  |
-| CN     |     39609 |         8 |           1.26 | 2002-01-01   | 2026-12-22  |
-| BR     |     34567 |        10 |           1.1  | 1962-09-15   | 2026-12-21  |
-| DE     |     29879 |         5 |           0.95 | 1955-10-09   | 2026-12-23  |
-| FI     |     29866 |         4 |           0.95 | 1971-01-10   | 2026-12-22  |
-| FR     |     27790 |         4 |           0.89 | 1976-05-19   | 2026-12-23  |
-| LV     |     27685 |         3 |           0.88 | 2000-01-08   | 2026-12-06  |
-| ES     |     27471 |         7 |           0.88 | 1812-12-18   | 2026-12-22  |
-| NZ     |     25805 |         3 |           0.82 | 1987-08-01   | 2026-12-22  |
-| TW     |     25428 |         6 |           0.81 | 2003-04-07   | 2026-12-22  |
-| UA     |     24764 |         4 |           0.79 | 2001-04-11   | 2026-12-23  |
-| AU     |     24214 |         7 |           0.77 | 1986-11-08   | 2026-12-22  |
-| SK     |     23902 |         4 |           0.76 | 1957-04-28   | 2026-12-21  |
-| PH     |     23618 |         9 |           0.75 | 2008-01-02   | 2026-12-23  |
-| GR     |     23190 |         4 |           0.74 | 2000-01-01   | 2026-12-22  |
-| LT     |     23018 |         2 |           0.73 | 1996-09-25   | 2026-12-21  |
-| BE     |     22381 |         3 |           0.71 | 1978-02-04   | 2026-12-21  |
-| HU     |     20616 |         5 |           0.66 | 1957-03-09   | 2026-12-21  |
-| IE     |     20547 |         3 |           0.66 | 1988-04-16   | 2026-12-21  |
-| JP     |     19181 |         7 |           0.61 | 1980-12-31   | 2026-12-24  |
-| PR     |     17041 |         6 |           0.54 | 2018-06-15   | 2026-12-21  |
+| US     |   1977706 |       183 |          61.62 | 1975-05-22   | 2026-12-24  |
+| CA     |    169652 |        39 |           5.29 | 1982-06-12   | 2026-12-19  |
+| IT     |    116891 |         4 |           3.64 | 1871-01-07   | 2026-12-21  |
+| MX     |     61145 |        12 |           1.91 | 1984-08-19   | 2026-12-23  |
+| PH     |     57320 |         9 |           1.79 | 2007-01-03   | 2026-12-24  |
+| PL     |     50682 |         7 |           1.58 | 1957-01-27   | 2026-12-22  |
+| CN     |     39609 |         8 |           1.23 | 2002-01-01   | 2026-12-22  |
+| BR     |     34567 |        10 |           1.08 | 1962-09-15   | 2026-12-21  |
+| DE     |     29879 |         5 |           0.93 | 1955-10-09   | 2026-12-23  |
+| FI     |     29866 |         4 |           0.93 | 1971-01-10   | 2026-12-22  |
+| FR     |     27790 |         4 |           0.87 | 1976-05-19   | 2026-12-23  |
+| LV     |     27685 |         3 |           0.86 | 2000-01-08   | 2026-12-06  |
+| ES     |     27484 |         7 |           0.86 | 1812-12-18   | 2026-12-23  |
+| NZ     |     25805 |         3 |           0.8  | 1987-08-01   | 2026-12-22  |
+| TW     |     25428 |         6 |           0.79 | 2003-04-07   | 2026-12-22  |
+| UA     |     24764 |         4 |           0.77 | 2001-04-11   | 2026-12-23  |
+| AU     |     24214 |         7 |           0.75 | 1986-11-08   | 2026-12-22  |
+| SK     |     23902 |         4 |           0.74 | 1957-04-28   | 2026-12-21  |
+| GR     |     23190 |         4 |           0.72 | 2000-01-01   | 2026-12-22  |
+| LT     |     23018 |         2 |           0.72 | 1996-09-25   | 2026-12-21  |
+| BE     |     22381 |         3 |           0.7  | 1978-02-04   | 2026-12-21  |
+| HU     |     20616 |         5 |           0.64 | 1957-03-09   | 2026-12-21  |
+| IE     |     20547 |         3 |           0.64 | 1988-04-16   | 2026-12-21  |
+| JP     |     19181 |         7 |           0.6  | 1980-12-31   | 2026-12-24  |
+| PR     |     17041 |         6 |           0.53 | 2018-06-15   | 2026-12-21  |
 
 ## 3. Methodological Scope & Analytical Caveats
 
