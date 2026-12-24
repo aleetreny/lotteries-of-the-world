@@ -41,10 +41,70 @@ def _parse_int_list(s: Any) -> list[int]:
     return []
 
 
-def _parse_draw_num_sort_key(val: Any) -> tuple[int, str]:
+def _parse_draw_num_sort_key(val: Any) -> tuple[int, int, str]:
+    """Return (has_numeric_flag, numeric_val, raw_str) where has_numeric_flag=0 if numeric else 1."""
     s = str(val or "").strip()
     m = re.match(r"^(\d+)", s)
-    return (int(m.group(1)), s) if m else (10**9, s)
+    return (0, int(m.group(1)), s) if m else (1, 10**9, s)
+
+
+_SESSION_MINUTES: dict[str, int] = {
+    "morning": 540, "am": 540, "early": 540, "early_bird": 540, "early bird": 540,
+    "breakfast": 540, "coffee": 540, "r": 540, "am_draw": 540, "1": 540,
+    "midday": 780, "day": 780, "noon": 780, "matinee": 780, "lunch": 780, "d": 780,
+    "afternoon": 960, "drive": 960, "mid-afternoon": 960, "rush": 960,
+    "evening": 1140, "eve": 1140, "prime": 1140, "v": 1140, "pm": 1140,
+    "night": 1350, "late": 1350, "late_night": 1350, "late night": 1350, "after_hours": 1350, "midnight": 1410,
+}
+
+
+def _parse_clock_minutes(s: str) -> int | None:
+    """Parse clock strings like '01:00 PM', '7:50pm', '10pm', '14:30' into minutes since midnight (0..1439)."""
+    txt = str(s or "").strip().lower()
+    if not txt:
+        return None
+    m12 = re.match(r"^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$", txt)
+    if m12:
+        hr = int(m12.group(1))
+        mn = int(m12.group(2) or 0)
+        ap = m12.group(3)
+        if hr == 12:
+            hr = 0
+        if ap == "pm":
+            hr += 12
+        return hr * 60 + mn
+    m24 = re.match(r"^(\d{1,2}):(\d{2})$", txt)
+    if m24:
+        return int(m24.group(1)) * 60 + int(m24.group(2))
+    return None
+
+
+def _extract_intraday_minutes(extra_label: Any) -> int | None:
+    """Extract chronological intraday minute offset from extra_label JSON draw_time or session (M04)."""
+    txt = str(extra_label or "").strip()
+    if not txt:
+        return None
+    try:
+        obj = json.loads(txt)
+    except Exception:
+        obj = None
+    if isinstance(obj, dict):
+        for key in ("draw_time", "time", "session_time"):
+            if obj.get(key):
+                cm = _parse_clock_minutes(str(obj[key]))
+                if cm is not None:
+                    return cm
+        sess = str(obj.get("session") or obj.get("draw_name") or "").strip().lower()
+        if sess:
+            cm = _parse_clock_minutes(sess)
+            if cm is not None:
+                return cm
+            if sess in _SESSION_MINUTES:
+                return _SESSION_MINUTES[sess]
+            for kw, mins in (("morning", 540), ("midday", 780), ("noon", 780), ("day", 780), ("afternoon", 960), ("evening", 1140), ("night", 1350)):
+                if kw in sess:
+                    return mins
+    return None
 
 
 def _extract_wheel(extra_label: Any) -> str:
@@ -229,17 +289,29 @@ def analyze_matrix_regime(
         theo_adj_mean = np.nan
     pct_draws_with_consec = float(100.0 * np.mean(adj_counts > 0))
 
-    # 4. Lag-1 ball repeat across consecutive chronological draws using TRANSFORMED arrays (C06!)
-    #    Proper numeric draw_number tie-breaking & within-wheel isolation for Italian Ruote (C06!)
+    # 4. Lag-1 ball repeat across consecutive chronological draws using TRANSFORMED arrays (C06 + M04!)
+    #    Strict chronological ordering: wheel -> draw_date -> parsed intraday time/session -> numeric draw_number.
+    #    Exclude unresolvable same-day ties (identical date, no numeric draw_number, identical/missing intraday time)
+    #    rather than inventing an alphabetical draw_id order!
     sub_in = sub_df.loc[in_idx].copy()
     sub_in["_wheel"] = sub_in["extra_label"].map(_extract_wheel)
     sub_in["_dn_key"] = sub_in["draw_number"].map(_parse_draw_num_sort_key)
-    sub_in = sub_in.sort_values(["_wheel", "draw_date", "_dn_key", "draw_id"])
+    sub_in["_intra_min"] = sub_in["extra_label"].map(_extract_intraday_minutes)
+    sub_in["_has_dn"] = sub_in["_dn_key"].map(lambda x: x[0] == 0)
+    sub_in["_dn_num"] = sub_in["_dn_key"].map(lambda x: x[1])
+    sub_in["_intra_sort"] = sub_in["_intra_min"].map(lambda x: int(x) if pd.notna(x) else 10**9)
+    sub_in = sub_in.sort_values(["_wheel", "draw_date", "_intra_sort", "_dn_num", "draw_id"])
     repeats_list: list[int] = []
     for _wh, wgrp in sub_in.groupby("_wheel", sort=False):
-        chron_sets = [set(transformed_by_idx[idx]) for idx in wgrp.index]
-        for a, b in zip(chron_sets, chron_sets[1:]):
-            repeats_list.append(len(a & b))
+        rows_meta = list(zip(wgrp.index, wgrp["draw_date"], wgrp["_has_dn"], wgrp["_dn_num"], wgrp["_intra_min"]))
+        for (idx_a, dt_a, hdn_a, dn_a, im_a), (idx_b, dt_b, hdn_b, dn_b, im_b) in zip(rows_meta, rows_meta[1:]):
+            # Skip unresolvable same-day tie where neither intraday time nor numeric draw_number orders the pair
+            if dt_a == dt_b:
+                time_ordered = (pd.notna(im_a) and pd.notna(im_b) and im_a != im_b)
+                dn_ordered = (hdn_a and hdn_b and dn_a != dn_b)
+                if not (time_ordered or dn_ordered):
+                    continue
+            repeats_list.append(len(set(transformed_by_idx[idx_a]) & set(transformed_by_idx[idx_b])))
     repeats = np.array(repeats_list, dtype=float)
     obs_lag1_mean = float(np.mean(repeats)) if len(repeats) > 0 else np.nan
     if is_bingo5 and len(repeats) > 0:

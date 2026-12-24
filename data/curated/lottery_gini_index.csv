@@ -8,7 +8,7 @@ fr_loto,FR,France,Europe,FDJ Loto,matrix_plus_bonus,True,9,pool_share_rescaled_p
 ee_keno,EE,Estonia,Europe,Estonia Keno 20/64 (Eesti Loto),keno_style,False,7,fixed_table_exact,exact_fixed_table,,819855,5.914,4.88,16.989,0.6073,0.93328,55.0,0.0,30.7,52465.87,
 lv_keno,LV,Latvia,Europe,Latvia Keno 20/62 (Latvijas Loto),keno_style,False,6,fixed_table_exact,exact_fixed_table,,581951,5.765,18.55,17.2368,0.6556,0.94064,55.0,23.0,34.0,46682.3,
 sk_keno_10,SK,Slovak Republic,Europe,Slovakia TIPOS KENO 10 (20/80),keno_style,False,7,fixed_table_exact,exact_fixed_table,,8911711,6.95,4.12,11.0451,0.5035,0.94516,55.0,0.0,23.8,49303.09,
-br_lotofacil,BR,Brazil,Americas,Lotofacil,matrix_draw,True,5,pool_share_exact,exact_full_pool,99.21,3268760,6.514,34.97,10.5889,0.4927,0.94628,43.35,30.0,50.3,23433.29,
+br_lotofacil,BR,Brazil,Americas,Lotofacil,matrix_draw,True,5,pool_share_rescaled_partial,partial_rescaled_approx,99.21,3268760,6.514,34.97,10.5889,0.4927,0.94628,43.35,30.0,50.3,23433.29,Rescaled from partial pool-share table (99.2% of prize pool covered; omitted lower-tier mass)
 es_el_gordo_navidad,ES,Spain,Europe,El Gordo de Navidad (Spanish Christmas Lottery),passive_raffle_ticket,True,17,pool_share_exact,exact_full_pool,100.0,100000,5.0,28.57,15.304,0.6762,0.95044,70.0,20.0,33.4,59964.25,
 gb_thunderball,GB,United Kingdom,Europe,UK National Lottery Thunderball,matrix_plus_bonus,False,9,pool_share_exact,exact_full_pool,100.0,8060598,6.906,11.73,8.0752,0.4057,0.95201,52.0,0.0,32.4,64693.12,
 be_keno,BE,Belgium,Europe,Belgian Keno 20/70 (Loterie Nationale),keno_style,False,7,fixed_table_exact,exact_fixed_table,,2147181,6.332,22.16,13.5441,0.6523,0.95291,55.0,0.0,26.8,74815.81,
@@ -61,13 +61,13 @@ sk_loto,SK,Slovak Republic,Europe,Slovakia TIPOS LOTO 6/49,matrix_plus_bonus,Tru
 do_leidsa_loto_mas,DO,Dominican Republic,Americas,LEIDSA Loto / Super Loto Mas,matrix_plus_bonus,True,4,pool_share_exact,exact_full_pool,100.0,3838380,6.584,46.88,3.3426,0.7678,0.99224,,25.0,39.0,28721.1,
 ch_swiss_lotto,CH,Switzerland,Europe,Swiss Lotto,matrix_plus_bonus,True,8,pool_share_exact,exact_full_pool,100.0,31474716,7.498,38.64,2.9065,0.7667,0.99322,53.0,35.0,33.5,102567.23,
 se_lotto,SE,Sweden,Europe,Swedish Lotto 7/35,matrix_plus_bonus,True,5,pool_share_exact,exact_full_pool,100.0,6724520,6.828,35.0,1.8261,0.6292,0.99323,45.0,0.0,29.3,73346.53,
-sg_toto,SG,Singapore,Asia,Singapore Pools TOTO,matrix_plus_bonus,True,7,pool_share_exact,exact_full_pool,99.16,13983816,7.146,38.32,1.8638,0.6419,0.99333,54.0,0.0,,163353.99,
+ie_lotto,IE,Ireland,Europe,Irish Lotto,matrix_plus_bonus,True,8,pool_share_rescaled_partial,partial_rescaled_approx,79.6,8145060,6.911,59.32,3.937,0.8299,0.9933,54.0,0.0,29.0,146527.78,Rescaled from partial pool-share table (79.6% of prize pool covered; omitted lower-tier mass)
+sg_toto,SG,Singapore,Asia,Singapore Pools TOTO,matrix_plus_bonus,True,7,pool_share_rescaled_partial,partial_rescaled_approx,99.16,13983816,7.146,38.32,1.8638,0.6419,0.99333,54.0,0.0,,163353.99,Rescaled from partial pool-share table (99.2% of prize pool covered; omitted lower-tier mass)
 za_lotto,ZA,South Africa,Africa,South Africa Lotto,matrix_plus_bonus,True,8,pool_share_exact,exact_full_pool,100.0,20358520,7.309,33.36,2.6144,0.7499,0.99346,48.0,0.0,54.1,16539.56,
 us_powerball,US,United States,Americas,Powerball,matrix_plus_bonus,True,9,pool_share_exact,exact_full_pool,100.0,292201338,8.466,68.01,4.0214,0.8383,0.9935,50.0,37.0,41.8,90026.52,
 dk_lotto,DK,Denmark,Europe,Danish Lotto 7/36,matrix_plus_bonus,True,5,pool_share_exact,exact_full_pool,100.0,8347680,6.922,52.62,1.6366,0.6339,0.99401,45.0,0.0,29.9,84733.31,
 kr_lotto_645,KR,"Korea, Rep.",Asia,Lotto 6/45,matrix_plus_bonus,True,5,pool_share_exact,exact_full_pool,100.0,8145060,6.911,47.93,2.3834,0.7542,0.99414,50.0,33.0,32.9,63440.91,
 pl_lotto,PL,Poland,Europe,Polish Lotto 6/49,matrix_draw,True,4,pool_share_exact,exact_full_pool,100.0,13983816,7.146,44.0,1.8638,0.6974,0.99436,51.0,10.0,28.5,54591.45,
-ie_lotto,IE,Ireland,Europe,Irish Lotto,matrix_plus_bonus,True,8,pool_share_rescaled_partial,partial_rescaled_approx,79.6,8145060,6.911,59.32,3.3603,0.8437,0.99475,54.0,0.0,29.0,146527.78,Rescaled from partial pool-share table (79.6% of prize pool covered; omitted lower-tier mass)
 my_sports_toto_650,MY,Malaysia,Asia,Star Toto 6/50,matrix_plus_bonus,False,7,pool_share_exact,exact_full_pool,100.0,15890700,7.201,46.08,1.7579,0.7388,0.99541,55.0,0.0,40.7,41528.9,
 bg_toto_6_49,BG,Bulgaria,Europe,Bulgaria Toto 2 6/49,matrix_draw,True,4,pool_share_exact,exact_full_pool,100.0,13983816,7.146,57.5,1.8638,0.7573,0.99548,50.0,0.0,39.5,44675.21,
 lv_dzokers,LV,Latvia,Europe,Latvia Dzokers (6-Digit),digits_draw,False,5,fixed_table_exact,exact_fixed_table,,1000000,6.0,33.56,1.0,0.653,0.99653,50.0,23.0,34.0,46682.3,

@@ -1975,7 +1975,7 @@ TIMELINE_EVENTS: list[dict[str, Any]] = [
     ev(
         2004, "CN", "china_xian_bmw_lottery_fraud_scandal", "scandal_anomaly",
         "Xi'an BMW Instant Lottery Fraud Prompts Chinese Oversight Overhaul",
-        "In March 2004, contractor tampering in Shaanxi's Sports Lottery BMW instant draw is exposed when rural winner Liu Liang challenges a fraudulent disqualification, triggering criminal convictions and centralized draw regulation.",
+        "In March 2004, contractor tampering in Shaanxi's Sports Lottery BMW instant draw is exposed when an anonymized rural ticket-holder challenges a fraudulent disqualification, triggering criminal convictions and centralized draw regulation.",
         3,
         "https://en.wikipedia.org/wiki/Lotteries_in_China",
         "Xinhua News Agency & Ministry of Finance PRC Investigation (March 2004).",

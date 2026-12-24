@@ -151,7 +151,8 @@ def compute_lottery_gini(con: duckdb.DuckDBPyConnection, curated_dir: Path) -> t
             raw_shares = grp["pool_share_pct"].astype(float).values
             shares = raw_shares / raw_shares.sum()
             prizes = shares / probs
-            method = "pool_share_exact" if share_sum >= 99.0 else "pool_share_rescaled_partial"
+            # N03: Require >=99.9% total pool-share coverage for exact_full_pool (moves ~99.2% partial tables like sg_toto/br_lotofacil to partial_rescaled_approx)
+            method = "pool_share_exact" if share_sum >= 99.9 else "pool_share_rescaled_partial"
         elif has_fixed.all() and (grp["fixed_prize_local"] > 0).all():
             prizes = grp["fixed_prize_local"].astype(float).values
             # Reject implied payout >= 99.5% of stake (signals alternative bet menu rather than single ticket, M6!)
@@ -549,6 +550,7 @@ def compute_conscious_selection_study(con: duckdb.DuckDBPyConnection, curated_di
     extra_contrasts: dict[str, Any] = {
         "n_unified_games": len(eligible_pairs),
         "n_unified_draws_before_singleton_drop": len(df_elig),
+        "n_unified_winning_draws_before_singleton_drop": int((df_elig["jackpot_winners"] > 0).sum()),
         "n_candidate_draws_complete_reporting": len(df),
     }
 
@@ -698,11 +700,15 @@ def run_novel_studies(
     econ_res = compute_double_regressivity_and_tax_illusion(con, curated_dir)
     print("   -> Observed pure-lottery RTP vs Gini:", econ_res.get("gini_vs_rtp_pure_observed"), "| excl. BR:", econ_res.get("gini_vs_rtp_pure_no_brazil"))
 
-    # Format sphere table cleanly
+    # Format sphere table cleanly (replace NaN cluster SEs on n=1 spheres with '—' instead of literal 'nan', N03!)
     sp_disp = sphere_cs.copy()
     if not sp_disp.empty:
         for pc in ("p_cal_all_hc3", "p_cal_all_cluster", "p_cal_pos_hc3", "p_cal_pos_cluster", "p_digit8_hc3", "p_digit4_hc3"):
             sp_disp[pc] = sp_disp[pc].map(_fmt_p)
+        sp_disp = sp_disp.astype(object).where(pd.notna(sp_disp), "—")
+    game_disp = game_cs.copy()
+    if not game_disp.empty:
+        game_disp = game_disp.astype(object).where(pd.notna(game_disp), "—")
 
     g_obs = econ_res.get("gini_vs_rtp_pure_observed", {})
     g_nobr = econ_res.get("gini_vs_rtp_pure_no_brazil", {})
@@ -724,7 +730,7 @@ def run_novel_studies(
         "",
         "## Study 1 — The Global \"Lottery Gini\": Prize Concentration Across Single-Ticket National Lotteries",
         "",
-        f"Prize-concentration coefficients computed across **{len(gini_df)} eligible single-ticket games** ({len(gini_excl)} games excluded for non-disjoint bet menus or missing Tier-1 odds, logged in `lottery_gini_exclusions.csv`), explicitly separated by **`evidence_tier`**: **{tier_counts.get('exact_full_pool', 0)} exact full-pool share tables**, **{tier_counts.get('exact_fixed_table', 0)} exact fixed-prize tables** (`{n_exact_gini}` exact statutory tables total), **{n_enum_gini} deterministic 100,000-ticket conditioned enumeration (`es_el_nino`, exact €14.000M prize pool)**, and **{n_partial_gini} partial-pool rescaled approximations** (flagged in `evidence_tier = 'partial_rescaled_approx'` because omitted lower-tier mass makes their Gini approximate). We separate **Winner-Gini** from **All-Ticket Gini** ($G_{{\\text{{all}}}} = (1 - H) + H \\cdot G_{{\\text{{winner}}}}$).",
+        f"Prize-concentration coefficients computed across **{len(gini_df)} eligible single-ticket games** ({len(gini_excl)} games excluded for non-disjoint bet menus or missing Tier-1 odds, logged in `lottery_gini_exclusions.csv`), explicitly separated by **`evidence_tier`**: **{tier_counts.get('exact_full_pool', 0)} exact full-pool share tables** (`pool_share_sum >= 99.9%`), **{tier_counts.get('exact_fixed_table', 0)} exact fixed-prize tables** (`{n_exact_gini}` exact statutory tables total), **{n_enum_gini} deterministic 100,000-ticket conditioned enumeration (`es_el_nino`, exact €14.000M prize pool)**, and **{n_partial_gini} partial-pool rescaled approximations** (flagged in `evidence_tier = 'partial_rescaled_approx'` whenever covered pool-share sum `< 99.9%` because omitted lower-tier mass makes their Gini approximate). We separate **Winner-Gini** from **All-Ticket Gini** ($G_{{\\text{{all}}}} = (1 - H) + H \\cdot G_{{\\text{{winner}}}}$).",
         "",
         "### Most Egalitarian National Lotteries (Lowest All-Ticket Gini — Check `evidence_tier`)",
         "",
@@ -776,17 +782,17 @@ def run_novel_studies(
         "",
         "## Study 3 — Cross-Cultural \"Conscious Selection\" & Winner Crowding (Strict Unified Single-Regime Sample)",
         "",
-        f"Starting from `{extra_c.get('n_candidate_draws_complete_reporting', 0):,}` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excluding placeholder zeros and selective positive-only reporting eras `us_nj_pick_6 < 2015-03-09` and `pl_lotto < 2014-02-01`), both the per-game table and pooled fixed-effects models share the **exact same unified `(game_id, regime_id)` sample**: **{len(game_cs)} single-regime games** totaling **`{extra_c.get('n_unified_draws_before_singleton_drop', 0):,}` draws** before singleton cell removal (each regime has `>= 100` draws & `>= 25` winning draws; strict calendar domain `1 <= x <= 31`). We estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\\ln(1 + \\text{{winners}})$** and **positive-only $\\ln(\\text{{winners}} \\mid w \\ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values. *(Caution: spheres with `< 5` eligible games lack statistical power for cluster-level cultural generalization; single-country spheres are labeled explicitly.)*",
+        f"Starting from `{extra_c.get('n_candidate_draws_complete_reporting', 0):,}` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excluding placeholder zeros and selective positive-only reporting eras `us_nj_pick_6 < 2015-03-09` and `pl_lotto < 2014-02-01`), both the per-game table and pooled fixed-effects models share the **exact same unified `(game_id, regime_id)` sample**: **{len(game_cs)} single-regime games** totaling **`{extra_c.get('n_unified_draws_before_singleton_drop', 0):,}` all-draw observations** (`{int(sphere_cs['n_all_draws_fe'].sum()) if not sphere_cs.empty else 0:,}` after absorbing singleton `(game_id, regime_id, draw_year)` cells) and **`{extra_c.get('n_unified_winning_draws_before_singleton_drop', 0):,}` positive-winner draws** (`{int(sphere_cs['n_winning_draws_fe'].sum()) if not sphere_cs.empty else 0:,}` after singleton removal; each regime has `>= 100` draws & `>= 25` winning draws; strict calendar domain `1 <= x <= 31`). We estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\\ln(1 + \\text{{winners}})$** and **positive-only $\\ln(\\text{{winners}} \\mid w \\ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values (`—` denotes undefined cluster SE when a sphere contains only 1 game). *(Caution: spheres with `< 5` eligible games lack statistical power for cluster-level cultural generalization; single-country spheres are labeled explicitly.)*",
         "",
         "### Pooled Within-FE Results by Cultural Region / Country",
         "",
         sp_disp[["cultural_sphere", "n_games", "n_countries", "n_all_draws_fe", "n_winning_draws_fe", "beta_cal_all_log1p", "p_cal_all_hc3", "p_cal_all_cluster", "beta_cal_pos_logw", "pos_mult_0_to_100pct", "p_cal_pos_hc3", "p_cal_pos_cluster"]].to_markdown(index=False) if not sp_disp.empty else "_Insufficient pooled data._",
         "",
-        f"- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast (positive FE, full HC3):** $\\hat{{\\beta}}_8 - \\hat{{\\beta}}_4 = {c84.get('beta_diff', '—')}$ (SE = `{c84.get('se_hc3', '—')}`, two-sided $p = {_fmt_p(c84.get('p_two_sided'))}$).",
+        (f"- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast (positive FE, full HC3):** $\\hat{{\\beta}}_8 - \\hat{{\\beta}}_4 = {c84.get('beta_diff')}$ (SE = `{c84.get('se_hc3')}`, two-sided $p = {_fmt_p(c84.get('p_two_sided'))}$)." if c84 else "- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast:** _Not estimated in this build (no eligible East & SE Asia complete-winner matrix series remains after Zenodo Core rights exclusions; available in `local_full` via Singapore Toto)._"),
         "",
         "### Per-Game Within-Single-Regime Calendar-Number (`1–31`) Sharing Ratios (Top 20)",
         "",
-        game_cs[["iso2", "cultural_sphere", "game_id", "regime_id", "main_pool_n", "n_draws", "n_winning_draws", "calendar_sharing_ratio", "spearman_rho_cal_all", "ols_beta_frac_cal_cond"]].head(20).to_markdown(index=False) if not game_cs.empty else "_No per-game regressions._",
+        game_disp[["iso2", "cultural_sphere", "game_id", "regime_id", "main_pool_n", "n_draws", "n_winning_draws", "calendar_sharing_ratio", "spearman_rho_cal_all", "ols_beta_frac_cal_cond"]].head(20).to_markdown(index=False) if not game_disp.empty else "_No per-game regressions._",
         "",
         "---",
         "",

@@ -173,6 +173,7 @@ SCHEMAS: dict[str, list[str]] = {
         "jackpot_winners",
         "total_prize_pool_local",
         "source_id",
+        "supplemental_source_ids",
     ],
     "sources_manifest": [
         "source_id",

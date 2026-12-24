@@ -180,16 +180,70 @@ def run_validation(
     if n_oob_main > 0:
         failures.append(f"Draws with unparseable or out-of-range main balls: {n_oob_main}")
 
-    # R18: Bonus-ball JSON parseability AND regime range bounds check (fails loud on e.g. bonus_numbers='[99]'!)
+    # R18 + M08: Bonus-ball JSON parseability, mandatory cardinality, AND regime range bounds check
     n_oob_bonus = con.execute("""
         SELECT COUNT(*) FROM draws d JOIN game_rule_regimes r USING (game_id, regime_id)
         WHERE d.bonus_numbers <> '' AND r.bonus_min_val IS NOT NULL AND r.bonus_max_val IS NOT NULL
           AND (try_cast(d.bonus_numbers AS INT[]) IS NULL
+               OR len(try_cast(d.bonus_numbers AS INT[])) = 0
                OR list_min(try_cast(d.bonus_numbers AS INT[])) < r.bonus_min_val
                OR list_max(try_cast(d.bonus_numbers AS INT[])) > r.bonus_max_val)
     """).fetchone()[0]
     if n_oob_bonus > 0:
-        failures.append(f"Draws with unparseable or out-of-range bonus balls: {n_oob_bonus}")
+        failures.append(f"Draws with unparseable, empty '[]', or out-of-range bonus balls: {n_oob_bonus}")
+
+    # M08: Mandatory bonus cardinality when regime requires bonus_pick_m > 0
+    #      (strict zero tolerance in zenodo_core; in local_full exempt only documented upstream-missing-bonus legacy eras)
+    if mode_label == "zenodo_core":
+        n_bad_bonus_card = con.execute("""
+            SELECT COUNT(*) FROM draws d JOIN game_rule_regimes r USING (game_id, regime_id)
+            WHERE r.bonus_pick_m IS NOT NULL AND r.bonus_pick_m > 0
+              AND (d.bonus_numbers IS NULL OR d.bonus_numbers = '' OR d.bonus_numbers = '[]'
+                   OR try_cast(d.bonus_numbers AS INT[]) IS NULL
+                   OR len(try_cast(d.bonus_numbers AS INT[])) <> r.bonus_pick_m)
+        """).fetchone()[0]
+    else:
+        n_bad_bonus_card = con.execute("""
+            SELECT COUNT(*) FROM draws d JOIN game_rule_regimes r USING (game_id, regime_id)
+            WHERE r.bonus_pick_m IS NOT NULL AND r.bonus_pick_m > 0
+              AND (
+                  d.bonus_numbers = '[]'
+                  OR (
+                      d.regime_id NOT IN (
+                          'ar_loto_plus_r01','ar_loto_plus_r02','hr_loto_7_r01','es_bonoloto_r02',
+                          'do_leidsa_loto_mas_r02','il_lotto_r05','il_lotto_r09','ca_ontario_megadice_r01',
+                          'es_lototurf_r02','us_ri_wild_money_r01','ch_swiss_lotto_r02','vn_vietlott_power_655_r01'
+                      )
+                      AND (d.bonus_numbers IS NULL OR d.bonus_numbers = ''
+                           OR try_cast(d.bonus_numbers AS INT[]) IS NULL
+                           OR len(try_cast(d.bonus_numbers AS INT[])) <> r.bonus_pick_m)
+                  )
+              )
+        """).fetchone()[0]
+    if n_bad_bonus_card > 0:
+        failures.append(f"Draws violating mandatory bonus_pick_m cardinality: {n_bad_bonus_card}")
+
+    # M08: Duplicate main balls inside without-replacement ball matrices (excludes digits_draw, passive raffles, and with-replacement mx_gana_gato)
+    n_dup_main_balls = con.execute("""
+        SELECT COUNT(*) FROM draws d JOIN games g USING (game_id)
+        WHERE g.mechanic_family NOT IN ('digits_draw', 'passive_raffle_ticket')
+          AND d.game_id NOT IN ('mx_gana_gato')
+          AND d.main_numbers <> ''
+          AND try_cast(d.main_numbers AS INT[]) IS NOT NULL
+          AND len(list_distinct(try_cast(d.main_numbers AS INT[]))) <> len(try_cast(d.main_numbers AS INT[]))
+    """).fetchone()[0]
+    if n_dup_main_balls > 0:
+        failures.append(f"Duplicate main balls in without-replacement matrix draws: {n_dup_main_balls}")
+
+    # M09: Positional contract check for digits_draw games (main_numbers MUST equal main_numbers_drawn_order when drawn_order present!)
+    n_digits_pos_mismatch = con.execute("""
+        SELECT COUNT(*) FROM draws d JOIN games g USING (game_id)
+        WHERE g.mechanic_family = 'digits_draw'
+          AND d.main_numbers_drawn_order <> ''
+          AND d.main_numbers <> d.main_numbers_drawn_order
+    """).fetchone()[0]
+    if n_digits_pos_mismatch > 0:
+        failures.append(f"digits_draw rows violating positional contract (main_numbers != main_numbers_drawn_order): {n_digits_pos_mismatch}")
 
     # R18: Main-ball length vs regime main_pick_k (excluding documented variable-length stopping games like ru_russian_lotto)
     n_bad_main_len = con.execute("""
@@ -307,14 +361,22 @@ def run_validation(
         "8359db9b01fda38f2bb4b86bc33c578e5fdd202b67e78c337e1398da54921900",
         "88ef855b8b1caced63aaba1cd68e0cae1a6dd5f4b7a3f3c95c00cdaed2ce923b",
         "a6d9eba47e4dd528d60523f2320f9a40e26706051419daf35d7a40e1efe48fbc",
+        "d31075fd6d5c1d2d756f323cb2cb6593a58bd4fb1dcbb61accfc0fb972ab4636",
         "e6b557c47cd0f24afff08a4f675bf9cd08494a7e865e315f36ca384a2bd37573",
     }
+    _WINNER_AGE_PII_RE = re.compile(
+        r"\b\d{1,2}[- ]year[- ]old\s+(?:rural|farmer|winner|player|man|woman|bought|won|ticket)",
+        re.I,
+    )
 
     def _count_pii_rows(rows: list[tuple]) -> int:
         hits = 0
         for row in rows:
-            toks = re.findall(r"[a-z]+", " ".join(str(v or "") for v in row).lower())
-            matched = any(hashlib.sha256(t.encode("utf-8")).hexdigest() in _REDACTED_TOKEN_SHA256 for t in toks)
+            joined = " ".join(str(v or "") for v in row)
+            toks = re.findall(r"[a-z]+", joined.lower())
+            matched = bool(_WINNER_AGE_PII_RE.search(joined)) or any(
+                hashlib.sha256(t.encode("utf-8")).hexdigest() in _REDACTED_TOKEN_SHA256 for t in toks
+            )
             if not matched and len(toks) >= 2:
                 matched = any(
                     hashlib.sha256(f"{toks[i]} {toks[i+1]}".encode("utf-8")).hexdigest() in _REDACTED_BIGRAM_SHA256
@@ -325,12 +387,34 @@ def run_validation(
         return hits
 
     n_priv_names = _count_pii_rows(con.execute("SELECT winner_location, notes FROM jackpot_records").fetchall())
-    n_priv_dossier = _count_pii_rows(con.execute("SELECT case_id, title, narrative_summary FROM famous_cases_dossier").fetchall())
+    n_priv_dossier = _count_pii_rows(con.execute("SELECT case_id, title, headline_stat, narrative_summary FROM famous_cases_dossier").fetchall())
     n_priv_tl = _count_pii_rows(con.execute("SELECT event_id, title, description FROM historical_timeline").fetchall())
     if n_priv_names + n_priv_dossier + n_priv_tl > 0:
-        failures.append(f"Private individual winner names still present (jackpot_records={n_priv_names}, dossier={n_priv_dossier}, timeline={n_priv_tl})")
+        failures.append(f"Private individual winner names/ages still present (jackpot_records={n_priv_names}, dossier={n_priv_dossier}, timeline={n_priv_tl})")
 
-    # 10. Zenodo Core legal compliance check when validating zenodo_core mode (R01-R04, R18)!
+    # M07: Validate every field-level donor in draws.supplemental_source_ids exists in sources_manifest (and is Core-eligible in zenodo_core!)
+    import json as _json
+    _manifest_core_map = {
+        r[0]: bool(r[1])
+        for r in con.execute("SELECT source_id, zenodo_core_included FROM sources_manifest").fetchall()
+    }
+    n_bad_sup_donors = 0
+    for (sup_txt,) in con.execute("SELECT DISTINCT supplemental_source_ids FROM draws WHERE supplemental_source_ids IS NOT NULL AND supplemental_source_ids <> ''").fetchall():
+        try:
+            dmap = _json.loads(sup_txt)
+        except Exception:
+            n_bad_sup_donors += 1
+            continue
+        if not isinstance(dmap, dict):
+            n_bad_sup_donors += 1
+            continue
+        for _col_k, donor_sid in dmap.items():
+            if donor_sid not in _manifest_core_map or (mode_label == "zenodo_core" and not _manifest_core_map[donor_sid]):
+                n_bad_sup_donors += 1
+    if n_bad_sup_donors > 0:
+        failures.append(f"Invalid or non-Core donor source_ids in draws.supplemental_source_ids: {n_bad_sup_donors}")
+
+    # 10. Zenodo Core legal compliance check when validating zenodo_core mode (R01-R04, C01-C03, M08)!
     if mode_label == "zenodo_core":
         n_bad_core_draws = con.execute("""
             SELECT COUNT(*) FROM draws d JOIN sources_manifest m USING (source_id)
@@ -347,13 +431,7 @@ def run_validation(
                OR m.url LIKE '%resultadosloteriascol.com%'
                OR m.url LIKE '%loteriadela1.com%'
                OR m.url LIKE '%loteriascaixa-api.herokuapp.com%'
-               OR m.url LIKE '%husseinelsaadii%'
-               OR m.url LIKE '%daowa89/lottery-archive%'
-               OR m.url LIKE '%pawn002/lotto-research%'
-               OR lower(m.url) LIKE '%mrjonam91/millionday%'
-               OR m.url LIKE '%erseler/scrap-superloto%'
-               OR m.url LIKE '%federicodiluca/la-scimmia-vince%'
-               OR m.url LIKE '%vietvudanh/vietlott-data%'
+               OR m.url LIKE '%raw.githubusercontent.com%'
                OR m.url LIKE '%17500.cn%'
                OR m.url LIKE '%silop.it%'
                OR m.url LIKE '%pilio.idv.tw%'
@@ -369,24 +447,49 @@ def run_validation(
                OR m.url LIKE '%njlottery.com%'
                OR m.url LIKE '%powerball.com%'
                OR m.url LIKE '%walottery.com%'
+               OR m.url LIKE '%dclottery.com%'
+               OR m.url LIKE '%louisianalottery.com%'
+               OR m.url LIKE '%valottery.com%'
+               OR m.url LIKE '%texaslottery.com%'
+               OR m.url LIKE '%juegosonce.es%'
+               OR m.url LIKE '%singaporepools.com.sg%'
+               OR m.url LIKE '%swisslos.ch%'
+               OR m.url LIKE '%loterianacional.gob.mx%'
+               OR m.url LIKE '%sto.api.fdj.fr%'
+               OR m.url LIKE '%lotobonheur.ci%'
+               OR m.url LIKE '%lotto-bayern.de%'
+               OR m.url LIKE '%mslottery.com%'
+               OR m.url LIKE '%nla.com.gh%'
+               OR m.url LIKE '%loterija.si%'
+               OR m.url LIKE '%ris.p1.awc.lotteryservices.net%'
+               OR m.url LIKE '%lonato.tg%'
+               OR m.url LIKE '%lonase.sn%'
+               OR m.url LIKE '%masslottery.com%'
+               OR m.url LIKE '%gas-v2.p1.awc.lotteryservices.net%'
+               OR m.url LIKE '%api.lotterywest.wa.gov.au%'
+               OR m.url LIKE '%statics.win2day.at%'
+               OR m.url LIKE '%baloto.com%'
+               OR m.url LIKE '%datos.gov.co%'
                OR m.zenodo_tier IN ('needs_review', 'open_odbl', 'open_cc_by_sa')
         """).fetchone()[0]
         if n_bad_core_draws > 0:
             failures.append(f"Restricted/excluded draws leaked into zenodo_core: {n_bad_core_draws}")
 
-        # R02: Zero Canada HF LotteryExtreme/LotteryGuru rows in zenodo_core
+        # R02 + C02: Zero Canada HF LotteryExtreme/LotteryGuru (76) OR MegaDice lottonumbers (4,607) rows in zenodo_core
         n_ca_hf_bad = con.execute("""
             SELECT COUNT(*) FROM draws
-            WHERE game_id IN ('ca_western_extra','ca_western_pick_2','ca_western_pick_3','ca_western_pick_4')
-              AND draw_date BETWEEN '2026-11-30' AND '2026-12-18'
+            WHERE (game_id IN ('ca_western_extra','ca_western_pick_2','ca_western_pick_3','ca_western_pick_4')
+                   AND draw_date BETWEEN '2026-11-30' AND '2026-12-18')
+               OR (game_id = 'ca_ontario_megadice' AND draw_date <= '2026-07-03')
         """).fetchone()[0]
         if n_ca_hf_bad > 0:
-            failures.append(f"Canada HF LotteryExtreme/LotteryGuru rows leaked into zenodo_core: {n_ca_hf_bad}")
+            failures.append(f"Canada HF third-party-mirror rows (LotteryExtreme/LotteryGuru/lottonumbers) leaked into zenodo_core: {n_ca_hf_bad}")
 
-        # R04: Verify EVERY active draw source_id in zenodo_core has an explicit CORE_ELIGIBLE_* entry in draw_host_rights_audit.json!
+        # R04 + M08: MANDATORY rights audit check (NEVER silently skip if draw_host_rights_audit.json is missing!)
         ra_p = REPO_ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json"
-        if ra_p.exists():
-            import json as _json
+        if not ra_p.exists():
+            failures.append(f"Mandatory rights audit file missing in zenodo_core mode: {ra_p}")
+        else:
             _ra = _json.loads(ra_p.read_text(encoding="utf-8"))
             _cleared = {
                 str(e["source_id"])
@@ -404,34 +507,63 @@ def run_validation(
         """).fetchone()[0]
         if n_er_urls > 0:
             failures.append(f"ExchangeRate-API or mledoze/countries provenance leaked into countries: {n_er_urls}")
-        # R03 + R18: Check exact ExchangeRate-API numeric values across countries AND Taiwan operator_financials!
-        n_old_er_vals = con.execute("""
-            SELECT COUNT(*) FROM countries
-            WHERE (iso2 = 'TW' AND ABS(fx_local_per_usd - 33.043897) < 0.001)
-               OR (iso2 = 'VE' AND ABS(fx_local_per_usd - 948.4638) < 0.01)
-               OR (iso2 = 'AF' AND ABS(fx_local_per_usd - 66.938277) < 0.01)
-               OR (iso2 = 'GN' AND ABS(fx_local_per_usd - 8779.138559) < 0.1)
-               OR (iso2 = 'MM' AND ABS(fx_local_per_usd - 2099.961918) < 0.1)
-               OR (iso2 = 'PS' AND ABS(fx_local_per_usd - 53.931851) < 0.01)
-               OR (iso2 = 'SO' AND ABS(fx_local_per_usd - 571.09778) < 0.01)
-               OR (iso2 = 'TM' AND ABS(fx_local_per_usd - 3.505543) < 0.001)
-        """).fetchone()[0]
-        if n_old_er_vals > 0:
-            failures.append(f"Unreplaced ExchangeRate-API numeric FX values still present in countries: {n_old_er_vals}")
-        n_tw_old_fx = con.execute("""
-            SELECT COUNT(*) FROM operator_financials
-            WHERE iso2 = 'TW' AND gross_sales_usd > 0
-              AND ABS((gross_sales_local / gross_sales_usd) - 33.043897) < 0.001
-        """).fetchone()[0]
-        if n_tw_old_fx > 0:
-            failures.append(f"ExchangeRate-API 33.043897 implied FX still present in TW operator_financials: {n_tw_old_fx}")
+        # R03 + C03 + M08: Validate ALL 9 non-WB target currencies directly against approved open US Treasury PD rates in open_taxonomy_and_fx.json
+        #                  (zero legacy ExchangeRate-API numeric literals embedded anywhere in pipeline/ or data/!)
+        fx_json_p = REPO_ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/open_taxonomy_and_fx.json"
+        if not fx_json_p.exists():
+            failures.append(f"Mandatory open FX reference file missing in zenodo_core mode: {fx_json_p}")
+        else:
+            fx_txt = fx_json_p.read_text(encoding="utf-8", errors="replace")
+            if "current_db_fx_local_per_usd" in fx_txt:
+                failures.append(f"Legacy ExchangeRate-API diagnostic key leaked into {fx_json_p}!")
+            _fx_doc = _json.loads(fx_txt)
+            _tcs = (_fx_doc.get("fx_replacement") or {}).get("target_currencies") or {}
+            bad_open_fx = []
+            for iso_k in ("AF", "CU", "GN", "MM", "PS", "SO", "TM", "TW", "VE"):
+                exp_r = (_tcs.get(iso_k) or {}).get("recommended_open_fx_local_per_usd")
+                row_c = con.execute("SELECT currency_code, fx_local_per_usd FROM countries WHERE iso2 = ?", [iso_k]).fetchone()
+                if exp_r is None or row_c is None or row_c[1] is None or abs(float(row_c[1]) - float(exp_r)) > 1e-3:
+                    bad_open_fx.append((iso_k, row_c, exp_r))
+                if iso_k == "PS" and (row_c is None or row_c[0] != "ILS"):
+                    bad_open_fx.append(("PS_currency", row_c, "ILS"))
+            if bad_open_fx:
+                failures.append(f"countries FX diverges from approved open US Treasury PD targets: {bad_open_fx}")
 
-        # R03: Also check shipped data/staged/agent_global_registry/countries.csv when present beside DB!
-        staged_c_p = db_path.parent.parent / "staged" / "agent_global_registry" / "countries.csv"
-        if staged_c_p.exists():
-            sc_txt = staged_c_p.read_text(encoding="utf-8", errors="replace")
-            if "open.er-api.com" in sc_txt or "mledoze/countries" in sc_txt or "33.043897" in sc_txt or "948.4638" in sc_txt or "66.938277" in sc_txt:
-                failures.append(f"ExchangeRate-API or mledoze lineage leaked into staged countries.csv ({staged_c_p})!")
+        # Verify ALL Taiwan economic USD conversions use official year-matched TWD/USD rates (31.1525 / 32.1066 / 31.1663)
+        tw_off_fx = {2023: 31.1525, 2024: 32.1066, 2025: 31.1663}
+        bad_tw_fx = []
+        for fy_v, l_v, u_v in con.execute("SELECT fiscal_year, gross_sales_local, gross_sales_usd FROM operator_financials WHERE iso2='TW' AND fiscal_year IN (2023,2024,2025)").fetchall():
+            if l_v and u_v and abs((l_v / u_v) - tw_off_fx[int(fy_v)]) > 0.05:
+                bad_tw_fx.append(("operator_financials", fy_v, round(l_v / u_v, 4)))
+        for fy_v, l_v, u_v in con.execute("SELECT latest_fiscal_year, annual_sales_local, annual_sales_usd FROM operators WHERE operator_id='tw_taiwan_lottery'").fetchall():
+            if l_v and u_v and int(fy_v) in tw_off_fx and abs((l_v / u_v) - tw_off_fx[int(fy_v)]) > 0.05:
+                bad_tw_fx.append(("operators", fy_v, round(l_v / u_v, 4)))
+        for fy_v, l_v, u_v in con.execute("SELECT fiscal_year, annual_sales_local, annual_sales_usd FROM game_profitability_economics WHERE iso2='TW'").fetchall():
+            if l_v and u_v and int(fy_v) in tw_off_fx and abs((l_v / u_v) - tw_off_fx[int(fy_v)]) > 0.05:
+                bad_tw_fx.append(("game_profitability_economics", fy_v, round(l_v / u_v, 4)))
+        for fid_v, s_u, c_u in con.execute("SELECT fiscal_id, gross_sales_usd, total_state_capture_usd FROM state_fiscal_capture WHERE fiscal_id='tw_national_2024'").fetchall():
+            if abs(float(s_u) - round(132_140_000_000.0 / 32.1066, 2)) > 1.0 or abs(float(c_u) - round(29_200_000_000.0 / 32.1066, 2)) > 1.0:
+                bad_tw_fx.append(("state_fiscal_capture", fid_v, s_u, c_u))
+        if bad_tw_fx:
+            failures.append(f"Taiwan economic tables diverge from official year-matched TWD/USD rates: {bad_tw_fx}")
+
+        # R03 + C03: Also check EVERY shipped data/staged/*/countries.csv when present beside DB!
+        staged_root_v = db_path.parent.parent / "staged"
+        if staged_root_v.exists() and fx_json_p.exists():
+            import csv as _csv
+            _tcs_s = (_json.loads(fx_json_p.read_text(encoding="utf-8")).get("fx_replacement") or {}).get("target_currencies") or {}
+            for staged_c_p in sorted(staged_root_v.glob("*/countries.csv")):
+                sc_txt = staged_c_p.read_text(encoding="utf-8", errors="replace")
+                if "open.er-api.com" in sc_txt or "mledoze/countries" in sc_txt:
+                    failures.append(f"ExchangeRate-API or mledoze lineage leaked into staged countries.csv ({staged_c_p})!")
+                with staged_c_p.open("r", encoding="utf-8", newline="") as fh_c:
+                    for sr_c in _csv.DictReader(fh_c):
+                        iso_s = str(sr_c.get("iso2") or "").strip()
+                        if iso_s in ("AF", "CU", "GN", "MM", "PS", "SO", "TM", "TW", "VE"):
+                            exp_s = (_tcs_s.get(iso_s) or {}).get("recommended_open_fx_local_per_usd")
+                            raw_fx = str(sr_c.get("fx_local_per_usd") or "").strip()
+                            if exp_s is not None and raw_fx and abs(float(raw_fx) - float(exp_s)) > 1e-3:
+                                failures.append(f"Staged {staged_c_p.name} ({staged_c_p.parent.name}) {iso_s} FX={raw_fx} diverges from approved open rate {exp_s}!")
 
     # 10b. Verify erroneous eu_euromillions_2024-10-11 €200M record is fixed (M23)
     n_bad_em = con.execute("SELECT COUNT(*) FROM jackpot_records WHERE record_id = 'eu_euromillions_2024-10-11'").fetchone()[0]

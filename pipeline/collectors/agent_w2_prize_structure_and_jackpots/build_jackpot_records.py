@@ -310,7 +310,7 @@ def build_records() -> pd.DataFrame:
     add("nz_lotto_powerball", "NZ", "2016-11-09", 44_066_667.00, "NZD", 32_200_000, 32_200_000, 1, "lump_sum_cash", 0.0, "Hibiscus Coast, Auckland, New Zealand", "All-time largest single-ticket New Zealand lottery win; 100% tax-free.", "https://en.wikipedia.org/wiki/Lotto_New_Zealand")
 
     # China (Multi-bet single-player records!)
-    add("cn_ssq", "CN", "2024-02-06", 680_000_000.00, "CNY", 94_500_000, 94_500_000, 1, "lump_sum_cash", 20.0, "Anshun, Guizhou, China", "All-time Chinese & Asian individual lottery win: 28-year-old bought 133 identical bets on same SSQ numbers; 20% Chinese lottery tax.", "https://zh.wikipedia.org/wiki/%E5%8F%8C%E8%89%B2%E7%90%83")
+    add("cn_ssq", "CN", "2024-02-06", 680_000_000.00, "CNY", 94_500_000, 94_500_000, 1, "lump_sum_cash", 20.0, "Anshun, Guizhou, China", "All-time Chinese & Asian individual lottery win: anonymized player bought 133 identical bets on same SSQ numbers; 20% Chinese lottery tax.", "https://zh.wikipedia.org/wiki/%E5%8F%8C%E8%89%B2%E7%90%83")
     add("cn_ssq", "CN", "2012-06-12", 570_000_000.00, "CNY", 89_300_000, 89_300_000, 1, "lump_sum_cash", 20.0, "Beijing, China", "Former Chinese record held 12 years (110 identical bets); 20% Chinese tax.", WIKI_REC)
     add("cn_dlt", "CN", "2014-08-04", 497_000_000.00, "CNY", 80_500_000, 80_500_000, 1, "lump_sum_cash", 20.0, "Zibo, Shandong, China", "All-time China Sports Lottery Daletou individual record (60 identical bets); 20% Chinese tax.", "https://zh.wikipedia.org/wiki/%E8%B6%85%E7%BA%A7%E5%A4%A7%E4%B9%90%E9%80%8F")
 
@@ -320,7 +320,7 @@ def build_records() -> pd.DataFrame:
     add("tw_lotto_649", "TW", "2009-06-09", 937_000_000.00, "TWD", 28_600_000, 28_600_000, 1, "lump_sum_cash", 20.0, "Tainan, Taiwan", "All-time Taiwan Big Lotto 6/49 single-ticket record; 20% tax.", "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E5%BD%A9%E5%88%B8")
 
     # South Korea
-    add("kr_lotto_645", "KR", "2003-04-12", 40_722_959_400.00, "KRW", 33_000_000, 33_000_000, 1, "lump_sum_cash", 33.0, "Chuncheon, Gangwon, South Korea", "All-time South Korean single-ticket record (Draw #19, police officer in Chuncheon; prompted 2004 price halving & 2-rollover cap); 33% top Korean tax.", WIKI_REC)
+    add("kr_lotto_645", "KR", "2003-04-12", 40_722_959_400.00, "KRW", 33_000_000, 33_000_000, 1, "lump_sum_cash", 33.0, "Chuncheon, Gangwon, South Korea", "All-time South Korean single-ticket record (Draw #19, single ticket in Chuncheon; prompted 2004 price halving & 2-rollover cap); 33% top Korean tax.", WIKI_REC)
     add("kr_lotto_645", "KR", "2003-02-08", 83_595_688_500.00, "KRW", 70_000_000, 70_000_000, 13, "lump_sum_split", 33.0, "South Korea (13 tickets)", "All-time largest Korean Lotto 6/45 single-draw 1st-prize pool (Draw #10; verified in Donghaeng archive); 33% tax.", "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%98%90_6/45")
 
     # Japan

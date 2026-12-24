@@ -293,7 +293,7 @@ us_va_pick_5,US,United States,Virginia Pick 5,digits_draw,mechanical_air_mix,202
 ca_quebec_quotidienne_2,CA,Canada,Québec La Quotidienne 2,digits_draw,digital_rng,2017,2,10,0,0,100,50.0,2544,2544.0,0.0,2017-01-01,2026-12-18,1
 us_tn_tennessee_cash,US,United States,Tennessee Cash,matrix_plus_bonus,digital_rng,2010,5,35,1,5,1623160,50.0,2538,2538.0,0.0,2010-10-04,2026-12-21,1
 cl_kino,CL,Chile,Kino (Loteria de Concepcion),matrix_draw,mechanical_air_mix,1990,14,25,0,0,4457400,60.0,2534,2534.0,0.0,2006-01-08,2026-12-21,1
-ph_grand_lotto_655,PH,Philippines,Grand Lotto 6/55,matrix_draw,mechanical_air_mix,2010,6,55,0,0,28989675,55.0,2522,2522.0,461.0,2010-04-19,2026-12-21,1
+ph_grand_lotto_655,PH,Philippines,Grand Lotto 6/55,matrix_draw,mechanical_air_mix,2010,6,55,0,0,28989675,55.0,2522,2522.0,463.0,2010-04-19,2026-12-21,1
 lv_dzokers,LV,Latvia,Latvia Dzokers (6-Digit),digits_draw,mechanical_air_mix,2000,6,10,0,0,1000000,50.0,2513,2513.0,0.0,2000-01-08,2026-12-05,1
 tw_lotto_649,TW,"Taiwan, China",Taiwan Big Lotto (Lotto 6/49),matrix_plus_bonus,mechanical_air_mix,2004,6,49,1,49,13983816,56.0,2509,2509.0,0.0,2004-01-05,2026-12-18,1
 ro_loto_6_49,RO,Romania,Romania Loto 6/49,matrix_draw,mechanical_air_mix,1993,6,49,0,0,13983816,45.0,2497,2497.0,0.0,1993-08-08,2026-12-20,1
@@ -335,8 +335,8 @@ ro_loto_5_40,RO,Romania,Romania Loto 5/40,matrix_draw,mechanical_air_mix,1995,6,
 au_oz_lotto,AU,Australia,Oz Lotto,matrix_plus_bonus,mechanical_gravity_pick,1994,7,47,3,47,62891499,60.0,1714,1714.0,1468.0,1994-02-22,2026-12-22,3
 us_de_play_5,US,United States,Delaware Play 5,digits_draw,digital_rng,2024,5,10,0,0,100000,50.0,1706,1706.0,0.0,2024-08-19,2026-12-21,1
 mx_melate_retro,MX,Mexico,Melate Retro,matrix_plus_bonus,mechanical_air_mix,2010,6,39,1,39,3262623,55.0,1696,1696.0,500.0,2010-06-01,2026-12-19,1
-hu_joker,HU,Hungary,Hungarian Joker,digits_draw,mechanical_air_mix,1995,,,0,0,1000000,50.0,1668,1668.0,1511.0,1995-01-07,2026-12-19,1
-ph_ultra_lotto_658,PH,Philippines,Ultra Lotto 6/58,matrix_draw,mechanical_air_mix,2015,6,58,0,0,40475358,55.0,1661,1661.0,457.0,2015-02-08,2026-12-20,1
+hu_joker,HU,Hungary,Hungarian Joker,digits_draw,mechanical_air_mix,1995,6,10,0,0,1000000,50.0,1668,1668.0,1511.0,1995-01-07,2026-12-19,1
+ph_ultra_lotto_658,PH,Philippines,Ultra Lotto 6/58,matrix_draw,mechanical_air_mix,2015,6,58,0,0,40475358,55.0,1661,1661.0,461.0,2015-02-08,2026-12-20,1
 au_powerball,AU,Australia,Powerball Australia,matrix_plus_bonus,mechanical_gravity_pick,1996,7,35,1,20,134490400,60.0,1596,1596.0,1466.0,1996-05-23,2026-12-17,3
 es_lototurf,ES,Spain,Lototurf,hybrid,mixed_historical,2005,6,31,2,12,8835372,55.0,1583,1583.0,0.0,2005-10-23,2026-12-20,2
 us_ms_match_5,US,United States,Mississippi Match 5,matrix_draw,digital_rng,2021,5,35,0,0,324632,50.0,1570,1570.0,0.0,2021-04-29,2026-12-21,1
@@ -358,7 +358,7 @@ kr_lotto_645,KR,"Korea, Rep.",Lotto 6/45,matrix_plus_bonus,mechanical_air_mix,20
 hr_loto_7,HR,Croatia,Croatia Loto 7,matrix_plus_bonus,mechanical_air_mix,1985,7,35,1,35,6724520,50.0,1247,1247.0,298.0,2015-01-03,2026-12-19,2
 us_wy_cowboy_draw,US,United States,WyoLotto Cowboy Draw,matrix_draw,digital_rng,2015,5,45,0,0,1221759,50.0,1220,1220.0,0.0,2015-04-16,2026-12-21,1
 bg_toto_6_49,BG,Bulgaria,Bulgaria Toto 2 6/49,matrix_draw,mechanical_air_mix,1957,6,49,0,0,13983816,50.0,1211,1211.0,1021.0,2015-05-10,2026-12-20,1
-gh_vag_590,GH,Ghana,Ghana VAG Lotto (5/90),matrix_draw,mechanical_air_mix,2021,5,90,0,0,43949268,,1201,1201.0,0.0,2021-08-10,2026-12-22,1
+gh_vag_590,GH,Ghana,Ghana VAG Lotto (5/90),matrix_draw,mechanical_air_mix,2021,5,90,0,0,43949268,,1201,1199.0,0.0,2021-08-10,2026-12-22,1
 us_lotto_america,US,United States,Lotto America,matrix_plus_bonus,digital_rng,2017,5,52,1,10,25989600,50.0,1182,1182.0,0.0,2017-11-15,2026-12-21,1
 us_va_bank_a_million,US,United States,Virginia Bank a Million,matrix_plus_bonus,mechanical_air_mix,2015,6,40,1,40,3838380,50.0,1180,1180.0,0.0,2015-09-02,2026-12-19,1
 vn_vietlott_max_3d,VN,Viet Nam,Vietlott Max 3D,digits_draw,mechanical_air_mix,2019,3,10,0,0,1000,55.0,1174,1174.0,0.0,2019-04-22,2026-12-21,1
@@ -397,7 +397,7 @@ dk_lotto,DK,Denmark,Danish Lotto 7/36,matrix_plus_bonus,digital_rng,1989,7,36,1,
 ph_6d_lotto,PH,Philippines,PCSO 6D Lotto,digits_draw,mechanical_air_mix,2002,6,10,0,0,1000000,55.0,767,767.0,66.0,2022-01-04,2026-12-19,1
 th_glo_lottery,TH,Thailand,Thai Government Lottery (Salak Kin Baeng Rattaban),passive_raffle_ticket,mechanical_gravity_pick,1939,6,10,0,0,1000000,60.0,764,764.0,0.0,1995-01-16,2026-12-01,2
 ph_4d_lotto,PH,Philippines,PCSO 4D Lotto,digits_draw,mechanical_air_mix,2002,4,10,0,0,10000,55.0,755,755.0,66.0,2022-01-03,2026-12-21,1
-gh_noon_rush,GH,Ghana,Ghana Noon Rush (5/90),matrix_draw,mechanical_air_mix,2023,5,90,0,0,43949268,,739,739.0,0.0,2023-09-18,2026-12-21,1
+gh_noon_rush,GH,Ghana,Ghana Noon Rush (5/90),matrix_draw,mechanical_air_mix,2023,5,90,0,0,43949268,,739,736.0,0.0,2023-09-18,2026-12-21,1
 hr_sve_ili_nista,HR,Croatia,Croatia Sve ili Nista (11/22),matrix_draw,digital_rng,2024,11,22,0,0,352716,55.0,718,718.0,0.0,2025-01-01,2026-12-21,1
 ag_pick_3,AG,Antigua and Barbuda,Antigua & Barbuda Pick 3,digits_draw,physical_ball_machine,,3,10,0,0,1000,,709,709.0,0.0,2026-10-22,2026-12-21,1
 jp_loto_7,JP,Japan,Loto 7,matrix_plus_bonus,mechanical_gravity_pick,2013,7,37,2,37,10295472,45.0,708,708.0,708.0,2013-04-05,2026-12-18,1
@@ -409,13 +409,13 @@ tr_sans_topu,TR,Turkiye,Turkey Şans Topu,matrix_plus_bonus,mechanical_air_mix,2
 ca_ontario_powerbucks,CA,Canada,Ontario Powerbucks Wheel of Fortune,matrix_draw,digital_rng,2025,6,36,0,0,1947792,55.0,604,604.0,0.0,2025-04-23,2026-12-18,1
 us_id_5_star_draw,US,United States,Idaho 5 Star Draw,matrix_draw,digital_rng,2019,5,45,0,0,1221759,55.0,576,576.0,0.0,2019-10-01,2025-04-04,1
 gh_national_weekly,GH,Ghana,Ghana National Weekly Lotto (5/90),matrix_draw,mechanical_air_mix,1962,5,90,0,0,43949268,,563,563.0,0.0,2015-11-07,2026-12-19,1
-gh_fortune_thursday,GH,Ghana,Ghana Fortune Thursday (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,559,559.0,0.0,2015-11-05,2026-12-17,1
+gh_fortune_thursday,GH,Ghana,Ghana Fortune Thursday (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,559,558.0,0.0,2015-11-05,2026-12-17,1
 gh_lucky_tuesday,GH,Ghana,Ghana Lucky Tuesday (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,554,554.0,0.0,2015-11-10,2026-12-15,1
 gh_midweek,GH,Ghana,Ghana Midweek Lotto (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,554,554.0,0.0,2015-11-04,2026-12-16,1
 ca_ontario_lightning_lotto,CA,Canada,Ontario Lightning Lotto,matrix_plus_bonus,digital_rng,2022,5,49,1,49,1906884,55.0,540,540.0,0.0,2025-06-28,2026-12-19,1
 kh_good_4d,KH,Cambodia,Cambodia Good 4D,digits_draw,physical_ball_machine,,4,10,0,0,10000,,540,540.0,0.0,2026-06-15,2026-12-21,1
 kh_perdana_4d,KH,Cambodia,Cambodia Perdana 4D,digits_draw,physical_ball_machine,,4,10,0,0,10000,,540,540.0,0.0,2026-06-21,2026-12-22,1
-gh_monday_special,GH,Ghana,Ghana Monday Special (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,539,539.0,0.0,2015-11-09,2026-12-21,1
+gh_monday_special,GH,Ghana,Ghana Monday Special (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,539,537.0,0.0,2015-11-09,2026-12-21,1
 gh_friday_bonanza,GH,Ghana,Ghana Friday Bonanza (5/90),matrix_draw,mechanical_air_mix,2006,5,90,0,0,43949268,,534,534.0,0.0,2015-11-06,2026-12-11,1
 jp_bingo_5,JP,Japan,Japan BINGO 5 (Takarakuji),hybrid,mechanical_gravity_pick,2017,8,40,0,0,390625,45.0,501,501.0,501.0,2017-04-05,2026-12-16,1
 us_ny_sweet_million,US,United States,New York Sweet Million,matrix_draw,mechanical_air_mix,2009,6,40,0,0,3838380,50.0,495,495.0,0.0,2009-09-17,2014-06-12,1

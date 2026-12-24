@@ -897,17 +897,17 @@ def build_rows() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         url="https://www.totalizator.pl/",
     )
 
-    # 16. TAIWAN (2024 — MOF National Treasury Administration)
-    tw_fx = 33.043897
+    # 16. TAIWAN (2024 — MOF National Treasury Administration, ROC 113 official report)
+    tw_fx = 32.1066
     tw_tax_usd = (3_730_800.0 * M) / tw_fx  # NT$ 3.7308 trillion 2024 MOF National Tax Revenue
     add_national(
         "TW", "Taiwan", 2024, "TWD", tw_fx,
-        sales_lcu_m=164_900.0, prizes_lcu_m=None, retail_lcu_m=None, opex_lcu_m=None,
-        direct_lcu_m=36_700.0, op_tax_lcu_m=None, winner_tax_lcu_m=None,
+        sales_lcu_m=132_140.0, prizes_lcu_m=None, retail_lcu_m=None, opex_lcu_m=None,
+        direct_lcu_m=29_200.0, op_tax_lcu_m=None, winner_tax_lcu_m=None,
         earmark="health_social_welfare",
         notes=(
-            "Taiwan Ministry of Finance (National Treasury Administration) 2024 Public Welfare Lottery: NT$ 164.9B sales, NT$ 36.7B statutory Public Welfare surplus (22.26% of sales) legally earmarked: "
-            "50% (NT$ 18.4B) local government social welfare, 45% (NT$ 16.5B) National Pension Program, 5% (NT$ 1.8B) National Health Insurance reserve; retail network reserved for disabled, Indigenous & single-parent vendors. "
+            "Taiwan Ministry of Finance (National Treasury Administration) FY2024 (ROC 113) Public Welfare Lottery: NT$ 132.14B sales, NT$ 29.20B statutory Public Welfare surplus (22.10% of sales; reconciled with tw_nta_2024.pdf and operator_financials) legally earmarked: "
+            "50% (NT$ 14.60B) local government social welfare, 45% (NT$ 13.14B) National Pension Program, 5% (NT$ 1.46B) National Health Insurance reserve; retail network reserved for disabled, Indigenous & single-parent vendors. "
             "[WINNER_TAX: NULL_NOT_DISAGGREGATED — 20% withholding + 0.4% stamp duty on prizes >NT$ 5,000, not separately reported in MOF surplus table.]"
         ),
         scope="pure_lottery",
@@ -1044,17 +1044,17 @@ def build_rows() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         url="https://www.szerencsejatek.hu/",
     )
 
-    # 25. HONG KONG (FY2025/26 — HKJC Mark Six + HK IRD FY2025-26)
-    hk_fx = 7.800000
+    # 25. HONG KONG (FY2025/26 — HKJC Mark Six exact AR p. 270 turnover HKD 9,372M + HK IRD FY2025-26)
+    hk_fx = 7.7971
     hk_tax_usd = (hk_ird["total_2025_26_hkd_m"] * M) / hk_fx
     add_national(
         "HK", "Hong Kong", 2026, "HKD", hk_fx,
-        sales_lcu_m=9_400.0, prizes_lcu_m=5_076.0, retail_lcu_m=None, opex_lcu_m=564.0,
-        direct_lcu_m=1_410.0, op_tax_lcu_m=2_350.0, winner_tax_lcu_m=0.0,
+        sales_lcu_m=9_372.0, prizes_lcu_m=5_060.88, retail_lcu_m=None, opex_lcu_m=562.32,
+        direct_lcu_m=1_405.80, op_tax_lcu_m=2_343.00, winner_tax_lcu_m=0.0,
         earmark="health_social_welfare",
         notes=(
-            f"Hong Kong Jockey Club Mark Six pure-lottery statutory allocation (FY2025/26 turnover HKD 9.4B; Betting Duty Ordinance Cap. 108): "
-            f"54% Prize Fund (HKD 5,076M), 25% Betting Duty to HKSAR Government (HKD 2,350M), 15% Lotteries Fund for social welfare capital projects (HKD 1,410M), 6% HKJC operating commission (HKD 564M) -> exact 40.00% state capture. "
+            f"Hong Kong Jockey Club Mark Six pure-lottery statutory allocation (exact FY2025/26 AR p. 270 turnover HKD 9,372M; Betting Duty Ordinance Cap. 108): "
+            f"54% Prize Fund (HKD 5,060.88M), 25% Betting Duty to HKSAR Government (HKD 2,343.00M), 15% Lotteries Fund for social welfare capital projects (HKD 1,405.80M), 6% HKJC operating commission (HKD 562.32M) -> exact 40.00% state capture. "
             f"Note: HKJC TOTAL Betting Duty across racing + football + Mark Six in FY2025-26 was HKD {hk_ird['betting_duty_2025_26_hkd_m']:,.1f}M (= {100*hk_ird['betting_duty_2025_26_hkd_m']/hk_ird['total_2025_26_hkd_m']:.2f}% of all HK IRD tax collections!). "
             "[WINNER_TAX: ACTUAL_REPORTED 0.0 — Hong Kong lottery prizes are 100% tax-free.]"
         ),

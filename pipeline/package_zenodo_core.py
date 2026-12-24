@@ -125,11 +125,11 @@ def main() -> None:
         ).fetchall()
     }
     con.close()
-    # Read local_full draw counts for excluded sources from the full local DB if available (so exclusion ledger shows exact local counts!)
-    local_db = REPO_ROOT / "data" / "db" / "lottery_atlas.duckdb"
+    # Capture exact creation-time local_full exclusion counts (observed_in_local_full_build) when local_full has been built
     saved_excl_bytes = None
-    if (REPO_ROOT / "data" / "curated" / "zenodo_core_excluded_draw_sources.csv").exists():
-        saved_excl_bytes = (REPO_ROOT / "data" / "curated" / "zenodo_core_excluded_draw_sources.csv").read_bytes()
+    local_excl_p = REPO_ROOT / "data" / "curated" / "zenodo_core_excluded_draw_sources.csv"
+    if local_excl_p.exists():
+        saved_excl_bytes = local_excl_p.read_bytes()
     elif (core_curated / "zenodo_core_excluded_draw_sources.csv").exists():
         saved_excl_bytes = (core_curated / "zenodo_core_excluded_draw_sources.csv").read_bytes()
     saved_origin_log = (core_curated / "remediation_log.json").read_text(encoding="utf-8")
@@ -144,10 +144,10 @@ def main() -> None:
         "--staged-dir", str(PKG_DIR / "data" / "staged"),
         "--out-dir", str(PKG_DIR),
     ])
-    # Preserve creation-time local->core provenance separately from clean-room remediation_log.json (R21!)
+    # Preserve creation-time local->core provenance AND exclusion counts separately from clean-room outputs (R21 + N02!)
     (core_curated / "build_origin_audit_log.json").write_text(saved_origin_log, encoding="utf-8")
     if saved_excl_bytes is not None:
-        (core_curated / "zenodo_core_excluded_draw_sources.csv").write_bytes(saved_excl_bytes)
+        (core_curated / "build_origin_excluded_draw_sources.csv").write_bytes(saved_excl_bytes)
 
     # 3. Copy clean code (`pipeline/`), top-level metadata (`LICENSE`, `CITATION.cff`, `.zenodo.json`, `requirements.txt`),
     #    docs (`docs/DATA_SCHEMA.md`), and cleaned literature + forensic markdown reports (excluding internal `AUDIT_*.md`!)

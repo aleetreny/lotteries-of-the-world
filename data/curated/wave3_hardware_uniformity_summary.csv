@@ -2,7 +2,7 @@ draw_mechanism_type,n_regimes,n_games,total_draws,median_reduced_chi2,mean_reduc
 manual_blind_urn_historical,4,2,108753,1.066,1.0564,25.0,1,0
 wooden_boxwood_brass_drum,6,3,349,1.4156,1.271,16.67,1,0
 hybrid_physical_to_rng,57,28,276496,1.0372,1.2624,15.79,9,5
-pneumatic_air_mix,207,128,1010128,1.0132,1.0771,11.59,24,6
+pneumatic_air_mix,207,128,1010126,1.0132,1.0771,11.59,24,6
 digital_rng,47,39,264891,0.9772,1.1606,10.64,5,1
 gravity_pick_drum,106,53,162047,0.9905,1.0697,8.49,9,1
 hardware_quantum_rng,2,2,16056,1.065,1.065,0.0,0,0

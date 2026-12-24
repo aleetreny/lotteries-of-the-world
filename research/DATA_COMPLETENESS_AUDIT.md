@@ -35,8 +35,8 @@
 
 - **Distinct games with historical draw records:** **573** (out of 583 catalogued)
 - **Distinct jurisdictions (ISO2 + INTL) with historical draw records:** **120**
-- **Total draw records:** **3,049,139** (**3,033,354** primary non-shared event records)
-- **Draws with audited non-placeholder `jackpot_winners` count:** **343,903** across **44** jurisdictions
+- **Total draw records:** **3,049,139** (**3,033,346** primary non-shared event records)
+- **Draws with audited non-placeholder `jackpot_winners` count:** **343,909** across **44** jurisdictions
 - **Chronological draw span:** `1812-12-18` to `2026-12-22`
 - **Economies with audited financials (`v_country_economics`):** **62** (**25** with >=80% observed prize-turnover coverage & realized weighted RTP)
 - **State fiscal capture audit (`state_fiscal_capture`):** **82 sovereign nations/territories** + **45 US states** (**127** total)
@@ -54,11 +54,11 @@
 
 | tier               |   n_sources |   core_included |    total_records |
 |:-------------------|------------:|----------------:|-----------------:|
-| public_facts_only  |         751 |             714 |      1.13543e+06 |
-| needs_review       |         623 |               0 |      2.45774e+06 |
-| open_cc_by_sa      |         213 |             212 |   1657           |
-| open_cc            |         203 |             203 | 300106           |
-| open_public_domain |         148 |             148 | 163959           |
+| needs_review       |         772 |               0 |      3.01646e+06 |
+| public_facts_only  |         601 |             564 | 588197           |
+| open_cc_by_sa      |         225 |             222 |  66772           |
+| open_cc            |         194 |             194 | 223512           |
+| open_public_domain |         146 |             146 | 163958           |
 | open_odbl          |           1 |               0 |    250           |
 
 ## 4. Top 50 Historical Draw Archives

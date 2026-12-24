@@ -217,6 +217,25 @@ def generate_report(
 
     n_tested_draws = int(st["n_draws"].sum()) if not st.empty else 0
     n_untested_primary = n_primary_draws - n_tested_draws
+    n_excl_out_reg = int(st["n_excluded_out_of_regime"].fillna(0).sum()) if ("n_excluded_out_of_regime" in st.columns and not st.empty) else 0
+    untested_rows = con.execute("""
+        SELECT d.regime_id, COUNT(*) AS n,
+               COUNT(*) FILTER (WHERE NULLIF(d.main_numbers, '') IS NULL) AS n_empty_main
+        FROM draws d
+        LEFT JOIN draw_statistics s USING (game_id, regime_id)
+        WHERE d.is_primary_record AND s.regime_id IS NULL
+        GROUP BY 1 ORDER BY 2 DESC
+    """).fetchall()
+    n_untested_small = sum(r[1] for r in untested_rows if r[1] < 20)
+    n_untested_empty_ge20 = sum(r[1] for r in untested_rows if r[1] >= 20 and r[2] == r[1])
+    untested_detail_parts = []
+    if n_untested_small > 0:
+        untested_detail_parts.append(f"{n_untested_small:,} in regimes with `< 20` draws")
+    if n_untested_empty_ge20 > 0:
+        untested_detail_parts.append(f"{n_untested_empty_ge20:,} ticket-only draws with empty `main_numbers`")
+    if n_excl_out_reg > 0:
+        untested_detail_parts.append(f"{n_excl_out_reg:,} excluded out-of-regime / stopping-rule lengths")
+    untested_reason_str = "; ".join(untested_detail_parts) if untested_detail_parts else "none"
     n_small_exp_main = int((st["min_expected_cell_count"] < 5.0).sum()) if not st.empty else 0
     n_small_exp_bonus = int(((st["bonus_n_draws"] > 0) & (st["bonus_chi2_asymptotic_valid"] == False)).sum()) if ("bonus_chi2_asymptotic_valid" in st.columns and not st.empty) else 0
 
@@ -232,7 +251,7 @@ def generate_report(
         "Every game (including passive-raffle ending digits `terminaciones`) is strictly segmented by `game_rule_regimes` (including all 15 pre-Zenodo audit regime splits across South Africa, Ireland, Arizona, Portugal, Belgium, Illinois, Nebraska, Malta, and Paraguay; note Malta and Paraguay split dates are empirically localized pending official bulletin dates) and restricted to `is_primary_record = TRUE` (excluding shared multi-jurisdiction copies). We apply Joe's (1993) exact finite-population without-replacement variance factor $(N-1)/(N-k)$ (asymptotic $\\chi^2$ survival probability; stratified 8-block exact $df=32$ for `jp_bingo_5`; length-86 television-format conditioning disclosed for `ru_russian_lotto_r01`) and control false discoveries using **Benjamini–Hochberg FDR** ($\\alpha = 0.05$) separately across main, bonus, sum-of-balls, and lag-1 families.",
         "",
         "### Headline Randomness Audit (All Four Test Families & Calibration Caveats Disclosed)",
-        f"- **Main-ball / passive-digit regimes tested ($n \\ge 20$):** **{n_tested}** across **{n_tested_games} games** covering **{n_tested_draws:,}** of **{n_primary_draws:,}** primary draws (`{n_untested_primary:,}` primary draws fall in regimes with `< 20` draws or excluded stopping-rule lengths).",
+        f"- **Main-ball / passive-digit regimes tested ($n \\ge 20$):** **{n_tested}** across **{n_tested_games} games** covering **{n_tested_draws:,}** of **{n_primary_draws:,}** primary draws (`{n_untested_primary:,}` untested primary draws: {untested_reason_str}).",
         f"- **Asymptotic $\\chi^2$ calibration flags:** `{n_small_exp_main}` main regimes and `{n_small_exp_bonus}` bonus regimes have `min_expected_cell_count < 5` (flagged via `chi2_asymptotic_valid = FALSE` in `draw_statistics`).",
         f"- **Main nominal $p < 0.05$:** **{n_raw_main}/{n_tested}** ({100*n_raw_main/max(n_tested,1):.1f}%; note residual excess over 5% after excluding the top anomalies warrants caution regarding multi-regime dependence and archive heterogeneity).",
         f"- **Main BH-FDR ($q < 0.05$):** **{n_fdr_main}/{n_tested}** ({fdr_regimes_list if fdr_regimes_list else 'none'}).",

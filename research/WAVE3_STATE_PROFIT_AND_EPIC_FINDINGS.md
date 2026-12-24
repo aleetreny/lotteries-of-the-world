@@ -1,12 +1,12 @@
 # Lottery Atlas — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings
 
-Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,049,139 draw records** [`3,033,354` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,903 draws with verified `jackpot_winners`**, and **759 regime-segmented statistical tests**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,049,139 draw records** [`3,033,346` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,909 draws with verified `jackpot_winners`**, and **760 regime-segmented statistical tests**).
 
 ---
 
 ## 1. How Much Money Does the State Really Capture? (Decomposed Fiscal Audit)
 
-Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (spanning fiscal years `2022–2026`, summing to **$104.40B** across latest available years) plus **all 45 active US lottery states** (**$29.66B** in FY2024 = **2.10%** of the 45 lottery states' tax revenue from US Census FY2024 STC, and **0.94%** against the World Bank US central-government tax revenue baseline; vs. 50-state Census tax denominator see `us_national_2024` notes). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.
+Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (spanning fiscal years `2022–2026`, summing to **$104.20B** across latest available years) plus **all 45 active US lottery states** (**$29.66B** in FY2024 = **2.10%** of the 45 lottery states' tax revenue from US Census FY2024 STC, and **0.94%** against the World Bank US central-government tax revenue baseline; vs. 50-state Census tax denominator see `us_national_2024` notes). **Never add the sovereign and US-state totals together**: `us_national_2024` equals the sum of the 45 state rows.
 
 ### Top 15 Sovereign Economies by Total Annual State Capture (USD, Mixed Latest FYs)
 
@@ -34,7 +34,7 @@ Our `state_fiscal_capture` table audits **82 sovereign nations/territories** (sp
 |:-------|:-----------------------------|-----:|:--------------|:----------------|:------------------|:------------------------|:-------------|
 | BR     | Brazil                       | 2024 | $4.81B        | $2.25B          | 46.71%            | health_social_welfare   | pure_lottery |
 | KR     | South Korea                  | 2025 | $5.38B        | $2.18B          | 40.56%            | health_social_welfare   | pure_lottery |
-| HK     | Hong Kong                    | 2026 | $1.21B        | $482.1M         | 40.00%            | health_social_welfare   | pure_lottery |
+| HK     | Hong Kong                    | 2026 | $1.20B        | $480.8M         | 40.00%            | health_social_welfare   | pure_lottery |
 | DE     | Germany                      | 2025 | $9.38B        | $3.73B          | 39.76%            | mixed_good_causes       | pure_lottery |
 | CL     | Chile                        | 2023 | $182.8M       | $71.8M          | 39.29%            | mixed_good_causes       | pure_lottery |
 | IS     | Iceland                      | 2024 | $65.0M        | $24.8M          | 38.19%            | sports_culture_heritage | pure_lottery |
@@ -180,7 +180,7 @@ Auditing **225 game & product-category lines** across **42 countries and 68 cano
 
 ## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Digital RNG
 
-Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78** jurisdictions globally) to `draw_statistics` in this build matches **429 of 759 tested regimes** across **255 games** and **74 of 120 draw jurisdictions (1,838,720 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
+Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78** jurisdictions globally) to `draw_statistics` in this build matches **429 of 760 tested regimes** across **255 games** and **74 of 120 draw jurisdictions (1,838,718 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
 
 ### Empirical Uniformity by Raw Draw Mechanism Type
 
@@ -189,7 +189,7 @@ Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, c
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |              1.0564 |             25    |               1 |              0 |
 | wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |              1.271  |             16.67 |               1 |              0 |
 | hybrid_physical_to_rng      |          57 |        28 |        276496 |                1.0372 |              1.2624 |             15.79 |               9 |              5 |
-| pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |              1.0771 |             11.59 |              24 |              6 |
+| pneumatic_air_mix           |         207 |       128 |       1010126 |                1.0132 |              1.0771 |             11.59 |              24 |              6 |
 | digital_rng                 |          47 |        39 |        264891 |                0.9772 |              1.1606 |             10.64 |               5 |              1 |
 | gravity_pick_drum           |         106 |        53 |        162047 |                0.9905 |              1.0697 |              8.49 |               9 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              1.065  |              0    |               0 |              0 |
@@ -203,7 +203,7 @@ Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, c
 | hybrid_pre_rng_physical     |          16 |         6 |         23140 |                1.112  |             18.75 |               3 |              1 |
 | wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |             16.67 |               1 |              0 |
 | hybrid_mixed_span           |           8 |         6 |         62380 |                0.9782 |             12.5  |               1 |              0 |
-| pneumatic_air_mix           |         207 |       128 |       1010128 |                1.0132 |             11.59 |              24 |              6 |
+| pneumatic_air_mix           |         207 |       128 |       1010126 |                1.0132 |             11.59 |              24 |              6 |
 | digital_rng                 |          47 |        39 |        264891 |                0.9772 |             10.64 |               5 |              1 |
 | gravity_pick_drum           |         106 |        53 |        162047 |                0.9905 |              8.49 |               9 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              0    |               0 |              0 |
@@ -211,7 +211,7 @@ Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, c
 
 ### Non-Parametric Comparisons Across Hardware Classes (Consistent Era-Resolved Comparator)
 
-- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=106`, `8.49%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.5469$ (one-sided $p = 0.2734$); Fisher exact two-sided $p = 0.4430$ (one-sided $p = 0.2608$).
+- **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=106`, `8.49%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.5486$ (one-sided $p = 0.2743$); Fisher exact two-sided $p = 0.4430$ (one-sided $p = 0.2608$).
 - **Pneumatic Air-Mix (`n=207`, `11.59%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n=60`, `8.33%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** Mann-Whitney two-sided $p = 0.7882$ (one-sided $p = 0.3941$); Fisher exact two-sided $p = 0.6384$ (one-sided $p = 0.3261$).
 
 ### Uniformity by Hardware Manufacturer / Vendor Class

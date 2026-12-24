@@ -370,16 +370,15 @@ def study_quickpick_vs_conscious_selection(con: duckdb.DuckDBPyConnection, curat
         .reset_index()
     )
     merged = pd.merge(part, by_iso, on="iso2", how="inner").sort_values("manual_pick_share_pct", ascending=False)
-    qp_corr: dict[str, Any] = {}
     sub = merged.dropna(subset=["manual_pick_share_pct", "median_ols_beta_cal"])
+    qp_corr: dict[str, Any] = {"n": len(sub), "n_part_qp": len(part)}
     if len(sub) >= 5:
         r, p = stats.pearsonr(sub["manual_pick_share_pct"], sub["median_ols_beta_cal"])
         rho, pr = stats.spearmanr(sub["manual_pick_share_pct"], sub["median_ols_beta_cal"])
-        qp_corr = {
-            "n": len(sub), "n_part_qp": len(part),
+        qp_corr.update({
             "pearson_r": round(float(r), 3), "pearson_p": float(p),
             "spearman_rho": round(float(rho), 3), "spearman_p": float(pr),
-        }
+        })
 
     merged.to_csv(curated_dir / "wave4_quickpick_vs_conscious_selection.csv", index=False)
     return {
@@ -624,8 +623,12 @@ def main() -> None:
         "",
         _clean_md(qp["cs_sphere"]),
         "",
-        f"### Exploratory Cross-National Check: Manual-Pick Share vs. Median Calendar Slope (`n = {qp['qp_corr'].get('n')}` Overlapping Countries of `{qp['qp_corr'].get('n_part_qp')}` with Quick-Pick Data)",
-        f"- Pearson $r = {qp['qp_corr'].get('pearson_r')}$ ($p = {_fmt_p(qp['qp_corr'].get('pearson_p'))}$), Spearman $\\rho = {qp['qp_corr'].get('spearman_rho')}$ ($p = {_fmt_p(qp['qp_corr'].get('spearman_p'))}$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*",
+        f"### Exploratory Cross-National Check: Manual-Pick Share vs. Median Calendar Slope (`n = {qp['qp_corr'].get('n', 0)}` Overlapping Countries of `{qp['qp_corr'].get('n_part_qp', 0)}` with Quick-Pick Data)",
+        (
+            f"- Pearson $r = {qp['qp_corr'].get('pearson_r')}$ ($p = {_fmt_p(qp['qp_corr'].get('pearson_p'))}$), Spearman $\\rho = {qp['qp_corr'].get('spearman_rho')}$ ($p = {_fmt_p(qp['qp_corr'].get('spearman_p'))}$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*"
+            if qp["qp_corr"].get("pearson_r") is not None
+            else f"- _Correlation not estimated in this build (`n = {qp['qp_corr'].get('n', 0)} < 5` overlapping countries with both Quick-Pick survey shares and Study 3 complete-winner series after Zenodo Core rights exclusions; reported in `local_full` where `n = 8`)._"
+        ),
         "",
         _clean_md(qp["qp_merged"].round(3)),
         "",
@@ -635,7 +638,7 @@ def main() -> None:
         "",
         f"Our global hardware registry (`draw_hardware_and_rng`) covers **`{n_hw}` games across `{n_hw_iso}` jurisdictions** (`{n_hw_in_draw_iso}` overlapping with this build's `{n_iso_d}` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`{len(hw_df)}` of `{n_stats}` tested regimes** across **`{int(hw_df['game_id'].nunique())}` games** and **`{int(hw_df['iso2'].nunique())}` jurisdictions** ({int(hw_df['n_draws'].sum()):,} primary draws):",
         f"- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`{round(100*(pneu['main_p_value']<0.05).mean(), 2) if len(pneu) else 0}%` nominal $p<0.05$, `n={len(pneu)}`) vs. Gravity-Pick (`{round(100*(grav['main_p_value']<0.05).mean(), 2) if len(grav) else 0}%`, `n={len(grav)}`, two-sided Fisher $p = {_fmt_p(fp_pg_2s)}$) and vs. Era-Resolved Digital/Quantum RNG (`{round(100*(drng['main_p_value']<0.05).mean(), 2) if len(drng) else 0}%`, `n={len(drng)}`, two-sided Fisher $p = {_fmt_p(fp_pd_2s)}$). Neither difference is statistically significant at $\\alpha=0.05$, and regimes within the same game are not independent.",
-        f"- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **{'six' if has_500 else 'five'}** (`cn_dlt` ({'archived 500.com 962/962' if has_500 else 'pending 500.com archive'}), `lt_jega`, `de_spiel_77`, `ca_quebec_banco`, `ua_keno`, `ca_ontario_daily_keno`) have full archived dual-source outcome verification, whereas **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).",
+        f"- **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **{'five' if has_500 else 'four'}** (`cn_dlt` ({'archived 500.com 962/962' if has_500 else 'pending 500.com archive'}), `lt_jega`, `de_spiel_77`, `ua_keno`, `ca_ontario_daily_keno`) have full-window archived dual-source verification, **`ca_quebec_banco`** has a **10-year sampled-window** dual-source verification (`3,653/3,653` across 10 sampled years out of `7,305` draws in 1994–2013), and **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).",
         "",
         _clean_md(hw_by_mech),
         "",

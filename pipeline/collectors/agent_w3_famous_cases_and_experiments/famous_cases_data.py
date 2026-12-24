@@ -508,14 +508,14 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "exact_date": "2004-03-23",
         "case_category": "proven_criminal_rigging",
         "forensic_class": "Class A: Insider Rigging & Fraud",
-        "title": "The Xi'an BMW Instant Lottery Fraud (Liu Liang Case) Reshapes Chinese Lottery Governance",
-        "headline_stat": "18-year-old farmer's billboard protest exposed outsourced rigging; 19-year prison sentences",
+        "title": "The Xi'an BMW Instant Lottery Fraud Reshapes Chinese Lottery Governance",
+        "headline_stat": "Winner's billboard protest exposed outsourced rigging; 19-year prison sentences",
         "financial_impact_usd": 72000.0,
         "narrative_summary": (
-            "In March 2004, 18-year-old rural farmer Liu Liang bought a 2-yuan Xi'an Sports Lottery instant ticket "
+            "In March 2004, a rural ticket-holder (anonymized) bought a 2-yuan Xi'an Sports Lottery instant ticket "
             "and won the grand prize—a BMW sedan plus RMB 120,000 (~$72,000 total). Private contractor Yang Yongming "
-            "and corrupt Shaanxi lottery officials falsely declared Liu's genuine ticket a forgery to steer all four "
-            "BMW top prizes to paid accomplices. Desperate, Liu climbed a six-meter advertising billboard in Xi'an "
+            "and corrupt Shaanxi lottery officials falsely declared the genuine ticket a forgery to steer all four "
+            "BMW top prizes to paid accomplices. Desperate, the winner climbed a six-meter advertising billboard in Xi'an "
             "threatening to jump, sparking nationwide media outrage. Criminal investigators uncovered the full "
             "outsourced rigging ring, sentencing Yang to 19 years in prison, jailing provincial lottery chiefs, "
             "ending private instant-lottery subcontracting, and paving the way for China's 2009 State Council "

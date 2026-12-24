@@ -1,8 +1,8 @@
 {
   "mode": "local_full",
   "remediated_sources_manifest": {
-    "entries_reclassified": 884,
-    "sha256_tier_conflicts_resolved": 4
+    "entries_reclassified": 1044,
+    "sha256_tier_conflicts_resolved": 3
   },
   "countries_added_jg_aggregate": true,
   "countries_fx_er_api_replaced": [
@@ -33,8 +33,11 @@
     "us_co_cash_5_xmas_dup_deleted": 1,
     "za_lotto_plus_2_dup_deleted": 1,
     "ph_cross_source_dups_deleted": 11,
-    "eu_eurojackpot_veikkaus_winners_reloaded": 1017,
-    "br_dupla_sena_s2_winners_reloaded": 3047,
+    "hu_joker_digits_parsed": 1668,
+    "digits_draw_positional_order_restored": 216857,
+    "gh_unresolved_duplicate_pairs_isolated": 8,
+    "eu_eurojackpot_veikkaus_winners_reloaded": 0,
+    "br_dupla_sena_s2_winners_reloaded": 1507,
     "tr_sayisal_yok_zeros_nulled": 593,
     "placeholder_zero_windows_nulled": {
       "br_loteria_federal:1900-01-01..2019-04-02": 5366,
@@ -62,12 +65,12 @@
   },
   "zenodo_core_filter": {
     "input_draws_before_core_postcheck": 3049139,
-    "zenodo_core_draws": 1346072,
-    "canada_hf_restricted_rows_dropped": 76,
-    "zenodo_core_games": 215,
-    "zenodo_core_jurisdictions": 33,
-    "excluded_source_ids_catalogued": 634,
-    "excluded_source_ids_with_draws_in_input": 552
+    "zenodo_core_draws": 789420,
+    "canada_hf_restricted_rows_dropped": 4683,
+    "zenodo_core_games": 129,
+    "zenodo_core_jurisdictions": 21,
+    "excluded_source_ids_catalogued": 747,
+    "excluded_source_ids_with_draws_in_input": 664
   },
   "remediated_timeline": {
     "operator_fks_resolved": 0,
@@ -112,20 +115,5 @@
       "scope_or_tier_difference": 10
     }
   },
-  "provenance_homepage_urls_upgraded": {
-    "operators": 3,
-    "operator_financials": 21,
-    "games": 4,
-    "game_rule_regimes": 30,
-    "historical_timeline": 5,
-    "prize_tiers": 46,
-    "jackpot_records": 5,
-    "state_fiscal_capture": 11,
-    "game_profitability_economics": 1,
-    "draw_hardware_and_rng": 24,
-    "participation_and_demographics": 7,
-    "ticket_price_history": 34,
-    "lottery_regulation_and_governance": 17,
-    "macro_shock_longitudinal_panel": 14
-  }
+  "provenance_homepage_urls_upgraded": {}
 }

@@ -1,6 +1,9 @@
 {
-  "generated_at": "2026-12-22T18:33:43Z",
-  "audit_blocker_addressed": "C18 (mledoze/countries ODbL 1.0 + ExchangeRate-API non-redistributable FX rates)",
+  "generated_at": "2026-12-24T12:30:00Z",
+  "audit_blocker_addressed": [
+    "C18 (Astra)",
+    "C03 (Final Audit — all legacy ExchangeRate-API literals stripped)"
+  ],
   "taxonomy_replacement": {
     "replaces": "mledoze/countries (ODbL 1.0)",
     "open_sources": [
@@ -32,8 +35,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AE",
@@ -48,8 +52,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "AED",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AED",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AF",
@@ -64,8 +69,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "AFN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AFN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AG",
@@ -80,8 +86,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "XCD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AL",
@@ -96,8 +103,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "ALL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ALL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AM",
@@ -112,8 +120,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "AMD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AMD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AO",
@@ -128,8 +137,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "AOA",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AOA",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AR",
@@ -144,8 +154,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "ARS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ARS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AS",
@@ -160,8 +171,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AT",
@@ -176,8 +188,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AU",
@@ -192,8 +205,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "AUD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AUD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AW",
@@ -208,8 +222,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "AWG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AWG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AX",
@@ -224,8 +239,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49"
+        "taxonomy_source": "UN_M49",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "AZ",
@@ -240,8 +256,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "AZN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AZN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BA",
@@ -256,8 +273,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "BAM",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BAM",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BB",
@@ -272,8 +290,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "BBD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BBD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BD",
@@ -288,8 +307,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "South Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "BDT",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BDT",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BE",
@@ -304,8 +324,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BF",
@@ -320,8 +341,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BG",
@@ -336,8 +358,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BH",
@@ -352,8 +375,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "BHD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BHD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BI",
@@ -368,8 +392,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "BIF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BIF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BJ",
@@ -384,8 +409,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BM",
@@ -400,8 +426,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "North America",
         "wb_income_level": "High income",
-        "current_db_currency_code": "BMD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BMD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BN",
@@ -416,8 +443,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "BND",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BND",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BO",
@@ -432,8 +460,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "BOB",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BOB",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BR",
@@ -448,8 +477,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "BRL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BRL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BS",
@@ -464,8 +494,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "BSD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BSD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BT",
@@ -480,8 +511,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "South Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "BTN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BTN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BW",
@@ -496,8 +528,9 @@
         "intermediate_region_un_m49": "Southern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "BWP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BWP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BY",
@@ -512,8 +545,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "BYN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BYN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "BZ",
@@ -528,8 +562,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "BZD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "BZD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CA",
@@ -544,8 +579,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "North America",
         "wb_income_level": "High income",
-        "current_db_currency_code": "CAD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CAD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CD",
@@ -560,8 +596,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "CDF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CDF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CF",
@@ -576,8 +613,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "XAF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XAF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CG",
@@ -592,8 +630,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "XAF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XAF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CH",
@@ -608,8 +647,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "CHF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CHF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CI",
@@ -624,8 +664,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CK",
@@ -640,8 +681,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "NZD",
-        "taxonomy_source": "UN_M49"
+        "taxonomy_source": "UN_M49",
+        "iso4217_currency_code": "NZD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CL",
@@ -656,8 +698,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "CLP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CLP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CM",
@@ -672,8 +715,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "XAF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XAF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CN",
@@ -688,8 +732,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "CNY",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CNY",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CO",
@@ -704,8 +749,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "COP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "COP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CR",
@@ -720,8 +766,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "CRC",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CRC",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CU",
@@ -736,8 +783,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "CUP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CUP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CV",
@@ -752,8 +800,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "CVE",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CVE",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CW",
@@ -768,8 +817,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "XCG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CY",
@@ -784,8 +834,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "CZ",
@@ -800,8 +851,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "CZK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CZK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "DE",
@@ -816,8 +868,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "DJ",
@@ -832,8 +885,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "DJF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "DJF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "DK",
@@ -848,8 +902,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "DKK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "DKK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "DM",
@@ -864,8 +919,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "XCD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "DO",
@@ -880,8 +936,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "DOP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "DOP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "DZ",
@@ -896,8 +953,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "DZD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "DZD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "EC",
@@ -912,8 +970,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "EE",
@@ -928,8 +987,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "EG",
@@ -944,8 +1004,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "EGP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EGP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ER",
@@ -960,8 +1021,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "ERN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ERN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ES",
@@ -976,8 +1038,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ET",
@@ -992,8 +1055,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "ETB",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ETB",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "FI",
@@ -1008,8 +1072,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "FJ",
@@ -1024,8 +1089,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "FJD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "FJD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "FM",
@@ -1040,8 +1106,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "FO",
@@ -1056,8 +1123,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "DKK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "DKK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "FR",
@@ -1072,8 +1140,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GA",
@@ -1088,8 +1157,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "XAF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XAF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GB",
@@ -1104,8 +1174,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "GBP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GBP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GD",
@@ -1120,8 +1191,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "XCD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GE",
@@ -1136,8 +1208,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "GEL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GEL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GG",
@@ -1152,8 +1225,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "GBP",
-        "taxonomy_source": "UN_M49"
+        "taxonomy_source": "UN_M49",
+        "iso4217_currency_code": "GBP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GH",
@@ -1168,8 +1242,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "GHS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GHS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GI",
@@ -1184,8 +1259,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "GIP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GIP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GL",
@@ -1200,8 +1276,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "DKK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "DKK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GM",
@@ -1216,8 +1293,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "GMD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GMD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GN",
@@ -1232,8 +1310,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "GNF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GNF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GQ",
@@ -1248,8 +1327,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "XAF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XAF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GR",
@@ -1264,8 +1344,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GT",
@@ -1280,8 +1361,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "GTQ",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GTQ",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GU",
@@ -1296,8 +1378,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GW",
@@ -1312,8 +1395,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "GY",
@@ -1328,8 +1412,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "GYD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GYD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "HK",
@@ -1344,8 +1429,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "HKD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "HKD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "HN",
@@ -1360,8 +1446,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "HNL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "HNL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "HR",
@@ -1376,8 +1463,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "HT",
@@ -1392,8 +1480,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "HTG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "HTG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "HU",
@@ -1408,8 +1497,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "HUF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "HUF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ID",
@@ -1424,8 +1514,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "IDR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "IDR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IE",
@@ -1440,8 +1531,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IL",
@@ -1456,8 +1548,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "ILS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ILS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IM",
@@ -1472,8 +1565,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "GBP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "GBP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IN",
@@ -1488,8 +1582,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "South Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "INR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "INR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "INTL",
@@ -1498,7 +1593,9 @@
         "country_name_es": "Internacional / Panregional",
         "region": "International",
         "subregion": "Multi-National",
-        "taxonomy_source": "project_synthetic_aggregate_code"
+        "taxonomy_source": "project_synthetic_aggregate_code",
+        "iso4217_currency_code": null,
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IQ",
@@ -1513,8 +1610,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "IQD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "IQD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IR",
@@ -1529,8 +1627,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "IRR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "IRR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IS",
@@ -1545,8 +1644,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "ISK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ISK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "IT",
@@ -1561,8 +1661,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "JE",
@@ -1577,8 +1678,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "GBP",
-        "taxonomy_source": "UN_M49"
+        "taxonomy_source": "UN_M49",
+        "iso4217_currency_code": "GBP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "JM",
@@ -1593,8 +1695,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "JMD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "JMD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "JO",
@@ -1609,8 +1712,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "JOD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "JOD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "JP",
@@ -1625,8 +1729,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "JPY",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "JPY",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KE",
@@ -1641,8 +1746,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "KES",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KES",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KG",
@@ -1657,8 +1763,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "KGS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KGS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KH",
@@ -1673,8 +1780,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "KHR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KHR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KI",
@@ -1689,8 +1797,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "AUD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AUD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KM",
@@ -1705,8 +1814,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "KMF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KMF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KN",
@@ -1721,8 +1831,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "XCD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KP",
@@ -1737,8 +1848,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "KPW",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KPW",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KR",
@@ -1753,8 +1865,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "KRW",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KRW",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KW",
@@ -1769,8 +1882,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "KWD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KWD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KY",
@@ -1785,8 +1899,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "KYD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KYD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "KZ",
@@ -1801,8 +1916,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "KZT",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "KZT",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LA",
@@ -1817,8 +1933,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "LAK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "LAK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LB",
@@ -1833,8 +1950,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "LBP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "LBP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LC",
@@ -1849,8 +1967,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "XCD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LI",
@@ -1865,8 +1984,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "CHF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "CHF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LK",
@@ -1881,8 +2001,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "South Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "LKR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "LKR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LR",
@@ -1897,8 +2018,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "LRD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "LRD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LS",
@@ -1913,8 +2035,9 @@
         "intermediate_region_un_m49": "Southern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "LSL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "LSL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LT",
@@ -1929,8 +2052,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LU",
@@ -1945,8 +2069,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LV",
@@ -1961,8 +2086,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "LY",
@@ -1977,8 +2103,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "LYD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "LYD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MA",
@@ -1993,8 +2120,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "MAD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MAD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MC",
@@ -2009,8 +2137,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MD",
@@ -2025,8 +2154,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MDL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MDL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ME",
@@ -2041,8 +2171,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MF",
@@ -2057,8 +2188,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MG",
@@ -2073,8 +2205,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "MGA",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MGA",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MH",
@@ -2089,8 +2222,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MK",
@@ -2105,8 +2239,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MKD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MKD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ML",
@@ -2121,8 +2256,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MM",
@@ -2137,8 +2273,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "MMK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MMK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MN",
@@ -2153,8 +2290,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MNT",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MNT",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MO",
@@ -2169,8 +2307,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "MOP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MOP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MP",
@@ -2185,8 +2324,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MR",
@@ -2201,8 +2341,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "MRU",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MRU",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MT",
@@ -2217,8 +2358,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MU",
@@ -2233,8 +2375,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MV",
@@ -2249,8 +2392,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "South Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MVR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MVR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MW",
@@ -2265,8 +2409,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "MWK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MWK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MX",
@@ -2281,8 +2426,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MXN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MXN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MY",
@@ -2297,8 +2443,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "MYR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MYR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "MZ",
@@ -2313,8 +2460,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "MZN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "MZN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NA",
@@ -2329,8 +2477,9 @@
         "intermediate_region_un_m49": "Southern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "NAD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "NAD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NC",
@@ -2345,8 +2494,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "XPF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XPF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NE",
@@ -2361,8 +2511,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NG",
@@ -2377,8 +2528,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "NGN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "NGN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NI",
@@ -2393,8 +2545,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "NIO",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "NIO",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NL",
@@ -2409,8 +2562,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NO",
@@ -2425,8 +2579,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "NOK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "NOK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NP",
@@ -2441,8 +2596,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "South Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "NPR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "NPR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NR",
@@ -2457,8 +2613,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "AUD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AUD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NU",
@@ -2473,8 +2630,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "NZD",
-        "taxonomy_source": "UN_M49"
+        "taxonomy_source": "UN_M49",
+        "iso4217_currency_code": "NZD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "NZ",
@@ -2489,8 +2647,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "NZD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "NZD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "OM",
@@ -2505,8 +2664,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "OMR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "OMR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PA",
@@ -2521,8 +2681,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "PAB",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PAB",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PE",
@@ -2537,8 +2698,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "PEN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PEN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PF",
@@ -2553,8 +2715,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "XPF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XPF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PG",
@@ -2569,8 +2732,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "PGK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PGK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PH",
@@ -2585,8 +2749,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "PHP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PHP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PK",
@@ -2601,8 +2766,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "PKR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PKR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PL",
@@ -2617,8 +2783,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "PLN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PLN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PR",
@@ -2633,8 +2800,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PS",
@@ -2649,8 +2817,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "EGP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ILS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PT",
@@ -2665,8 +2834,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PW",
@@ -2681,8 +2851,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "PY",
@@ -2697,8 +2868,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "PYG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "PYG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "QA",
@@ -2713,8 +2885,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "QAR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "QAR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "RO",
@@ -2729,8 +2902,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "RON",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "RON",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "RS",
@@ -2745,8 +2919,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "RSD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "RSD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "RU",
@@ -2761,8 +2936,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "RUB",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "RUB",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "RW",
@@ -2777,8 +2953,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "RWF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "RWF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SA",
@@ -2793,8 +2970,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "High income",
-        "current_db_currency_code": "SAR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SAR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SB",
@@ -2809,8 +2987,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "SBD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SBD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SC",
@@ -2825,8 +3004,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "SCR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SCR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SD",
@@ -2841,8 +3021,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "SDG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SDG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SE",
@@ -2857,8 +3038,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "SEK",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SEK",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SG",
@@ -2873,8 +3055,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "High income",
-        "current_db_currency_code": "SGD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SGD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SI",
@@ -2889,8 +3072,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SK",
@@ -2905,8 +3089,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SL",
@@ -2921,8 +3106,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "SLE",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SLE",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SM",
@@ -2937,8 +3123,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "High income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SN",
@@ -2953,8 +3140,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SO",
@@ -2969,8 +3157,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "SOS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SOS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SR",
@@ -2985,8 +3174,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "SRD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SRD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SS",
@@ -3001,8 +3191,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "SSP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SSP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ST",
@@ -3017,8 +3208,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "STN",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "STN",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SV",
@@ -3033,8 +3225,9 @@
         "intermediate_region_un_m49": "Central America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SX",
@@ -3049,8 +3242,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "XCG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SY",
@@ -3065,8 +3259,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "SYP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SYP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "SZ",
@@ -3081,8 +3276,9 @@
         "intermediate_region_un_m49": "Southern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "SZL",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "SZL",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TC",
@@ -3097,8 +3293,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TD",
@@ -3113,8 +3310,9 @@
         "intermediate_region_un_m49": "Middle Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "XAF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XAF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TG",
@@ -3129,8 +3327,9 @@
         "intermediate_region_un_m49": "Western Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "XOF",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XOF",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TH",
@@ -3145,8 +3344,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "THB",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "THB",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TJ",
@@ -3161,8 +3361,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "TJS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TJS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TL",
@@ -3177,8 +3378,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TM",
@@ -3193,8 +3395,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "TMT",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TMT",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TN",
@@ -3209,8 +3412,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "TND",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TND",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TO",
@@ -3225,8 +3429,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "TOP",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TOP",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TR",
@@ -3241,8 +3446,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "TRY",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TRY",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TT",
@@ -3257,8 +3463,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "TTD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TTD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TV",
@@ -3273,8 +3480,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "AUD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "AUD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TW",
@@ -3289,8 +3497,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "TWD",
-        "taxonomy_source": "ISO_3166_1_and_US_Treasury_PD"
+        "taxonomy_source": "ISO_3166_1_and_US_Treasury_PD",
+        "iso4217_currency_code": "TWD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "TZ",
@@ -3305,8 +3514,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "TZS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "TZS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "UA",
@@ -3321,8 +3531,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "UAH",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "UAH",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "UG",
@@ -3337,8 +3548,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "UGX",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "UGX",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "US",
@@ -3353,8 +3565,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "North America",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "UY",
@@ -3369,8 +3582,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "UYU",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "UYU",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "UZ",
@@ -3385,8 +3599,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "UZS",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "UZS",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VA",
@@ -3401,8 +3616,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": null,
         "wb_income_level": null,
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "UN_M49"
+        "taxonomy_source": "UN_M49",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VC",
@@ -3417,8 +3633,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "XCD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "XCD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VE",
@@ -3433,8 +3650,9 @@
         "intermediate_region_un_m49": "South America",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "VES",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "VES",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VG",
@@ -3449,8 +3667,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VI",
@@ -3465,8 +3684,9 @@
         "intermediate_region_un_m49": "Caribbean",
         "wb_region": "Latin America & Caribbean ",
         "wb_income_level": "High income",
-        "current_db_currency_code": "USD",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "USD",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VN",
@@ -3481,8 +3701,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "VND",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "VND",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "VU",
@@ -3497,8 +3718,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "VUV",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "VUV",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "WS",
@@ -3513,8 +3735,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "East Asia & Pacific",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "WST",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "WST",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "XK",
@@ -3529,8 +3752,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Europe & Central Asia",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "EUR",
-        "taxonomy_source": "World_Bank_CC_BY_4_0"
+        "taxonomy_source": "World_Bank_CC_BY_4_0",
+        "iso4217_currency_code": "EUR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "YE",
@@ -3545,8 +3769,9 @@
         "intermediate_region_un_m49": null,
         "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
         "wb_income_level": "Low income",
-        "current_db_currency_code": "YER",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "YER",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ZA",
@@ -3561,8 +3786,9 @@
         "intermediate_region_un_m49": "Southern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Upper middle income",
-        "current_db_currency_code": "ZAR",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ZAR",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ZM",
@@ -3577,8 +3803,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "ZMW",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ZMW",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       },
       {
         "iso2": "ZW",
@@ -3593,8 +3820,9 @@
         "intermediate_region_un_m49": "Eastern Africa",
         "wb_region": "Sub-Saharan Africa ",
         "wb_income_level": "Lower middle income",
-        "current_db_currency_code": "ZWG",
-        "taxonomy_source": "UN_M49+World_Bank"
+        "taxonomy_source": "UN_M49+World_Bank",
+        "iso4217_currency_code": "ZWG",
+        "currency_source": "ISO_4217_and_US_Treasury_PD"
       }
     ]
   },
@@ -3610,9 +3838,6 @@
       "AF": {
         "iso2": "AF",
         "country_name_en": "Afghanistan",
-        "current_db_currency_code": "AFN",
-        "current_db_fx_local_per_usd": 66.938277,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 65.15,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3644,14 +3869,12 @@
             "year": 2020
           }
         },
-        "notes": ""
+        "notes": "",
+        "iso4217_currency_code": "AFN"
       },
       "CU": {
         "iso2": "CU",
         "country_name_en": "Cuba",
-        "current_db_currency_code": "CUP",
-        "current_db_fx_local_per_usd": 24.0,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 24.0,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3678,14 +3901,12 @@
           }
         },
         "world_bank_pa_nus_fcrf_latest": {},
-        "notes": ""
+        "notes": "",
+        "iso4217_currency_code": "CUP"
       },
       "GN": {
         "iso2": "GN",
         "country_name_en": "Guinea",
-        "current_db_currency_code": "GNF",
-        "current_db_fx_local_per_usd": 8914.583233,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 8795.0,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3717,14 +3938,12 @@
             "year": 2020
           }
         },
-        "notes": ""
+        "notes": "",
+        "iso4217_currency_code": "GNF"
       },
       "MM": {
         "iso2": "MM",
         "country_name_en": "Myanmar",
-        "current_db_currency_code": "MMK",
-        "current_db_fx_local_per_usd": 2095.752097,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 3669.5,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3756,18 +3975,16 @@
             "year": 2020
           }
         },
-        "notes": "US Treasury PD (2026-09-30) reports MMK 3,669.5/USD (market/operational alignment; UN Treasury reports 4,350; ExchangeRate-API previously used official 2,095.75 pegged rate)."
+        "notes": "US Treasury PD (2026-09-30) reports MMK 3,669.5/USD (market/operational alignment; UN Treasury reports 4,350).",
+        "iso4217_currency_code": "MMK"
       },
       "PS": {
         "iso2": "PS",
         "country_name_en": "Palestine",
-        "current_db_currency_code": "EGP",
-        "current_db_fx_local_per_usd": 53.931851,
-        "current_db_fx_year": 2026,
-        "recommended_open_fx_local_per_usd": 51.89,
+        "recommended_open_fx_local_per_usd": 3.074,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
-        "recommended_open_source": "US_Treasury_Fiscal_Data_PD (and WB PA.NUS.FCRF EG 2025)",
+        "recommended_open_source": "US_Treasury_Fiscal_Data_PD (Israel-New Shekel)",
         "recommended_open_license": "US Federal Public Domain (17 U.S.C. § 105)",
         "us_treasury_latest_2026": {
           "Egypt-Pound": {
@@ -3831,14 +4048,12 @@
             "year": 2025
           }
         },
-        "notes": "DB currently stores currency_code='EGP' for PS (Palestine circulates ILS, JOD, and EGP). US Treasury PD (2026-09-30) supplies EGP=51.89, ILS=3.074, JOD=0.708; WB PA.NUS.FCRF (CC BY 4.0, 2025 annual avg) supplies EG=49.227756, IL=3.451892, JO=0.71."
+        "notes": "Circulating legal currency in Palestine is ILS (Israeli New Shekel); rate sourced directly from US Treasury Reporting Rates of Exchange (Public Domain) and World Bank PA.NUS.FCRF (CC BY 4.0).",
+        "iso4217_currency_code": "ILS"
       },
       "SO": {
         "iso2": "SO",
         "country_name_en": "Somalia",
-        "current_db_currency_code": "SOS",
-        "current_db_fx_local_per_usd": 571.262252,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 568.0,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3870,14 +4085,12 @@
             "year": 2017
           }
         },
-        "notes": "US Treasury official reporting rate is SOS 568.0/USD (matches official Central Bank rate ~571), whereas UN Treasury operational rate reflects market rate (24,300 SOS/USD). Using US Treasury PD 568.0 preserves continuity with official CBN/IMF series."
+        "notes": "US Treasury official reporting rate is SOS 568.0/USD, whereas UN Treasury operational rate reflects market rate (24,300 SOS/USD).",
+        "iso4217_currency_code": "SOS"
       },
       "TM": {
         "iso2": "TM",
         "country_name_en": "Turkmenistan",
-        "current_db_currency_code": "TMT",
-        "current_db_fx_local_per_usd": 3.499994,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 3.491,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3904,14 +4117,12 @@
           }
         },
         "world_bank_pa_nus_fcrf_latest": {},
-        "notes": ""
+        "notes": "",
+        "iso4217_currency_code": "TMT"
       },
       "TW": {
         "iso2": "TW",
         "country_name_en": "Taiwan",
-        "current_db_currency_code": "TWD",
-        "current_db_fx_local_per_usd": 33.043897,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 31.864,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3933,14 +4144,12 @@
         },
         "un_treasury_operational_2026": {},
         "world_bank_pa_nus_fcrf_latest": {},
-        "notes": "World Bank omits Taiwan (TWN); US Treasury PD (2026-09-30) directly publishes Taiwan-Dollar = 31.864 TWD/USD (2025-12-31 = 31.335 TWD/USD)."
+        "notes": "World Bank omits Taiwan (TWN); US Treasury PD (2026-09-30) directly publishes Taiwan-Dollar = 31.864 TWD/USD (2025-12-31 = 31.335 TWD/USD).",
+        "iso4217_currency_code": "TWD"
       },
       "VE": {
         "iso2": "VE",
         "country_name_en": "Venezuela",
-        "current_db_currency_code": "VES",
-        "current_db_fx_local_per_usd": 948.4638,
-        "current_db_fx_year": 2026,
         "recommended_open_fx_local_per_usd": 621.465,
         "recommended_open_fx_year": 2026,
         "recommended_open_fx_date": "2026-09-30",
@@ -3972,14 +4181,12 @@
             "year": 2021
           }
         },
-        "notes": "US Treasury PD (2026-09-30) reports VES 621.465/USD (2025-12-31 was 248.832); UN Treasury operational rate (15 Dec 2026) reports VES 936.96/USD reflecting late-2026 depreciation."
+        "notes": "US Treasury PD (2026-09-30) reports VES 621.465/USD (2025-12-31 was 248.832); UN Treasury operational rate (15 Dec 2026) reports VES 936.96/USD reflecting late-2026 depreciation.",
+        "iso4217_currency_code": "VES"
       },
       "KP": {
         "iso2": "KP",
         "country_name_en": "North Korea",
-        "current_db_currency_code": "KPW",
-        "current_db_fx_local_per_usd": null,
-        "current_db_fx_year": null,
         "recommended_open_fx_local_per_usd": null,
         "recommended_open_fx_year": null,
         "recommended_open_fx_date": null,
@@ -3994,7 +4201,8 @@
           }
         },
         "world_bank_pa_nus_fcrf_latest": {},
-        "notes": "No World Bank or US Treasury FX rate exists for North Korea (KPW); DB currently holds NULL. UN Treasury Operational Rate is KPW 110/USD (effective 15 Dec 2026) if an administrative rate is desired."
+        "notes": "No World Bank or US Treasury FX rate exists for North Korea (KPW); DB currently holds NULL. UN Treasury Operational Rate is KPW 110/USD (effective 15 Dec 2026) if an administrative rate is desired.",
+        "iso4217_currency_code": "KPW"
       }
     }
   }

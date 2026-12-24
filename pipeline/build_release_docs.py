@@ -67,12 +67,14 @@ COL_NOTES: dict[str, str] = {
     "reject_lag1_fdr_05": "Benjamini-Hochberg FDR rejection at q < 0.05 for the lag-1 repeat overlap z-test family.",
     "chi2_asymptotic_valid": "Boolean (`TRUE` when `min_expected_cell_count >= 5.0`, indicating standard asymptotic chi-square calibration threshold).",
     "bonus_chi2_asymptotic_valid": "Boolean (`TRUE` when bonus drum expected cell count >= 5.0; NULL when no bonus drum is tested).",
-    "components_sum_usd": "Sum of non-null decomposed state capture components (`direct_state_transfer_usd` + `operator_gaming_tax_usd` + `est_winner_tax_clawback_usd`) in USD.",
-    "capture_identity_status": "Reconciliation status of `total_state_capture_usd` vs decomposed components (`exact_3_component_sum`, `partial_component_sum_matches_total`, `independent_reported_total`).",
+    "components_sum_usd": "Sum of non-null decomposed state capture components (`direct_state_transfer_usd` + `operator_gaming_tax_usd` + `est_winner_tax_clawback_usd`) in USD (omits NULL/unreported components; never implies missing tax is zero).",
+    "capture_identity_residual_usd": "Exact difference `round(total_state_capture_usd - components_sum_usd, 2)` in USD (NULL when `components_sum_usd` is NULL).",
+    "capture_identity_status": "Reconciliation status of `total_state_capture_usd` vs decomposed components (`exact_3_component_sum` [$0.00 exact], `exact_3_component_sum_rounding_1c_to_5c` [$0.01–$0.05 rounding], `partial_known_components_match_total` [$0.00 exact with missing components], `partial_known_components_rounding_1c_to_5c`, or `independent_reported_total`).",
+    "supplemental_source_ids": "JSON object mapping any field coalesced from a secondary Core-eligible source (e.g. `{\"jackpot_local\":\"...\",\"jackpot_winners\":\"...\"}`) to its donor `source_id`; empty string when all fields originate strictly from the row's primary `source_id`.",
     "draw_reconciliation_status": "Reconciliation status comparing `jackpot_records.n_winning_tickets` against `draws.jackpot_winners` in this build (`matched`, `scope_or_tier_difference`, `draw_present_winner_count_unreported`, `draw_not_in_build`).",
     "record_count": "Raw number of records extracted by the collector script at staging time (prior to cross-source deduplication or Zenodo Core filtering).",
-    "main_numbers": "JSON integer array of winning main numbers: sorted ascending for unordered matrix/keno draws; **positional draw order preserved** for ordered digits games (`Pick 2/3/4/5`, `Cash 3/4`, `4D`, `Super 66`, `Spiel 77`, etc.).",
-    "main_numbers_drawn_order": "JSON integer array in physical extraction order where explicitly published by an eligible source; empty string when only sorted numbers are published.",
+    "main_numbers": "JSON integer array of winning main numbers: sorted ascending for unordered matrix/keno draws; **positional draw order strictly preserved** (identical to `main_numbers_drawn_order`) for ALL `digits_draw` games (`Pick 2/3/4/5`, `Cash 3/4`, `4D`, `Super 66`, `Spiel 77`, `Hungarian Joker`, etc.). Use `ticket_number_str` when preserving leading-zero string formatting.",
+    "main_numbers_drawn_order": "JSON integer array in physical extraction order where explicitly published by an eligible source (and populated identically to `main_numbers` for all `digits_draw` games); empty string when only sorted numbers are published.",
     "bonus_numbers": "JSON integer array of bonus/power/star/reintegro numbers (empty string if none or missing upstream).",
     "ticket_number_str": "Exact zero-padded winning ticket/digit string preserving leading zeros (e.g. `'05490'`, `'007'`).",
     "jackpot_local": "Advertised or paid top-tier jackpot in `jackpot_currency` (nullable; check operator/source conventions for advertised vs cash-paid basis).",
@@ -224,10 +226,10 @@ def generate_codebook(con: duckdb.DuckDBPyConnection, out_path: Path, mode: str)
         "## Critical Data-Loading Conventions",
         "",
         "1. **Namibia ISO2 Code (`\"NA\"`) — CRITICAL CSV Warning:** In `countries.csv` and all tables with an `iso2` column, Namibia's ISO 3166-1 alpha-2 code is the literal string `\"NA\"`. Default `pandas.read_csv()` parses `\"NA\"` as `NaN`! **Always** read CSVs with `pd.read_csv(path, keep_default_na=False)` (or query the Parquet files / `lottery_atlas.duckdb` directly, which preserve `\"NA\"` safely).",
-        "2. **Missing-Value Convention:** In DuckDB and Parquet, missing numeric/boolean fields are SQL `NULL` (`NaN`/`pd.NA`). Missing string columns are normalized to empty string `\"\"` in CSV exports (or `NULL` in optional metadata columns) — fill rates below count strictly non-null, non-empty values.",
-        "3. **Primary vs. Shared Draw Records (`draws`):** Multi-jurisdiction shared draws (e.g., Iowa's historical copies of Illinois/Indiana Pick 3 & 4, Cyprus/Greece Extra 5, Bosnia/Serbia Loto 7/39, Ivory Coast/Nigeria copies of Ghana 5/90, multi-island Caribbean games) are preserved for market completeness with `shared_draw_group_id` populated and `is_primary_record = FALSE` on secondary copies. **Statistical tests (`draw_statistics`) filter to `WHERE is_primary_record = TRUE` by default.**",
+        "2. **Missing-Value & CSV Equivalence Convention:** In DuckDB and Parquet, missing numeric/boolean fields are SQL `NULL` (`NaN`/`pd.NA`), while missing text fields in canonical tables are consistently stored as empty string `\"\"` so DuckDB, Parquet, and CSV exports preserve identical values (load CSVs with `keep_default_na=False` and `na_filter=False` for text columns). Auxiliary OLS regression CSVs (`conscious_selection_by_sphere.csv`) reproduce to IEEE-754 machine precision (`< 1e-13`) across BLAS/LAPACK implementations.",
+        "3. **Primary vs. Shared Draw Records (`draws`):** Multi-jurisdiction shared draws (e.g., Iowa's historical copies of Illinois/Indiana Pick 3 & 4, Cyprus/Greece Extra 5, Bosnia/Serbia Loto 7/39, Ivory Coast/Nigeria copies of Ghana 5/90, multi-island Caribbean games, and isolated unresolved Ghana duplicate pairs) are preserved for market completeness with `shared_draw_group_id` populated and `is_primary_record = FALSE` on secondary copies. **Statistical tests (`draw_statistics`) filter to `WHERE is_primary_record = TRUE` by default.**",
         "4. **Special Country Codes:** `INTL` (`entity_type = 'supranational_aggregate'`) represents multi-country lotteries (EuroMillions, EuroJackpot, Vikinglotto, EuroDreams, Novamedia consolidated group). `JG` (`entity_type = 'statistical_aggregate'`) is the World Bank aggregate code for the Channel Islands (Jersey + Guernsey) ensuring zero foreign-key orphans with `macro_indicators_ppp`.",
-        "5. **Dual Build Architecture (`zenodo_core` vs. `local_full`):** `zenodo_core` contains strictly cleared CC BY 4.0 / CC0 / MIT / ISC / Official-Primary draws; `local_full` additionally retains local research draws from third-party mirrors documented in `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`.",
+        "5. **Dual Build Architecture (`zenodo_core` vs. `local_full`):** `zenodo_core` contains strictly cleared **CC BY 4.0** (HuggingFace datasets with third-party mirrors stripped), **CC0** (`mbnet.com.pl`), **Open-Data Portal** (`data.ny.gov`), and **non-restrictive official agency `public_facts_only`** draws across 25 live-audited hosts (zero GitHub draw repos, zero MIT/ISC code-only repos, zero CC BY-SA draw tables, and zero hosts with copying/scraping/non-commercial bans); `local_full` additionally retains local research draws documented in `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`.",
         "",
         "---",
         "",
@@ -309,7 +311,7 @@ def generate_datacard(con: duckdb.DuckDBPyConnection, out_path: Path, mode: str)
         "Users should account for strong geographic concentration in the historical draw archive:",
         f"- **United States Share:** US federal/multi-state and state lotteries account for **`{us_draws:,}` draws (`{us_pct:.1f}%` of total rows)** because daily multi-session Pick 3 / Pick 4 / Keno games generate 365–1,095 draws/year and US states publish long open-data archives.",
         f"- **Thin-Coverage Jurisdictions & Games:** `{thin_iso}` of `{n_iso}` draw jurisdictions have `<= 100` draws in this build, and `{thin_games}` of `{n_games}` games have `<= 31` draws. Cross-country statistical summaries should weight or stratify by game/regime rather than pooling raw draw counts.",
-        "- **Single-Source vs. Dual-Source Draw Verification:** Routine historical draw series generally rest on a single official or open-license feed; independent full-window second-source verification has been executed specifically for major statistical anomalies (`cn_dlt` vs archived `500.com`, `lt_jega` vs `loterijos.net`, `de_spiel_77` vs `dielottozahlende.net`, `ca_quebec_banco` vs Loto-Québec, `ua_keno` vs `lotorezultaty.com.ua`, `ca_ontario_daily_keno` vs `ca.lottonumbers.com`). `au_super_66` (official Lotterywest CSV), `ci_loto_bonheur_5_90` (official LONACI API), and `lv_keno` (mirror archive) remain single-source.",
+        "- **Single-Source vs. Dual-Source Draw Verification:** Routine historical draw series generally rest on a single official or open-license feed; independent second-source checks have been executed for major statistical anomalies (`de_spiel_77` vs `dielottozahlende.net` [1,278/1,278] and `ca_ontario_daily_keno` vs `ca.lottonumbers.com` [7,964/7,966], plus a 10-year sampled window of `ca_quebec_banco` vs Loto-Québec [`3,653/3,653` across 10 sampled years out of 7,305 draws in 1994–2013 — partial-window check, not full-window coverage]). Additional forensic dossiers in `research/WAVE3_ANOMALY_FORENSIC_VERIFICATION.md` and `research/WAVE4_NEW_ANOMALIES_FORENSICS.md` covering held-out local-only draw series (`cn_dlt` vs archived `500.com` [962/962], `lt_jega` vs `loterijos.net`, `ua_keno` vs `lotorezultaty.com.ua` [9,385/9,386], and single-source `au_super_66`, `ci_loto_bonheur_5_90`, and `lv_keno`) require the local research archive (`local_full`) for direct row-level reproduction.",
         "",
         "### Top 25 Jurisdictions by Draw Volume in This Build",
         "",
@@ -321,14 +323,14 @@ def generate_datacard(con: duckdb.DuckDBPyConnection, out_path: Path, mode: str)
         "2. **Macroeconomics & Regressivity:** Country-level correlations (`v_country_economics`) are ecological comparisons across nations (not household-level microdata). Effective post-tax RTP in `v_country_economics` applies top statutory prize-tax rates as an upper-bound scenario (ignoring exemptions/thresholds).",
         "3. **Post-Event Digital Covariate in COVID-19 Comparison:** `online_digital_sales_share_pct` was surveyed primarily in `2022–2024` (post-pandemic); 2020 sales comparisons by digital share are retrospective descriptions and cannot establish causal pre-lockdown resilience.",
         "4. **Unclaimed Prizes:** National aggregates combine heterogeneous fiscal years (including the 2013–2017 US audit benchmark); totals represent a mixed-vintage scenario estimate (`$3.12B` combining `uncl_agg_us_national` + non-US rows, strictly excluding US state sub-rows) rather than a single-calendar-year global sum.",
-        "5. **Source-URL Granularity & Provenance Index:** Some governance, price, and hardware rows link to operator regulatory homepages where deep-link URLs are unstable; `data/curated/provenance_granularity_index.csv` maps every fact-table host to its archived `sources_manifest.csv` `source_id`s and SHA-256 digests.",
-        "6. **Calendar & Winner-Reporting Caveats:** Ghana NLA draws with weekday offsets (`extra_label.weekday_mismatch_possible_publication_lag = true`) reflect upstream publication-date shifts; selective positive-only winner-reporting eras (`us_nj_pick_6 < 2015-03-09`, `pl_lotto < 2014-02-01`) are explicitly flagged via `jackpot_winners_status = 'reported_positive_only_era'` and excluded from Study 3.",
+        "5. **Source-URL Granularity & Provenance Index:** Some governance, price, and hardware rows link to operator regulatory homepages where deep-link URLs are unstable (we do **not** auto-substitute unrelated deep URLs from the same host). `data/curated/provenance_granularity_index.csv` catalogs every `(table_name, host)` reference count, homepage-only count, whether a local archived file exists in `sources_manifest.csv` (`has_local_archived_manifest_file`), and sample archived `source_id`s + SHA-256 digests where local raw snapshots exist (external web references without local raw files have `n_archived_manifest_files = 0`).",
+        "6. **Calendar, Field-Level Coalescing & Winner-Reporting Caveats:** Any draw field coalesced from a second Core-eligible feed is explicitly attributed in `draws.supplemental_source_ids` (JSON `field -> donor_source_id`). Selective positive-only winner-reporting eras (`us_nj_pick_6 < 2015-03-09`, `pl_lotto < 2014-02-01`) are explicitly flagged via `jackpot_winners_status = 'reported_positive_only_era'` and excluded from Study 3. In `local_full`, Ghana NLA weekday offsets and 8 unresolved duplicate-draw-number pairs are tagged in `extra_label` and isolated via `is_primary_record = FALSE`.",
         "",
         "## 4. Ethics, Privacy & Legal Compliance",
         "",
-        "- **GDPR / Personal Data Minimization:** All private individual lottery winners' names and ages have been anonymized across `jackpot_records`, `famous_cases_dossier`, and `historical_timeline` (including the anonymized 4-time Texas statistical-coincidence case). Only public institutional officials or documented court-proceeding defendants appear where legally relevant.",
+        "- **GDPR / Personal Data Minimization:** All private individual lottery winners' names and ages have been anonymized across `jackpot_records`, `famous_cases_dossier`, and `historical_timeline` (including the anonymized 4-time Texas statistical-coincidence case, the 2004 Xi'an BMW instant-lottery ticket-holder, and the 2024 China SSQ record holder), enforced by hash-only and age-pattern guards in `pipeline/validate.py` with zero plaintext personal names shipped anywhere in the archive. Only public institutional officials or documented criminal defendants appear where legally relevant.",
         "- **Court-Outcome Accuracy:** Criminal/scandal classifications in `famous_cases_dossier` distinguish proven criminal convictions (`proven_criminal_rigging`) from acquittals, prescribed cases without verdict (`alleged_rigging_no_conviction`), governance corruption, and broadcast errors.",
-        "- **Third-Party Rights, Option-1/Option-B Core Policy & License Scope:** Every draw-bearing `source_id` in Zenodo Core has an explicit `CORE_ELIGIBLE_OFFICIAL` or `CORE_ELIGIBLE_OPEN_LICENSE` entry in `draw_host_rights_audit.json`, filtered **before** draw coalescing so zero fields leak from excluded donors. All restricted commercial mirrors (LotteryCorner, Magayo, LotteryExtreme, Lottolyzer, LotteryGuru, Take That Ltd sites, etc.), 76 Canadian HuggingFace rows citing LotteryExtreme/LotteryGuru upstream, 6 code-only GitHub repositories (`daowa89/lottery-archive`, `pawn002/lotto-research`, `MRJonam91/millionday`, `erseler/scrap-superloto`, `federicodiluca/la-scimmia-vince`, `vietvudanh/vietlott-data`), 11 US state/MUSL hosts with restrictive ToS copying clauses (`OH, MI, FL, SD, NC, CO, CT, ID, NJ, MUSL, WA` across all waves), CC BY-SA draw tables, `mledoze/countries` (ODbL 1.0), `ExchangeRate-API` FX rates (including staged files and TW conversions), copyrighted publisher abstracts (`abstract_snippet`), and raw third-party PDFs/images are excluded from Zenodo Core. Our CC BY 4.0 license covers our original compilation, relational schema, derived analytics, and documentation, without sublicensing third-party agency terms; official numerical winning-number sequences from non-restrictive state/national agencies are distributed as `public_facts_only` (see `docs/THIRD_PARTY_NOTICES.md` and `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`).",
+        "- **Third-Party Rights, Zero-Gray-Area Core Policy & License Scope:** Every draw-bearing `source_id` in Zenodo Core has an explicit `CORE_ELIGIBLE_OFFICIAL` or `CORE_ELIGIBLE_OPEN_LICENSE` entry with live-checked dated `checked_urls` (`2026-12-24`) in `draw_host_rights_audit.json`, enforced **prior to draw coalescing** so zero cells leak from excluded donors (and any secondary Core donor is logged in `draws.supplemental_source_ids`). All restricted commercial mirrors (LotteryCorner, Magayo, LotteryExtreme, Lottolyzer, LotteryGuru, Take That Ltd sites, etc.), **all 35 GitHub draw repositories** (including 6 code-only MIT/ISC repos and LottoLens PH whose snapshot cites unofficial `lottopcso.com`), `76` Canadian HF rows (`LotteryExtreme`/`LotteryGuru`) and `4,607` `ca_ontario_megadice` HF rows (`source=lottonumbers`), **all 33 US & international official agency hosts** found to carry explicit copying, scraping, non-commercial, or prior-written-consent clauses (`OH, MI, FL, SD, NC, CO, CT, ID, NJ, MUSL, WA, DC, LA, VA, TX, MA, GA, RI, MS`, `ONCE, Singapore Pools, Swisslos, Mexico gob.mx, FDJ, LONACI, Lotto Bayern, Ghana NLA, Slovenia Loterija, LONATO, LONASE, Lotterywest, Österreichische Lotterien/win2day, Baloto`), CC BY-SA 4.0 draw tables (`datos.gov.co`), `mledoze/countries` (ODbL 1.0), `ExchangeRate-API` FX rates (including staged files, `open_taxonomy_and_fx.json`, and Taiwan economic tables), copyrighted publisher abstracts (`abstract_snippet`), and raw third-party PDFs/images are excluded from Zenodo Core. Our **CC BY 4.0** license covers our original compilation, relational schema, derived analytics, and documentation, without sublicensing third-party agency terms; historical winning-number sequences from the 22 verified non-restrictive official agencies are distributed as uncopyrightable `public_facts_only` (see `docs/THIRD_PARTY_NOTICES.md` and `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`).",
         "",
     ]
     out_path.write_text("\n".join(lines), encoding="utf-8")
@@ -336,56 +338,77 @@ def generate_datacard(con: duckdb.DuckDBPyConnection, out_path: Path, mode: str)
 
 
 def generate_third_party_notices(con: duckdb.DuckDBPyConnection, out_path: Path) -> None:
-    # Load Wave-5 rights audit JSON if present for exact HF & GitHub repo attribution
+    # Dynamically query ONLY active draw hosts in this database (eliminates stale/phantom host listings, N03 + C01!)
     audit_p = REPO_ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json"
-    hf_rows, gh_rows = [], []
-    if audit_p.exists():
-        audit = json.loads(audit_p.read_text(encoding="utf-8"))
-        for ds_id, info in sorted((audit.get("huggingface_datasets") or {}).items()):
-            hf_rows.append({
-                "Dataset": f"`{ds_id}`",
-                "License": info.get("license", "cc-by-4.0"),
-                "URL": f"https://huggingface.co/datasets/{ds_id}",
-            })
-        for repo, info in sorted((audit.get("github_repos") or {}).items()):
-            if info.get("classification") == "CORE_ELIGIBLE_OPEN_LICENSE":
-                gh_rows.append({
-                    "Repository": f"`{repo}`",
-                    "License": info.get("spdx_license") or info.get("license_summary") or "CC BY 4.0",
-                    "Attribution & Modifications (CC BY 4.0 §3)": "PCSO verified snapshot normalized to canonical 16-column `draws` schema; no draw numbers altered.",
-                    "URL": f"https://github.com/{repo}",
-                })
+    audit = json.loads(audit_p.read_text(encoding="utf-8")) if audit_p.exists() else {}
+    host_meta = audit.get("hosts") or {}
+
+    active_hosts_df = con.execute("""
+        SELECT split_part(m.url, '/', 3) AS host,
+               COUNT(DISTINCT d.source_id) AS n_source_ids,
+               COUNT(*) AS n_draws,
+               STRING_AGG(DISTINCT d.iso2, ', ' ORDER BY d.iso2) AS jurisdictions,
+               MIN(m.zenodo_tier) AS tier
+        FROM draws d JOIN sources_manifest m USING (source_id)
+        GROUP BY 1 ORDER BY n_draws DESC
+    """).df()
+
+    official_rows = []
+    for _, r in active_hosts_df.iterrows():
+        h = str(r["host"]).lower()
+        if h in {"huggingface.co", "www.mbnet.com.pl", "raw.githubusercontent.com"}:
+            continue
+        hm = host_meta.get(h) or {}
+        checked_u = (hm.get("checked_urls") or [""])[0]
+        official_rows.append({
+            "Host": f"`{h}`",
+            "Jurisdictions": r["jurisdictions"],
+            "Draws": f"{int(r['n_draws']):,}",
+            "Tier": r["tier"],
+            "Dated Legal Reference (2026-12-24)": checked_u or "See `draw_host_rights_audit.json`",
+        })
+
+    hf_rows = []
+    for ds_id, info in sorted((audit.get("huggingface_datasets") or {}).items()):
+        mods = "Normalized to canonical `draws` schema, rule-regime segmented, and exact-date/ball deduplicated; field-level coalescing tracked in `supplemental_source_ids`."
+        if ds_id == "lottizen/canada-lottery-draw-history":
+            mods = "Stripped 76 Western Pick/Extra rows (`LotteryExtreme`/`LotteryGuru`) and 4,607 `ca_ontario_megadice` rows (`source=lottonumbers`); normalized official Canadian agency rows to canonical `draws` schema."
+        hf_rows.append({
+            "Dataset": f"`{ds_id}`",
+            "License": info.get("license", "cc-by-4.0"),
+            "Modifications Made (CC BY 4.0 §3)": mods,
+            "URL": f"https://huggingface.co/datasets/{ds_id}",
+        })
 
     lines = [
         "# Lottery Atlas v1.0.0 — Third-Party Notices & Attributions",
         "",
-        "In compliance with **CC BY 4.0 §3**, **CC0 1.0**, and public-sector open-data terms, this file documents all upstream open-licensed, public-domain, and official public-facts sources incorporated into the **Lottery Atlas Zenodo Core v1.0.0** release. **License Scope:** Our **CC BY 4.0** grant applies strictly to our original database compilation, relational schema, analytical code outputs, and documentation; we do not assert copyright over or sublicense third-party government/agency terms for historical winning-number facts.",
+        "In compliance with **CC BY 4.0 §3**, **CC0 1.0**, and public-sector open-data terms, this file documents all upstream open-licensed, public-domain, and verified non-restrictive official public-facts sources actively incorporated into this build. **License Scope:** Our **CC BY 4.0** grant applies strictly to our original database compilation, relational schema, analytical code outputs, and documentation; we do not assert copyright over or sublicense third-party agency terms for historical winning-number facts.",
         "",
         "## 1. Macroeconomic, Country Taxonomy & Foreign-Exchange Sources",
         "",
         "- **World Bank Open Data API** (`CC BY 4.0`): Country names (EN/ES), ISO codes, GDP, GDP per capita, population, PPP indicators, Gini index (`SI.POV.GINI`), unemployment, CPI inflation, and official FX (`PA.NUS.FCRF`). Source: https://data.worldbank.org/",
         "- **United Nations Statistics Division (UNSD) M49 Standard Country/Area Codes**: Multilingual EN/ES names, regions, subregions, and ISO mappings replacing `mledoze/countries` (ODbL 1.0) in both staged and curated tables. Source: https://unstats.un.org/unsd/methodology/m49/overview/",
         "- **ISO 4217 Maintenance Agency (SIX Group)**: Official currency codes. Source: https://www.six-group.com/en/products-services/financial-information/data-standards.html",
-        "- **U.S. Department of the Treasury — Fiscal Data API (`rates_of_exchange`)** (`US Federal Public Domain, 17 U.S.C. § 105`): Open FX replacements (as of `2026-09-30`) for non-World-Bank currencies (replacing non-redistributable ExchangeRate-API in both staged and curated files; Palestine uses circulating `ILS = 3.074`). Source: https://fiscaldata.treasury.gov/",
+        "- **U.S. Department of the Treasury — Fiscal Data API (`rates_of_exchange`)** (`US Federal Public Domain, 17 U.S.C. § 105`): Open FX replacements (as of `2026-09-30`) for non-World-Bank currencies (replacing non-redistributable ExchangeRate-API completely across staged, curated, JSON, and economic tables; Palestine uses circulating `ILS = 3.074`). Source: https://fiscaldata.treasury.gov/",
         "- **U.S. Census Bureau — Annual Survey of State Government Finances (`GS00STATEFIN02`) & State Government Tax Collections (`STC T00`)** (`US Federal Public Domain, 17 U.S.C. § 105`). Source: https://www.census.gov/",
         "- **U.S. Bureau of Labor Statistics (BLS) CPI-U (`CUUR0000SA0`)** (`US Federal Public Domain, 17 U.S.C. § 105`).",
         "- **European Central Bank (ECB) Euro Foreign Exchange Reference Rates** (`ECB Reuse Policy`).",
         "",
-        "## 2. Official National & State Lottery Open-Data Portals (`public_facts_only` / Open Public Domain)",
+        "## 2. Active Official Agency & Open-Data Draw Hosts (`open_public_domain` / `public_facts_only`)",
         "",
-        "Official historical draw records included in Zenodo Core originate directly from government open-data portals (`data.ny.gov`, `data.ct.gov`, `datos.gov.co`) and official state/national lottery agencies whose terms contain no prohibitive copying/redistribution clause for factual winning numbers (including Virginia, Texas, Massachusetts, California, Oregon, Arizona, Illinois, Minnesota, Wisconsin, Missouri, Indiana, Iowa, Kansas, Nebraska, Oklahoma, Montana, Pennsylvania, Maryland, Delaware, DC, Maine, Vermont/Tri-State, Louisiana, Arkansas, Mississippi, West Virginia, South Carolina, Tennessee, Kentucky, Puerto Rico; delegated official vendor APIs linked directly from Georgia [`gas-v2.p1.awc.lotteryservices.net`], Rhode Island [`ris.p1.awc.lotteryservices.net`], New Mexico [`nmlotterydynamic.sks.com`], and Wyoming [`prod.game-data.gambytservices.com`]; plus international official agencies Brightstar/ADM Italy, FDJ France, Veikkaus Finland, Szerencsejáték Hungary, WestLotto & Lotto Bayern Germany, ONCE Spain, Norsk Tipping Norway, Win2day Austria, Loterija Slovenije, Swisslos Switzerland, Santa Casa Portugal, Lotterywest Australia, Singapore Pools, Donghaeng Korea, LONACI Ivory Coast, NLA Ghana, LONATO Togo, LONASE Senegal, LOTENAL Mexico, etc.). Under our Option-B conservative policy, 11 US state/MUSL hosts with restrictive ToS copying clauses (`OH, MI, FL, SD, NC, CO, CT, ID, NJ, MUSL, WA`) are excluded from Zenodo Core draws across all waves (see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`).",
+        "The table below is generated dynamically from the active `draws` table in this database (zero phantom/excluded jurisdictions). Every official host retained in Zenodo Core was live-checked on `2026-12-24` (`draw_host_rights_audit.json`) with **no copying, scraping, non-commercial, or prior-written-consent ban** found on published historical winning-number sequences; all 33 US and international agency hosts exhibiting such clauses plus `datos.gov.co` (`CC BY-SA 4.0`) are excluded across all waves (see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`).",
+        "",
+        (pd.DataFrame(official_rows).to_markdown(index=False) if official_rows else "_No official agency draw hosts active._"),
         "",
         "## 3. Open-Licensed Community Draw Datasets (CC0 / CC BY 4.0 Explicit Data Grants)",
         "",
-        "- **MBNet Poland (`www.mbnet.com.pl/bazy-losowan`)** — Explicit **`CC0 1.0`** (*\"Dane na licencji CC0: wolno je pobierać i wykorzystywać bez ograniczeń\"*), 40,823 Polish draw records.",
+        "- **MBNet Poland (`www.mbnet.com.pl/bazy-losowan`)** — Explicit **`CC0 1.0`** (*\"Dane na licencji CC0: wolno je pobierać i wykorzystywać bez ograniczeń\"*), 40,823 Polish draw records (live-verified `2026-12-24`).",
+        "- **GitHub Draw Repositories:** **0 retained in Zenodo Core** (all 35 audited GitHub repositories — including 6 code-only MIT/ISC repos and `remo65588-boop/lottolens-ph-public-data` whose README limits CC BY 4.0 to documentation while underlying rows cite unofficial `lottopcso.com` — are excluded from Zenodo Core).",
         "",
-        "### Hugging Face Datasets (`CC BY 4.0` verified via HuggingFace API; 76 LotteryExtreme/LotteryGuru rows stripped from `lottizen`)",
+        "### Hugging Face Datasets (`CC BY 4.0` verified via HuggingFace API — Modifications Indicated per CC BY 4.0 §3)",
         "",
         (pd.DataFrame(hf_rows).to_markdown(index=False) if hf_rows else "*(See `sources_manifest.csv` for HuggingFace URLs.)*"),
-        "",
-        "### Open-License GitHub Repositories (Explicit Data-Covering License Only; 6 Code-Only MIT/ISC Repos Excluded)",
-        "",
-        (pd.DataFrame(gh_rows).to_markdown(index=False) if gh_rows else "*(See `sources_manifest.csv` for GitHub URLs.)*"),
         "",
         "## 4. Bibliographic & Archival Media Metadata Pointers",
         "",
@@ -399,31 +422,33 @@ def generate_third_party_notices(con: duckdb.DuckDBPyConnection, out_path: Path)
 
 
 def generate_exclusions_doc(curated_dir: Path, out_path: Path) -> None:
-    excl_csv = curated_dir / "zenodo_core_excluded_draw_sources.csv"
+    origin_excl = curated_dir / "build_origin_excluded_draw_sources.csv"
+    excl_csv = origin_excl if (origin_excl.exists() and origin_excl.stat().st_size > 10) else (curated_dir / "zenodo_core_excluded_draw_sources.csv")
     origin_json = curated_dir / "build_origin_audit_log.json"
     remed_json = curated_dir / "remediation_log.json"
     excl_df = pd.read_csv(excl_csv) if excl_csv.exists() and excl_csv.stat().st_size > 10 else pd.DataFrame()
     remed = json.loads(origin_json.read_text(encoding="utf-8")) if origin_json.exists() else (json.loads(remed_json.read_text(encoding="utf-8")) if remed_json.exists() else {})
     zc = remed.get("zenodo_core_filter", {})
-    n_excl_draws = int(excl_df["n_draws_excluded"].sum()) if (not excl_df.empty and "n_draws_excluded" in excl_df.columns) else 0
-    n_excl_sids_active = int((excl_df["n_draws_excluded"] > 0).sum()) if (not excl_df.empty and "n_draws_excluded" in excl_df.columns) else len(excl_df)
+    n_excl_draws = int(excl_df["n_draws_excluded"].fillna(0).sum()) if (not excl_df.empty and "n_draws_excluded" in excl_df.columns) else 0
+    n_excl_sids_active = int((excl_df["n_draws_excluded"].fillna(0) > 0).sum()) if (not excl_df.empty and "n_draws_excluded" in excl_df.columns) else len(excl_df)
 
     lines = [
         "# Lottery Atlas v1.0.0 — Exclusions, License Audit & Local Reproduction Guide",
         "",
-        "To guarantee that **Lottery Atlas Zenodo Core v1.0.0** is cleanly audited and free of cross-source field leakage, every draw-bearing `source_id` across all five collection waves underwent a per-source terms-of-service and license audit (`pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json`, **886 draw source IDs audited**), enforced **prior to draw coalescing** so zero cells can leak from excluded donors.",
+        "To guarantee that **Lottery Atlas Zenodo Core v1.0.0** is cleanly audited and free of cross-source field leakage, every draw-bearing `source_id` across all five collection waves underwent a per-source live terms-of-service and license audit (`pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json`, **886 draw source IDs audited**, live-checked `2026-12-24`), enforced **prior to draw coalescing** so zero cells leak from excluded donors.",
         "",
-        "## 1. Summary of Zenodo Core Filtering (Option 1 + Option B Policy)",
+        "## 1. Summary of Zenodo Core Filtering (Zero-Gray-Area Policy 1 + B + Live 49-Host ToS Audit)",
         "",
         f"- **Zenodo Core Deposit (`zenodo_core`):** `{zc.get('zenodo_core_draws', 'N/A'):,}` cleared draw records across `{zc.get('zenodo_core_games', 'N/A')}` games and `{zc.get('zenodo_core_jurisdictions', 'N/A')}` jurisdictions." if isinstance(zc.get('zenodo_core_draws'), int) else "- **Zenodo Core Deposit:** See `remediation_log.json`.",
-        f"- **Held-Out Local-Only Draw Sources (`excluded_from_zenodo_core_draws_local_recipe_only`):** `{n_excl_draws:,}` local draw rows across `{n_excl_sids_active}` active excluded source IDs (`{len(excl_df)}` total excluded draw source IDs catalogued), plus **76** Canadian Hugging Face rows (`lottizen`) citing `LotteryExtreme`/`LotteryGuru` upstream — all physically excluded from Zenodo Core tables, Parquet, CSV, DuckDB, and staged files.",
-        "- **Option 1 (GitHub & Secondary Upstreams):** All **6 code-only MIT/ISC GitHub repositories** (`daowa89/lottery-archive`, `pawn002/lotto-research`, `MRJonam91/millionday`, `erseler/scrap-superloto`, `federicodiluca/la-scimmia-vince`, `vietvudanh/vietlott-data`) plus `husseinelsaadii/scrap-loto-libanais-data` and the 76 `LotteryExtreme`/`LotteryGuru`-sourced Canadian HF rows are excluded from Zenodo Core (retaining only `remo65588-boop/lottolens-ph-public-data` with explicit CC BY 4.0 data license).",
-        "- **Option B (US State Official Portals):** All **11 US state / MUSL hosts** with restrictive website ToS copying clauses (`OH, MI, FL, SD, NC, CO, CT, ID, NJ, MUSL, WA`) are excluded consistently across **all** collection waves; the **13 non-restrictive official/delegated US hosts** are retained under `public_facts_only`.",
+        f"- **Held-Out Local-Only Draw Sources (`excluded_from_zenodo_core_draws_local_recipe_only`):** `{n_excl_draws:,}` local draw rows across `{n_excl_sids_active}` active excluded source IDs (`{len(excl_df)}` total excluded draw source IDs catalogued in `data/curated/build_origin_excluded_draw_sources.csv`), plus **4,683** Canadian Hugging Face rows (`76` Western Pick/Extra citing `LotteryExtreme`/`LotteryGuru` + `4,607` `ca_ontario_megadice` rows citing `source=lottonumbers`) — all physically excluded from Zenodo Core tables, Parquet, CSV, DuckDB, and staged files.",
+        "- **Zero GitHub Draw Repositories Retained (Option 1 + C02):** All **35** audited GitHub draw repositories — including the 6 code-only MIT/ISC repos, `husseinelsaadii/scrap-loto-libanais-data`, and `remo65588-boop/lottolens-ph-public-data` (README restricts CC BY 4.0 to docs/definitions while underlying rows cite unofficial `lottopcso.com` and 11 rows had ±1 day PCSO date shifts) — are excluded from Zenodo Core.",
+        "- **Consistent Official-Agency ToS & ShareAlike Exclusions (Option B + C01 + C13):** All **33** US state and international official lottery hosts exhibiting explicit copying, scraping, non-commercial, or prior-written-consent restrictions (`OH, MI, FL, SD, NC, CO, CT, ID, NJ, MUSL, WA, DC, LA, VA, TX, MA, GA, RI, MS`, `ONCE, Singapore Pools, Swisslos, Mexico gob.mx, FDJ, LONACI, Lotto Bayern, Ghana NLA, Slovenia Loterija, LONATO, LONASE, Lotterywest, Österreichische Lotterien/win2day, Baloto`) plus `datos.gov.co` (`CC BY-SA 4.0` ShareAlike conflict) are excluded consistently across **all** waves; all **25** remaining active hosts (`3` open-license/open-data + `22` verified non-restrictive official agencies) carry dated live-checked `checked_urls` (`2026-12-24`).",
+        "- **Origin vs. Clean-Room Exclusion Files (`N02`):** Creation-time local-to-Core exclusion counts are preserved in `data/curated/build_origin_excluded_draw_sources.csv` (alongside `build_origin_audit_log.json`), whereas `data/curated/zenodo_core_excluded_draw_sources.csv` regenerated during a Core-only clean-room rebuild marks per-source counts as `NULL` (`count_observability = 'not_observable_in_core_subset'`) because excluded sources are absent from the Core archive.",
         "",
         "## 2. Non-Draw Material Replaced or Excluded from Zenodo Core",
         "",
         "1. **`mledoze/countries` (ODbL 1.0):** Replaced completely (territory names EN/ES, ISO3, UN regions/subregions, currencies) in BOTH staged and curated `countries` tables using **UN M49 + World Bank Country API (`CC BY 4.0`) + ISO 4217**.",
-        "2. **`ExchangeRate-API` (`open.er-api.com`, non-redistributable):** All 9 affected `fx_year=2026` currency rates (`AF, CU, GN, MM, PS, SO, TM, TW, VE`) replaced in BOTH staged and curated `countries` tables with **U.S. Department of the Treasury Fiscal Data API (`rates_of_exchange`, Public Domain, 2026-09-30; Palestine uses circulating `ILS = 3.074`)**, and all 3 Taiwan `2023–2025` USD conversions in `operator_financials` replaced with official year-matched annual-average TWD/USD rates (`31.1525`, `32.1066`, `31.1663`).",
+        "2. **`ExchangeRate-API` (`open.er-api.com`, non-redistributable):** All 9 affected `fx_year=2026` currency rates (`AF, CU, GN, MM, PS, SO, TM, TW, VE`) purged from `countries`, `open_taxonomy_and_fx.json`, staged files, and ALL Taiwan economic tables (`operators`, `operator_financials`, `state_fiscal_capture`, `game_profitability_economics`) and replaced with **U.S. Department of the Treasury Fiscal Data API (`rates_of_exchange`, Public Domain, 2026-09-30; Palestine uses circulating `ILS = 3.074`)** and official year-matched TWD/USD rates (`31.1525`, `32.1066`, `31.1663`).",
         "3. **Publisher Abstracts (`abstract_snippet`):** Stripped from `research/ACADEMIC_LITERATURE.csv` and `research/ACADEMIC_LITERATURE_W2_EXPANSION.csv` (DOIs & bibliographic fields preserved).",
         "4. **Raw Third-Party Files (`data/raw/`):** All raw operator annual report PDFs, HTML pages, spreadsheets, and Wikipedia dumps are **not bundled** in Zenodo Core; `sources_manifest.csv` provides URL, access date, SHA-256 digest, and license tier pointers only.",
         "5. **Wikimedia Commons Image Bytes:** `archival_media_manifest.csv` ships metadata pointers only (zero image files bundled).",
@@ -433,7 +458,7 @@ def generate_exclusions_doc(curated_dir: Path, out_path: Path) -> None:
     ]
 
     if not excl_df.empty:
-        active_excl = excl_df[excl_df["n_draws_excluded"] > 0] if "n_draws_excluded" in excl_df.columns else excl_df
+        active_excl = excl_df[excl_df["n_draws_excluded"].fillna(0) > 0] if "n_draws_excluded" in excl_df.columns else excl_df
         by_host = (
             active_excl.groupby("host", as_index=False)
             .agg(
@@ -611,7 +636,7 @@ PYTHONPATH=. python pipeline/analysis/run_wave4_studies.py
 PYTHONPATH=. python pipeline/validate.py --mode {mode} {"--skip-raw-check" if mode == "zenodo_core" else ""}
 ```
 
-> **Reproducibility Note (Numeric Equivalence vs. Byte Identity):** All 27 database tables reproduce identically row-for-row from the shipped `data/staged/` files; BLAS/LAPACK floating-point OLS regressions (`conscious_selection_by_sphere.csv`) reproduce to machine precision (`< 1e-13`) across platforms. Creation-time local-to-Core filtering provenance is preserved in `data/curated/build_origin_audit_log.json`, separate from clean-room rebuild diagnostics in `data/curated/remediation_log.json`.
+> **Reproducibility Note (Numeric Equivalence vs. Byte Identity):** All 27 database tables reproduce identically row-for-row from the shipped `data/staged/` files (with consistent empty-string `""` normalization for text columns across DuckDB, Parquet, and CSV); BLAS/LAPACK floating-point OLS regressions (`conscious_selection_by_sphere.csv`) reproduce to IEEE-754 machine precision (`< 1e-13`) across platforms. Creation-time local-to-Core filtering provenance and exclusion counts are preserved in `data/curated/build_origin_audit_log.json` and `data/curated/build_origin_excluded_draw_sources.csv`, separate from clean-room rebuild diagnostics in `data/curated/remediation_log.json` and `data/curated/zenodo_core_excluded_draw_sources.csv`.
 
 ## Licence & Attribution
 
@@ -630,7 +655,7 @@ PYTHONPATH=. python pipeline/validate.py --mode {mode} {"--skip-raw-check" if mo
             "(note: section numbering reaches 25 because Table 9 `draw_statistics` is derived rather than staged). "
             "For the **exact live curated column contract** — including curated-only columns (`regime_id`, `is_primary_record`, `shared_draw_group_id`, "
             "`jackpot_winners_status`, `accounting_basis`, `is_aggregate_entity`, `is_nested_subcomponent`, `entity_type`, `event_status`, "
-            "`components_sum_usd`, `capture_identity_status`, `draw_reconciliation_status`), "
+            "`components_sum_usd`, `capture_identity_residual_usd`, `capture_identity_status`, `supplemental_source_ids`, `draw_reconciliation_status`), "
             f"all {n_stat_cols} `draw_statistics` columns, `ball_frequencies`, `terminaciones_statistics` (CSV + Parquet), all 5 SQL views, observed enums, and the Namibia `iso2=\"NA\"` CSV warning — "
             "see the machine-generated **[`docs/CODEBOOK.md`](CODEBOOK.md)**.\n\n"
         )

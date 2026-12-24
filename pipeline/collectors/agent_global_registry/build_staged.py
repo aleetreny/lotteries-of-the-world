@@ -317,9 +317,16 @@ def load_fx_tables() -> tuple[dict[tuple[str, int], float], dict[str, tuple[floa
             if (curr, yr) not in annual_fx and (iso2, yr) in wb_fx_by_iso_yr:
                 annual_fx[(curr, yr)] = wb_fx_by_iso_yr[(iso2, yr)]
 
-    # 3. Open ER API latest rates
-    er_json = json.loads((RAW_DIR / "open_er_api_usd_latest.json").read_text())
-    er_latest = {k: float(v) for k, v in er_json.get("rates", {}).items() if v is not None and float(v) > 0}
+    # 3. Open US Treasury PD FX replacement rates (from open_taxonomy_and_fx.json; replaces non-redistributable ExchangeRate-API!)
+    er_latest: dict[str, float] = {}
+    open_fx_path = REPO_ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/open_taxonomy_and_fx.json"
+    if open_fx_path.exists():
+        open_fx = json.loads(open_fx_path.read_text(encoding="utf-8"))
+        for rec in ((open_fx.get("fx_replacement") or {}).get("target_currencies") or {}).values():
+            cc = str(rec.get("iso4217_currency_code") or "").strip().upper()
+            rate = rec.get("recommended_open_fx_local_per_usd")
+            if cc and rate is not None and float(rate) > 0:
+                er_latest[cc] = float(rate)
     return annual_fx, wb_fx_latest, er_latest
 
 

@@ -329,7 +329,7 @@ def run() -> list[dict[str, Any]]:
                 "intermediate_region_un_m49": m_en["intermediate_region"] or None,
                 "wb_region": w_en["region"]["value"] if w_en else None,
                 "wb_income_level": w_en["incomeLevel"]["value"] if w_en else None,
-                "current_db_currency_code": curr,
+                "iso4217_currency_code": "ILS" if iso2 == "PS" else curr,
                 "taxonomy_source": "UN_M49+World_Bank" if w_en else "UN_M49",
             }
         elif w_en:
@@ -347,7 +347,7 @@ def run() -> list[dict[str, Any]]:
                 "intermediate_region_un_m49": None,
                 "wb_region": w_en["region"]["value"],
                 "wb_income_level": w_en["incomeLevel"]["value"],
-                "current_db_currency_code": curr,
+                "iso4217_currency_code": curr,
                 "taxonomy_source": "World_Bank_CC_BY_4_0",
             }
         else:
@@ -365,7 +365,7 @@ def run() -> list[dict[str, Any]]:
                 "intermediate_region_un_m49": None,
                 "wb_region": None,
                 "wb_income_level": None,
-                "current_db_currency_code": curr,
+                "iso4217_currency_code": curr,
                 "taxonomy_source": "ISO_3166_1_and_US_Treasury_PD",
             }
         taxonomy_records.append(rec)
@@ -397,16 +397,15 @@ def run() -> list[dict[str, Any]]:
         note = ""
 
         if iso2 == "PS":
-            # DB uses currency_code='EGP' (Egypt Pound) for PS; WB PA.NUS.FCRF has 2025 EG rate, US Treasury has 2026-09-30 EGP, ILS, JOD
-            rec_source = "US_Treasury_Fiscal_Data_PD (and WB PA.NUS.FCRF EG 2025)"
-            rec_rate = ust_latest["Egypt-Pound"]["rate"]
+            rec_source = "US_Treasury_Fiscal_Data_PD (Israel-New Shekel)"
+            rec_rate = ust_latest["Israel-New Shekel"]["rate"] if "Israel-New Shekel" in ust_latest else 3.074
             rec_year = 2026
-            rec_date = ust_latest["Egypt-Pound"]["record_date"]
+            rec_date = ust_latest["Israel-New Shekel"]["record_date"] if "Israel-New Shekel" in ust_latest else "2026-09-30"
             rec_license = "US Federal Public Domain (17 U.S.C. § 105)"
             note = (
-                "DB currently stores currency_code='EGP' for PS (Palestine circulates ILS, JOD, and EGP). "
-                "US Treasury PD (2026-09-30) supplies EGP=51.89, ILS=3.074, JOD=0.708; "
-                "WB PA.NUS.FCRF (CC BY 4.0, 2025 annual avg) supplies EG=49.227756, IL=3.451892, JO=0.71."
+                "Circulating legal currency in Palestine is ILS (Israeli New Shekel; JOD and EGP also circulate). "
+                "US Treasury PD (2026-09-30) supplies ILS=3.074, JOD=0.708, EGP=51.89; "
+                "WB PA.NUS.FCRF (CC BY 4.0, 2025 annual avg) supplies IL=3.451892, JO=0.71, EG=49.227756."
             )
         elif iso2 == "KP":
             rec_source = "NULL_recommended (or UN_Treasury_Operational_Rates KPW=110)"
@@ -415,7 +414,7 @@ def run() -> list[dict[str, Any]]:
             rec_date = None
             rec_license = "N/A (or UN Operational Rates public reference)"
             note = (
-                "No World Bank or US Treasury FX rate exists for North Korea (KPW); DB currently holds NULL. "
+                "No World Bank or US Treasury FX rate exists for North Korea (KPW); DB holds NULL. "
                 "UN Treasury Operational Rate is KPW 110/USD (effective 15 Dec 2026) if an administrative rate is desired."
             )
         else:
@@ -428,14 +427,14 @@ def run() -> list[dict[str, Any]]:
                 rec_license = "US Federal Public Domain (17 U.S.C. § 105)"
                 if iso2 == "SO":
                     note = (
-                        "US Treasury official reporting rate is SOS 568.0/USD (matches official Central Bank rate ~571), "
+                        "US Treasury official reporting rate is SOS 568.0/USD, "
                         "whereas UN Treasury operational rate reflects market rate (24,300 SOS/USD). "
                         "Using US Treasury PD 568.0 preserves continuity with official CBN/IMF series."
                     )
                 elif iso2 == "MM":
                     note = (
                         "US Treasury PD (2026-09-30) reports MMK 3,669.5/USD (market/operational alignment; "
-                        "UN Treasury reports 4,350; ExchangeRate-API previously used official 2,095.75 pegged rate)."
+                        "UN Treasury reports 4,350)."
                     )
                 elif iso2 == "VE":
                     note = (
@@ -451,9 +450,7 @@ def run() -> list[dict[str, Any]]:
         fx_replacements[iso2] = {
             "iso2": iso2,
             "country_name_en": row[2] if row else None,
-            "current_db_currency_code": db_curr,
-            "current_db_fx_local_per_usd": db_fx,
-            "current_db_fx_year": db_fx_yr,
+            "iso4217_currency_code": "ILS" if iso2 == "PS" else db_curr,
             "recommended_open_fx_local_per_usd": rec_rate,
             "recommended_open_fx_year": rec_year,
             "recommended_open_fx_date": rec_date,

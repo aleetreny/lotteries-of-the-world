@@ -33,6 +33,8 @@ from pipeline.schema import (
     sha256_file,
 )
 from pipeline.transform.remediation import (
+    CANADA_HF_MEGADICE_GAME,
+    CANADA_HF_MEGADICE_LOTTONUMBERS_MAX_DATE,
     CANADA_HF_RESTRICTED_DATE_END,
     CANADA_HF_RESTRICTED_DATE_START,
     CANADA_HF_RESTRICTED_GAMES,
@@ -732,20 +734,28 @@ def build_draws(
         df = df.dropna(subset=["draw_date", "game_id"])
         df["iso2"] = df["iso2"].astype(str).str.strip().str.upper()
         df["draw_year"] = pd.to_numeric(df["draw_date"].str.slice(0, 4), errors="coerce").astype("Int64")
-        for col in ["draw_id", "draw_number", "main_numbers", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label", "jackpot_currency", "source_id"]:
+        if "supplemental_source_ids" not in df.columns:
+            df["supplemental_source_ids"] = ""
+        for col in ["draw_id", "draw_number", "main_numbers", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label", "jackpot_currency", "source_id", "supplemental_source_ids"]:
             df[col] = df[col].fillna("").astype(str).str.strip()
             df.loc[df[col].str.lower().isin({"nan", "none", "null"}), col] = ""
 
-        # R01 + R02 CRITICAL GUARD: In zenodo_core mode, physically drop ALL non-Core source_ids AND the
-        # 76 Canadian HF LotteryExtreme/LotteryGuru rows BEFORE any coalescing/backfilling!
+        # R01 + R02 + C02 CRITICAL GUARD: In zenodo_core mode, physically drop ALL non-Core source_ids,
+        # the 76 Canadian HF LotteryExtreme/LotteryGuru rows, AND the 4,607 MegaDice lottonumbers rows BEFORE any coalescing!
         if mode == "zenodo_core":
             if allowed_draw_sids is not None:
                 df = df[df["source_id"].isin(allowed_draw_sids)]
             if not df.empty:
                 m_ca_bad = (
-                    df["game_id"].isin(CANADA_HF_RESTRICTED_GAMES)
-                    & (df["draw_date"] >= CANADA_HF_RESTRICTED_DATE_START)
-                    & (df["draw_date"] <= CANADA_HF_RESTRICTED_DATE_END)
+                    (
+                        df["game_id"].isin(CANADA_HF_RESTRICTED_GAMES)
+                        & (df["draw_date"] >= CANADA_HF_RESTRICTED_DATE_START)
+                        & (df["draw_date"] <= CANADA_HF_RESTRICTED_DATE_END)
+                    )
+                    | (
+                        (df["game_id"] == CANADA_HF_MEGADICE_GAME)
+                        & (df["draw_date"] <= CANADA_HF_MEGADICE_LOTTONUMBERS_MAX_DATE)
+                    )
                 )
                 if m_ca_bad.any():
                     ca_hf_dropped += int(m_ca_bad.sum())
@@ -782,7 +792,8 @@ def build_draws(
     # Remove verified mirror copy-paste duplicate lv_keno_2014-06-15_2 & upstream-mixed ba_loto_5
     all_draws = all_draws[(all_draws["draw_id"] != "lv_keno_2014-06-15_2") & (all_draws["game_id"] != "ba_loto_5")].copy()
 
-    # Coalesce duplicate draw_ids (preferring official primary source & requiring exact game/date/outcome match before filling!)
+    # Coalesce duplicate draw_ids (preferring official primary source, requiring exact game/date/outcome/currency match,
+    # and explicitly logging every field-level donor source_id in supplemental_source_ids — R01 + M07!)
     dup_mask = all_draws.duplicated(subset=["draw_id"], keep=False)
     if dup_mask.any():
         non_dups = all_draws[~dup_mask].drop(columns=["_richness"])
@@ -790,21 +801,44 @@ def build_draws(
         coalesced_rows = []
         for _did, grp in dups.groupby("draw_id", sort=False):
             base = grp.iloc[0].to_dict()
+            donor_map: dict[str, str] = {}
+            if base.get("supplemental_source_ids"):
+                try:
+                    donor_map = json.loads(str(base["supplemental_source_ids"]))
+                except Exception:
+                    donor_map = {}
             for idx_row in range(1, len(grp)):
                 nxt = grp.iloc[idx_row]
-                # Require exact game, date & main-ball match before backfilling metadata from secondary row (R01!)
+                # Require exact game, date & outcome match before backfilling metadata from secondary row (R01 + M07!)
                 if nxt["game_id"] != base["game_id"] or nxt["draw_date"] != base["draw_date"]:
                     continue
                 if base.get("main_numbers") and nxt["main_numbers"] and nxt["main_numbers"] != base["main_numbers"]:
                     continue
                 if base.get("bonus_numbers") and nxt["bonus_numbers"] and nxt["bonus_numbers"] != base["bonus_numbers"]:
                     continue
-                for col in ["draw_number", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label", "jackpot_currency"]:
+                donor_sid = str(nxt["source_id"] or "").strip()
+                base_curr = str(base.get("jackpot_currency") or "").strip().upper()
+                nxt_curr = str(nxt.get("jackpot_currency") or "").strip().upper()
+                curr_compatible = (not base_curr) or (not nxt_curr) or (base_curr == nxt_curr)
+                for col in ["draw_number", "main_numbers_drawn_order", "bonus_numbers", "ticket_number_str", "extra_label"]:
                     if (not base.get(col)) and nxt[col]:
                         base[col] = nxt[col]
-                for col in ["jackpot_local", "jackpot_winners", "total_prize_pool_local"]:
-                    if pd.isna(base.get(col)) and pd.notna(nxt[col]):
+                        if donor_sid and donor_sid != base.get("source_id"):
+                            donor_map[col] = donor_sid
+                if curr_compatible and (not base.get("jackpot_currency")) and nxt["jackpot_currency"]:
+                    base["jackpot_currency"] = nxt["jackpot_currency"]
+                    if donor_sid and donor_sid != base.get("source_id"):
+                        donor_map["jackpot_currency"] = donor_sid
+                for col in ["jackpot_local", "total_prize_pool_local"]:
+                    if curr_compatible and pd.isna(base.get(col)) and pd.notna(nxt[col]):
                         base[col] = nxt[col]
+                        if donor_sid and donor_sid != base.get("source_id"):
+                            donor_map[col] = donor_sid
+                if pd.isna(base.get("jackpot_winners")) and pd.notna(nxt["jackpot_winners"]):
+                    base["jackpot_winners"] = nxt["jackpot_winners"]
+                    if donor_sid and donor_sid != base.get("source_id"):
+                        donor_map["jackpot_winners"] = donor_sid
+            base["supplemental_source_ids"] = json.dumps(donor_map, sort_keys=True, separators=(",", ":")) if donor_map else ""
             base.pop("_richness", None)
             coalesced_rows.append(base)
         all_draws = pd.concat([non_dups, pd.DataFrame(coalesced_rows)], ignore_index=True)
@@ -913,17 +947,19 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     operator_financials = build_operator_financials(countries, staged_root)
     operators, operator_financials = remediate_operators_and_financials(operators, operator_financials, remediation_log)
 
-    # 3. Build & remediate draws (in zenodo_core mode, excluded donors are dropped BEFORE coalescing — zero R01 leak!),
-    #    then games & regimes, then assign regimes!
+    # 3. Build games catalog first so digits_draw game_ids are available for canonical positional normalization (M09),
+    #    then build & remediate draws (in zenodo_core mode, excluded donors are dropped BEFORE coalescing — zero R01 leak!),
+    #    then remediate games & regimes and assign regimes!
+    games = build_games(staged_root)
+    digits_game_ids = set(games.loc[games["mechanic_family"] == "digits_draw", "game_id"].astype(str))
     draws, ca_hf_dropped = build_draws(staged_root, sources, mode=mode, allowed_draw_sids=allowed_draw_sids)
-    draws = remediate_draws(draws, remediation_log)
+    draws = remediate_draws(draws, remediation_log, digits_game_ids=digits_game_ids)
 
     draws_date_span = (
         draws.groupby("game_id")["draw_date"].agg(["min", "max"]).apply(lambda r: (str(r["min"]), str(r["max"])), axis=1).to_dict()
         if not draws.empty
         else {}
     )
-    games = build_games(staged_root)
     regimes = build_game_rule_regimes(games, staged_root)
     games, regimes = remediate_games_and_regimes(games, regimes, draws_date_span, remediation_log)
 
@@ -1079,7 +1115,8 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
         prize_tiers, jackpot_records, draws, remediation_log
     )
 
-    # Build provenance granularity index linking fact tables (host -> archived sources_manifest deep URLs & SHA-256, Opus M18)
+    # Build provenance granularity index linking fact-table hosts to archived sources_manifest entries & SHA-256 (Opus M18 + M06:
+    # NEVER auto-replace homepage URLs with an unrelated single deep URL on the same host!)
     _manifest_by_host: dict[str, list[tuple[str, str, str]]] = {}
     for _, sr in sources.iterrows():
         u = str(sr.get("url") or "").strip()
@@ -1087,46 +1124,7 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
         if m_h:
             h_low = m_h.group(1).lower()
             _manifest_by_host.setdefault(h_low, []).append((str(sr["source_id"]), u, str(sr.get("sha256") or "")))
-
-    def _enrich_homepage_urls(tdf: pd.DataFrame, ucol: str) -> int:
-        """Upgrade homepage-only URLs ONLY when a single unambiguous deep archived URL exists for that exact host."""
-        if tdf.empty or ucol not in tdf.columns:
-            return 0
-        upgraded = 0
-        for i_r, val in tdf[ucol].items():
-            s = str(val or "").strip()
-            if re.match(r"^https?://[^/|]+/?$", s, re.I):
-                m_h = re.match(r"^https?://([^/]+)", s, re.I)
-                if m_h:
-                    cands = [x for x in _manifest_by_host.get(m_h.group(1).lower(), []) if not re.match(r"^https?://[^/|]+/?$", x[1], re.I)]
-                    uniq_urls = sorted({x[1] for x in cands})
-                    if len(uniq_urls) == 1:
-                        tdf.at[i_r, ucol] = uniq_urls[0]
-                        upgraded += 1
-        return upgraded
-
-    url_upgrades = {}
-    for t_nm, t_df, u_c in [
-        ("operators", operators, "source_urls"),
-        ("operator_financials", operator_financials, "source_url"),
-        ("games", games, "source_urls"),
-        ("game_rule_regimes", regimes, "source_url"),
-        ("historical_timeline", timeline, "source_url"),
-        ("prize_tiers", prize_tiers, "source_url"),
-        ("jackpot_records", jackpot_records, "source_url"),
-        ("state_fiscal_capture", state_fiscal_capture, "source_url"),
-        ("game_profitability_economics", game_profitability, "source_url"),
-        ("draw_hardware_and_rng", draw_hardware, "source_url"),
-        ("participation_and_demographics", participation_demo, "source_url"),
-        ("ticket_price_history", ticket_price_history, "source_url"),
-        ("lottery_regulation_and_governance", lottery_regulation, "source_url"),
-        ("macro_shock_longitudinal_panel", macro_shock_panel, "source_url"),
-        ("charity_and_postcode_lotteries", charity_postcodes, "source_url"),
-    ]:
-        n_u = _enrich_homepage_urls(t_df, u_c)
-        if n_u > 0:
-            url_upgrades[t_nm] = n_u
-    remediation_log["provenance_homepage_urls_upgraded"] = url_upgrades
+    remediation_log["provenance_homepage_urls_upgraded"] = {}
 
     # Remap any deduplicated timeline event_ids in child tables so ALL 42 FK edges have 0 orphans!
     eid_remap = (remediation_log.get("remediated_timeline") or {}).get("event_id_remap") or {}
@@ -1393,14 +1391,18 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
                 c_tot, c_hp = host_counts.get(h_l, (0, 0))
                 host_counts[h_l] = (c_tot + 1, c_hp + is_hp)
         for h_l, (c_tot, c_hp) in sorted(host_counts.items()):
-            sids = sorted({x[0] for x in _manifest_by_host.get(h_l, [])})
+            entries_h = sorted({(x[0], x[2]) for x in _manifest_by_host.get(h_l, [])})
+            sids = [x[0] for x in entries_h]
+            shas = [x[1] for x in entries_h if x[1]]
             prov_rows.append({
                 "table_name": t_nm,
                 "host": h_l,
                 "n_url_refs": c_tot,
                 "n_homepage_only_refs": c_hp,
+                "has_local_archived_manifest_file": len(sids) > 0,
                 "n_archived_manifest_files": len(sids),
                 "sample_manifest_source_ids": "|".join(sids[:8]),
+                "sample_manifest_sha256": "|".join(shas[:8]),
             })
     if prov_rows:
         pd.DataFrame(prov_rows).to_csv(curated_dir / "provenance_granularity_index.csv", index=False)

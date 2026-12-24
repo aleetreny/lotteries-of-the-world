@@ -6,11 +6,11 @@ By [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481) (University C
 
 > **Release Status (Local Full Research Build v1.0.0 (Full Archive + Zenodo Core Packaging Ready)):** **0 foreign-key violations across all 42 audited FK edges** spanning **24 canonical tables**, **0 unassigned regimes**, **0 out-of-range main or bonus balls**, **0 known phantom draws passing automated calendar guards**, **0 placeholder-zero winner windows**, **0 SHA-256 tier conflicts**, and **fail-loud automated validation (`pipeline/validate.py`, exit code 0)**. Original compilation, schema, curated tables & documentation are released under **CC BY 4.0**; pipeline & analytical code under **MIT** (see [`LICENSE`](LICENSE), [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md), and [`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`](docs/EXCLUSIONS_AND_LICENSE_AUDIT.md)).
 
-## Database Snapshot (`data/db/lottery_atlas.duckdb` — 126.1 MB, 24 Canonical Tables + 3 Derived Statistical Tables + 5 SQL Views)
+## Database Snapshot (`data/db/lottery_atlas.duckdb` — 127.2 MB, 24 Canonical Tables + 3 Derived Statistical Tables + 5 SQL Views)
 
 | Table | Verified Rows | Coverage |
 | --- | ---: | --- |
-| `draws` | **3,049,139** | **3,033,354** primary non-duplicate draws across **573** games and **120** jurisdictions (`1812-12-18` to `2026-12-22`); **343,903** draws with audited `jackpot_winners` across **44** jurisdictions (`jackpot_winners_status` separates complete rollover eras from positive-only historical eras; `is_primary_record` & session-unique `shared_draw_group_id` link shared draws) |
+| `draws` | **3,049,139** | **3,033,346** primary non-duplicate draws across **573** games and **120** jurisdictions (`1812-12-18` to `2026-12-22`); **343,909** draws with audited `jackpot_winners` across **44** jurisdictions (`jackpot_winners_status` separates complete rollover eras from positive-only historical eras; `is_primary_record` & session-unique `shared_draw_group_id` link shared draws) |
 | `countries` | **225** | **223** sovereign states/territories + `INTL` supranational + `JG` World Bank Channel Islands aggregate (`UN M49` + `World Bank CC BY 4.0` EN/ES taxonomy + `ISO 4217` + `US Treasury PD` FX; Namibia `iso2="NA"` — always use `keep_default_na=False` in pandas!) |
 | `operators` | **276** | National, subnational flagship, US state, and supranational lottery operators (incl. `gb_nsandi` benchmark) |
 | `operator_financials` | **1,146** | Multi-year audited sales, prizes paid, good causes & RTP across **64** economies (`GROSS_SALES`, `GGR_REVENUE`, and `SURPLUS_ONLY` strictly separated) |
@@ -27,14 +27,14 @@ By [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481) (University C
 | `unclaimed_prizes_and_payout_rules` | **72** | **37** annual unclaimed prize records + **33** permanently expired tickets + **2** still-active unclaimed tickets (**22** jurisdiction codes total; **14** among individual tickets) |
 | `macro_shock_longitudinal_panel` | **594** | 54-year annual panel (`1973–2026`, **44** economies) paired with World Bank real GDP growth, unemployment & CPI |
 | `charity_and_postcode_lotteries` | **40** | Audited charity, postcode, class & prize-linked savings lotteries across **14** codes (`INTL` consolidated Novamedia row separated from national rows) |
-| `prize_tiers` | **707** | Statutory prize-tier payout tables across **107** games (92 eligible single-ticket games: 79 exact statutory tables + 1 deterministic enumeration + 12 partial-rescaled) |
+| `prize_tiers` | **707** | Statutory prize-tier payout tables across **107** games (92 eligible single-ticket games: 77 exact statutory tables + 1 deterministic enumeration + 14 partial-rescaled) |
 | `jackpot_records` | **192** | Historic & national-record jackpots across **63** countries (private winners anonymized; `draw_reconciliation_status` tracks reconciliation against `draws`) |
 | `civic_projects_funded` | **193** | Geolocated civic monuments, museums, universities, hospitals & Olympic venues funded by lotteries (`1441–2025`, **97** jurisdictions) |
 | `cultural_traditions_catalog` | **190** | Structured national rituals, super-draws, dream-book numerology & superstitions across **126** jurisdictions |
 | `archival_media_manifest` | **343** | Wikimedia Commons open-license **metadata pointers only** (`1558–2026`, **89** jurisdictions; zero image bytes bundled) |
 | `macro_indicators_ppp` | **217** | World Bank PPP GDP/capita, PPP conversion factors, income Gini coefficients, adult & urban demographics |
 | `sources_manifest` | **1,939** | Provenance, SHA-256 checksum & license registry (raw third-party files are pointer-only in Zenodo Core) |
-| *Derived: `draw_statistics`* | **759** | Regime-segmented uniformity, sum & lag-1 diagnostics (`13` main, `0` bonus, `3` sum, `0` lag-1 BH-FDR rejections) |
+| *Derived: `draw_statistics`* | **760** | Regime-segmented uniformity, sum & lag-1 diagnostics (`13` main, `0` bonus, `3` sum, `0` lag-1 BH-FDR rejections) |
 | *Bibliography CSV* | **296** | API-verified scholarly corpus (`1954–2026`: 249 journal articles, 38 preprints, 9 books/other; `abstract_snippet` removed for copyright compliance) |
 
 ## Documentation & Research Reports
@@ -76,7 +76,7 @@ PYTHONPATH=. python pipeline/analysis/run_wave4_studies.py
 PYTHONPATH=. python pipeline/validate.py --mode local_full 
 ```
 
-> **Reproducibility Note (Numeric Equivalence vs. Byte Identity):** All 27 database tables reproduce identically row-for-row from the shipped `data/staged/` files; BLAS/LAPACK floating-point OLS regressions (`conscious_selection_by_sphere.csv`) reproduce to machine precision (`< 1e-13`) across platforms. Creation-time local-to-Core filtering provenance is preserved in `data/curated/build_origin_audit_log.json`, separate from clean-room rebuild diagnostics in `data/curated/remediation_log.json`.
+> **Reproducibility Note (Numeric Equivalence vs. Byte Identity):** All 27 database tables reproduce identically row-for-row from the shipped `data/staged/` files (with consistent empty-string `""` normalization for text columns across DuckDB, Parquet, and CSV); BLAS/LAPACK floating-point OLS regressions (`conscious_selection_by_sphere.csv`) reproduce to IEEE-754 machine precision (`< 1e-13`) across platforms. Creation-time local-to-Core filtering provenance and exclusion counts are preserved in `data/curated/build_origin_audit_log.json` and `data/curated/build_origin_excluded_draw_sources.csv`, separate from clean-room rebuild diagnostics in `data/curated/remediation_log.json` and `data/curated/zenodo_core_excluded_draw_sources.csv`.
 
 ## Licence & Attribution
 
