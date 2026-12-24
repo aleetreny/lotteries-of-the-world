@@ -1,7 +1,7 @@
 """Wave-3 Hardened Empirical Studies: State Fiscal Capture, Game Profitability,
 Hardware vs. Uniformity, Digital & Affordability Divides, and the Living Museum.
 
-Hardened for Lottery Atlas v1.0.0:
+Hardened for Lotteries of the World v2.0.0:
 - Zero hardcoded narrative metrics: every ratio, total, margin, and count is
   computed dynamically from DuckDB.
 - Excludes `is_nested_subcomponent` rows from product-category sums (e.g.
@@ -13,8 +13,8 @@ Hardened for Lottery Atlas v1.0.0:
 - Fixes latest ticket price selection via `drop_duplicates(keep='last')` after
   sorting (avoiding `groupby.last()` cross-date coalescing), clarifies entero
   vs. fraction units and GDP-per-hour-worked proxy.
-- CLI flags `--db`, `--curated-dir`, `--report` support both `local_full` and
-  `zenodo_core` builds.
+- CLI flags `--db`, `--curated-dir`, `--report` support both the full database and
+  the Zenodo package.
 """
 
 from __future__ import annotations
@@ -556,7 +556,7 @@ def analyze_famous_cases_and_media(con: duckdb.DuckDBPyConnection) -> dict[str, 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Lottery Atlas Wave-3 Empirical Studies")
+    parser = argparse.ArgumentParser(description="Run Lotteries of the World Wave-3 Empirical Studies")
     parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
     parser.add_argument("--curated-dir", type=Path, default=DATA_CURATED)
     parser.add_argument("--report", type=Path, default=REPO_ROOT / "research" / "WAVE3_STATE_PROFIT_AND_EPIC_FINDINGS.md")
@@ -667,7 +667,7 @@ def main() -> None:
     cn_dlt_prov = "962/962 dual-source verified (`17500.cn` vs. archived `500.com`)" if has_500 else "archived single-source (`17500.cn`, pending archived `500.com` verification)"
 
     lines = [
-        "# Lottery Atlas — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings",
+        "# Lotteries of the World — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings",
         "",
         f"Computed reproducibly from `{args.db.name}` (**24 canonical source tables + derived analytics**, **{n_draws:,} draw records** [`{n_primary_draws:,}` primary non-duplicate draws] across **{n_games_draws} games** and **{n_iso_draws} jurisdictions**, **{n_winners:,} draws with verified `jackpot_winners`**, and **{n_regimes_tested} regime-segmented statistical tests**).",
         "",
@@ -799,7 +799,7 @@ def main() -> None:
         "",
         "### Forensic Verification Index (Full Primary-Query Dossiers: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))",
         "",
-        f"Nine multi-year statistical anomalies surfaced across the full local archive (`local_full`) were individually investigated in dedicated forensic dossiers (note: some mirror-sourced games such as `cn_dlt`, `lt_jega`, `lv_keno`, and `ua_keno` are held out of `zenodo_core` draws under our licensing policy; see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`):",
+        f"Nine multi-year statistical anomalies surfaced across the full local archive (`local_full`) were individually investigated in dedicated forensic dossiers:",
         f"1. **China `cn_dlt` (`2007-05..2013-08`, Draws `07001–13101`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23578009`); {cn_dlt_prov}.",
         "2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** Full archived match against `loterijos.net` (see Wave-3 forensic dossier).",
         "3. **Latvia `lv_keno` (`2011–2016`) — `SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`:** Single mirror archive; full archived second-source replay pending.",

@@ -7,18 +7,15 @@ complementary open licenses:
    including data collectors, transformation scripts, validators, statistical
    analysis code, and documentation generators, plus `requirements.txt`):
    licensed under the **MIT License** (below).
-2. **Original Curated Dataset Compilation, Staged Inputs, Audit Metadata,
-   Schema, Codebook, and Analytical Documentation** (files under
-   `data/curated/`, `data/staged/`, `data/db/`, `docs/`, `research/`,
-   `pipeline/collectors/agent_w5_rights_and_official_supplements/*.json`,
-   `README.md`, `CITATION.cff`, and `.zenodo.json` in the Zenodo Core v1.0.0
-   release): our original compilation, relational schema, derived analytics,
-   and authored prose are licensed under **Creative Commons Attribution 4.0
-   International (CC BY 4.0)** (below), subject to third-party source
-   attributions and upstream license/public-facts notices documented in
-   `docs/THIRD_PARTY_NOTICES.md`. We do not assert copyright over or sublicense
-   underlying official winning-number facts (`public_facts_only`) or third-party
-   upstream open-licensed works.
+2. **Dataset** (the tables in `data/curated/` and in the Zenodo package, plus
+   `docs/`, `research/`, `README.md`, `CITATION.cff` and `.zenodo.json`): our
+   own work, that is, the selection, joining, correction and description of the
+   data, the tables we wrote and the texts, is licensed under **Creative Commons
+   Attribution 4.0 International (CC BY 4.0)** (below). This licence does not
+   cover what belongs to others. Winning numbers are facts, and we neither claim
+   nor grant rights over them. Data taken from other sources keeps the terms of
+   each source, listed in `docs/THIRD_PARTY_NOTICES.md`. Some sources state no
+   terms or vague ones; including them here is not a licence to reuse them.
 
 3. **Website** (`web/`): its code (`web/js`, `web/css`, `web/tools`,
    `web/index.html`) is under the **MIT License**; its texts, translations and
@@ -29,11 +26,12 @@ complementary open licenses:
    typefaces (SIL Open Font License 1.1); and the winning numbers in
    `web/data/`, which are facts credited to their sources on each game's page
    and over which we claim and grant no rights. Draws from Wikipedia and
-   datos.gov.co remain under CC BY-SA 4.0.
+   datos.gov.co remain under CC BY-SA 4.0, those from 20minutos.es under
+   CC BY-SA 2.1 ES and those from datos.gob.do under ODbL 1.0.
 
-Raw third-party archives (`data/raw/`) and restricted/unverified third-party
-draw mirrors are **excluded** from the CC BY 4.0 Zenodo Core deposit and listed
-only as provenance pointers/reproduction recipes in `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`.
+The original files (`data/raw/`) are not distributed. Draws whose source forbids
+republishing them in writing are left out, and
+`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md` says which.
 
 ---
 
@@ -66,7 +64,7 @@ SOFTWARE.
 Copyright (c) 2026 Alejandro Treny Ortega (University College London, ORCID 0009-0006-5270-0481)
 
 The curated dataset tables, analytical summaries, codebook, data card, and
-original research documentation in the Lottery Atlas Zenodo Core release are
+original research documentation in Lotteries of the World are
 licensed under the Creative Commons Attribution 4.0 International License.
 
 To view a copy of this license, visit:

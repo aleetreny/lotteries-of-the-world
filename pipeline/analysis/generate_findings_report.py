@@ -240,7 +240,7 @@ def generate_report(
     n_small_exp_bonus = int(((st["bonus_n_draws"] > 0) & (st["bonus_chi2_asymptotic_valid"] == False)).sum()) if ("bonus_chi2_asymptotic_valid" in st.columns and not st.empty) else 0
 
     lines = [
-        "# Lottery Atlas v1.0 — Global Statistical, Economic & Comparative Findings",
+        "# Lotteries of the World v2.0 — Global Statistical, Economic & Comparative Findings",
         "",
         f"Generated reproducibly from `{db_path.name}` covering **{n_draws:,} draw records** (**{n_primary_draws:,}** primary non-shared event records) across **{n_draw_games} games** in **{n_draw_iso} jurisdictions** (`{min_d}` to `{max_d}`), **{n_countries} sovereign states & territories** (plus `INTL` & `JG` aggregate rows), **{n_ops} operators**, **{n_fin} operator-year financial records**, **{n_games} catalogued games**, **{n_regimes} rule regimes**, and **{n_timeline} timeline milestones** (`{tl_min}`–`{tl_max}` historical + 1 scheduled 2028 event).",
         "",
@@ -285,7 +285,7 @@ def generate_report(
 
     if not dlt_section_lines and eg_draws_all.empty and wheels_df.empty:
         lines += [
-            "*(Note: The three historical multi-decade case-study archives—China `cn_dlt`, Spain `es_el_gordo_navidad`, and Italy `it_lotto_ruote`—originate from held-out local-only or prior-written-consent sources excluded from the Zenodo Core distribution under the rights audit [`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`]. Within Zenodo Core, the highest-signal verified empirical anomalies are Canada's `ca_ontario_daily_keno` and `ca_quebec_banco`, tabulated in Section 1 above and documented with full dual-source/sampled-window forensics in [`research/WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).)*",
+            "*(Note: The three historical multi-decade case-study archives—China `cn_dlt`, Spain `es_el_gordo_navidad`, and Italy `it_lotto_ruote`—originate from held-out local-only or prior-written-consent sources excluded from the Zenodo package under the rights audit [`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`]. Within the package, the highest-signal verified empirical anomalies are Canada's `ca_ontario_daily_keno` and `ca_quebec_banco`, tabulated in Section 1 above and documented with full dual-source/sampled-window forensics in [`research/WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).)*",
             "",
         ]
 

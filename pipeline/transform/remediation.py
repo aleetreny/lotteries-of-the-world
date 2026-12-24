@@ -1,4 +1,4 @@
-"""Deterministic, auditable pre-Zenodo curation & remediation layer for Lottery Atlas v1.0.
+"""Deterministic, auditable pre-Zenodo curation & remediation layer for Lotteries of the World v2.0.
 
 Applies every verified correction from the dual blind pre-Zenodo audits
 (AUDIT_ASTRA_PRE_ZENODO.md & AUDIT_CLAUDE_OPUS_PRE_ZENODO.md) reproducibly
@@ -1328,6 +1328,12 @@ def remediate_draws(
         ("bb_super_lotto", "vi_super_lotto", "shared_carib_superlotto", "1900-01-01", "9999-12-31"),
         ("sx_super_lotto", "vi_super_lotto", "shared_carib_superlotto", "1900-01-01", "9999-12-31"),
         ("kn_super_lotto", "vi_super_lotto", "shared_carib_superlotto", "1900-01-01", "9999-12-31"),
+        # antes de septiembre de 2026 no hay filas de Islas Vírgenes: el sorteo común del Caribe cuenta una vez, por Barbados
+        ("kn_super_lotto", "bb_super_lotto", "shared_carib_superlotto_bb", "1900-01-01", "2026-09-03"),
+        ("sx_super_lotto", "bb_super_lotto", "shared_carib_superlotto_bb", "1900-01-01", "2026-09-03"),
+        ("ag_super_lotto", "bb_super_lotto", "shared_carib_superlotto_bb", "1900-01-01", "2026-09-03"),
+        ("ag_super_lotto", "vi_super_lotto", "shared_carib_superlotto", "2026-09-04", "9999-12-31"),
+        ("cy_lotto", "gr_lotto", "shared_gr_cy_lotto", "1900-01-01", "9999-12-31"),
         ("kn_lucky_pick", "vi_lucky_pick", "shared_carib_luckypick", "1900-01-01", "9999-12-31"),
     ]
     n_shared_marked = 0

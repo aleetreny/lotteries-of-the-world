@@ -1,4 +1,4 @@
-"""Run the 4 hardened cross-national empirical studies on Lottery Atlas v1.0.
+"""Run the 4 hardened cross-national empirical studies on Lotteries of the World v2.0.
 
 Incorporates all pre-Zenodo econometric & methodological audit fixes (Astra C08/C09/C15/M07-M09
 and Claude Opus M4/M5/M6/M7):
@@ -722,7 +722,7 @@ def run_novel_studies(
     n_partial_gini = tier_counts.get("partial_rescaled_approx", 0)
 
     lines = [
-        "# Lottery Atlas v1.0 — Four Hardened Cross-National Empirical Studies",
+        "# Lotteries of the World v2.0 — Four Hardened Cross-National Empirical Studies",
         "",
         f"Every table, sensitivity test, and regression below was computed reproducibly from `{db_path.name}` following full pre-Zenodo audit remediation (zero non-disjoint bet menus, zero invented start dates, zero double-taxed Brazil RTP, strict `(game_id, regime_id)` unification excluding positive-only winner-reporting eras, and exact absorbed-leverage HC3 + game-clustered inference).",
         "",
@@ -788,7 +788,7 @@ def run_novel_studies(
         "",
         sp_disp[["cultural_sphere", "n_games", "n_countries", "n_all_draws_fe", "n_winning_draws_fe", "beta_cal_all_log1p", "p_cal_all_hc3", "p_cal_all_cluster", "beta_cal_pos_logw", "pos_mult_0_to_100pct", "p_cal_pos_hc3", "p_cal_pos_cluster"]].to_markdown(index=False) if not sp_disp.empty else "_Insufficient pooled data._",
         "",
-        (f"- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast (positive FE, full HC3):** $\\hat{{\\beta}}_8 - \\hat{{\\beta}}_4 = {c84.get('beta_diff')}$ (SE = `{c84.get('se_hc3')}`, two-sided $p = {_fmt_p(c84.get('p_two_sided'))}$)." if c84 else "- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast:** _Not estimated in this build (no eligible East & SE Asia complete-winner matrix series remains after Zenodo Core rights exclusions; available in `local_full` via Singapore Toto)._"),
+        (f"- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast (positive FE, full HC3):** $\\hat{{\\beta}}_8 - \\hat{{\\beta}}_4 = {c84.get('beta_diff')}$ (SE = `{c84.get('se_hc3')}`, two-sided $p = {_fmt_p(c84.get('p_two_sided'))}$)." if c84 else "- **East & SE Asia Direct Auspicious-8 vs. Tetraphobic-4 Contrast:** _Not estimated in this build (no eligible East & SE Asia complete-winner matrix series remains after Zenodo package rights exclusions; available in `local_full` via Singapore Toto)._"),
         "",
         "### Per-Game Within-Single-Regime Calendar-Number (`1–31`) Sharing Ratios (Top 20)",
         "",
@@ -818,7 +818,7 @@ def run_novel_studies(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run 4 hardened empirical studies on Lottery Atlas.")
+    parser = argparse.ArgumentParser(description="Run 4 hardened empirical studies on Lotteries of the World.")
     parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
     parser.add_argument("--curated-dir", type=Path, default=DATA_CURATED)
     parser.add_argument("--report", type=Path, default=REPO_ROOT / "research" / "NOVEL_EMPIRICAL_STUDIES.md")

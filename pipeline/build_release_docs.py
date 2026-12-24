@@ -1,4 +1,4 @@
-"""Automated, drift-proof release documentation generator for Lottery Atlas v1.0.0.
+"""Automated, drift-proof release documentation generator for Lotteries of the World v2.0.0.
 
 Generates directly from a validated DuckDB database:
 - docs/CODEBOOK.md              (24 canonical + 3 derived tables + 5 views via live DESCRIBE)
@@ -219,7 +219,7 @@ def _describe_object(con: duckdb.DuckDBPyConnection, name: str) -> tuple[int, li
 
 def generate_codebook(con: duckdb.DuckDBPyConnection, out_path: Path, mode: str) -> None:
     lines = [
-        f"# Lottery Atlas v1.0.0 — Machine-Generated Codebook (`{mode}`)",
+        f"# Lotteries of the World v2.0.0 — Machine-Generated Codebook (`{mode}`)",
         "",
         "This codebook is generated automatically via DuckDB `DESCRIBE` directly against the shipped database so column names, SQL types, non-empty fill rates, and observed enum values can never drift from the actual files.",
         "",
@@ -297,7 +297,7 @@ def generate_datacard(con: duckdb.DuckDBPyConnection, out_path: Path, mode: str)
     """).df()
 
     lines = [
-        f"# Lottery Atlas v1.0.0 — Dataset Card & Limitations (`{mode}`)",
+        f"# Lotteries of the World v2.0.0 — Dataset Card & Limitations (`{mode}`)",
         "",
         "## 1. Overview & Provenance",
         "",
@@ -399,7 +399,7 @@ def generate_third_party_notices(con: duckdb.DuckDBPyConnection, out_path: Path)
         })
 
     lines = [
-        "# Lottery Atlas v1.0.0 — Third-Party Notices & Attributions",
+        "# Lotteries of the World v2.0.0 — Third-Party Notices & Attributions",
         "",
         "In compliance with **CC BY 4.0 §3(a)**, **CC0 1.0**, and public-sector open-data terms, this file documents all upstream open-licensed, public-domain, and official public-facts sources actively incorporated into this build. **License Scope:** Our **CC BY 4.0** grant applies strictly to our original database compilation, relational schema, staged/curated formatting, analytical code outputs, audit metadata, and authored documentation; we do not assert copyright over or sublicense third-party agency terms for historical winning-number facts.",
         "",
@@ -451,9 +451,9 @@ def generate_exclusions_doc(curated_dir: Path, out_path: Path) -> None:
     n_excl_sids_active = int((excl_df["n_draws_excluded"].fillna(0) > 0).sum()) if (not excl_df.empty and "n_draws_excluded" in excl_df.columns) else len(excl_df)
 
     lines = [
-        "# Lottery Atlas v1.0.0 — Exclusions, License Audit & Local Reproduction Guide",
+        "# Lotteries of the World v2.0.0 — Exclusions, License Audit & Local Reproduction Guide",
         "",
-        "To guarantee that **Lottery Atlas Zenodo Core v1.0.0** is cleanly audited and free of cross-source field leakage, every draw-bearing `source_id` across all five collection waves underwent a per-source live terms-of-service and license audit (`pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json`, **886 draw source IDs audited**, live-checked `2026-12-24`), enforced **prior to draw coalescing** so zero cells leak from excluded donors.",
+        "To guarantee that **Lotteries of the World Zenodo Core v1.0.0** is cleanly audited and free of cross-source field leakage, every draw-bearing `source_id` across all five collection waves underwent a per-source live terms-of-service and license audit (`pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json`, **886 draw source IDs audited**, live-checked `2026-12-24`), enforced **prior to draw coalescing** so zero cells leak from excluded donors.",
         "",
         "## 1. Summary of Zenodo Core Filtering (Policy 1 + B + Live ToS Audit)",
         "",
@@ -576,7 +576,7 @@ def update_readme_and_schema(con: duckdb.DuckDBPyConnection, out_root: Path, mod
         + (f" & Italy 11-wheel Lotto (`{it_min_y}–2026`)" if it_min_y else "")
     )
 
-    readme = f"""# Lottery Atlas — Global National Lotteries Database (v1.0.0)
+    readme = f"""# Lotteries of the World — Global National Lotteries Database (v1.0.0)
 
 **World National Lotteries: History, Traditions, State Fiscal Capture, Game Profitability, Macro-Shock Resilience, Governance, Unclaimed Prizes, Charity Ecosystems, Draw Hardware Forensics & Historical Draw Archives.**
 
@@ -666,13 +666,13 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 - **Concept DOI (all versions):** [10.5281/zenodo.25602275](https://doi.org/10.5281/zenodo.25602275)
 
 **APA 7th:**
-> Treny Ortega, A. (2026). *Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25602276
+> Treny Ortega, A. (2026). *Lotteries of the World — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25602276
 
 **BibTeX:**
 ```bibtex
 @dataset{{treny_ortega_2026_lottery_atlas_v1,
   author       = {{Treny Ortega, Alejandro}},
-  title        = {{{{Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)}}}},
+  title        = {{{{Lotteries of the World — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)}}}},
   month        = dec,
   year         = 2026,
   publisher    = {{Zenodo}},
@@ -739,7 +739,7 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate v1.0.0 Lottery Atlas release docs directly from DuckDB")
+    parser = argparse.ArgumentParser(description="Generate v1.0.0 Lotteries of the World release docs directly from DuckDB")
     parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
     parser.add_argument("--out-root", type=Path, default=REPO_ROOT)
     parser.add_argument("--mode", choices=["local_full", "zenodo_core"], default="local_full")

@@ -1,20 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this dataset or website, please cite it using the Zenodo DOI below."
-title: "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)"
+title: "Lotteries of the World — Draws, Games, Money, Rules and History of National Lotteries"
 type: dataset
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-24"
-doi: "10.5281/zenodo.25602276"
-url: "https://zenodo.org/records/25602276"
+doi: "10.5281/zenodo.25611722"
+url: "https://zenodo.org/records/25611722"
 repository-code: "https://github.com/aleetreny/lotteries-of-the-world"
 license: CC-BY-4.0
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25602276"
-    description: "Version 1.0.0 DOI (Zenodo Core v1.0.0)"
+    value: "10.5281/zenodo.25611722"
+    description: "Version 2.0.0"
   - type: doi
     value: "10.5281/zenodo.25602275"
-    description: "Concept DOI (always resolves to the latest version on Zenodo)"
+    description: "All versions (always opens the latest)"
 authors:
   - family-names: "Treny Ortega"
     given-names: "Alejandro"
@@ -22,24 +22,18 @@ authors:
     affiliation: "University College London"
 keywords:
   - national lotteries
+  - lottery draws
+  - winning numbers
   - gambling economics
-  - historical lottery draws
-  - statistical randomness
+  - randomness
   - public finance
-  - state fiscal capture
   - cultural traditions
   - open dataset
 abstract: >-
-  A global comparative relational database of national lotteries across 225
-  country/territory catalog entries, combining historical timelines, cultural
-  traditions, civic monuments, operator financials, decomposed state fiscal
-  capture (82 national/territorial jurisdictions plus 45 US states),
-  game-by-game profitability, draw hardware registries, regulation and winner
-  anonymity rules, unclaimed prizes, charity/postcode lotteries, longitudinal
-  macro-shock panels, statutory prize tiers, and audited open-license and
-  official public-facts historical winning-number draw archives (681,054 draws
-  across 118 games and 17 jurisdictions from 21 audited hosts) with
-  regime-aware statistical distribution diagnostics. Original dataset
-  compilation, staged/curated tables, audit metadata, and documentation are
-  licensed under CC BY 4.0 (subject to third-party notices); Python pipeline
-  and analysis code under MIT.
+  A database of the national lotteries of 223 countries and territories:
+  3,424,097 draws from 529 games (1812 to 2026), with their rules, odds,
+  prices, sales, taxes, laws, draw machines, history and customs. Every draw
+  names its source, and the draws come in three files according to what each
+  source allows. Draws whose source forbids republishing are left out and
+  listed. Our own work is under CC BY 4.0 and the code under MIT; data from
+  other sources keeps its own terms.

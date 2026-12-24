@@ -1,4 +1,4 @@
-"""Regime-aware statistical distribution & comparative analysis engine for Lottery Atlas v1.0.
+"""Regime-aware statistical distribution & comparative analysis engine for Lotteries of the World v2.0.
 
 Implements Joe's (1993) exact without-replacement finite-population chi-square correction,
 design-specific stratified moments (Japan Bingo 5), restricted leading-digit suffix tests

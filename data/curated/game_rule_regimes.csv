@@ -12,6 +12,9 @@ ar_quini_6_r01,ar_quini_6,1988-08-07,1989-12-31,6,30,1,30,0,0,False,,,,593775,,A
 ar_quini_6_r02,ar_quini_6,1990-01-01,1993-12-31,6,36,1,36,0,0,False,,,,1947792,,ARS,Expanded to 36 balls as Córdoba and Buenos Aires joined (approximate boundary year; no pre-2010 draws in current archive).,https://www.loteriasantafe.gov.ar/
 ar_quini_6_r03,ar_quini_6,1994-01-01,1999-12-31,6,42,0,41,0,0,False,,,,5245786,,ARS,Expanded to 42 balls alongside introduction of La Revancha modality (approximate transition; no pre-2010 draws in archive).,https://www.loteriasantafe.gov.ar/
 ar_quini_6_r04,ar_quini_6,2000-01-01,,6,46,0,45,0,0,False,,,,9366819,,ARS,"Current 6/46 (00–45) matrix across all 4 modalities (Tradicional, La Segunda, Revancha, Siempre Sale). All archived draws (2010-07-11 to 2026-09-09) fall strictly within this regime.",https://www.loteriasantafe.gov.ar/
+ar_quiniela_plus_r01,ar_quiniela_plus,2021-09-01,,20,100,0,99,0,0,False,,,,,,ARS,,https://observatoriodesorteos.com.ar/data/quiniela-plus-pba.json
+ar_quiniela_poceada_r01,ar_quiniela_poceada,2023-02-13,,20,100,0,99,0,0,False,,,,,,ARS,,https://observatoriodesorteos.com.ar/data/quiniela-poceada-caba.json
+ar_telekino_r01,ar_telekino,2019-05-19,,15,25,1,25,0,0,False,,,,3268760,,ARS,,https://observatoriodesorteos.com.ar/data/telekino.json
 at_lotto_6aus45_r01,at_lotto_6aus45,1986-09-07,,6,45,1,45,1,45,True,1,45,,8145060,1.5,EUR,Single unchanged 40-year regime: 6/45 + 1 Zusatzzahl (same drum).,https://github.com/daowa89/lottery-archive
 au_cash_3_r01,au_cash_3,1998-11-09,,3,10,0,9,0,0,False,,,1000,1000,1.0,AUD,Continuous daily 3-digit draw (000-999) since Draw #1 (1998-11-09).,https://api.lotterywest.wa.gov.au/api/v1/games/2116/results-csv
 au_oz_lotto_r01,au_oz_lotto,1994-02-22,2005-10-11,6,45,1,45,2,45,True,1,45,,8145060,1.0,AUD,Original 6/45 + 2 supplementary numbers (Draws 1-608).,https://www.thelott.com/oz-lotto
@@ -20,13 +23,13 @@ au_oz_lotto_r03,au_oz_lotto,2022-05-17,,7,47,1,47,3,47,True,1,47,,62891499,1.4,A
 au_powerball_r01,au_powerball,1996-05-23,2013-02-28,5,45,1,45,1,45,False,1,45,,54979155,0.65,AUD,"Launch regime: 5/45 + 1/45 Powerball (Draws 1-876, 1:54.98M).",https://www.thelott.com/powerball
 au_powerball_r02,au_powerball,2013-03-07,2018-04-12,6,40,1,40,1,20,False,1,20,,76767600,0.95,AUD,Matrix overhaul on 2013-03-07 (Draw 877): 6/40 + 1/20 Powerball (1:76.77M); empirically verified from Lotterywest archive.,https://www.thelott.com/powerball
 au_powerball_r03,au_powerball,2018-04-19,,7,35,1,35,1,20,False,1,20,,134490400,1.35,AUD,"Matrix overhaul on 2018-04-19 (Draw 1144): 7/35 + 1/20 Powerball (1:134,490,400) enabling A$150M-A$200M jackpots.",https://www.thelott.com/powerball
-au_saturday_lotto_r01,au_saturday_lotto,1972-06-22,1985-07-06,6,40,1,40,2,40,True,1,40,,3838380,0.25,AUD,Early 6/40 + 2 supplementary TattsLotto format (pre-archive era).,https://en.wikipedia.org/wiki/TattsLotto
-au_saturday_lotto_r02,au_saturday_lotto,1985-07-13,,6,45,1,45,2,45,True,1,45,,8145060,0.85,AUD,Modern 6/45 + 2 supplementary format (Lotterywest archive begins Draw 553 on 1986-11-08).,https://www.thelott.com/saturday-lotto
+au_saturday_lotto_r01,au_saturday_lotto,1972-06-22,1985-07-05,6,40,1,40,1,40,True,1,40,,3838380,0.25,AUD,Early 6/40 + 2 supplementary TattsLotto format (pre-archive era).,https://en.wikipedia.org/wiki/TattsLotto
+au_saturday_lotto_r02,au_saturday_lotto,1985-07-06,,6,45,1,45,2,45,True,1,45,,8145060,0.85,AUD,Modern 6/45 + 2 supplementary format (Lotterywest archive begins Draw 553 on 1986-11-08).,https://www.thelott.com/saturday-lotto
 au_set_for_life_r01,au_set_for_life,2015-08-07,2020-03-22,8,37,1,37,2,37,True,1,37,,38608020,0.6,AUD,"Original 8/37 + 2 bonus balls (Draws 1-1690; 1:38,608,020).",https://www.thelott.com/set-for-life
 au_set_for_life_r02,au_set_for_life,2020-03-23,,7,44,1,44,2,44,True,1,44,,38320568,0.7,AUD,"Changed on 2020-03-23 (Draw 1691) to 7/44 + 2 bonus balls (1:38,320,568).",https://www.thelott.com/set-for-life
 au_super_66_r01,au_super_66,1986-11-08,,6,10,0,9,0,0,False,,,1000000,1000000,1.1,AUD,Continuous weekly 6-digit ordered add-on draw (000000-999999).,https://api.lotterywest.wa.gov.au/api/v1/games/2115/results-csv
 au_sydney_opera_house_lottery_r01,au_sydney_opera_house_lottery,1957-11-01,1986-09-30,,,0,99999,0,0,False,,,100000,100000,6.0,AUD,"496 passive 100,000-ticket raffles (originally £5, later A$6/A$10) financing the A$102M Sydney Opera House.",https://mhnsw.au/
-au_weekday_windfall_r01,au_weekday_windfall,2006-05-01,2024-05-15,6,45,1,45,2,45,True,1,45,,8145060,0.6,AUD,"Monday & Wednesday Lotto era (Draws #2508-#4391): 6/45 + 2 supplementary balls, Mon & Wed draws.",https://api.lotterywest.wa.gov.au/api/v1/games/5128/results-csv
+au_weekday_windfall_r01,au_weekday_windfall,2002-01-02,2024-05-15,6,45,1,45,2,45,True,1,45,,8145060,0.6,AUD,"Monday & Wednesday Lotto era (Draws #2508-#4391): 6/45 + 2 supplementary balls, Mon & Wed draws.",https://api.lotterywest.wa.gov.au/api/v1/games/5128/results-csv
 au_weekday_windfall_r02,au_weekday_windfall,2024-05-20,,6,45,1,45,2,45,True,1,45,,8145060,0.65,AUD,Rebranded Weekday Windfall (Millionaire Medley in WA) on 2024-05-20 (Draw #4392+): expanded to Mon/Wed/Fri with 6/45 + 2 supp.,https://api.lotterywest.wa.gov.au/api/v1/games/5303/results-csv
 aw_lotto_5_r01,aw_lotto_5,,,5,35,1,35,1,35,True,1,35,,324632,,AWG,Flagship 5/35 + 1 bonus lottery operated by Fundacion Lotto pa Deporte Aruba.,https://lotteryguru.com/aruba-lottery-results/aw-lotto-5/aw-lotto-5-results-history
 aw_lotto_di_dia_r01,aw_lotto_di_dia,,,5,30,1,30,0,0,False,,,,142506,,AWG,Daily 5/30 lottery operated by Lotto di Aruba.,https://www.magayo.com/lotto/aruba/lotto-di-dia-results/
@@ -39,7 +42,8 @@ ba_loto_7_39_r01,ba_loto_7_39,2005-01-01,,7,39,1,39,0,0,False,,,,15380937,,BAM,J
 bb_mega_6_r01,bb_mega_6,,,6,33,1,33,0,0,False,,,,1107568,,BBD,National 6/33 lottery operated by The Barbados Lottery.,https://lotteryguru.com/barbados-lottery-results/bb-mega-6/bb-mega-6-results-history
 bb_pick_3_r01,bb_pick_3,,,3,10,0,9,0,0,False,,,1000,1000,,BBD,Multi-daily 3-digit draw operated by The Barbados Lottery.,https://lotteryguru.com/barbados-lottery-results/bb-pick-3/bb-pick-3-results-history
 bb_pick_4_r01,bb_pick_4,,,4,10,0,9,0,0,False,,,10000,10000,,BBD,Multi-daily 4-digit draw operated by The Barbados Lottery.,https://lotteryguru.com/barbados-lottery-results/bb-pick-4/bb-pick-4-results-history
-bb_super_lotto_r01,bb_super_lotto,,,5,35,1,35,1,10,False,1,10,,3246320,,BBD,Multi-jurisdiction Caribbean Super Lotto operated in Barbados by Brightstar/IGT Antilles.,https://www.magayo.com/lotto/barbados/super-lotto-results/
+bb_super_lotto_r00,bb_super_lotto,2009-08-25,2010-12-13,5,35,1,35,1,35,False,1,35,,11362120,,BBD,Matrix read from the draws themselves: 35 is the highest number in every draw of the period.,
+bb_super_lotto_r01,bb_super_lotto,2010-12-14,,5,35,1,35,1,10,False,1,10,,3246320,,BBD,Multi-jurisdiction Caribbean Super Lotto operated in Barbados by Brightstar/IGT Antilles.,https://www.magayo.com/lotto/barbados/super-lotto-results/
 be_keno_r01,be_keno,1995-05-29,2008-03-08,20,80,1,80,0,0,False,,,,8911711,1.0,EUR,Original Belgian Keno 20/80 regime from 1995-05-29 through 2008-03-08 (BEF -> EUR in 2002).,https://www.lotteryextreme.com/belgium/keno-results
 be_keno_r02,be_keno,2008-03-10,,20,70,1,70,0,0,False,,,,2147181,1.0,EUR,Tightened Belgian Keno pool from 80 to 70 (20/70) effective Monday 2008-03-10.,https://www.lotteryextreme.com/belgium/keno-results
 be_lotto_r01,be_lotto,1978-02-04,1983-04-23,6,40,1,40,1,40,True,1,40,,3838380,1.0,EUR,Original 6/40 era (1978-02-04 to 1983-04-23); note 1983-04-30 draw already contains ball 41 (vs retrospective 1984 brochure date).,https://www.lotteryextreme.com/belgium/lotto-results
@@ -69,16 +73,17 @@ by_keno_r01,by_keno,,,20,60,1,60,0,0,False,,,,,,BYN,Daily 20-from-60 Keno game o
 by_sportloto_5_36_r01,by_sportloto_5_36,,,5,36,1,36,1,36,True,1,36,,376992,,BYN,Daily 5/36 + 1 bonus ball national lottery operated by Sport-Pari Belarus.,https://lotteryguru.com/belarus-lottery-results/by-sportloto-5-36/by-sportloto-5-36-results-history
 by_sportloto_6_49_r01,by_sportloto_6_49,,,6,49,1,49,0,0,False,,,,13983816,,BYN,Flagship national 6/49 matrix lottery operated by Sport-Pari Belarus.,https://lotteryguru.com/belarus-lottery-results/by-sportloto-6-49/by-sportloto-6-49-results-history
 bz_fantasy_5_r01,bz_fantasy_5,,,5,39,1,39,0,0,False,,,,575757,,BZD,Flagship 5/39 national draw lottery in Belize.,https://www.magayo.com/lotto/belize/fantasy-5-results/
-ca_atlantic_49_r01,ca_atlantic_49,2015-11-04,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (ALC; archived 2015-present).,https://www.alc.ca
-ca_atlantic_bucko_r01,ca_atlantic_bucko,2015-11-02,,5,41,1,41,0,0,False,,,,749398,1.0,CAD,Continuous 5/41 daily draw (archived 2015-present).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_atlantic_49_r01,ca_atlantic_49,2002-11-13,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (ALC; archived 2015-present).,https://www.alc.ca
+ca_atlantic_bucko_r01,ca_atlantic_bucko,2006-02-02,,5,41,1,41,0,0,False,,,,749398,1.0,CAD,Continuous 5/41 daily draw (archived 2015-present).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_atlantic_keno_r01,ca_atlantic_keno,2015-11-02,,20,70,1,70,0,0,False,,,,2147181,1.0,CAD,Continuous daily 20/70 Keno draw (archived 2015-present).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_atlantic_lotto_4_r01,ca_atlantic_lotto_4,2018-01-22,,4,10,0,9,0,0,False,,,10000,10000,1.0,CAD,Continuous daily 4-digit draw (0000-9999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_atlantic_salsa_bingo_r01,ca_atlantic_salsa_bingo,2015-11-02,,28,75,1,75,0,0,False,,,,,2.0,CAD,Continuous daily 28-from-75 bingo draw.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_atlantic_tag_r01,ca_atlantic_tag,2015-11-02,,6,10,0,9,0,0,False,,,600000,600000,1.0,CAD,"ALC TAG 6-digit ticket: leading digit 1..6, digits 2-6 0..9 => 600,000 exact combinations.",https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_atlantic_salsa_bingo_r01,ca_atlantic_salsa_bingo,2008-04-01,,28,75,1,75,0,0,False,,,,,2.0,CAD,Continuous daily 28-from-75 bingo draw.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_atlantic_tag_r01,ca_atlantic_tag,1988-05-04,,6,10,0,9,0,0,False,,,600000,600000,1.0,CAD,"ALC TAG 6-digit ticket: leading digit 1..6, digits 2-6 0..9 => 600,000 exact combinations.",https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_bc_49_r01,ca_bc_49,1992-01-29,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (BCLC).,https://www.bclc.com
 ca_bc_extra_r01,ca_bc_extra,1992-01-04,,4,99,1,99,0,0,False,,,,3764376,1.0,CAD,Continuous 4/99 without-replacement draw since 1992-01-04.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_daily_grand_r01,ca_daily_grand,2016-10-20,,5,49,1,49,1,7,False,1,7,,13348188,3.0,CAD,"Continuous unchanged 5/49 + 1/7 Grand Number matrix since launch 2016-10-20 ($1,000/day for life or $7M CAD).",https://www.olg.ca
-ca_lottario_r01,ca_lottario,2010-04-03,,6,45,1,45,1,45,True,1,45,,8145060,1.0,CAD,Continuous 6/45 + 1 bonus from same drum (OLG; archived 2010-present).,https://www.olg.ca
+ca_lottario_r00,ca_lottario,1978-11-18,1992-01-31,6,39,1,39,1,39,True,1,39,,3262623,,CAD,Matrix read from the draws themselves: 39 is the highest number in every draw of the period.,
+ca_lottario_r01,ca_lottario,1992-02-01,,6,45,1,45,1,45,True,1,45,,8145060,1.0,CAD,Continuous 6/45 + 1 bonus from same drum (OLG; archived 2010-present).,https://www.olg.ca
 ca_lotto_649_r01,ca_lotto_649,1982-06-12,2004-05-29,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Original $1 CAD Lotto 6/49 era (6/49 + 1 bonus from same drum); Saturday only until Wed added 1985-09-11.,https://www.olg.ca
 ca_lotto_649_r02,ca_lotto_649,2004-06-02,2013-09-14,6,49,1,49,1,49,True,1,49,,13983816,2.0,CAD,Ticket price doubled $1->$2 CAD; unchanged 6/49 + bonus matrix; added 2+Bonus $5 prize tier.,https://www.olg.ca
 ca_lotto_649_r03,ca_lotto_649,2013-09-18,2022-09-10,6,49,1,49,1,49,True,1,49,,13983816,3.0,CAD,Ticket price raised $2->$3 CAD; Guaranteed $1M raffle added; unchanged 6/49 + bonus matrix; switched to RNG in 2019.,https://www.olg.ca
@@ -86,36 +91,37 @@ ca_lotto_649_r04,ca_lotto_649,2022-09-14,,6,49,1,49,1,49,True,1,49,,13983816,3.0
 ca_lotto_max_r01,ca_lotto_max,2009-09-25,2019-05-10,7,49,1,49,1,49,True,1,49,,85900584,5.0,CAD,"Original Lotto Max 7/49 + 1 bonus from same drum (mechanical draw, Friday only, $50M-$60M cap; $5 play gives 3 lines -> 1 in 28,633,528 per ticket; single-line odds 1 in 85,900,584).",https://www.olg.ca
 ca_lotto_max_r02,ca_lotto_max,2019-05-14,2026-04-10,7,50,1,50,1,50,True,1,50,,99884400,5.0,CAD,"Pool expanded 49->50 (7/50 + 1 bonus), Tuesday draw added, switched to RNG, cap raised to $70M (then $80M on 2024-09-10); $5 ticket gives 3 lines -> 1 in 33,294,800 per ticket; single-line odds 1 in 99,884,400.",https://www.olg.ca
 ca_lotto_max_r03,ca_lotto_max,2026-04-14,,7,52,1,52,1,52,True,1,52,,133784560,6.0,CAD,"Pool expanded 50->52 (7/52 + 1 bonus, effective 2026-04-10, first draw 2026-04-14), ticket price $6 CAD with 4 lines (1 in 33,446,140 per ticket; single-line odds 1 in 133,784,560), jackpot cap raised to $90M CAD.",https://www.olg.ca
-ca_ontario_49_r01,ca_ontario_49,2010-04-07,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (OLG; archived 2010-present).,https://www.olg.ca
-ca_ontario_daily_keno_r01,ca_ontario_daily_keno,2014-04-20,,20,70,1,70,0,0,False,,,,2147181,1.0,CAD,Continuous twice-daily 20/70 Keno draw (archived 2014-present).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_ontario_encore_r01,ca_ontario_encore,2014-04-20,,7,10,0,9,0,0,False,,,10000000,10000000,1.0,CAD,Continuous twice-daily 7-digit draw (0000000-9999999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_ontario_49_r01,ca_ontario_49,1997-10-01,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (OLG; archived 2010-present).,https://www.olg.ca
+ca_ontario_daily_keno_r01,ca_ontario_daily_keno,1996-04-29,,20,70,1,70,0,0,False,,,,2147181,1.0,CAD,Continuous twice-daily 20/70 Keno draw (archived 2014-present).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_ontario_encore_r00,ca_ontario_encore,2001-05-29,2004-10-05,6,10,0,9,0,0,False,,,,,,CAD,"6 digits in this period, as seen in every draw.",
+ca_ontario_encore_r01,ca_ontario_encore,2004-10-06,,7,10,0,9,0,0,False,,,10000000,10000000,1.0,CAD,Continuous twice-daily 7-digit draw (0000000-9999999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_ontario_hit_or_miss_r01,ca_ontario_hit_or_miss,2019-09-30,,12,24,1,24,0,0,False,,,,1352078,2.0,CAD,Continuous symmetric 12/24 draw since launch 2019-09-30.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_ontario_lightning_lotto_r01,ca_ontario_lightning_lotto,2025-06-28,,5,49,1,49,1,49,True,1,49,,1906884,2.0,CAD,Continuous 5/49 + 1 same-pool bonus draw.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_ontario_megadice_r01,ca_ontario_megadice,2013-11-20,,6,39,1,39,1,39,True,1,39,,3262623,2.0,CAD,Continuous daily 6/39 + 1 same-pool bonus draw since launch 2013-11-20.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_ontario_pick_2_r01,ca_ontario_pick_2,2014-04-20,,2,10,0,9,0,0,False,,,100,100,1.0,CAD,Continuous twice-daily 2-digit draw (00-99).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_ontario_pick_3_r01,ca_ontario_pick_3,2014-04-20,,3,10,0,9,0,0,False,,,1000,1000,1.0,CAD,Continuous twice-daily 3-digit draw (000-999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_ontario_pick_4_r01,ca_ontario_pick_4,2014-04-20,,4,10,0,9,0,0,False,,,10000,10000,1.0,CAD,Continuous twice-daily 4-digit draw (0000-9999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_ontario_pick_2_r01,ca_ontario_pick_2,2012-06-05,,2,10,0,9,0,0,False,,,100,100,1.0,CAD,Continuous twice-daily 2-digit draw (00-99).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_ontario_pick_3_r01,ca_ontario_pick_3,1989-01-16,,3,10,0,9,0,0,False,,,1000,1000,1.0,CAD,Continuous twice-daily 3-digit draw (000-999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_ontario_pick_4_r01,ca_ontario_pick_4,2006-02-04,,4,10,0,9,0,0,False,,,10000,10000,1.0,CAD,Continuous twice-daily 4-digit draw (0000-9999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_ontario_powerbucks_r01,ca_ontario_powerbucks,2025-04-23,,6,36,1,36,0,0,False,,,,1947792,2.0,CAD,Continuous daily 6/36 draw since launch 2025-04-23.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_49_r01,ca_quebec_49,1997-10-01,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (Loto-Québec).,https://www.lotoquebec.com
 ca_quebec_banco_r01,ca_quebec_banco,1989-09-15,,20,70,1,70,0,0,False,,,,2147181,1.0,CAD,Continuous daily 20/70 Keno draw since 1989-09-15.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_extra_r01,ca_quebec_extra,1990-04-04,2006-06-11,6,10,0,9,0,0,False,,,1000000,1000000,1.0,CAD,Original 6-digit Québec Extra regime (000000-999999) through 2006-06-11 (empirically verified).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_extra_r02,ca_quebec_extra,2006-06-12,,7,10,0,9,0,0,False,,,10000000,10000000,1.0,CAD,Expanded to 7-digit Québec Extra (0000000-9999999) effective 2006-06-12 (empirically verified).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_quebec_la_mini_r01,ca_quebec_la_mini,2013-11-01,,6,10,0,9,0,0,False,,,900000,900000,1.0,CAD,"Loto-Québec official La Mini 6-digit ticket (100000–999999): leading digit 1..9, digits 2-6 0..9 => 900,000 exact combinations (1 in 900,000 verified on loteries.lotoquebec.com).",https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_quebec_la_mini_r01,ca_quebec_la_mini,1999-10-01,,6,10,0,9,0,0,False,,,900000,900000,1.0,CAD,"Loto-Québec official La Mini 6-digit ticket (100000–999999): leading digit 1..9, digits 2-6 0..9 => 900,000 exact combinations (1 in 900,000 verified on loteries.lotoquebec.com).",https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_max_r01,ca_quebec_max,2012-10-19,2019-05-10,7,49,1,49,1,49,True,1,49,,85900584,2.0,CAD,Launch Québec Max regime: 7/49 + 1 same-pool bonus.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_max_r02,ca_quebec_max,2019-05-14,2026-04-10,7,50,1,50,1,50,True,1,50,,99884400,2.0,CAD,Expanded pool 49->50 (7/50 + 1 bonus) mirroring Lotto Max on 2019-05-14.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_max_r03,ca_quebec_max,2026-04-14,,7,52,1,52,1,52,True,1,52,,133784560,2.0,CAD,Expanded pool 50->52 (7/52 + 1 bonus) mirroring Lotto Max on 2026-04-14 (first >50 ball 2026-04-24).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_quebec_quotidienne_2_r01,ca_quebec_quotidienne_2,2017-01-01,,2,10,0,9,0,0,False,,,100,100,1.0,CAD,Continuous daily 2-digit draw (00-99).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_quebec_quotidienne_2_r01,ca_quebec_quotidienne_2,2016-02-01,,2,10,0,9,0,0,False,,,100,100,1.0,CAD,Continuous daily 2-digit draw (00-99).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_quotidienne_3_r01,ca_quebec_quotidienne_3,1983-06-06,,3,10,0,9,0,0,False,,,1000,1000,1.0,CAD,Continuous daily 3-digit draw (000-999) since 1983-06-06.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_quotidienne_4_r01,ca_quebec_quotidienne_4,1983-06-06,,4,10,0,9,0,0,False,,,10000,10000,1.0,CAD,Continuous daily 4-digit draw (0000-9999) since 1983-06-06.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_tout_ou_rien_r01,ca_quebec_tout_ou_rien,2014-11-17,,12,24,1,24,0,0,False,,,,1352078,2.0,CAD,Continuous symmetric 12/24 draw since launch 2014-11-17.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_quebec_triplex_r01,ca_quebec_triplex,2007-09-04,2026-03-29,5,41,1,41,0,0,False,,,,749398,2.0,CAD,Continuous daily 5/41 draw (2007-09-04 through 2026-03-29).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_western_649_r01,ca_western_649,1999-02-10,,6,49,1,49,1,49,True,1,49,,13983816,1.0,CAD,Continuous 6/49 + 1 bonus from same drum (WCLC).,https://www.wclc.com
-ca_western_extra_r01,ca_western_extra,2004-06-02,,7,10,0,9,0,0,False,,,6000000,6000000,1.0,CAD,"WCLC Western Extra 7-digit ticket: leading digit 1..6, digits 2-7 0..9 => 6,000,000 exact combinations.",https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_western_extra_r01,ca_western_extra,2000-06-02,,7,10,0,9,0,0,False,,,6000000,6000000,1.0,CAD,"WCLC Western Extra 7-digit ticket: leading digit 1..6, digits 2-7 0..9 => 6,000,000 exact combinations.",https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_western_lightning_lotto_r01,ca_western_lightning_lotto,2024-04-30,,5,49,1,49,1,49,True,1,49,,1906884,2.0,CAD,Continuous 5/49 + 1 same-pool bonus draw.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_western_max_r01,ca_western_max,2013-03-01,2019-05-10,7,49,1,49,1,49,True,1,49,,85900584,2.0,CAD,Launch Western Max regime: 7/49 + 1 same-pool bonus.,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_western_max_r02,ca_western_max,2019-05-14,,7,50,1,50,1,50,True,1,50,,99884400,2.0,CAD,Expanded pool 49->50 (7/50 + 1 bonus) on 2019-05-14 (empirically verified: first 50 drawn 2019-05-14; remains 7/50 through Dec 2026).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_western_pick_2_r01,ca_western_pick_2,2018-04-16,,2,10,0,9,0,0,False,,,100,100,1.0,CAD,Continuous daily 2-digit draw (00-99).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
-ca_western_pick_3_r01,ca_western_pick_3,2018-04-16,,3,10,0,9,0,0,False,,,1000,1000,1.0,CAD,Continuous daily 3-digit draw (000-999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
+ca_western_pick_3_r01,ca_western_pick_3,1992-09-30,,3,10,0,9,0,0,False,,,1000,1000,1.0,CAD,Continuous daily 3-digit draw (000-999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ca_western_pick_4_r01,ca_western_pick_4,2018-04-16,,4,10,0,9,0,0,False,,,10000,10000,1.0,CAD,Continuous daily 4-digit draw (0000-9999).,https://huggingface.co/datasets/lottizen/canada-lottery-draw-history
 ch_swiss_lotto_r01,ch_swiss_lotto,1970-01-10,1979-03-31,6,40,1,40,1,40,True,1,40,,3838380,1.0,CHF,Inaugural Swiss Lotto: 6/40 + 1 Zusatzzahl (same drum).,https://github.com/damoiser/swisslos
 ch_swiss_lotto_r02,ch_swiss_lotto,1979-04-07,1985-12-28,6,42,1,42,1,42,True,1,42,,5245786,1.0,CHF,Expanded 40 -> 42 (6/42 + 1 Zusatzzahl).,https://github.com/damoiser/swisslos
@@ -148,13 +154,15 @@ co_loteria_cruz_roja_r01,co_loteria_cruz_roja,1965-01-01,,,,0,9999,0,0,False,,,1
 co_loteria_medellin_r01,co_loteria_medellin,1931-01-01,,,,0,9999,0,0,False,,,10000,5000000,21000.0,COP,Passive 4-digit billete (0000–9999) + 3-digit serie (total series count varies across eras; serie preserved in extra_label).,https://www.datos.gov.co/resource/4w3i-wxax.json
 co_loterias_departamentales_r01,co_loterias_departamentales,1923-01-01,,,,0,9999,0,0,False,,,10000,10000,,COP,Passive 4-digit billete (0000–9999) + departmental serie across Coljuegos-monitored regional lotteries.,https://www.datos.gov.co/resource/i3kx-3zps.json
 co_miloto_r01,co_miloto,2023-10-20,,5,39,1,39,0,0,False,,,,575757,4000.0,COP,Unchanged 5/39 matrix since Draw #1 (2023-10-20).,https://www.baloto.com/
+co_super_astro_r01,co_super_astro,2023-02-19,,,,,,0,0,False,,,,,,COP,,https://resultadosloteriascol.com/api/download/all.csv
 cr_loteria_nacional_r01,cr_loteria_nacional,1885-01-01,,,,0,99,0,0,False,,,100000,100000,15000.0,CRC,"Dual-drum 2-digit Número (00–99) + 3-digit Serie (000–999) = 100,000 unique combinations per emission.",https://www.jps.go.cr/
 cr_lotto_r01,cr_lotto,2013-06-03,2016-08-31,5,36,0,35,0,0,False,,,,376992,500.0,CRC,Initial JPS Lotto format (2013–2016) prior to Agreement JD-858 reform.,https://www.jps.go.cr/
 cr_lotto_r02,cr_lotto,2016-09-01,,5,41,0,40,0,0,False,,,,749398,600.0,CRC,"Reformed JPS Lotto (00–36 under JD-858, expanded to 00–40 [5/41]).",https://www.jps.go.cr/
 cw_korsou_r01,cw_korsou,,,4,10,0,9,0,0,False,,,10000,10000,,XCG,Daily 4-digit (0000-9999) 1st Prize draw regulated by Fundashon Wega di Number Korsou (FWNK).,https://www.magayo.com/pick3-pick4/curacao/korsou-results/
 cy_extra_5_r01,cy_extra_5,,,5,35,1,35,0,0,False,,,,324632,,EUR,Twice-daily 5/35 matrix draw operated by OPAP Cyprus.,https://lotteryguru.com/cyprus-lottery-results/cy-extra-5/cy-extra-5-results-history
 cy_lotto_r01,cy_lotto,1990-01-01,,6,49,1,49,0,0,False,,,,13983816,1.0,EUR,Cyprus OPAP Lotto 6/49 matrix.,https://www.lotterytexts.com/cyprus/lotto
-cz_sportka_r01,cz_sportka,1957-04-22,,6,49,1,49,1,49,True,1,49,,13983816,20.0,CZK,Unchanged 6/49 + 1 dodatkové číslo (same drum) across dual draws (1. tah & 2. tah) per date; archived 1994-2026.,https://github.com/jerry00769/Sportka
+cz_sportka_r00,cz_sportka,1957-04-28,1976-12-31,6,49,1,49,0,0,False,,,,13983816,,CZK,Matrix read from the draws themselves: 49 is the highest number in every draw of the period.,
+cz_sportka_r01,cz_sportka,1977-01-01,,6,49,1,49,1,49,True,1,49,,13983816,20.0,CZK,Unchanged 6/49 + 1 dodatkové číslo (same drum) across dual draws (1. tah & 2. tah) per date; archived 1994-2026.,https://github.com/jerry00769/Sportka
 de_keno_r01,de_keno,2004-02-02,,20,70,1,70,0,0,False,,,,2147181,1.0,EUR,Continuous daily German KENO 20/70 in drawn order since Draw #1 (2004-02-02).,https://www.lotto-bayern.de/static/gamebroker_2/de/download_files/archiv_keno.zip
 de_lotto_6aus49_r01,de_lotto_6aus49,1955-10-09,1991-11-30,6,49,1,49,0,0,False,,,,13983816,0.5,DEM,Pre-Superzahl 6aus49 era (1955-1991); main 6/49 archived.,https://github.com/daowa89/lottery-archive
 de_lotto_6aus49_r02,de_lotto_6aus49,1991-12-07,,6,49,1,49,1,10,False,0,9,,139838160,1.2,EUR,"Superzahl (0-9 separate drum) introduced 7 Dec 1991 for jackpot tier (1-in-139,838,160).",https://github.com/daowa89/lottery-archive
@@ -169,6 +177,7 @@ do_la_primera_loto5_r01,do_la_primera_loto5,2021-01-01,,5,38,1,38,1,10,False,1,1
 do_leidsa_loto_mas_r01,do_leidsa_loto_mas,1997-11-01,2024-02-09,6,38,1,38,2,15,False,1,15,,2760681,30.0,DOP,Historical 6/38 LEIDSA Loto format prior to expansion to 6/40.,https://www.leidsa.com/
 do_leidsa_loto_mas_r02,do_leidsa_loto_mas,2024-02-10,,6,40,1,40,2,15,False,1,15,,3838380,30.0,DOP,Current 6/40 + Loto Más (1–12) + Súper Más (1–15).,https://www.leidsa.com/
 do_leidsa_quiniela_pale_r01,do_leidsa_quiniela_pale,1997-11-01,,3,100,0,99,0,0,False,,,100,100,,DOP,Three ordered 2-digit prizes (00–99) drawn daily by LEIDSA.,https://www.leidsa.com/
+do_loteria_nacional_billetes_r01,do_loteria_nacional_billetes,2018-04-01,,,,,,0,0,False,,,,,,DOP,,"https://loterianacional.gob.do/transparencia/archivos/datos-abiertos/archivo/Resultados%20de%20Sorteos%20de%20Billetes,%20Julio-Septiembre%202026.csv"
 do_loteria_nacional_gana_mas_r01,do_loteria_nacional_gana_mas,2000-01-01,,3,100,0,99,0,0,False,,,100,100,,DOP,Three ordered 2-digit prizes (00–99) drawn daily afternoon.,https://loterianacional.gob.do/
 do_loteria_nacional_quiniela_r01,do_loteria_nacional_quiniela,1882-10-24,,3,100,0,99,0,0,False,,,100,100,,DOP,"Three ordered 2-digit prizes (1ro, 2do, 3ro) drawn independently from 00–99.",https://loterianacional.gob.do/
 do_loteria_real_loto_r01,do_loteria_real_loto,2010-01-01,,6,38,1,38,0,0,False,,,,2760681,,DOP,6/38 matrix lottery operated by Lotería Real.,https://loteriadela1.com/datos-abiertos
@@ -188,6 +197,7 @@ es_el_nino_r03,es_el_nino,1970-01-05,,,,0,99999,0,0,False,,,100000,100000,20.0,E
 es_la_primitiva_r01,es_la_primitiva,1985-10-17,1991-06-15,6,49,1,49,1,49,True,1,49,,13983816,25.0,ESP,Modern revival 6/49 + 1 Complementario (same drum); no Reintegro yet.,https://www.lotoideas.com/primitiva-resultados-historicos-de-todos-los-sorteos/
 es_la_primitiva_r02,es_la_primitiva,1991-06-20,2012-10-27,6,49,1,49,2,49,False,0,49,,13983816,1.0,EUR,Reintegro (0-9 separate drum) added 20 June 1991 alongside Complementario (1-49 same drum); jackpot still 6/49.,https://www.lotoideas.com/primitiva-resultados-historicos-de-todos-los-sorteos/
 es_la_primitiva_r03,es_la_primitiva,2012-11-01,,6,49,1,49,2,49,False,0,49,,139838160,1.0,EUR,"Categoria Especial (6 + Reintegro, 1-in-139,838,160) became top jackpot tier; Joker add-on launched Sept 2012.",https://www.lotoideas.com/primitiva-resultados-historicos-de-todos-los-sorteos/
+es_loteria_nacional_r01,es_loteria_nacional,2022-01-06,,,,,,0,0,False,,,,,,EUR,,https://lotoluck.com/juegos/onlae/loteria-nacional
 es_lototurf_r01,es_lototurf,2005-10-23,2017-12-31,6,31,1,31,1,12,False,1,12,,8835372,1.0,EUR,6/31 mechanical balls + winning horse (1-12); Reintegro not recorded in sheet before 2018.,https://www.lotoideas.com/lototurf-resultados-historicos-de-todos-los-sorteos/
 es_lototurf_r02,es_lototurf,2018-01-07,,6,31,1,31,2,12,False,0,12,,8835372,1.0,EUR,6/31 + winning horse (1-12) + Reintegro (0-9) recorded in bonus_numbers.,https://www.lotoideas.com/lototurf-resultados-historicos-de-todos-los-sorteos/
 es_once_cupon_r01,es_once_cupon,1939-05-08,,,,0,99999,0,0,False,,,100000,100000,2.0,EUR,"5-digit passive ticket raffle (00000-99999 + Serie in extra_label) across Cupón Diario, Cuponazo, Sueldazo Fin de Semana, and Extraordinarios (archived 1996-2026).",https://www.juegosonce.es/historico-resultados-cupones-once
@@ -245,7 +255,7 @@ gh_vag_590_r01,gh_vag_590,2021-01-01,,5,90,1,90,0,0,False,,,,43949268,1.0,GHS,St
 gr_extra_5_r01,gr_extra_5,2002-11-25,,5,35,1,35,0,0,False,,,,324632,0.5,EUR,Continuous Greece OPAP Extra 5 (5/35) draw since Draw #1 (2002-11-25).,https://www.lotteryextreme.com/greece/extra5-results
 gr_lotto_r01,gr_lotto,1990-12-05,2023-11-01,6,49,1,49,0,0,False,,,,13983816,0.5,EUR,Classic Greek OPAP 6/49 pari-mutuel format (archived 2000-2023).,https://www.lotteryextreme.com/greece/lotto-results
 gr_lotto_r02,gr_lotto,2023-11-04,,6,49,1,49,0,0,False,,,,13983816,1.0,EUR,"Reformatted top prize to EUR 10,000/month for 10 years annuity (EUR 1.2M) in Nov 2023; 6/49 ball matrix unchanged.",https://www.lotteryextreme.com/greece/lotto-results
-gr_proto_r01,gr_proto,2000-01-01,,7,10,0,9,0,0,False,,,10000000,10000000,0.5,EUR,Continuous Greece OPAP Proto 7-digit (0000000-9999999) draw.,https://www.lotteryextreme.com/greece/proto-results
+gr_proto_r01,gr_proto,1992-06-10,,7,10,0,9,0,0,False,,,10000000,10000000,0.5,EUR,Continuous Greece OPAP Proto 7-digit (0000000-9999999) draw.,https://www.lotteryextreme.com/greece/proto-results
 gr_tzoker_r01,gr_tzoker,1997-11-16,,5,45,1,45,1,20,False,1,20,,24435180,1.0,EUR,Unchanged dual-drum 5/45 + 1/20 Tzoker matrix since 1997 (archived 2003-2026; expanded to Tue/Thu/Sun in 2023).,https://www.lotteryextreme.com/greece/joker-results
 gt_loteria_santa_lucia_r01,gt_loteria_santa_lucia,1956-01-01,,,,0,79999,0,0,False,,,80000,80000,,GTQ,"Lotería Santa Lucía passive ticket raffle (80,000 billetes).",https://www.loteriasantalucia.com/
 gt_loto_quetzal_r01,gt_loto_quetzal,,,6,38,1,38,0,0,False,,,,2760681,,GTQ,6/38 electronic matrix lottery drawn in Guatemala.,https://www.magayo.com/lotto/guatemala/loto-quetzal-results/
@@ -261,10 +271,14 @@ hk_mark_six_r06,hk_mark_six,2002-07-04,,6,49,1,49,1,49,True,1,49,,13983816,10.0,
 hn_loteria_mayor_r01,hn_loteria_mayor,1957-01-01,,,,0,99999,0,0,False,,,100000,100000,,HNL,PANI Honduras monthly passive 5-digit raffle.,https://www.pani.gob.hn/
 hn_loto_super_premio_r01,hn_loto_super_premio,,,6,33,1,33,0,0,False,,,,1107568,,HNL,Flagship 6/33 electronic lottery operated by Loterias Electronicas de Honduras (LOTO).,https://www.magayo.com/lotto/honduras/loto-super-premio-results/
 hn_pega_3_2100_r01,hn_pega_3_2100,,,3,100,0,99,0,0,False,,,,161700,,HNL,Daily 9 PM draw of three 2-digit numbers (00-99) operated by LOTO Honduras.,https://www.magayo.com/lotto/honduras/pega-3-2100-results/
-hr_loto_6_r01,hr_loto_6,1988-01-01,,6,45,1,45,1,45,True,1,45,,8145060,0.25,EUR,6/45 + 1 same-pool bonus ball.,https://www.lotteryextreme.com/croatia/loto6od45-results
-hr_loto_7_r01,hr_loto_7,1985-01-01,2018-10-10,7,39,1,39,1,39,True,1,39,,15380937,,HRK,Legacy Croatian Loto 7/39 included 1 same-pool dopunski bonus ball (1-39).,https://www.lotteryextreme.com/croatia/loto7-results
+hr_bingo_plus_r01,hr_bingo_plus,2005-09-17,2006-02-18,7,10,0,9,0,0,False,,,,,,HRK,,https://web.archive.org/web/20060420/http://www.lutrija.hr/arhiva/BingoPlus.xls
+hr_loto_6_r00,hr_loto_6,1988-11-06,1995-03-11,6,45,1,45,0,0,False,,,,8145060,,EUR,Matrix read from the draws themselves: 45 is the highest number in every draw of the period.,
+hr_loto_6_r01,hr_loto_6,1995-03-12,,6,45,1,45,1,45,True,1,45,,8145060,0.25,EUR,6/45 + 1 same-pool bonus ball.,https://www.lotteryextreme.com/croatia/loto6od45-results
+hr_loto_7_r01,hr_loto_7,,2018-10-10,7,39,1,39,1,39,True,1,39,,15380937,,HRK,Legacy Croatian Loto 7/39 included 1 same-pool dopunski bonus ball (1-39).,https://www.lotteryextreme.com/croatia/loto7-results
+hr_loto_7_r00,hr_loto_7,1991-10-15,1994-12-31,7,39,1,39,0,0,False,,,,15380937,,HRK,Matrix read from the draws themselves: 39 is the highest number in every draw of the period.,
 hr_loto_7_r02,hr_loto_7,2018-10-13,,7,35,1,35,1,35,True,1,35,,6724520,1.0,EUR,Modernized Loto 7/35 + 1 same-pool bonus ball starting Draw #82 on 2018-10-13 (adopted EUR in Jan 2023).,https://www.lotteryextreme.com/croatia/loto7-results
 hr_sve_ili_nista_r01,hr_sve_ili_nista,2024-01-01,,11,22,1,22,0,0,False,,,,352716,1.3,EUR,Continuous daily Croatia Sve ili Nista 11/22 matrix.,https://www.lotteryextreme.com/croatia/sve-ili-nista/results
+hr_tv_bingo_r01,hr_tv_bingo,2004-01-02,,,90,1,90,0,0,False,,,,,,HRK,,https://web.archive.org/web/20070607/http://www.lutrija.hr/arhiva/TVBingo.xls
 hu_hatoslotto_r01,hu_hatoslotto,1988-10-25,2007-07-22,6,45,1,45,1,45,True,1,45,,8145060,150.0,HUF,6/45 + 1 potszam (supplementary ball from same drum).,https://bet.szerencsejatek.hu/cmsfiles/hatos.csv
 hu_hatoslotto_r02,hu_hatoslotto,2007-07-29,,6,45,1,45,0,0,False,,,,8145060,400.0,HUF,Potszam removed 29 July 2007; pure 6/45 regime.,https://bet.szerencsejatek.hu/cmsfiles/hatos.csv
 hu_joker_r01,hu_joker,1995-01-07,,6,10,0,9,0,0,False,,,1000000,1000000,400.0,HUF,"Hungarian Szerencsejáték Joker: 6 independent positional digits (0-9, 000000-999999) drawn weekly.",https://bet.szerencsejatek.hu/cmsfiles/joker.csv
@@ -279,7 +293,7 @@ ie_lotto_r03,ie_lotto,1994-09-24,2006-11-01,6,42,1,42,1,42,True,1,42,,5245786,1.
 ie_lotto_r04,ie_lotto,2006-11-04,2015-09-02,6,45,1,45,1,45,True,1,45,,8145060,1.5,EUR,Expanded 42 -> 45 (6/45 + 1 bonus).,https://www.irishlottery.com/archive-1988
 ie_lotto_r05,ie_lotto,2015-09-05,2026-09-02,6,47,1,47,1,47,True,1,47,,10737573,2.0,EUR,"Expanded 45 -> 47 (6/47 + 1 bonus, 1-in-10,737,573).",https://www.irishlottery.com/archive-1988
 ie_lotto_r06,ie_lotto,2026-09-05,,6,45,1,45,1,45,True,1,45,,8145060,2.0,EUR,"National Lottery Ireland press release (1 Sep 2026): pool reduced 6/47 -> 6/45 effective 2026-09-05 (1 in 8,145,060).",https://www.irishlottery.com/archive-1988
-il_777_r01,il_777,1999-01-01,,17,70,1,70,0,0,False,,,,,7.0,ILS,17 balls drawn from 1–70; player picks 7.,https://www.pais.co.il
+il_777_r01,il_777,2002-03-13,,17,70,1,70,0,0,False,,,,,7.0,ILS,17 balls drawn from 1–70; player picks 7.,https://www.pais.co.il
 il_lotto_r01,il_lotto,1968-09-03,1982-01-12,6,39,1,39,0,0,False,,,,3262623,,ILS,Original 6/39 matrix verified from 1968–1982 draws.,https://www.pais.co.il
 il_lotto_r02,il_lotto,1982-01-19,1986-06-10,6,40,1,40,0,0,False,,,,3838380,,ILS,Expanded to 6/40 matrix (first ball 40 drawn 1982-01-19).,https://www.pais.co.il
 il_lotto_r03,il_lotto,1986-06-17,1990-11-06,6,42,1,42,0,0,False,,,,5245786,,ILS,Expanded to 6/42 matrix (first ball >40 drawn 1986-06-17).,https://www.pais.co.il
@@ -290,7 +304,8 @@ il_lotto_r07,il_lotto,2004-03-12,2009-02-24,6,34,1,34,1,10,False,1,10,,13449040,
 il_lotto_r08,il_lotto,2009-02-28,2011-03-01,6,37,1,37,1,8,False,1,8,,18598272,,ILS,'New Lotto' launch: 6/37 + Strong Number 1/8 (Draw #2013 on 2009-02-28 through Draw #2233 on 2011-03-01).,https://www.pais.co.il
 il_lotto_r09,il_lotto,2011-03-05,,6,37,1,37,1,7,False,1,7,,16273488,6.0,ILS,"Current matrix: 6/37 + Strong Number 1/7 (odds 1 in 16,273,488).",https://www.pais.co.il
 in_kerala_state_lottery_r01,in_kerala_state_lottery,1967-11-01,,6,10,0,9,0,0,False,,,10800000,10800000,40.0,INR,"Pre-printed paper series (12 series x 900,000 tickets = 10.8M weekly series; seasonal bumpers issue larger series with up to INR 25 crore top prize).",https://statelottery.kerala.gov.in/
-is_lotto_r01,is_lotto,1986-11-22,2008-06-28,5,38,1,38,1,38,True,1,38,,501942,100.0,ISK,Classic Icelandic 5/38 + 1 bónustala (same drum; archived from 2000-01-01).,https://www.lotteryextreme.com/iceland/lotto-results
+is_lotto_r00,is_lotto,1986-11-29,1988-09-09,5,32,1,32,0,0,False,,,,201376,,ISK,Matrix read from the draws themselves: 32 is the highest number in every draw of the period.,
+is_lotto_r01,is_lotto,1988-09-10,2008-06-28,5,38,1,38,1,38,True,1,38,,501942,100.0,ISK,Classic Icelandic 5/38 + 1 bónustala (same drum; archived from 2000-01-01).,https://www.lotteryextreme.com/iceland/lotto-results
 is_lotto_r02,is_lotto,2008-07-05,2022-07-02,5,40,1,40,1,40,True,1,40,,658008,130.0,ISK,Expanded main pool 38 -> 40 (5/40 + 1 bónustala; first >38 ball drawn 12 July 2008).,https://www.lotteryextreme.com/iceland/lotto-results
 is_lotto_r03,is_lotto,2022-07-09,2025-05-17,5,42,1,42,1,42,True,1,42,,850668,150.0,ISK,Expanded main pool 40 -> 42 (5/42 + 1 bónustala; first >40 ball drawn 9 July 2022).,https://www.lotteryextreme.com/iceland/lotto-results
 is_lotto_r04,is_lotto,2025-05-24,,5,45,1,45,1,45,True,1,45,,1221759,150.0,ISK,"Expanded main pool 42 -> 45 (5/45 + 1 bónustala; effective 18 May 2025, first draw 24 May 2025).",https://www.lotto.is
@@ -300,8 +315,10 @@ it_lotto_ruote_r02,it_lotto_ruote,2005-05-04,,5,90,1,90,0,0,False,,,,43949268,1.
 it_millionday_r01,it_millionday,2018-02-07,,5,55,1,55,0,0,False,,,,3478761,1.0,EUR,Continuous 5/55 MillionDAY matrix since launch 2018-02-07.,https://github.com/MRJonam91/millionday
 it_superenalotto_r01,it_superenalotto,1997-12-03,2006-03-25,6,90,1,90,1,90,True,1,90,,622614630,0.5,EUR,6/90 + 1 Jolly (same drum / Lotto-wheel derived before July 2009); no SuperStar yet.,https://github.com/federicodiluca/la-scimmia-vince
 it_superenalotto_r02,it_superenalotto,2006-03-28,,6,90,1,90,2,90,False,1,90,,622614630,1.0,EUR,6/90 + 1 Jolly (same pool) + 1 SuperStar (1-90 separate drum) introduced 28 March 2006; dedicated machine draws from 1 July 2009.,https://github.com/federicodiluca/la-scimmia-vince
-it_vincicasa_r01,it_vincicasa,2014-11-13,,5,40,1,40,0,0,False,,,,658008,2.0,EUR,Continuous 5/40 VinciCasa matrix (daily archive from 2017-07-17 onward).,https://github.com/jamesnuvola/vincicasa-lab
-jm_svl_lotto_r01,jm_svl_lotto,2001-06-01,,6,38,1,38,1,38,True,1,38,,2760681,200.0,JMD,Supreme Ventures official Jamaica Lotto 6/38 (corrected from 6/39).,https://www.supremeventures.com/
+it_vincicasa_r01,it_vincicasa,2014-07-09,,5,40,1,40,0,0,False,,,,658008,2.0,EUR,Continuous 5/40 VinciCasa matrix (daily archive from 2017-07-17 onward).,https://github.com/jamesnuvola/vincicasa-lab
+jm_svl_lotto_r00a,jm_svl_lotto,2004-03-31,2014-08-29,6,37,1,37,1,37,True,1,37,,2324784,,JMD,Matrix read from the draws themselves: 37 is the highest number in every draw of the period.,
+jm_svl_lotto_r00b,jm_svl_lotto,2014-08-30,2015-08-25,6,39,1,39,1,39,True,1,39,,3262623,,JMD,Matrix read from the draws themselves: 39 is the highest number in every draw of the period.,
+jm_svl_lotto_r01,jm_svl_lotto,2015-08-26,,6,38,1,38,1,38,True,1,38,,2760681,200.0,JMD,Supreme Ventures official Jamaica Lotto 6/38 (corrected from 6/39).,https://www.supremeventures.com/
 jo_charity_lotto_r01,jo_charity_lotto,2023-01-01,,6,32,1,32,0,0,False,,,,906192,1.0,JOD,Canonical Jordan Charity Lotto matrix specification.,https://lottojordan.com
 jp_bingo_5_r01,jp_bingo_5,2017-04-05,,8,40,1,40,0,0,False,,,,390625,200.0,JPY,Structured 3x3 grid: 8 independent draws of 1 ball from each 5-number block (1-5..36-40) since Draw #1.,https://loto-life.net/csv/bingo5
 jp_loto_6_r01,jp_loto_6,2000-10-05,,6,43,1,43,1,43,True,1,43,,6096454,200.0,JPY,Consistent 6/43 + 1 bonus matrix since Draw 1 (2000-10-05); carryover cap raised from JPY 400M to JPY 600M in Feb 2017.,https://www.takarakuji-official.jp/
@@ -317,7 +334,8 @@ kh_grand_dragon_4d_r01,kh_grand_dragon_4d,,,4,10,0,9,0,0,False,,,10000,10000,,KH
 kh_perdana_4d_r01,kh_perdana_4d,,,4,10,0,9,0,0,False,,,10000,10000,,KHR,Daily 4-digit (0000-9999) licensed Cambodian 4D lottery.,https://lotteryguru.com/cambodia-lottery-results/kh-perdana-4d/kh-perdana-4d-results-history
 kn_lucky_pick_r01,kn_lucky_pick,,,5,28,1,28,0,0,False,,,,98280,,XCD,Daily 5/28 Caribbean Lottery draw in Saint Kitts & Nevis.,https://www.magayo.com/lotto/saint-kitts-and-nevis/lucky-pick-results/
 kn_pay_day_r01,kn_pay_day,,,4,35,1,35,1,6,False,1,6,,314160,,XCD,Daily 4/35 + 1/6 draw in Saint Kitts & Nevis.,https://www.magayo.com/lotto/saint-kitts-and-nevis/pay-day-results/
-kn_super_lotto_r01,kn_super_lotto,,,5,35,1,35,1,10,False,1,10,,3246320,,XCD,Multi-jurisdiction Caribbean Super Lotto operated in Saint Kitts & Nevis.,https://www.magayo.com/lotto/saint-kitts-and-nevis/super-lotto-results/
+kn_super_lotto_r00,kn_super_lotto,2009-08-25,2010-12-13,5,35,1,35,1,35,False,1,35,,11362120,,XCD,Matrix read from the draws themselves: 35 is the highest number in every draw of the period.,
+kn_super_lotto_r01,kn_super_lotto,2010-12-14,,5,35,1,35,1,10,False,1,10,,3246320,,XCD,Multi-jurisdiction Caribbean Super Lotto operated in Saint Kitts & Nevis.,https://www.magayo.com/lotto/saint-kitts-and-nevis/super-lotto-results/
 kr_lotto_645_r01,kr_lotto_645,2002-12-07,2004-07-31,6,45,1,45,1,45,True,1,45,,8145060,2000.0,KRW,"Launch regime: KRW 2,000/line, unlimited rollovers (produced KRW 40.72B record on Draw 19, 2003-04-12).",https://www.dhlottery.co.kr/
 kr_lotto_645_r02,kr_lotto_645,2004-08-01,,6,45,1,45,1,45,True,1,45,,8145060,1000.0,KRW,"Price cut from KRW 2,000 to KRW 1,000 and rollovers capped at 2 draws to curb speculative frenzy; 6/45+1 matrix unchanged.",https://www.dhlottery.co.kr/
 kr_pension_720_r01,kr_pension_720,2020-05-07,,6,10,0,9,1,5,False,1,5,5000000,5000000,1000.0,KRW,1 group (1-5) + 6 positional digits (0-9) since Round #1 (2020-05-07).,https://www.dhlottery.co.kr/pt720/selectPstPt720Info.do
@@ -335,7 +353,7 @@ lk_jayoda_r01,lk_jayoda,2023-06-27,,4,68,1,68,0,0,False,,,,814385,,LKR,Daily 4/6
 lk_super_ball_r00,lk_super_ball,2021-04-01,2025-02-20,4,77,1,77,0,0,False,,,,1353275,,LKR,Matrix read from the draws themselves: 77 is the highest number in every draw of the period.,
 lk_super_ball_r01,lk_super_ball,2025-02-21,,4,80,1,80,0,0,False,,,,1581580,,LKR,Daily 4/80 lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-super-ball/lk-super-ball-results-history
 lt_jega_r01,lt_jega,1996-09-25,,6,30,1,30,1,30,True,1,30,,593775,1.0,EUR,Single unchanged 6/30 + 1 papildomas skaičius matrix since Draw #1 on 25 Sep 1996 (LTL -> EUR in 2015).,https://www.lotteryextreme.com/lithuania/jega-results
-lt_keno_r01,lt_keno,2000-01-01,,20,60,1,60,0,0,False,,,,408074,0.5,EUR,"20/60 Keno 10-of-10 exact odds C(60,10)/C(20,10) = 408,073.5 (rounded 408,074).",https://www.lotteryextreme.com/lithuania/keno-results
+lt_keno_r01,lt_keno,1995-11-06,,20,60,1,60,0,0,False,,,,408074,0.5,EUR,"20/60 Keno 10-of-10 exact odds C(60,10)/C(20,10) = 408,073.5 (rounded 408,074).",https://www.lotteryextreme.com/lithuania/keno-results
 lu_high_5_r01,lu_high_5,2018-01-01,,5,32,1,32,0,0,False,,,,201376,1.0,EUR,Continuous daily 5/32 Luxembourg High 5 draw with exact 5/5 winner counts.,https://www.lotteryextreme.com/luxembourg/high5/results
 lv_dzokers_r01,lv_dzokers,2000-01-08,,6,10,0,9,0,0,False,,,1000000,1000000,1.5,EUR,Continuous Latvia Dzokers 6-digit (000000-999999) draw.,https://www.lotteryextreme.com/Latvia/dzokers-results
 lv_keno_r01,lv_keno,2001-01-08,,20,62,1,62,0,0,False,,,,581951,1.0,EUR,Unchanged 20/62 Latvijas Loto Keno matrix (LVL -> EUR in 2014).,https://www.lotteryextreme.com/Latvia/keno-results
@@ -363,6 +381,7 @@ mx_revancha_r02,mx_revancha,2002-10-02,2005-11-27,6,47,1,47,0,0,False,,,,1073757
 mx_revancha_r03,mx_revancha,2005-11-30,2007-12-05,6,51,1,51,0,0,False,,,,18009460,,MXN,Revancha pool expansion 47->51 (Concursos 1877-2087).,https://www.loterianacional.gob.mx
 mx_revancha_r04,mx_revancha,2007-12-09,,6,56,1,56,0,0,False,,,,32468436,10.0,MXN,Current Revancha matrix 6/56 (Concurso 2088 onward; MXN 10 add-on).,https://www.loterianacional.gob.mx
 mx_revanchita_r01,mx_revanchita,2010-08-25,,6,56,1,56,0,0,False,,,,32468436,5.0,MXN,Continuous 6/56 matrix since Revanchita launch (Concurso 2371; MXN 5 add-on).,https://www.loterianacional.gob.mx
+mx_sorteo_especial_r01,mx_sorteo_especial,2016-10-11,,,,,,0,0,False,,,,,,MXN,,https://www.loterianacional.gob.mx/documentos/listapremios/especial/
 mx_sorteo_gordo_navidad_r01,mx_sorteo_gordo_navidad,2000-01-01,,,,,,0,0,False,,,80000,80000,120.0,MXN,"Modern Sorteo Gordo de Navidad passive structure: 80,000 tickets (00001-80000), 4 series of 20 cachitos, MXN 120/cachito, MXN 204M Premio Mayor.",https://www.loterianacional.gob.mx
 mx_sorteo_magno_r01,mx_sorteo_magno,1990-01-01,,,,1,60000,0,0,False,,,60000,60000,120.0,MXN,Special holiday 5-digit passive ticket raffle (00001-60000).,https://www.loterianacional.gob.mx
 mx_sorteo_mayor_r01,mx_sorteo_mayor,2000-01-01,,,,,,0,0,False,,,60000,60000,30.0,MXN,"Modern Sorteo Mayor passive structure: 60,000 tickets (00001-60000), 3 series of 20 cachitos, MXN 30/cachito, MXN 21M Premio Mayor.",https://www.loterianacional.gob.mx
@@ -370,12 +389,15 @@ mx_sorteo_superior_r01,mx_sorteo_superior,2000-01-01,,,,,,0,0,False,,,60000,6000
 mx_sorteo_zodiaco_r01,mx_sorteo_zodiaco,2000-01-01,,,,,,0,0,False,,,120000,120000,20.0,MXN,"Modern Sorteo Zodíaco passive structure: 12 zodiac signs x 10,000 four-digit numbers (120,000 tickets), 1 series of 20 cachitos, MXN 20/cachito, MXN 7M Premio Mayor.",https://www.loterianacional.gob.mx
 mx_tris_r01,mx_tris,1996-07-20,2007-09-02,4,10,0,9,0,0,False,,,10000,10000,1.0,MXN,Original 4-digit Tris format (0000-9999; Concursos 2913-11032 in official archive).,https://www.loterianacional.gob.mx
 mx_tris_r02,mx_tris,2007-09-03,,5,10,0,9,0,0,False,,,100000,100000,1.0,MXN,Expanded 5-digit Tris format (00000-99999; Concurso 11033 onward; optional Multiplicador added later).,https://www.loterianacional.gob.mx
+my_cashsweep_4d_r01,my_cashsweep_4d,1996-01-03,,4,10,0,9,0,0,False,,,,,,MYR,,https://www.check4d.org/past-results/{date}
 my_da_ma_cai_1plus3d_r01,my_da_ma_cai_1plus3d,1988-07-01,,4,10,0,9,0,0,False,,,10000,10000,1.0,MYR,Da Ma Cai 1+3D 23-prize draw format.,https://www.damacai.com.my/
 my_magnum_4d_r01,my_magnum_4d,1968-12-19,,4,10,0,9,0,0,False,,,10000,10000,1.0,MYR,4-digit (0000-9999) 23-prize draw format (archive covers 1985-04-25 through 2026-08-30).,https://www.magnum4d.my/
+my_sabah88_4d_r01,my_sabah88_4d,2001-12-15,,4,10,0,9,0,0,False,,,,,,MYR,,https://www.check4d.org/past-results/{date}
 my_sports_toto_4d_r01,my_sports_toto_4d,1969-02-14,,4,10,0,9,0,0,False,,,10000,10000,1.0,MYR,Sports Toto 4D standard 23-prize draw.,https://www.sportstoto.com.my/
 my_sports_toto_650_r01,my_sports_toto_650,2017-10-21,,6,50,1,50,1,50,True,1,50,,15890700,2.0,MYR,"Unchanged 6/50 + 1 bonus ball (same drum) since launch (Draw #4671, 2017-10-21).",https://en.lottolyzer.com/history/malaysia/star-toto/page/1/per-page/50/summary-view
 my_sports_toto_655_r01,my_sports_toto_655,2009-10-31,,6,55,1,55,0,0,False,,,,28989675,2.0,MYR,"Unchanged 6/55 matrix since launch (Draw #3252, 2009-10-31).",https://en.lottolyzer.com/history/malaysia/power-toto/page/1/per-page/50/summary-view
 my_sports_toto_658_r01,my_sports_toto_658,2010-03-20,,6,58,1,58,0,0,False,,,,40475358,2.0,MYR,"Unchanged 6/58 matrix since launch (Draw #3321, 2010-03-20).",https://en.lottolyzer.com/history/malaysia/supreme-toto/page/1/per-page/50/summary-view
+my_stc_4d_r01,my_stc_4d,1995-03-29,,4,10,0,9,0,0,False,,,,,,MYR,,https://www.check4d.org/past-results/{date}
 mz_mega_jackpot_r01,mz_mega_jackpot,2020-06-24,2021-12-04,6,50,0,49,0,0,False,,,,15890700,20.0,MZN,Original Mozambique SOJOGO Mega Jackpot 6/50 (00-49) twice-weekly regime through 2021-12-04.,https://www.lotteryextreme.com/mozambique/mega-jackpot/results
 mz_mega_jackpot_r02,mz_mega_jackpot,2021-12-12,,5,30,0,29,0,0,False,,,,142506,20.0,MZN,Reformatted Mozambique SOJOGO Mega Jackpot 5/30 (00-29) Sunday weekly regime starting 2021-12-12.,https://www.lotteryextreme.com/mozambique/mega-jackpot/results
 ng_baba_ijebu_5_90_r01,ng_baba_ijebu_5_90,2001-01-01,,5,90,1,90,0,0,False,,,,43949268,100.0,NGN,Canonical Nigeria Premier Lotto (Baba Ijebu 5/90) matrix specification.,https://premierlottong.com
@@ -393,13 +415,17 @@ nz_lotto_powerball_r01,nz_lotto_powerball,1987-08-01,2001-02-10,6,40,1,40,1,40,T
 nz_lotto_powerball_r02,nz_lotto_powerball,2001-02-17,2007-10-06,6,40,1,40,1,8,False,1,8,,30707040,1.0,NZD,"Powerball launched 2001-02-17 (Draw 711): bonus_numbers tracks Powerball(1-8), Lotto bonus(1-40) stored in extra_label; PB Div 1 odds 1:30,707,040.",https://mylotto.co.nz/
 nz_lotto_powerball_r03,nz_lotto_powerball,2007-10-07,2026-09-12,6,40,1,40,1,10,False,1,10,,38383800,1.5,NZD,"Powerball pool expanded from 1-8 to 1-10 effective 2007-10-07 (PB Div 1 odds 1:38,383,800); final 10-ball draw was 2026-09-12 Must Be Won.",https://mylotto.co.nz/
 nz_lotto_powerball_r04,nz_lotto_powerball,2026-09-13,,6,40,1,40,1,14,False,1,14,,53737320,1.5,NZD,"Powerball pool expanded from 1-10 to 1-14 effective 2026-09-13 (first draw 2026-09-16, Draw 2622); PB Div 1 odds 1:53,737,320; cap raised to NZ$60M.",https://mylotto.co.nz/
+pa_gordito_del_zodiaco_r01,pa_gordito_del_zodiaco,2011-01-28,,,,,,0,0,False,,,,,,PAB,,https://www.lnb.gob.pa/?Web=Sorteos_Jugados&tipo=Z
 pa_loteria_nacional_billetes_r01,pa_loteria_nacional_billetes,1919-03-30,,,,0,9999,0,0,False,,,10000,10000,1.0,USD,"Classic 4-digit billete (0000–9999) + 2-digit chance; independent 2nd/3rd prizes adopted Jan 30, 1921 (Draw #97).",https://www.lnb.gob.pa/
 pe_gana_diario_r00,pe_gana_diario,2004-01-01,2004-12-31,5,35,1,35,0,0,False,,,,324632,1.0,PEN,"Pre-2005 inaugural 5/35 Gana Diario draws (2004-01-01 to 2004-12-31, empirically verified max=35) extending Wave-1 pe_gana_diario_r01 (2005-01-01+).",https://www.lotteryextreme.com/peru/ganadiario-results
 pe_gana_diario_r01,pe_gana_diario,2005-01-01,,5,35,1,35,0,0,False,,,,324632,2.0,PEN,Daily 5/35 Gana Diario matrix.,https://www.latinka.com.pe/
 pe_kabala_r00,pe_kabala,1997-01-01,1997-12-31,6,40,1,40,0,0,False,,,,3838380,1.0,PEN,"Pre-1998 inaugural 6/40 Kábala draws (1997-01-02 to 1997-12-31, empirically verified max=40) extending Wave-1 pe_kabala_r01 (1998-01-01+).",https://www.lotteryextreme.com/peru/kabala-results
 pe_kabala_r01,pe_kabala,1998-01-01,,6,40,1,40,0,0,False,,,,3838380,2.0,PEN,Standard 6/40 Kábala matrix.,https://www.latinka.com.pe/
-pe_la_tinka_r01,pe_la_tinka,1994-10-16,1995-12-31,6,36,1,36,0,0,False,,,,1947792,,PEN,Initial 1994–1995 La Tinka launch draws (#1–#16) drawn from 1–36 with no Boliyapa.,https://www.latinka.com.pe/
-pe_la_tinka_r02,pe_la_tinka,1996-01-01,2022-02-16,6,45,1,45,1,45,True,1,45,,8145060,4.0,PEN,Classic 6/45 + Boliyapa (same drum) era through Draw #856 (2022-02-16).,https://www.latinka.com.pe/
+pe_la_tinka_r01,pe_la_tinka,1994-10-16,1997-09-06,6,36,1,36,0,0,False,,,,1947792,,PEN,Initial 1994–1995 La Tinka launch draws (#1–#16) drawn from 1–36 with no Boliyapa.,https://www.latinka.com.pe/
+pe_la_tinka_r01b,pe_la_tinka,1997-09-07,1998-02-07,6,39,1,39,0,0,False,,,,3262623,,PEN,Matrix read from the draws themselves: 39 is the highest number in every draw of the period.,
+pe_la_tinka_r01c,pe_la_tinka,1998-02-08,1999-06-26,6,43,1,43,0,0,False,,,,6096454,,PEN,Matrix read from the draws themselves: 43 is the highest number in every draw of the period.,
+pe_la_tinka_r01d,pe_la_tinka,1999-06-27,2000-07-08,6,43,1,43,1,43,True,1,43,,6096454,,PEN,Matrix read from the draws themselves: 43 is the highest number in every draw of the period.,
+pe_la_tinka_r02,pe_la_tinka,2000-07-09,2022-02-16,6,45,1,45,1,45,True,1,45,,8145060,4.0,PEN,Classic 6/45 + Boliyapa (same drum) era through Draw #856 (2022-02-16).,https://www.latinka.com.pe/
 pe_la_tinka_r03,pe_la_tinka,2022-02-20,2023-07-12,6,46,1,46,1,46,True,1,46,,9366819,4.5,PEN,Expanded to 6/46 + Boliyapa (ball 46 first drawn Draw #857 on 2022-02-20).,https://www.latinka.com.pe/
 pe_la_tinka_r04,pe_la_tinka,2023-07-16,2024-07-24,6,48,1,48,1,48,True,1,48,,12271512,5.0,PEN,Expanded to 6/48 + Boliyapa (balls 47–48 introduced; ball 48 first drawn Draw #1003 on 2023-07-16).,https://www.latinka.com.pe/
 pe_la_tinka_r05,pe_la_tinka,2024-07-28,2026-03-08,6,50,1,50,1,50,True,1,50,,15890700,5.0,PEN,"Expanded to 6/50 + Boliyapa (balls 49–50 introduced; ball 50 first appeared as Boliyapa on Draw #1111, 2024-07-28).",https://www.latinka.com.pe/
@@ -424,12 +450,17 @@ pl_mini_lotto_r01,pl_mini_lotto,1976-03-31,1978-12-27,5,49,1,49,0,0,False,,,,190
 pl_mini_lotto_r02,pl_mini_lotto,1979-01-03,,5,42,1,42,0,0,False,,,,850668,2.0,PLN,Pool reduced 49 -> 42 (5/42) from Draw #129 (3 January 1979) to present.,http://www.mbnet.com.pl/el.txt
 pl_multi_multi_r01,pl_multi_multi,1996-03-18,,20,80,1,80,0,0,False,,,,8911711,2.5,PLN,Unchanged 30-year 20/80 regime.,http://www.mbnet.com.pl/ml.txt
 pr_loteria_tradicional_r01,pr_loteria_tradicional,1934-01-01,,,,0,49999,0,0,False,,,50000,50000,25.0,USD,"Passive billete raffle (ordinary draws typically 50,000 numbers, 25 fractions per billete).",https://loteriasdepuertorico.pr.gov/
-pr_loto_cash_r01,pr_loto_cash,2015-01-01,2021-05-14,5,40,1,40,1,15,False,1,15,,9870120,1.0,USD,"Loto Plus regime (5/40 + 1/15 Bolo Plus + Multiplicador), twice weekly Wed/Fri through Draw #2549 (2021-05-14).",https://loteriasdepuertorico.pr.gov/
+pr_loto_cash_r00a,pr_loto_cash,1991-07-19,1997-10-02,6,38,1,38,0,0,False,,,,2760681,,USD,Matrix read from the draws themselves: 38 is the highest number in every draw of the period.,
+pr_loto_cash_r00b,pr_loto_cash,1997-10-03,2008-10-21,6,42,1,42,0,0,False,,,,5245786,,USD,Matrix read from the draws themselves: 42 is the highest number in every draw of the period.,
+pr_loto_cash_r00c,pr_loto_cash,2008-10-22,2015-12-31,6,46,1,46,0,0,False,,,,9366819,,USD,Matrix read from the draws themselves: 46 is the highest number in every draw of the period.,
+pr_loto_cash_r01,pr_loto_cash,2016-01-01,2021-05-14,5,40,1,40,1,15,False,1,15,,9870120,1.0,USD,"Loto Plus regime (5/40 + 1/15 Bolo Plus + Multiplicador), twice weekly Wed/Fri through Draw #2549 (2021-05-14).",https://loteriasdepuertorico.pr.gov/
 pr_loto_cash_r02,pr_loto_cash,2021-05-17,,5,35,1,35,1,10,False,1,10,,3246320,1.0,USD,"Rebranded Loto Cash starting Draw #2550 (2021-05-17): reduced pool to 5/35 + 1/10 Bolo Cash + Multiplicador, Mon/Wed/Fri lump-sum cash payouts.",https://loteriasdepuertorico.pr.gov/
 pr_pega_2_r01,pr_pega_2,2000-01-01,,2,10,0,9,0,0,False,,,100,100,1.0,USD,2 independent digits 0–9 drawn twice daily (Día & Noche).,https://loteriasdepuertorico.pr.gov/
 pr_pega_3_r01,pr_pega_3,1990-01-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,3 independent digits 0–9 drawn twice daily (Día & Noche).,https://loteriasdepuertorico.pr.gov/
-pr_pega_4_r01,pr_pega_4,1995-01-01,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,4 independent digits 0–9 drawn twice daily (Día & Noche).,https://loteriasdepuertorico.pr.gov/
-pr_revancha_x2_r01,pr_revancha_x2,2015-01-01,2021-05-14,5,40,1,40,1,15,False,1,15,,9870120,1.0,USD,Revancha companion draw under Loto Plus 5/40 + 1/15 regime through Draw #2549 (2021-05-14).,https://loteriasdepuertorico.pr.gov/
+pr_pega_4_r01,pr_pega_4,2002-07-10,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,4 independent digits 0–9 drawn twice daily (Día & Noche).,https://loteriasdepuertorico.pr.gov/
+pr_revancha_x2_r00b,pr_revancha_x2,2002-10-02,2008-10-21,6,42,1,42,0,0,False,,,,5245786,,USD,Matrix read from the draws themselves: 42 is the highest number in every draw of the period.,
+pr_revancha_x2_r00c,pr_revancha_x2,2008-10-22,2015-12-31,6,46,1,46,0,0,False,,,,9366819,,USD,Matrix read from the draws themselves: 46 is the highest number in every draw of the period.,
+pr_revancha_x2_r01,pr_revancha_x2,2016-01-01,2021-05-14,5,40,1,40,1,15,False,1,15,,9870120,1.0,USD,Revancha companion draw under Loto Plus 5/40 + 1/15 regime through Draw #2549 (2021-05-14).,https://loteriasdepuertorico.pr.gov/
 pr_revancha_x2_r02,pr_revancha_x2,2021-05-17,,5,35,1,35,1,10,False,1,10,,3246320,1.0,USD,Revancha X2 under Loto Cash 5/35 + 1/10 regime starting Draw #2550 (2021-05-17).,https://loteriasdepuertorico.pr.gov/
 pt_lotaria_classica_r01,pt_lotaria_classica,1783-11-18,,,,0,99999,0,0,False,,,100000,100000,50.0,EUR,"Historic Portuguese passive raffle founded by Queen Maria I in 1783 (Jogos Santa Casa). 100,000 numbers (00000-99999) divided into 10 fractions (EUR 5/fraction, EUR 50 whole ticket); standard 1o Premio EUR 600,000 per whole ticket.",https://www.jogossantacasa.pt/web/SCCartazResult/lotClass
 pt_totoloto_r01,pt_totoloto,1985-03-30,1987-12-26,6,45,1,45,1,45,True,1,45,,8145060,0.4,EUR,"Original Portuguese Totoloto 6/45 (1985-03-30 to 1987-12-26, Santa Casa RC2008).",https://www.lotteryextreme.com/portugal/totoloto-results
@@ -451,7 +482,8 @@ rs_loto_5_r01,rs_loto_5,,,5,35,1,35,1,10,False,1,10,,3246320,,RSD,5/35 + 1/10 na
 rs_loto_7_39_r01,rs_loto_7_39,1985-01-01,,7,39,1,39,0,0,False,,,,15380937,100.0,RSD,Canonical Serbia Loto 7/39 matrix specification.,https://www.lutrija.rs
 rs_loto_plus_r01,rs_loto_plus,,,7,39,1,39,0,0,False,,,,15380937,,RSD,Second-chance 7/39 draw operated by Drzavna Lutrija Srbije.,https://lotteryguru.com/serbia-lottery-results/rs-loto-plus/rs-loto-plus-results-history
 ru_gosloto_4_20_r01,ru_gosloto_4_20,2016-12-31,,4,20,1,20,4,20,False,1,20,,23474025,250.0,RUB,Stoloto 4/20 dual-field matrix: Field 1 (4/20) in main_numbers + Field 2 (4/20) in bonus_numbers.,https://lotoarh.org/arhiv/4-iz-20/
-ru_gosloto_5_36_r01,ru_gosloto_5_36,2009-01-01,,5,36,1,36,1,4,False,1,4,,1507968,70.0,RUB,Stoloto 5/36 + 1/4 bonus ball (separate field).,https://lotoarh.org/arhiv/5-iz-36/
+ru_gosloto_5_36_r00,ru_gosloto_5_36,2009-11-06,2017-09-18,5,36,1,36,0,0,False,,,,376992,,RUB,Matrix read from the draws themselves: 36 is the highest number in every draw of the period.,
+ru_gosloto_5_36_r01,ru_gosloto_5_36,2017-09-19,,5,36,1,36,1,4,False,1,4,,1507968,70.0,RUB,Stoloto 5/36 + 1/4 bonus ball (separate field).,https://lotoarh.org/arhiv/5-iz-36/
 ru_gosloto_6_45_r01,ru_gosloto_6_45,2008-01-01,,6,45,1,45,0,0,False,,,,8145060,50.0,RUB,Canonical Russia Sportloto 6/45 (Gosloto) matrix specification.,https://www.stoloto.ru
 ru_russian_lotto_r01,ru_russian_lotto,1994-01-01,,86,90,1,90,0,0,False,,,,,150.0,RUB,Canonical Russian Lotto (90-Ball Bingo) matrix specification.,https://www.stoloto.ru
 ru_sportloto_7_49_r01,ru_sportloto_7_49,2011-01-01,,7,49,1,49,0,0,False,,,,85900584,50.0,RUB,Stoloto 7/49 single-drum matrix.,https://lotoarh.org/arhiv/7-iz-49/
@@ -467,10 +499,14 @@ si_loto_r01,si_loto,1991-10-13,2023-10-01,7,39,1,39,1,39,True,1,39,,15380937,0.6
 si_loto_r02,si_loto,2023-10-04,,6,44,1,44,1,44,True,1,44,,7059052,1.2,EUR,Modernized Slovenian Loto 6/44 + 1 dodatna številka (same drum; odds improved from 1:15.38M to 1:7.06M) effective 4 October 2023.,https://www.loterija.si/loto/rezultati
 sk_euromiliony_r01,sk_euromiliony,2004-05-07,2013-10-11,7,35,1,35,1,5,False,1,5,,33622600,1.5,EUR,Original weekly Friday Slovakia Euromiliony 7/35 + 1/5 regime through 2013-10-11.,https://www.lotteryextreme.com/slovakia/euromiliony-results
 sk_euromiliony_r02,sk_euromiliony,2013-10-15,,7,33,1,33,1,6,False,1,6,,25632288,1.5,EUR,Reformed twice-weekly Tue/Fri Slovakia Euromiliony 7/33 + 1/6 regime effective 2013-10-15.,https://www.lotteryextreme.com/slovakia/euromiliony-results
-sk_keno_10_r01,sk_keno_10,2000-01-01,,20,80,1,80,0,0,False,,,,8911711,0.5,EUR,Continuous daily Slovakia TIPOS KENO 10 (20/80) matrix since 2000.,https://www.lotteryextreme.com/slovakia/keno10-results
+sk_keno_10_r01,sk_keno_10,1995-11-20,,20,80,1,80,0,0,False,,,,8911711,0.5,EUR,Continuous daily Slovakia TIPOS KENO 10 (20/80) matrix since 2000.,https://www.lotteryextreme.com/slovakia/keno10-results
 sk_loto_r01,sk_loto,1957-04-28,1976-12-26,6,49,1,49,0,0,False,,,,13983816,,CSK,Historic Czechoslovak 6/49 era without dodatkové číslo (1957-04-28 to 1976-12-26).,https://www.lotteryextreme.com/slovakia/loto-results
 sk_loto_r02,sk_loto,1977-01-02,,6,49,1,49,1,49,True,1,49,,13983816,1.0,EUR,6/49 + 1 dodatkové číslo (same drum) across Loto 1 & Loto 2 from 2 January 1977 onward (SKK -> EUR in 2009).,https://www.lotteryextreme.com/slovakia/loto-results
 sk_loto_5_35_r01,sk_loto_5_35,1995-01-01,,5,35,1,35,0,0,False,,,,324632,0.5,EUR,Continuous Slovakia TIPOS LOTO 5/35 matrix since 1995.,https://www.lotteryextreme.com/slovakia/loto535-results
+sk_mates_r01,sk_mates,1994-01-16,2002-09-29,5,35,1,35,0,0,False,,,,324632,,SKK,,https://www.tipos.sk/loterie/ciselne-loterie/informacie-k-loteriam/archiv-vyzrebovanych-cisel?file=mates
+sk_sanca_r01,sk_sanca,1996-01-07,2002-09-29,6,10,0,9,0,0,False,,,,,,SKK,,https://www.tipos.sk/loterie/ciselne-loterie/informacie-k-loteriam/archiv-vyzrebovanych-cisel?file=sanca
+sk_sportka_r01,sk_sportka,1994-09-11,2002-09-29,6,49,1,49,1,49,True,1,49,,13983816,,SKK,,https://www.tipos.sk/loterie/ciselne-loterie/informacie-k-loteriam/archiv-vyzrebovanych-cisel?file=sportka1
+sk_tipos_bingo_r01,sk_tipos_bingo,1999-01-07,2007-12-25,,75,1,75,0,0,False,,,,,,SKK,,https://www.tipos.sk/loterie/ciselne-loterie/informacie-k-loteriam/archiv-vyzrebovanych-cisel?file=bingo
 sn_lonase_loto_5_90_r01,sn_lonase_loto_5_90,1987-01-01,,5,90,1,90,0,0,False,,,,43949268,100.0,XOF,Canonical Senegal Loto 5/90 matrix specification.,https://www.lonase.sn
 sn_lonase_senloto_jackpot_r01,sn_lonase_senloto_jackpot,2020-01-01,,4,56,1,56,0,0,False,,,,367290,,XOF,Official 4-from-56 jackpot lottery operated by Loterie Nationale Senegalaise (LONASE).,https://www.lonase.sn/resultats-senloto-jackpot/
 sr_high_5_r01,sr_high_5,,,5,26,1,26,0,0,False,,,,65780,,SRD,Daily 5/26 lottery operated by Surinaamse Lotto.,https://www.magayo.com/lotto/suriname/high-5-results/
@@ -482,11 +518,13 @@ sv_super_premio_loto_r01,sv_super_premio_loto,,,5,46,1,46,0,0,False,,,,1370754,,
 sx_lucky_pick_r01,sx_lucky_pick,,,5,28,1,28,0,0,False,,,,98280,,XCG,Daily 5/28 Caribbean Lottery draw in Sint Maarten.,https://lotteryguru.com/sint-maarten-lottery-results/sx-lucky-pick/sx-lucky-pick-results-history
 sx_pick_3_r01,sx_pick_3,,,3,10,0,9,0,0,False,,,1000,1000,,XCG,Daily 3-digit draw in Sint Maarten.,https://lotteryguru.com/sint-maarten-lottery-results/sx-pick-3/sx-pick-3-results-history
 sx_pick_4_r01,sx_pick_4,,,4,10,0,9,0,0,False,,,10000,10000,,XCG,Daily 4-digit draw in Sint Maarten.,https://lotteryguru.com/sint-maarten-lottery-results/sx-pick-4/sx-pick-4-results-history
-sx_super_lotto_r01,sx_super_lotto,,,5,35,1,35,1,10,False,1,10,,3246320,,XCG,Multi-jurisdiction Caribbean Super Lotto operated in Sint Maarten.,https://www.magayo.com/lotto/sint-maarten/super-lotto-results/
+sx_super_lotto_r00,sx_super_lotto,2009-08-25,2010-12-13,5,35,1,35,1,35,False,1,35,,11362120,,XCG,Matrix read from the draws themselves: 35 is the highest number in every draw of the period.,
+sx_super_lotto_r01,sx_super_lotto,2010-12-14,,5,35,1,35,1,10,False,1,10,,3246320,,XCG,Multi-jurisdiction Caribbean Super Lotto operated in Sint Maarten.,https://www.magayo.com/lotto/sint-maarten/super-lotto-results/
 tg_lonato_loto_5_90_r01,tg_lonato_loto_5_90,1966-01-01,,5,90,1,90,0,0,False,,,,43949268,,XOF,"Flagship West African 5/90 lottery operated by Loterie Nationale Togolaise (LONATO) across Kadoo, Benz, Matinal, Diamant, and daily draws.",https://lonato.tg/resultats-des-tirages/
-th_glo_lottery_r01,th_glo_lottery,1939-04-05,2015-08-31,6,10,0,9,0,0,False,,,1000000,1000000,40.0,THB,Pre-2015 paired ticket structure (THB 2M-3M per half-ticket; 4 back-3-digit draws).,https://www.glo.or.th/
+th_glo_lottery_r00,th_glo_lottery,1990-10-16,1995-01-15,7,10,0,9,0,0,False,,,,10000000,,THB,"7 digits in this period, as seen in every draw.",
+th_glo_lottery_r01,th_glo_lottery,1995-01-16,2015-08-31,6,10,0,9,0,0,False,,,1000000,1000000,40.0,THB,Pre-2015 paired ticket structure (THB 2M-3M per half-ticket; 4 back-3-digit draws).,https://www.glo.or.th/
 th_glo_lottery_r02,th_glo_lottery,2015-09-01,,6,10,0,9,0,0,False,,,1000000,1000000,80.0,THB,"Sep 2015 reform: single THB 80 ticket paying THB 6,000,000 1st prize; split 3-digit draws into 2 front-3-digit + 2 back-3-digit + 1 last-2-digit.",https://www.glo.or.th/
-tr_milli_piyango_r01,tr_milli_piyango,2020-08-09,,,,,,0,0,False,,,10000000,10000000,,TRY,"6-digit regular draws (1,000,000 ticket space) and 7-digit Yılbaşı / Republic Day special draws (10,000,000 ticket space).",https://www.lotobak.com.tr/veri/milli-piyango/tum.csv
+tr_milli_piyango_r01,tr_milli_piyango,2014-02-09,,,,,,0,0,False,,,10000000,10000000,,TRY,"6-digit regular draws (1,000,000 ticket space) and 7-digit Yılbaşı / Republic Day special draws (10,000,000 ticket space).",https://www.lotobak.com.tr/veri/milli-piyango/tum.csv
 tr_on_numara_r01,tr_on_numara,2002-08-06,,22,80,1,80,0,0,False,,,,2546203,10.0,TRY,"22 numbers drawn from 1–80; top prize matches 10 of 10 chosen (1 in C(80,10)/C(22,10) ≈ 2,546,203).",https://www.lotobak.com.tr/veri/on-numara/tum.csv
 tr_sans_topu_r01,tr_sans_topu,2001-06-14,,5,34,1,34,1,14,False,1,14,,3895584,10.0,TRY,5/34 + 1/14 dual-drum matrix.,https://www.lotobak.com.tr/veri/sans-topu/tum.csv
 tr_sayisal_loto_r01,tr_sayisal_loto,1996-11-16,2020-07-31,6,49,1,49,0,0,False,,,,13983816,,TRY,Classic Sayısal Loto 6/49 under state MPİ administration.,https://github.com/mkozturk/sayisal-loto
@@ -495,14 +533,14 @@ tr_super_loto_r01,tr_super_loto,2007-10-25,2020-07-30,6,54,1,54,0,0,False,,,,258
 tr_super_loto_r02,tr_super_loto,2020-08-02,,6,60,1,60,0,0,False,,,,50063860,20.0,TRY,Expanded to 6/60 thrice-weekly under Sisal Şans.,https://www.lotobak.com.tr/veri/super-loto/tum.csv
 tt_nlcb_lotto_plus_r01,tt_nlcb_lotto_plus,2001-07-04,2012-09-01,5,36,1,36,1,10,False,1,10,,3769920,5.0,TTD,"Initial NLCB Lotto Plus 5/36 + 1/10 Powerball regime (Draw #1 on 2001-07-04 through Draw #1164 on 2012-09-01, last draw containing ball 36).",https://www.nlcb.co.tt/
 tt_nlcb_lotto_plus_r02,tt_nlcb_lotto_plus,2012-09-05,,5,35,1,35,1,10,False,1,10,,3246320,5.0,TTD,"Reduced main pool to 5/35 + 1/10 Powerball from Draw #1165 (2012-09-05) onward; zero occurrences of ball 36 across 1,328+ subsequent draws.",https://www.nlcb.co.tt/
-tw_3_star_r01,tw_3_star,2003-01-01,,3,10,0,9,0,0,False,,,1000,1000,25.0,TWD,Daily Taiwan 3-Star (000-999) positional digit draw.,https://www.pilio.idv.tw/lto/list3.asp
+tw_3_star_r01,tw_3_star,2005-12-19,,3,10,0,9,0,0,False,,,1000,1000,25.0,TWD,Daily Taiwan 3-Star (000-999) positional digit draw.,https://www.pilio.idv.tw/lto/list3.asp
 tw_4_star_r01,tw_4_star,2003-01-01,,4,10,0,9,0,0,False,,,10000,10000,25.0,TWD,Daily Taiwan 4-Star (0000-9999) positional digit draw.,https://www.pilio.idv.tw/lto/list4.asp
 tw_daily_cash_539_r01,tw_daily_cash_539,2007-01-01,,5,39,1,39,0,0,False,,,,575757,50.0,TWD,Consistent 5/39 matrix since 2007-01-01.,https://www.taiwanlottery.com/
 tw_lotto_649_r01,tw_lotto_649,2004-01-05,,6,49,1,49,1,49,True,1,49,,13983816,50.0,TWD,"Consistent 6/49 + 1 special number from same drum since Jan 5, 2004 (originally Taipei Fubon Bank; CTBC Taiwan Lottery since 2007).",https://www.taiwanlottery.com/
 tw_super_lotto_r01,tw_super_lotto,2008-01-24,,6,38,1,38,1,8,False,1,8,,22085448,100.0,TWD,Consistent 6/38 + 1/8 dual-zone matrix since launch on 2008-01-24.,https://www.taiwanlottery.com/
 tw_win_win_r01,tw_win_win,2018-04-23,,12,24,1,24,0,0,False,,,,1352078,50.0,TWD,Continuous symmetric 12/24 Taiwan Win-Win draw since 2018-04-23.,https://www.pilio.idv.tw/lto12/list.asp
 ua_keno_r01,ua_keno,2001-04-11,,20,80,1,80,0,0,False,,,,8911711,20.0,UAH,Continuous daily Ukraine UNL Keno 20/80 since Draw #1 (2001-04-11).,https://www.lotteryextreme.com/ukraine/keno-results
-ua_loto_maxima_r01,ua_loto_maxima,2004-01-01,,5,45,1,45,0,0,False,,,,1221759,20.0,UAH,5/45 matrix.,https://unl.ua
+ua_loto_maxima_r01,ua_loto_maxima,2008-12-09,,5,45,1,45,0,0,False,,,,1221759,20.0,UAH,5/45 matrix.,https://unl.ua
 ua_loto_triyka_r01,ua_loto_triyka,2004-06-01,,3,10,0,9,0,0,False,,,1000,1000,5.0,UAH,Continuous daily Ukraine UNL Loto Triyka (000-999) since Draw #1 (2004-06-01).,https://www.lotteryextreme.com/ukraine/lottotriyka-results
 ua_super_loto_r00a,ua_super_loto,2001-04-01,2003-12-30,6,45,1,45,0,0,False,,,,8145060,,UAH,Matrix read from the draws themselves: 45 is the highest number in every draw of the period.,
 ua_super_loto_r00b,ua_super_loto,2003-12-31,2005-12-23,6,49,1,49,0,0,False,,,,13983816,,UAH,Matrix read from the draws themselves: 49 is the highest number in every draw of the period.,
@@ -539,8 +577,8 @@ us_co_cash_5_r01,us_co_cash_5,1996-09-20,,5,32,1,32,0,0,False,,,,201376,1.0,USD,
 us_co_lotto_r01,us_co_lotto,1989-01-28,2019-09-21,6,42,1,42,0,0,False,,,,5245786,1.0,USD,Original Colorado Lotto 6/42 (30.6 years; emp last >40 on 2019-09-18).,https://www.coloradolottery.com
 us_co_lotto_r02,us_co_lotto,2019-09-25,,6,40,1,40,0,0,False,,,,3838380,2.0,USD,"Colorado Lotto+ 6/40 launched Sept 25, 2019.",https://www.coloradolottery.com
 us_co_pick_3_r01,us_co_pick_3,2013-04-28,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/co/pick-3
-us_ct_cash_5_r01,us_ct_cash_5,1999-01-28,,5,35,1,35,0,0,False,,,,324632,1.0,USD,Continuous daily 5/35 matrix (archived 1999-present).,https://www.lotterycorner.com/ct/cash-5
-us_ct_lotto_r01,us_ct_lotto,2000-01-04,,6,44,1,44,0,0,False,,,,7059052,1.0,USD,Continuous 6/44 Classic Lotto! regime (archived 2000-present).,https://www.lotterycorner.com/ct/classic-lotto
+us_ct_cash_5_r01,us_ct_cash_5,1992-04-11,,5,35,1,35,0,0,False,,,,324632,1.0,USD,Continuous daily 5/35 matrix (archived 1999-present).,https://www.lotterycorner.com/ct/cash-5
+us_ct_lotto_r01,us_ct_lotto,1989-10-03,,6,44,1,44,0,0,False,,,,7059052,1.0,USD,Continuous 6/44 Classic Lotto! regime (archived 2000-present).,https://www.lotterycorner.com/ct/classic-lotto
 us_ct_play_3_r01,us_ct_play_3,1998-07-03,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ct/play3-night
 us_ct_play_4_r01,us_ct_play_4,1998-07-03,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ct/play4-night
 us_dc_dc_2_r01,us_dc_dc_2,2018-10-01,2026-02-21,2,10,0,9,0,0,False,,,100,100,1.0,USD,Unbroken 2-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/dc/dc-2-evening
@@ -552,7 +590,8 @@ us_de_play_3_r01,us_de_play_3,1978-01-24,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD
 us_de_play_4_r01,us_de_play_4,1980-01-11,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/de/play-4-night
 us_de_play_5_r01,us_de_play_5,2024-08-19,,5,10,0,9,0,0,False,,,100000,100000,1.0,USD,Unbroken 5-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/de/play-5
 us_fl_cash_pop_r01,us_fl_cash_pop,2022-01-03,,1,15,1,15,0,0,False,,,,15,1.0,USD,5x daily 1/15 RNG draw.,https://www.lotterycorner.com/fl/cash-pop-morning
-us_fl_fantasy_5_r01,us_fl_fantasy_5,1995-01-02,2001-07-15,5,26,1,26,0,0,False,,,,65780,1.0,USD,"Florida Fantasy 5 5/26 era through July 15, 2001.",https://files.floridalottery.com/exptkt/ff.pdf
+us_fl_fantasy_5_r00,us_fl_fantasy_5,1989-05-02,1993-04-27,5,39,1,39,0,0,False,,,,575757,,USD,Matrix read from the draws themselves: 39 is the highest number in every draw of the period.,
+us_fl_fantasy_5_r01,us_fl_fantasy_5,1993-04-28,2001-07-15,5,26,1,26,0,0,False,,,,65780,1.0,USD,"Florida Fantasy 5 5/26 era through July 15, 2001.",https://files.floridalottery.com/exptkt/ff.pdf
 us_fl_fantasy_5_r02,us_fl_fantasy_5,2001-07-16,,5,36,1,36,0,0,False,,,,376992,1.0,USD,"Expanded to 5/36 on July 16, 2001 (Midday draw added Feb 2023).",https://files.floridalottery.com/exptkt/ff.pdf
 us_fl_jackpot_triple_play_r01,us_fl_jackpot_triple_play,2019-02-01,,6,46,1,46,0,0,False,,,,9366819,1.0,USD,"Consistent 6/46 matrix since Feb 1, 2019.",https://files.floridalottery.com/exptkt/jtp.pdf
 us_fl_lotto_r01,us_fl_lotto,1988-05-07,1999-10-23,6,49,1,49,0,0,False,,,,13983816,1.0,USD,"Inaugural Florida Lotto 6/49 (May 7, 1988 to Oct 23, 1999).",https://files.floridalottery.com/exptkt/l6.pdf
@@ -568,7 +607,7 @@ us_ga_fantasy_5_r02,us_ga_fantasy_5,2000-10-31,2015-10-03,5,39,1,39,0,0,False,,,
 us_ga_fantasy_5_r03,us_ga_fantasy_5,2015-10-04,,5,42,1,42,0,0,False,,,,850668,1.0,USD,"Expanded to 5/42 on Oct 4, 2015.",https://www.galottery.com
 us_ga_georgia_five_r01,us_ga_georgia_five,2010-08-01,,5,10,0,9,0,0,False,,,100000,100000,1.0,USD,Unbroken 5-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ga/georgia-five-evening
 us_ga_jumbo_bucks_lotto_r01,us_ga_jumbo_bucks_lotto,2015-02-23,2024-11-14,6,47,1,47,0,0,False,,,,10737573,1.0,USD,Single 6/47 regime from launch 2015-02-23 through retirement 2024-11-14.,https://www.lotterycorner.com/ga/jumbo-bucks-lotto
-us_hot_lotto_r01,us_hot_lotto,2004-06-16,2013-05-11,5,39,1,39,1,19,False,1,19,,10939383,1.0,USD,"MUSL Hot Lotto 5/39 + 1/19 Hot Ball regime (encompasses Dec 29, 2010 Eddie Tipton rigged drawing).",https://www.lotterycorner.com/ok/hot-lotto
+us_hot_lotto_r01,us_hot_lotto,2002-04-10,2013-05-11,5,39,1,39,1,19,False,1,19,,10939383,1.0,USD,"MUSL Hot Lotto 5/39 + 1/19 Hot Ball regime (encompasses Dec 29, 2010 Eddie Tipton rigged drawing).",https://www.lotterycorner.com/ok/hot-lotto
 us_hot_lotto_r02,us_hot_lotto,2013-05-12,2017-10-28,5,47,1,47,1,19,False,1,19,,29144841,1.0,USD,"MUSL Hot Lotto expanded to 5/47 + 1/19 Hot Ball effective May 12, 2013 through retirement Oct 28, 2017.",https://www.lotterycorner.com/ok/hot-lotto
 us_ia_pick_3_r01,us_ia_pick_3,1998-07-13,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ia/pick-3-evening
 us_ia_pick_4_r01,us_ia_pick_4,2003-09-21,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ia/pick-4-evening
@@ -583,19 +622,24 @@ us_il_lotto_r03,us_il_lotto,1988-05-07,1998-01-14,6,54,1,54,0,0,False,,,,2582716
 us_il_lotto_r04,us_il_lotto,1998-01-17,1999-04-10,6,48,1,48,0,0,False,,,,12271512,1.0,USD,Illinois Lotto 6/48 transition window (1998-01-17 to 1999-04-10).,https://www.illinoislottery.com
 us_il_lotto_r04b,us_il_lotto,1999-04-14,2021-04-03,6,52,1,52,0,0,False,,,,20358520,1.0,USD,Illinois Lotto 6/52 era effective 1999-04-14 through 2021-04-03.,https://www.illinoislottery.com
 us_il_lotto_r05,us_il_lotto,2021-04-05,,6,50,1,50,0,0,False,,,,15890700,2.0,USD,Reduced to 6/50 in Apr 2021 with Lotto Million 1 & 2.,https://www.illinoislottery.com
+us_il_lotto_7_r01,us_il_lotto_7,1987-04-22,1988-05-04,7,39,1,39,0,0,False,,,,15380937,,USD,,https://web.archive.org/web/20030625164727id_/http://www.illinoislottery.com:80/subsections/History/win1987.htm
 us_il_lucky_day_lotto_r01,us_il_lucky_day_lotto,1988-06-01,1994-10-28,5,35,1,35,0,0,False,,,,324632,1.0,USD,Original Little Lotto 5/35 regime (empirically verified last >30 ball 1994-10-26).,https://www.lotterycorner.com/il/lucky-day-lotto-evening
 us_il_lucky_day_lotto_r02,us_il_lucky_day_lotto,1994-10-29,2004-02-24,5,30,1,30,0,0,False,,,,142506,1.0,USD,"Trimmed Little Lotto 5/30 regime (Oct 1994 through Feb 24, 2004).",https://www.lotterycorner.com/il/lucky-day-lotto-evening
 us_il_lucky_day_lotto_r03,us_il_lucky_day_lotto,2004-02-25,2014-07-13,5,39,1,39,0,0,False,,,,575757,1.0,USD,"Expanded 30->39 (5/39) on Feb 25, 2004; rebranded Lucky Day Lotto & added Midday June 2013.",https://www.lotterycorner.com/il/lucky-day-lotto-evening
 us_il_lucky_day_lotto_r04,us_il_lucky_day_lotto,2014-07-14,,5,45,1,45,0,0,False,,,,1221759,1.0,USD,"Expanded 39->45 (5/45) effective July 14, 2014 (empirically verified first >39 ball 2014-07-14).",https://www.lotterycorner.com/il/lucky-day-lotto-evening
 us_il_pick_3_r01,us_il_pick_3,1980-02-19,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Continuous evening 3-digit draw (archived 1982-present).,https://www.lotterycorner.com/il/pick-3-evening
 us_il_pick_4_r01,us_il_pick_4,1982-02-16,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Continuous evening 4-digit draw since launch 1982-02-16.,https://www.lotterycorner.com/il/pick-4-evening
+us_in_cash_4_life_r01,us_in_cash_4_life,1999-01-01,2000-01-29,4,100,0,99,0,0,False,,,,3921225,,USD,,https://web.archive.org/web/20010714010158id_/http://www.in.gov:80/hoosierlottery/num99.txt
 us_in_cash_5_r01,us_in_cash_5,2012-11-04,2014-04-12,5,39,1,39,0,0,False,,,,575757,1.0,USD,Launch Indiana Cash 5 regime: 5/39.,https://www.lotterycorner.com/in/cash-5
 us_in_cash_5_r02,us_in_cash_5,2014-04-13,2017-06-17,5,41,1,41,0,0,False,,,,749398,1.0,USD,Expanded pool 39->41 (5/41; first >39 ball empirically 2014-04-16).,https://www.lotterycorner.com/in/cash-5
 us_in_cash_5_r03,us_in_cash_5,2017-06-18,,5,45,1,45,0,0,False,,,,1221759,1.0,USD,Expanded pool 41->45 (5/45; first >41 ball empirically 2017-06-19).,https://www.lotterycorner.com/in/cash-5
 us_in_daily_3_r01,us_in_daily_3,1990-07-02,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Continuous evening 3-digit draw since 1990-07-02.,https://www.lotterycorner.com/in/daily3-evening
 us_in_daily_4_r01,us_in_daily_4,1990-07-02,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Continuous evening 4-digit draw since 1990-07-02.,https://www.lotterycorner.com/in/daily4-evening
+us_in_daily_millions_r01,us_in_daily_millions,1997-06-16,1998-03-29,6,21,1,21,0,0,False,,,,,,USD,,https://web.archive.org/web/20010714004938id_/http://www.in.gov:80/hoosierlottery/num97.txt
 us_in_hoosier_lotto_r01,us_in_hoosier_lotto,1994-09-24,2016-04-06,6,48,1,48,0,0,False,,,,12271512,1.0,USD,Original Hoosier Lotto 6/48 regime (last >46 ball empirically 2016-04-02).,https://www.lotterycorner.com/in/lotto
 us_in_hoosier_lotto_r02,us_in_hoosier_lotto,2016-04-09,,6,46,1,46,0,0,False,,,,9366819,2.0,USD,"Matrix trimmed 48->46 (6/46) effective April 9, 2016; optional +PLUS add-on launched.",https://www.lotterycorner.com/in/lotto
+us_in_lotto_cash_r01,us_in_lotto_cash,1990-05-05,1994-10-08,6,44,1,44,0,0,False,,,,7059052,,USD,,https://web.archive.org/web/20010714001548id_/http://www.in.gov:80/hoosierlottery/num90.txt
+us_in_lucky_5_r01,us_in_lucky_5,1993-05-06,2004-02-11,5,36,1,36,0,0,False,,,,376992,,USD,,https://web.archive.org/web/20020217205321id_/http://www.in.gov:80/hoosierlottery/num94.txt
 us_in_quick_draw_r01,us_in_quick_draw,2009-03-01,,20,80,1,80,0,0,False,,,,8911711,1.0,USD,"Unbroken 20/80 Indiana Quick Draw (Evening 2009+, Midday 2014+, Bullseye highlight in extra_label from Jan 2017).",https://www.lotterycorner.com/in/quick-draw-evening
 us_ks_pick_3_r01,us_ks_pick_3,1998-07-03,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ks/pick-3-evening
 us_ks_super_kansas_cash_r01,us_ks_super_kansas_cash,2002-02-18,,5,32,1,32,1,25,False,1,25,,5034400,1.0,USD,Unbroken 5/32 + 1/25 independent Cash Ball matrix (Mon/Wed/Sat).,https://www.lotterycorner.com/ks/super-cash
@@ -611,6 +655,7 @@ us_la_pick_3_r01,us_la_pick_3,1992-08-31,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD
 us_la_pick_4_r01,us_la_pick_4,1999-03-01,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/la/pick-4
 us_la_pick_5_r01,us_la_pick_5,2021-08-01,,5,10,0,9,0,0,False,,,100000,100000,1.0,USD,Unbroken 5-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/la/pick-5
 us_lotto_america_r01,us_lotto_america,2017-11-15,,5,52,1,52,1,10,False,1,10,,25989600,1.0,USD,Unbroken 5/52 + 1/10 Star Ball matrix since launch.,https://www.lotterycorner.com/ks/lotto-america
+us_lotto_america_1990_r01,us_lotto_america_1990,1990-10-17,1992-04-18,6,54,1,54,0,0,False,,,,25827165,,USD,,https://web.archive.org/web/20010714001548id_/http://www.in.gov:80/hoosierlottery/num90.txt
 us_lotto_texas_r01,us_lotto_texas,1992-11-14,2000-07-15,6,50,1,50,0,0,False,,,,15890700,1.0,USD,Original Lotto Texas 6/50 matrix (1992-11-14 through 2000-07-15).,https://www.texaslottery.com
 us_lotto_texas_r02,us_lotto_texas,2000-07-19,2003-05-03,6,54,1,54,0,0,False,,,,25827165,1.0,USD,First expansion to 6/54 matrix (2000-07-19 through 2003-05-03).,https://www.texaslottery.com
 us_lotto_texas_r03,us_lotto_texas,2003-05-07,2006-04-22,5,44,1,44,1,44,False,1,44,,47784352,1.0,USD,Temporary two-drum Bonus Ball matrix 5/44 + 1/44 (2003-05-07 through 2006-04-22); 6th column in TX CSV is separate Bonus Ball.,https://www.texaslottery.com
@@ -626,6 +671,7 @@ us_ma_megabucks_r04,us_ma_megabucks,2009-05-02,2023-11-11,6,49,1,49,0,0,False,,,
 us_ma_megabucks_r05,us_ma_megabucks,2023-11-12,,6,44,1,44,0,0,False,,,,7059052,2.0,USD,"Megabucks relaunch Nov 12, 2023: reduced pool 49->44, 3 draws/week.",https://www.masslottery.com
 us_ma_numbers_game_r01,us_ma_numbers_game,1976-04-10,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,"Unbroken 50-year 4-digit draw since April 10, 1976.",https://www.masslottery.com
 us_md_bonus_match_5_r01,us_md_bonus_match_5,2002-02-04,,5,39,1,39,0,0,False,,,,575757,1.0,USD,Continuous daily 5/39 main matrix since launch 2002-02-04.,https://www.lotterycorner.com/md/bonus-match-5
+us_md_lotto_r01,us_md_lotto,1997-06-04,2000-11-29,6,49,1,49,0,0,False,,,,13983816,,USD,,https://web.archive.org/web/19980126174228id_/http://www.msla.state.md.us:80/june.html
 us_md_multi_match_r01,us_md_multi_match,2006-02-04,,6,43,1,43,0,0,False,,,,6096454,2.0,USD,Continuous 6/43 matrix since launch 2006-02-04.,https://www.lotterycorner.com/md/multi-match
 us_md_pick_3_r01,us_md_pick_3,1976-07-29,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Continuous evening 3-digit draw since 1976-07-29.,https://www.lotterycorner.com/md/pick-3-evening
 us_md_pick_4_r01,us_md_pick_4,1983-04-08,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Continuous evening 4-digit draw since 1983-04-08.,https://www.lotterycorner.com/md/pick-4-evening
@@ -649,7 +695,7 @@ us_mn_gopher_5_r01,us_mn_gopher_5,2005-09-23,,5,47,1,47,0,0,False,,,,1533939,1.0
 us_mn_northstar_cash_r01,us_mn_northstar_cash,2003-10-07,2025-01-07,5,31,1,31,0,0,False,,,,169911,1.0,USD,"Northstar Cash 5/31 era through Jan 7, 2025.",https://www.lotterycorner.com/mn/north-5
 us_mn_northstar_cash_r02,us_mn_northstar_cash,2025-01-08,,5,34,1,34,0,0,False,,,,278256,1.0,USD,"Rebranded North 5 and expanded pool 31->34 (5/34) effective Jan 8, 2025 (first >31 ball 2025-01-09).",https://www.lotterycorner.com/mn/north-5
 us_mn_pick_3_r01,us_mn_pick_3,1990-08-14,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Continuous daily 3-digit draw since 1990-08-14.,https://www.lotterycorner.com/mn/pick-3
-us_mo_lotto_r01,us_mo_lotto,1998-01-03,2025-10-18,6,44,1,44,0,0,False,,,,7059052,1.0,USD,"Continuous 6/44 matrix (archived 1998-2025 through retirement Oct 18, 2025).",https://www.lotterycorner.com/mo/lotto
+us_mo_lotto_r01,us_mo_lotto,1995-03-08,2025-10-18,6,44,1,44,0,0,False,,,,7059052,1.0,USD,"Continuous 6/44 matrix (archived 1998-2025 through retirement Oct 18, 2025).",https://www.lotterycorner.com/mo/lotto
 us_mo_pick_3_r01,us_mo_pick_3,1998-07-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mo/pick-3-evening
 us_mo_pick_4_r01,us_mo_pick_4,1998-11-09,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mo/pick-4-evening
 us_mo_show_me_cash_r01,us_mo_show_me_cash,2008-09-08,,5,39,1,39,0,0,False,,,,575757,1.0,USD,Continuous daily 5/39 matrix since launch 2008-09-08.,https://www.lotterycorner.com/mo/show-me-cash
@@ -689,6 +735,8 @@ us_nm_pick_4_r01,us_nm_pick_4,2019-02-03,,4,10,0,9,0,0,False,,,10000,10000,1.0,U
 us_nm_roadrunner_cash_r01,us_nm_roadrunner_cash,1998-02-10,2003-10-25,5,31,1,31,0,0,False,,,,169911,1.0,USD,Initial 5/31 Roadrunner Cash matrix.,https://www.lotterycorner.com/nm/road-runner-cash
 us_nm_roadrunner_cash_r02,us_nm_roadrunner_cash,2003-10-26,2009-10-03,5,34,1,34,0,0,False,,,,278256,1.0,USD,Expanded from 5/31 to 5/34 effective late Oct 2003.,https://www.lotterycorner.com/nm/road-runner-cash
 us_nm_roadrunner_cash_r03,us_nm_roadrunner_cash,2009-10-04,,5,37,1,37,0,0,False,,,,435897,1.0,USD,"Expanded from 5/34 to 5/37 effective Oct 4, 2009.",https://www.lotterycorner.com/nm/road-runner-cash
+us_ny_lotto_r00a,us_ny_lotto,1998-03-07,1999-02-23,6,54,1,54,1,54,True,1,54,,25827165,,USD,Matrix read from the draws themselves: 54 is the highest number in every draw of the period.,
+us_ny_lotto_r00b,us_ny_lotto,1999-02-24,2001-09-11,6,51,1,51,1,51,True,1,51,,18009460,,USD,Matrix read from the draws themselves: 51 is the highest number in every draw of the period.,
 us_ny_lotto_r01,us_ny_lotto,2001-09-12,,6,59,1,59,1,59,True,1,59,,45057474,1.0,USD,NY Lotto 6/59 + 1 bonus from same drum (dataset 6nbc-h7bj starts on 2001-09-12 at 6/59 launch; 2 plays per $1).,https://data.ny.gov
 us_ny_numbers_r01,us_ny_numbers,1980-09-02,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Continuous 3-digit (000-999) daily game since 1980-09-02; Midday draw added 2001-12-02.,https://data.ny.gov
 us_ny_pick10_r01,us_ny_pick10,1987-01-12,,20,80,1,80,0,0,False,,,,8911711,1.0,USD,Continuous unchanged 20/80 daily Keno-style matrix since 1987-01-12 (match 10 of 20 drawn).,https://data.ny.gov
@@ -758,7 +806,7 @@ us_va_pick_5_r01,us_va_pick_5,2023-06-05,,5,10,0,9,0,0,False,,,100000,100000,1.0
 us_va_win_for_life_r01,us_va_win_for_life,2006-03-01,2014-09-13,6,42,1,42,1,42,True,1,42,,5245786,1.0,USD,Retired 6/42 + Free Ball (same drum) annuity game.,https://www.valottery.com
 us_wa_cash_pop_r01,us_wa_cash_pop,2024-03-06,,1,15,1,15,0,0,False,,,,15,1.0,USD,Daily 1/15 RNG draw.,https://www.lotterycorner.com/wa/cash-pop
 us_wa_daily_game_r01,us_wa_daily_game,1984-01-18,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/wa/daily-game
-us_wa_daily_keno_r01,us_wa_daily_keno,2001-01-01,,20,80,1,80,0,0,False,,,,8911711,1.0,USD,Unbroken 20/80 Washington Daily Keno draw.,https://www.lotterycorner.com/wa/daily-keno
+us_wa_daily_keno_r01,us_wa_daily_keno,1992-11-08,,20,80,1,80,0,0,False,,,,8911711,1.0,USD,Unbroken 20/80 Washington Daily Keno draw.,https://www.lotterycorner.com/wa/daily-keno
 us_wa_hit_5_r01,us_wa_hit_5,2007-03-19,2020-09-05,5,39,1,39,0,0,False,,,,575757,1.0,USD,Original Hit 5 5/39.,https://www.walottery.com
 us_wa_hit_5_r02,us_wa_hit_5,2020-09-06,,5,42,1,42,0,0,False,,,,850668,1.0,USD,"Expanded to 5/42 daily on Sept 6, 2020.",https://www.walottery.com
 us_wa_lotto_r01,us_wa_lotto,1984-07-21,1985-10-26,6,40,1,40,0,0,False,,,,3838380,1.0,USD,Inaugural Washington Lotto 6/40 (emp first >40 on 1985-11-02).,https://www.walottery.com
@@ -794,6 +842,7 @@ vn_vietlott_max_3d_r01,vn_vietlott_max_3d,2019-04-22,,3,10,0,9,0,0,False,,,1000,
 vn_vietlott_mega_645_r01,vn_vietlott_mega_645,2016-07-18,,6,45,1,45,0,0,False,,,,8145060,10000.0,VND,Consistent 6/45 matrix since launch on 2016-07-18.,https://vietlott.vn/
 vn_vietlott_power_655_r01,vn_vietlott_power_655,2017-08-01,,6,55,1,55,1,55,True,1,55,,28989675,10000.0,VND,Consistent 6/55 + 1 bonus ball from same drum since Draw 1 (2017-08-01).,https://vietlott.vn/
 vn_xo_so_kien_thiet_r01,vn_xo_so_kien_thiet,1962-04-14,,6,10,0,9,0,0,False,,,1000000,1000000,10000.0,VND,"Traditional 6-digit passive tickets (Southern/Central standard: VND 10,000 ticket, VND 2B special prize).",https://www.mof.gov.vn/
+vn_xo_so_mien_bac_r01,vn_xo_so_mien_bac,2005-10-01,,5,10,0,9,0,0,False,,,,100000,,VND,,https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb.csv
 ws_samoa_national_lotto_r01,ws_samoa_national_lotto,,,6,35,1,35,1,35,True,1,35,,1623160,,WST,Flagship 6/35 + 1 bonus lottery licensed by Gambling Control Authority of Samoa.,https://www.magayo.com/lotto/samoa/samoa-national-lotto-results/
 za_daily_lotto_r01,za_daily_lotto,2019-03-10,,5,36,1,36,0,0,False,,,,376992,3.0,ZAR,5/36 daily rolldown draw since launch.,https://www.africanlottery.net/download/sa_daily_lotto.csv
 za_daily_lotto_plus_r01,za_daily_lotto_plus,2025-09-21,2026-05-31,5,36,1,36,0,0,False,,,,376992,1.5,ZAR,Daily Lotto Plus permanently discontinued on 2026-05-31 under Sizekhaya transition.,https://www.africanlottery.net/download/sa_daily_lotto_plus.csv

@@ -1,4 +1,4 @@
-"""Wave-4 Hardened Econometric & Institutional Studies for Lottery Atlas v1.0.0.
+"""Wave-4 Hardened Econometric & Institutional Studies for Lotteries of the World v2.0.0.
 
 Hardened to address every econometric, statistical, and reporting finding:
 - Study A (Macro Shocks): reports BOTH trimmed (|real growth| <= 60%, listing all
@@ -19,8 +19,8 @@ Hardened to address every econometric, statistical, and reporting finding:
   than Uncertified, and shows unknown ages/anonymity explicitly.
 - Study E & Hardware: uses dynamic counts, consistent era-resolved comparator, and
   strictly accurate provenance/mechanism totals.
-- CLI flags `--db`, `--curated-dir`, `--report` support both `local_full` and
-  `zenodo_core` builds.
+- CLI flags `--db`, `--curated-dir`, `--report` support both the full database and
+  the Zenodo package.
 """
 
 from __future__ import annotations
@@ -392,7 +392,7 @@ def study_quickpick_vs_conscious_selection(con: duckdb.DuckDBPyConnection, curat
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Lottery Atlas Wave-4 Grand Finale Studies")
+    parser = argparse.ArgumentParser(description="Run Lotteries of the World Wave-4 Grand Finale Studies")
     parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
     parser.add_argument("--curated-dir", type=Path, default=DATA_CURATED)
     parser.add_argument("--report", type=Path, default=REPO_ROOT / "research" / "WAVE4_GRAND_FINALE_SYNTHESIS.md")
@@ -534,7 +534,7 @@ def main() -> None:
     )
 
     lines = [
-        "# Lottery Atlas — Econometric, Governance, Unclaimed Economy & Hardware Synthesis",
+        "# Lotteries of the World — Econometric, Governance, Unclaimed Economy & Hardware Synthesis",
         "",
         f"Computed reproducibly from `{args.db.name}` (**24 canonical source tables**, **{n_draws:,} draw records** [`{n_primary_draws:,}` primary non-duplicate draws] across **{n_games_d} games** and **{n_iso_d} jurisdictions**, **{n_win_d:,} draws with verified `jackpot_winners`** across **{n_win_iso} jurisdictions**, **{n_stats} regime-segmented statistical tests** [`{n_fdr}` main BH-FDR rejections], **{n_gini} clean disjoint Lottery Gini games**, **{n_sf_nat} sovereign nations + {n_sf_us} US states** in state fiscal capture, **{n_gp} game profitability lines**, **{n_hw} hardware-mapped games** across **{n_hw_iso} jurisdictions**, **{n_cases} museum dossiers**, **{n_civic} geolocated civic monuments**, and **{n_media} Wikimedia Commons metadata pointers**).",
         "",
@@ -627,7 +627,7 @@ def main() -> None:
         (
             f"- Pearson $r = {qp['qp_corr'].get('pearson_r')}$ ($p = {_fmt_p(qp['qp_corr'].get('pearson_p'))}$), Spearman $\\rho = {qp['qp_corr'].get('spearman_rho')}$ ($p = {_fmt_p(qp['qp_corr'].get('spearman_p'))}$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*"
             if qp["qp_corr"].get("pearson_r") is not None
-            else f"- _Correlation not estimated in this build (`n = {qp['qp_corr'].get('n', 0)} < 5` overlapping countries with both Quick-Pick survey shares and Study 3 complete-winner series after Zenodo Core rights exclusions; reported in `local_full` where `n = 8`)._"
+            else f"- _Correlation not estimated in this build (`n = {qp['qp_corr'].get('n', 0)} < 5` overlapping countries with both Quick-Pick survey shares and Study 3 complete-winner series after Zenodo package rights exclusions; reported in `local_full` where `n = 8`)._"
         ),
         "",
         _clean_md(qp["qp_merged"].round(3)),

@@ -1,4 +1,4 @@
-"""Canonical schema, provenance helpers, and validation utilities for Lottery Atlas."""
+"""Canonical schema, provenance helpers, and validation utilities for Lotteries of the World."""
 
 from __future__ import annotations
 

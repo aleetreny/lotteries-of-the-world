@@ -1,68 +1,68 @@
-# Lottery Atlas v1.0 — Global Statistical, Economic & Comparative Findings
+# Lotteries of the World v2.0 — Global Statistical, Economic & Comparative Findings
 
-Generated reproducibly from `lottery_atlas.duckdb` covering **3,209,274 draw records** (**3,193,442** primary non-shared event records) across **573 games** in **120 jurisdictions** (`1812-12-18` to `2026-12-24`), **223 sovereign states & territories** (plus `INTL` & `JG` aggregate rows), **276 operators**, **1146 operator-year financial records**, **583 catalogued games**, **822 rule regimes**, and **460 timeline milestones** (`-205`–`2026` historical + 1 scheduled 2028 event).
+Generated reproducibly from `lottery_atlas.duckdb` covering **3,617,666 draw records** (**3,580,559** primary non-shared event records) across **598 games** in **120 jurisdictions** (`1812-12-18` to `2026-12-24`), **223 sovereign states & territories** (plus `INTL` & `JG` aggregate rows), **280 operators**, **1146 operator-year financial records**, **608 catalogued games**, **871 rule regimes**, and **460 timeline milestones** (`-205`–`2026` historical + 1 scheduled 2028 event).
 
 ---
 
-## 1. Are National Lottery Draws Uniform? (776 Primary Regime-Segmented Tests)
+## 1. Are National Lottery Draws Uniform? (828 Primary Regime-Segmented Tests)
 
 Every game (including passive-raffle ending digits `terminaciones`) is strictly segmented by `game_rule_regimes` (including all 15 pre-Zenodo audit regime splits across South Africa, Ireland, Arizona, Portugal, Belgium, Illinois, Nebraska, Malta, and Paraguay; note Malta and Paraguay split dates are empirically localized pending official bulletin dates) and restricted to `is_primary_record = TRUE` (excluding shared multi-jurisdiction copies). We apply Joe's (1993) exact finite-population without-replacement variance factor $(N-1)/(N-k)$ (asymptotic $\chi^2$ survival probability; stratified 8-block exact $df=32$ for `jp_bingo_5`; length-86 television-format conditioning disclosed for `ru_russian_lotto_r01`) and control false discoveries using **Benjamini–Hochberg FDR** ($\alpha = 0.05$) separately across main, bonus, sum-of-balls, and lag-1 families.
 
 ### Headline Randomness Audit (All Four Test Families & Calibration Caveats Disclosed)
-- **Main-ball / passive-digit regimes tested ($n \ge 20$):** **776** across **555 games** covering **3,192,900** of **3,193,442** primary draws (`542` untested primary draws: 162 in regimes with `< 20` draws; 202 ticket-only draws with empty `main_numbers`; 178 excluded out-of-regime / stopping-rule lengths).
-- **Asymptotic $\chi^2$ calibration flags:** `32` main regimes and `6` bonus regimes have `min_expected_cell_count < 5` (flagged via `chi2_asymptotic_valid = FALSE` in `draw_statistics`).
-- **Main nominal $p < 0.05$:** **72/776** (9.3%; note residual excess over 5% after excluding the top anomalies warrants caution regarding multi-regime dependence and archive heterogeneity).
-- **Main BH-FDR ($q < 0.05$):** **13/776** (`ca_ontario_daily_keno_r01`, `lt_jega_r01`, `lv_keno_r01`, `ci_loto_bonheur_5_90_r01`, `cn_dlt_r01`, `ua_keno_r01`, `ca_quebec_banco_r01`, `kh_grand_dragon_4d_r01`, `au_super_66_r01`, `us_az_fantasy_5_r01`, `br_lotofacil_r01`, `nl_lotto_r02`, `tw_4_star_r01`).
-- **Independent bonus-ball drums tested:** **117** regimes → **7** nominal $p < 0.05$, **2/117 rejecting after BH-FDR ($q < 0.05$)** (following quarantine of the truncated Argentina `w3a_ar_loto_plus` regex field).
-- **Sum-of-balls hypergeometric mean test:** **71/749** nominal $p < 0.05$, **4/749 surviving BH-FDR ($q < 0.05$)** (disclosed in full below).
-- **Temporal independence (Lag-1 repeat test on transformed arrays):** **29/583** nominal $p < 0.05$ (5.0%), **0/583 surviving BH-FDR ($q < 0.05$)**.
+- **Main-ball / passive-digit regimes tested ($n \ge 20$):** **828** across **584 games** covering **3,572,295** of **3,580,559** primary draws (`8,264` untested primary draws: 159 in regimes with `< 20` draws; 275 ticket-only draws with empty `main_numbers`; 7,780 excluded out-of-regime / stopping-rule lengths).
+- **Asymptotic $\chi^2$ calibration flags:** `31` main regimes and `7` bonus regimes have `min_expected_cell_count < 5` (flagged via `chi2_asymptotic_valid = FALSE` in `draw_statistics`).
+- **Main nominal $p < 0.05$:** **73/828** (8.8%; note residual excess over 5% after excluding the top anomalies warrants caution regarding multi-regime dependence and archive heterogeneity).
+- **Main BH-FDR ($q < 0.05$):** **13/828** (`lt_jega_r01`, `ca_ontario_daily_keno_r01`, `lv_keno_r01`, `ci_loto_bonheur_5_90_r01`, `cn_dlt_r01`, `ua_keno_r01`, `ca_quebec_banco_r01`, `kh_grand_dragon_4d_r01`, `au_super_66_r01`, `us_az_fantasy_5_r01`, `br_lotofacil_r01`, `nl_lotto_r02`, `tw_4_star_r01`).
+- **Independent bonus-ball drums tested:** **120** regimes → **8** nominal $p < 0.05$, **2/120 rejecting after BH-FDR ($q < 0.05$)** (following quarantine of the truncated Argentina `w3a_ar_loto_plus` regex field).
+- **Sum-of-balls hypergeometric mean test:** **77/792** nominal $p < 0.05$, **4/792 surviving BH-FDR ($q < 0.05$)** (disclosed in full below).
+- **Temporal independence (Lag-1 repeat test on transformed arrays):** **33/619** nominal $p < 0.05$ (5.3%), **0/619 surviving BH-FDR ($q < 0.05$)**.
 
 ### Top 18 Lowest Main-Uniformity $p$-Values
 
 | game_id               | regime_id                 | iso2   | analysis_type   |   n_draws | main_range   |   main_chi2_exact |   main_df |   main_p_value |   main_q_value_fdr | reject_uniform_fdr_05   |   hottest_ball |   hottest_z |   coldest_ball |   coldest_z |
 |:----------------------|:--------------------------|:-------|:----------------|----------:|:-------------|------------------:|----------:|---------------:|-------------------:|:------------------------|---------------:|------------:|---------------:|------------:|
-| ca_ontario_daily_keno | ca_ontario_daily_keno_r01 | CA     | matrix_balls    |      9185 | 1-70         |          357.486  |        69 |       1.62e-40 |           1.26e-37 | True                    |             36 |       5.029 |             69 |      -4.649 |
-| lt_jega               | lt_jega_r01               | LT     | matrix_balls    |      8808 | 1-30         |          180.772  |        29 |       7.23e-24 |           2.8e-21  | True                    |             21 |       3.82  |             16 |      -3.958 |
-| lv_keno               | lv_keno_r01               | LV     | matrix_balls    |     24956 | 1-62         |          215.733  |        61 |       3.78e-19 |           9.78e-17 | True                    |             48 |       5.074 |             46 |      -3.552 |
-| ci_loto_bonheur_5_90  | ci_loto_bonheur_5_90_r01  | CI     | matrix_balls    |     14843 | 1-90         |          222.383  |        89 |       2.11e-13 |           4.09e-11 | True                    |             88 |       5.102 |             84 |      -3.175 |
-| cn_dlt                | cn_dlt_r01                | CN     | matrix_balls    |      2964 | 1-35         |           99.2485 |        34 |       2.64e-08 |           4.1e-06  | True                    |             29 |       4.439 |             16 |      -3.329 |
-| ua_keno               | ua_keno_r01               | UA     | matrix_balls    |      9386 | 1-80         |          166.358  |        79 |       3.51e-08 |           4.55e-06 | True                    |             63 |       3.23  |             71 |      -3.564 |
-| ca_quebec_banco       | ca_quebec_banco_r01       | CA     | matrix_balls    |     13105 | 1-70         |          149.286  |        69 |       7.52e-08 |           8.33e-06 | True                    |             37 |       3.475 |             65 |      -3.912 |
+| lt_jega               | lt_jega_r01               | LT     | matrix_balls    |      8808 | 1-30         |          180.772  |        29 |       7.23e-24 |           5.99e-21 | True                    |             21 |       3.82  |             16 |      -3.958 |
+| ca_ontario_daily_keno | ca_ontario_daily_keno_r01 | CA     | matrix_balls    |     16426 | 1-70         |          242.092  |        69 |       4.42e-21 |           1.83e-18 | True                    |             36 |       4.074 |             69 |      -3.578 |
+| lv_keno               | lv_keno_r01               | LV     | matrix_balls    |     24956 | 1-62         |          215.733  |        61 |       3.78e-19 |           1.04e-16 | True                    |             48 |       5.074 |             46 |      -3.552 |
+| ci_loto_bonheur_5_90  | ci_loto_bonheur_5_90_r01  | CI     | matrix_balls    |     14843 | 1-90         |          222.383  |        89 |       2.11e-13 |           4.37e-11 | True                    |             88 |       5.102 |             84 |      -3.175 |
+| cn_dlt                | cn_dlt_r01                | CN     | matrix_balls    |      2964 | 1-35         |           99.2485 |        34 |       2.64e-08 |           4.38e-06 | True                    |             29 |       4.439 |             16 |      -3.329 |
+| ua_keno               | ua_keno_r01               | UA     | matrix_balls    |      9386 | 1-80         |          166.358  |        79 |       3.51e-08 |           4.85e-06 | True                    |             63 |       3.23  |             71 |      -3.564 |
+| ca_quebec_banco       | ca_quebec_banco_r01       | CA     | matrix_balls    |     13105 | 1-70         |          149.286  |        69 |       7.52e-08 |           8.89e-06 | True                    |             37 |       3.475 |             65 |      -3.912 |
 | kh_grand_dragon_4d    | kh_grand_dragon_4d_r01    | KH     | matrix_balls    |      1791 | 0-9          |           44.3445 |         9 |       1.22e-06 |           0.0001   | True                    |              7 |       3.489 |              1 |      -4.781 |
 | au_super_66           | au_super_66_r01           | AU     | matrix_balls    |      2094 | 0-9          |           39.9303 |         9 |       7.82e-06 |           0.0007   | True                    |              1 |       3.349 |              8 |      -3.462 |
-| us_az_fantasy_5       | us_az_fantasy_5_r01       | US     | matrix_balls    |      3941 | 1-35         |           70.9954 |        34 |       0.0002   |           0.0159   | True                    |              8 |       2.549 |             19 |      -3.778 |
-| br_lotofacil          | br_lotofacil_r01          | BR     | matrix_balls    |      3860 | 1-25         |           55.0342 |        24 |       0.00031  |           0.0211   | True                    |             20 |       2.924 |             16 |      -3.417 |
-| nl_lotto              | nl_lotto_r02              | NL     | matrix_balls    |       586 | 1-45         |           83.1888 |        44 |       0.00033  |           0.0211   | True                    |             39 |       3.508 |             10 |      -2.933 |
-| tw_4_star             | tw_4_star_r01             | TW     | matrix_balls    |      6817 | 0-9          |           30.5375 |         9 |       0.00036  |           0.0212   | True                    |              3 |       3.052 |              0 |      -2.64  |
-| de_spiel_77           | de_spiel_77_r01           | DE     | matrix_balls    |      5051 | 0-9          |           28.0035 |         9 |       0.00095  |           0.0528   | False                   |              6 |       1.778 |              2 |      -4.302 |
-| se_lotto              | se_lotto_r04              | SE     | matrix_balls    |      5680 | 1-35         |           62.8265 |        34 |       0.00189  |           0.093    | False                   |             28 |       2.621 |             11 |      -2.919 |
-| cr_lotto              | cr_lotto_r02              | CR     | matrix_balls    |      1303 | 0-40         |           70.7884 |        40 |       0.00192  |           0.093    | False                   |             24 |       2.463 |             39 |      -3.463 |
-| fi_lotto              | fi_lotto_r03              | FI     | matrix_balls    |       275 | 1-37         |           64.4659 |        36 |       0.00247  |           0.1098   | False                   |              3 |       3.537 |             28 |      -2.468 |
-| us_wv_cash_25         | us_wv_cash_25_r01         | US     | matrix_balls    |      6500 | 1-25         |           47.9692 |        24 |       0.00255  |           0.1098   | False                   |             18 |       2.701 |             17 |      -3.863 |
+| us_az_fantasy_5       | us_az_fantasy_5_r01       | US     | matrix_balls    |      3941 | 1-35         |           70.9954 |        34 |       0.0002   |           0.0169   | True                    |              8 |       2.549 |             19 |      -3.778 |
+| br_lotofacil          | br_lotofacil_r01          | BR     | matrix_balls    |      3860 | 1-25         |           55.0342 |        24 |       0.00031  |           0.0226   | True                    |             20 |       2.924 |             16 |      -3.417 |
+| nl_lotto              | nl_lotto_r02              | NL     | matrix_balls    |       586 | 1-45         |           83.1888 |        44 |       0.00033  |           0.0226   | True                    |             39 |       3.508 |             10 |      -2.933 |
+| tw_4_star             | tw_4_star_r01             | TW     | matrix_balls    |      6817 | 0-9          |           30.5375 |         9 |       0.00036  |           0.0226   | True                    |              3 |       3.052 |              0 |      -2.64  |
+| de_spiel_77           | de_spiel_77_r01           | DE     | matrix_balls    |      5051 | 0-9          |           28.0035 |         9 |       0.00095  |           0.0563   | False                   |              6 |       1.778 |              2 |      -4.302 |
+| lt_keno               | lt_keno_r01               | LT     | matrix_balls    |     15501 | 1-60         |           97.3871 |        59 |       0.00123  |           0.0679   | False                   |             14 |       2.436 |             17 |      -2.658 |
+| se_lotto              | se_lotto_r04              | SE     | matrix_balls    |      5680 | 1-35         |           62.8265 |        34 |       0.00189  |           0.0934   | False                   |             28 |       2.621 |             11 |      -2.919 |
+| cr_lotto              | cr_lotto_r02              | CR     | matrix_balls    |      1303 | 0-40         |           70.7884 |        40 |       0.00192  |           0.0934   | False                   |             24 |       2.463 |             39 |      -3.463 |
+| fi_lotto              | fi_lotto_r03              | FI     | matrix_balls    |       275 | 1-37         |           64.4659 |        36 |       0.00247  |           0.111    | False                   |              3 |       3.537 |             28 |      -2.468 |
 
 ### Top 10 Lowest Independent Bonus-Drum $p$-Values (2 BH-FDR Rejections)
 
 | game_id            | regime_id              | iso2   |   bonus_n_draws |   bonus_pick_m |   bonus_pool_b |   bonus_chi2_exact |   bonus_p_value |   bonus_q_value_fdr | reject_bonus_uniform_fdr_05   |
 |:-------------------|:-----------------------|:-------|----------------:|---------------:|---------------:|-------------------:|----------------:|--------------------:|:------------------------------|
-| do_leidsa_loto_mas | do_leidsa_loto_mas_r01 | DO     |             363 |              2 |             15 |           102.595  |        1.51e-15 |            1.76e-13 | True                          |
-| do_leidsa_loto_mas | do_leidsa_loto_mas_r02 | DO     |             294 |              2 |             15 |            59.8571 |        1.24e-07 |            7.27e-06 | True                          |
-| eu_euromillions    | eu_euromillions_r02    | INTL   |             562 |              2 |             11 |            20.4172 |        0.02554  |            0.7702   | False                         |
-| pr_revancha_x2     | pr_revancha_x2_r01     | PR     |             241 |              1 |             15 |            25.3278 |        0.03147  |            0.7702   | False                         |
-| ca_daily_grand     | ca_daily_grand_r01     | CA     |            1060 |              1 |              7 |            13.6415 |        0.03391  |            0.7702   | False                         |
-| za_powerball_plus  | za_powerball_plus_r03  | ZA     |              58 |              1 |             16 |            25.8621 |        0.0395   |            0.7702   | False                         |
-| ar_loto_plus       | ar_loto_plus_r01       | AR     |            1392 |              2 |             10 |            17.0625 |        0.04775  |            0.798    | False                         |
-| lv_latloto_5_38    | lv_latloto_5_38_r01    | LV     |             216 |              1 |             10 |            15.8519 |        0.07004  |            0.915    | False                         |
-| us_powerball       | us_powerball_r04       | US     |             350 |              1 |             42 |            54.16   |        0.08172  |            0.915    | False                         |
-| us_mega_millions   | us_mega_millions_r01   | US     |             172 |              1 |             25 |            33.5233 |        0.09351  |            0.915    | False                         |
+| do_leidsa_loto_mas | do_leidsa_loto_mas_r01 | DO     |             363 |              2 |             15 |           102.595  |        1.51e-15 |            1.81e-13 | True                          |
+| do_leidsa_loto_mas | do_leidsa_loto_mas_r02 | DO     |             294 |              2 |             15 |            59.8571 |        1.24e-07 |            7.46e-06 | True                          |
+| eu_euromillions    | eu_euromillions_r02    | INTL   |             562 |              2 |             11 |            20.4172 |        0.02554  |            0.7162   | False                         |
+| pr_revancha_x2     | pr_revancha_x2_r01     | PR     |             241 |              1 |             15 |            25.3278 |        0.03147  |            0.7162   | False                         |
+| ca_daily_grand     | ca_daily_grand_r01     | CA     |            1060 |              1 |              7 |            13.6415 |        0.03391  |            0.7162   | False                         |
+| za_powerball_plus  | za_powerball_plus_r03  | ZA     |              58 |              1 |             16 |            25.8621 |        0.0395   |            0.7162   | False                         |
+| ru_gosloto_5_36    | ru_gosloto_5_36_r01    | RU     |          164960 |              1 |              4 |             8.075  |        0.04449  |            0.7162   | False                         |
+| ar_loto_plus       | ar_loto_plus_r01       | AR     |            1392 |              2 |             10 |            17.0625 |        0.04775  |            0.7162   | False                         |
+| lv_latloto_5_38    | lv_latloto_5_38_r01    | LV     |             216 |              1 |             10 |            15.8519 |        0.07004  |            0.9183   | False                         |
+| us_powerball       | us_powerball_r04       | US     |             350 |              1 |             42 |            54.16   |        0.08172  |            0.9183   | False                         |
 
 ### Sum-of-Balls BH-FDR Rejections (4 Regimes at $q < 0.05$)
 
 | game_id        | regime_id          | iso2   |   n_draws |   sum_obs_mean |   sum_theo_mean |   sum_mean_z |   sum_mean_p |   sum_q_value_fdr |
 |:---------------|:-------------------|:-------|----------:|---------------:|----------------:|-------------:|-------------:|------------------:|
-| it_lotto_ruote | it_lotto_ruote_r01 | IT     |     38731 |        229.266 |           227.5 |        6.121 |     9.31e-10 |          6.97e-07 |
-| fi_lotto       | fi_lotto_r03       | FI     |       275 |        124.051 |           133   |       -5.755 |     8.67e-09 |          3.25e-06 |
-| cn_dlt         | cn_dlt_r01         | CN     |      2964 |         91.67  |            90   |        4.287 |     1.81e-05 |          0.0045   |
-| us_il_pick_4   | us_il_pick_4_r01   | US     |     26896 |         18.131 |            18   |        3.735 |     0.00019  |          0.0351   |
+| it_lotto_ruote | it_lotto_ruote_r01 | IT     |     38731 |        229.266 |           227.5 |        6.121 |     9.31e-10 |          7.37e-07 |
+| fi_lotto       | fi_lotto_r03       | FI     |       275 |        124.051 |           133   |       -5.755 |     8.67e-09 |          3.43e-06 |
+| cn_dlt         | cn_dlt_r01         | CN     |      2964 |         91.67  |            90   |        4.287 |     1.81e-05 |          0.0048   |
+| us_il_pick_4   | us_il_pick_4_r01   | US     |     26896 |         18.131 |            18   |        3.735 |     0.00019  |          0.0371   |
 
 *(Note: single-source sum-of-balls rejections such as `it_lotto_ruote_r01` [1939–2005 historical manual-urn era] and `fi_lotto_r03` [1980–1986] require independent historical corroboration before physical interpretation.)*
 
@@ -91,8 +91,8 @@ Each El Gordo ticket-space regime (`r01`–`r05`, all exact multiples of 10) is 
 
 | regime_id               | first_draw_date   | last_draw_date   |   n_draws |   main_chi2_exact |   main_p_value |   main_q_value_fdr |
 |:------------------------|:------------------|:-----------------|----------:|------------------:|---------------:|-------------------:|
-| es_el_gordo_navidad_r01 | 1812-12-18        | 1969-12-22       |       158 |           17.8228 |        0.03729 |             0.4682 |
-| es_el_gordo_navidad_r02 | 1970-12-22        | 2004-12-22       |        35 |            9.8571 |        0.36217 |             0.8697 |
+| es_el_gordo_navidad_r01 | 1812-12-18        | 1969-12-22       |       158 |           17.8228 |        0.03729 |             0.4996 |
+| es_el_gordo_navidad_r02 | 1970-12-22        | 2004-12-22       |        35 |            9.8571 |        0.36217 |             0.8558 |
 
 |   ending_digit |   observed_count |   expected_count |   share_pct |   z_score |
 |---------------:|-----------------:|-----------------:|------------:|----------:|
@@ -221,14 +221,14 @@ Umbrella aggregate entities are excluded (`is_aggregate_entity = FALSE`), Gross 
 | progressive_income    |             9 |
 | mixed                 |             4 |
 
-### Game Mechanic Families Across World Regions (583 Games)
+### Game Mechanic Families Across World Regions (608 Games)
 
 | region   |   annuity_matrix |   digits_draw |   hybrid |   keno_style |   matrix_draw |   matrix_plus_bonus |   passive_raffle_ticket |   prize_linked_savings_benchmark |   regional_wheels |
 |:---------|-----------------:|--------------:|---------:|-------------:|--------------:|--------------------:|------------------------:|---------------------------------:|------------------:|
 | Africa   |                0 |             0 |        0 |            0 |            31 |                   6 |                       1 |                                0 |                 0 |
-| Americas |                8 |           117 |        2 |            9 |           138 |                  45 |                      22 |                                0 |                 0 |
-| Asia     |                1 |            21 |        1 |            4 |            27 |                  20 |                       5 |                                0 |                 0 |
-| Europe   |                3 |            11 |        3 |           13 |            34 |                  36 |                       5 |                                1 |                 1 |
+| Americas |                8 |           117 |        3 |           11 |           145 |                  45 |                      26 |                                0 |                 0 |
+| Asia     |                1 |            24 |        1 |            4 |            27 |                  20 |                       6 |                                0 |                 0 |
+| Europe   |                3 |            13 |        5 |           13 |            35 |                  37 |                       6 |                                1 |                 1 |
 | Global   |                1 |             0 |        0 |            0 |             0 |                   3 |                       0 |                                0 |                 0 |
 | Oceania  |                1 |             3 |        0 |            1 |             3 |                   5 |                       1 |                                0 |                 0 |
 

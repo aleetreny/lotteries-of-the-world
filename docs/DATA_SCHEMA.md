@@ -1,4 +1,4 @@
-# Canonical Data Schema & Zenodo Codebook Blueprint (`lottery-atlas`)
+# Canonical Data Schema & Zenodo Codebook Blueprint
 
 > **v1.0.0 Contract Note:** This document specifies the **collector staging contract** for the 24 canonical source tables (note: section numbering reaches 25 because Table 9 `draw_statistics` is derived rather than staged). For the **exact live curated column contract** — including curated-only columns (`regime_id`, `is_primary_record`, `shared_draw_group_id`, `jackpot_winners_status`, `accounting_basis`, `is_aggregate_entity`, `is_nested_subcomponent`, `entity_type`, `event_status`, `components_sum_usd`, `capture_identity_residual_usd`, `capture_identity_status`, `supplemental_source_ids`, `draw_reconciliation_status`), all 59 `draw_statistics` columns, `ball_frequencies`, `terminaciones_statistics` (CSV + Parquet), all 5 SQL views, observed enums, and the Namibia `iso2="NA"` CSV warning — see the machine-generated **[`docs/CODEBOOK.md`](CODEBOOK.md)**.
 

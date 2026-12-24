@@ -380,6 +380,8 @@ def _compute_exact_odds(row: pd.Series) -> Any:
 
     if pd.notna(ts) and int(ts) > 0 and (pd.isna(k) or int(k) == 0):
         return int(ts)
+    if mech == "passive_raffle_ticket":   # el billete lleva un número entero: las cifras se repiten y cuentan en orden
+        return int(ts) if pd.notna(ts) and int(ts) > 0 else int(n) ** int(k) if pd.notna(k) and pd.notna(n) and 0 < int(k) <= 9 else pd.NA
     if pd.notna(k) and pd.notna(n) and 0 < int(k) <= 15 and int(n) >= int(k):
         odds = math.comb(int(n), int(k))
         if pd.notna(m) and pd.notna(b) and int(m) > 0 and int(b) >= int(m):
@@ -584,6 +586,7 @@ def build_games(staged_root: Path) -> pd.DataFrame:
         pk_cols=["game_id"],
         priority_agents=[
             "agent_w6_official_recovery",
+            "agent_w7_retired_games",
             "agent_w5_us_official_west_midwest",
             "agent_w5_us_official_east_south",
             "agent_africa_mena_draws",
@@ -633,6 +636,7 @@ def build_game_rule_regimes(games_df: pd.DataFrame | None, staged_root: Path) ->
         pk_cols=["regime_id"],
         priority_agents=[
             "agent_w6_official_recovery",
+            "agent_w7_retired_games",
             "agent_w5_us_official_west_midwest",
             "agent_w5_us_official_east_south",
             "agent_africa_mena_draws",
@@ -965,7 +969,7 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
     db_dir.mkdir(parents=True, exist_ok=True)
 
     remediation_log: dict[str, Any] = {"mode": mode}
-    print(f"Building Lottery Atlas ({mode}, 24 canonical tables) from {staged_root} ...")
+    print(f"Building Lotteries of the World ({mode}, 24 canonical tables) from {staged_root} ...")
 
     # 1. Build & remediate sources_manifest FIRST, then compute versioned Core eligibility BEFORE build_draws (R01/R18!)
     sources = build_sources_manifest(staged_root)
@@ -1481,7 +1485,7 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build unified Lottery Atlas database and curated tables.")
+    parser = argparse.ArgumentParser(description="Build unified Lotteries of the World database and curated tables.")
     parser.add_argument("--mode", choices=["local_full", "zenodo_core"], default="local_full")
     parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--staged-dir", type=Path, default=DATA_STAGED)

@@ -1,6 +1,6 @@
-# Lottery Atlas — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings
+# Lotteries of the World — State Fiscal Capture, Game Profitability, Hardware Forensics & Affordability Findings
 
-Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,209,274 draw records** [`3,193,442` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **358,918 draws with verified `jackpot_winners`**, and **776 regime-segmented statistical tests**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables + derived analytics**, **3,617,666 draw records** [`3,580,559` primary non-duplicate draws] across **598 games** and **120 jurisdictions**, **358,918 draws with verified `jackpot_winners`**, and **828 regime-segmented statistical tests**).
 
 ---
 
@@ -180,47 +180,47 @@ Auditing **225 game & product-category lines** across **42 countries and 68 cano
 
 ## 3. Draw Hardware vs. Empirical Randomness: Physical Air-Mix vs. Gravity Drums vs. Digital RNG
 
-Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78** jurisdictions globally) to `draw_statistics` in this build matches **437 of 776 tested regimes** across **256 games** and **75 of 120 draw jurisdictions (1,922,057 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
+Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, covering **78** jurisdictions globally) to `draw_statistics` in this build matches **453 of 828 tested regimes** across **255 games** and **74 of 120 draw jurisdictions (1,976,023 primary draws)**. *(Note: multiple regimes within the same game or machine are not fully independent; hardware group comparisons are descriptive and cannot alone establish physical causality.)*
 
 ### Empirical Uniformity by Raw Draw Mechanism Type
 
 | draw_mechanism_type         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   mean_reduced_chi2 |   pct_nominal_p05 |   n_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|--------------------:|------------------:|----------------:|---------------:|
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |              1.0564 |             25    |               1 |              0 |
-| hybrid_physical_to_rng      |          57 |        28 |        339757 |                1.099  |              1.2919 |             19.3  |              11 |              4 |
-| wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |              1.271  |             16.67 |               1 |              0 |
-| pneumatic_air_mix           |         213 |       128 |       1025720 |                1.0212 |              1.0788 |             11.27 |              24 |              6 |
-| digital_rng                 |          48 |        39 |        265250 |                0.9736 |              1.1568 |             10.42 |               5 |              1 |
-| gravity_pick_drum           |         107 |        54 |        166168 |                0.9917 |              1.0727 |              7.48 |               8 |              1 |
+| hybrid_physical_to_rng      |          57 |        28 |        346220 |                1.0791 |              1.2938 |             19.3  |              11 |              4 |
+| wooden_boxwood_brass_drum   |           6 |         3 |           727 |                1.2545 |              1.1153 |             16.67 |               1 |              0 |
+| pneumatic_air_mix           |         225 |       128 |       1043240 |                1.0414 |              1.082  |             11.11 |              25 |              6 |
+| digital_rng                 |          49 |        39 |        292643 |                0.9578 |              1.1002 |              8.16 |               4 |              1 |
+| gravity_pick_drum           |         110 |        53 |        168380 |                0.9905 |              1.0571 |              7.27 |               8 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16060 |                1.0704 |              1.0704 |              0    |               0 |              0 |
 
 ### Era-Resolved Uniformity (Splitting Hybrid Games into Pre-RNG Physical vs. Post-RNG Digital Regimes)
 
 | effective_mechanism         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   pct_nominal_p05 |   n_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|------------------:|----------------:|---------------:|
-| hybrid_spans_transition     |          22 |        22 |        231787 |                1.2096 |             31.82 |               7 |              3 |
+| hybrid_spans_transition     |          22 |        22 |        233373 |                1.2096 |             31.82 |               7 |              3 |
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |             25    |               1 |              0 |
 | hybrid_pre_rng_physical     |          16 |         6 |         23087 |                1.112  |             18.75 |               3 |              1 |
-| wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |             16.67 |               1 |              0 |
-| hybrid_mixed_span           |           8 |         6 |         80385 |                1.2337 |             12.5  |               1 |              0 |
-| pneumatic_air_mix           |         213 |       128 |       1025720 |                1.0212 |             11.27 |              24 |              6 |
-| digital_rng                 |          48 |        39 |        265250 |                0.9736 |             10.42 |               5 |              1 |
-| gravity_pick_drum           |         107 |        54 |        166168 |                0.9917 |              7.48 |               8 |              1 |
+| wooden_boxwood_brass_drum   |           6 |         3 |           727 |                1.2545 |             16.67 |               1 |              0 |
+| hybrid_mixed_span           |           8 |         6 |         85262 |                1.1544 |             12.5  |               1 |              0 |
+| pneumatic_air_mix           |         225 |       128 |       1043240 |                1.0414 |             11.11 |              25 |              6 |
+| digital_rng                 |          49 |        39 |        292643 |                0.9578 |              8.16 |               4 |              1 |
+| gravity_pick_drum           |         110 |        53 |        168380 |                0.9905 |              7.27 |               8 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16060 |                1.0704 |              0    |               0 |              0 |
 | hybrid_post_rng_digital     |          11 |         7 |          4498 |                0.8416 |              0    |               0 |              0 |
 
 ### Non-Parametric Comparisons Across Hardware Classes (Consistent Era-Resolved Comparator)
 
-- **Pneumatic Air-Mix (`n=213`, `11.27%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=107`, `7.48%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.5592$ (one-sided $p = 0.2796$); Fisher exact two-sided $p = 0.3288$ (one-sided $p = 0.1938$).
-- **Pneumatic Air-Mix (`n=213`, `11.27%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n=61`, `8.2%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** Mann-Whitney two-sided $p = 0.7457$ (one-sided $p = 0.3728$); Fisher exact two-sided $p = 0.6388$ (one-sided $p = 0.3367$).
+- **Pneumatic Air-Mix (`n=225`, `11.11%` nominal $p<0.05$) vs. Gravity-Pick Drum (`n=110`, `7.27%` nominal $p<0.05$):** Mann-Whitney on reduced $\chi^2/\text{df}$ two-sided $p = 0.2535$ (one-sided $p = 0.1268$); Fisher exact two-sided $p = 0.3311$ (one-sided $p = 0.1818$).
+- **Pneumatic Air-Mix (`n=225`, `11.11%` nominal $p<0.05$) vs. Era-Resolved Digital/Quantum RNG (`n=62`, `6.45%` nominal $p<0.05$, combining `digital_rng`, `hardware_quantum_rng`, and `hybrid_post_rng_digital`):** Mann-Whitney two-sided $p = 0.3889$ (one-sided $p = 0.1945$); Fisher exact two-sided $p = 0.3479$ (one-sided $p = 0.2038$).
 
 ### Uniformity by Hardware Manufacturer / Vendor Class
 
 | vendor_group            |   n_regimes |   n_games |   median_reduced_chi2 |   pct_nominal_p05 |   n_fdr_reject |
 |:------------------------|------------:|----------:|----------------------:|------------------:|---------------:|
-| Smartplay International |         199 |       106 |                0.9928 |              8.54 |              4 |
-| Undisclosed / Other     |          92 |        52 |                1.0217 |             11.96 |              2 |
-| Other Verified Vendor   |          83 |        69 |                1.0753 |             18.07 |              5 |
+| Smartplay International |         205 |       105 |                0.9928 |              8.29 |              4 |
+| Undisclosed / Other     |         100 |        52 |                1.0453 |             12    |              2 |
+| Other Verified Vendor   |          85 |        69 |                1.0337 |             16.47 |              5 |
 | Ryo Catteau             |          32 |        14 |                1.0444 |              3.12 |              0 |
 | Akanis / WinTV / Editec |          24 |        11 |                1.0207 |             20.83 |              1 |
 | SELAE Artisanal Brass   |           5 |         2 |                1.4138 |             20    |              0 |
@@ -228,7 +228,7 @@ Linking our **262-game Hardware & RNG Registry** (`draw_hardware_and_rng.csv`, c
 
 ### Forensic Verification Index (Full Primary-Query Dossiers: [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) & [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md))
 
-Nine multi-year statistical anomalies surfaced across the full local archive (`local_full`) were individually investigated in dedicated forensic dossiers (note: some mirror-sourced games such as `cn_dlt`, `lt_jega`, `lv_keno`, and `ua_keno` are held out of `zenodo_core` draws under our licensing policy; see `docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`):
+Nine multi-year statistical anomalies surfaced across the full local archive (`local_full`) were individually investigated in dedicated forensic dossiers:
 1. **China `cn_dlt` (`2007-05..2013-08`, Draws `07001–13101`):** First documented by Mingjie Zhang (`lottery.fateaudit.com`, Oct 2026, `doi:10.5281/zenodo.23578009`); 962/962 dual-source verified (`17500.cn` vs. archived `500.com`).
 2. **Lithuania `lt_jega` (`2006–2018`, peak `2006–2009`) — `CONFIRMED_DUAL_SOURCE`:** Full archived match against `loterijos.net` (see Wave-3 forensic dossier).
 3. **Latvia `lv_keno` (`2011–2016`) — `SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`:** Single mirror archive; full archived second-source replay pending.

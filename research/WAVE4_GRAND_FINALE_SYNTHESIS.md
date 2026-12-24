@@ -1,6 +1,6 @@
-# Lottery Atlas — Econometric, Governance, Unclaimed Economy & Hardware Synthesis
+# Lotteries of the World — Econometric, Governance, Unclaimed Economy & Hardware Synthesis
 
-Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables**, **3,209,274 draw records** [`3,193,442` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **358,918 draws with verified `jackpot_winners`** across **45 jurisdictions**, **776 regime-segmented statistical tests** [`13` main BH-FDR rejections], **92 clean disjoint Lottery Gini games**, **82 sovereign nations + 45 US states** in state fiscal capture, **225 game profitability lines**, **262 hardware-mapped games** across **78 jurisdictions**, **100 museum dossiers**, **193 geolocated civic monuments**, and **343 Wikimedia Commons metadata pointers**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables**, **3,617,666 draw records** [`3,580,559` primary non-duplicate draws] across **598 games** and **120 jurisdictions**, **358,918 draws with verified `jackpot_winners`** across **45 jurisdictions**, **828 regime-segmented statistical tests** [`13` main BH-FDR rejections], **92 clean disjoint Lottery Gini games**, **82 sovereign nations + 45 US states** in state fiscal capture, **225 game profitability lines**, **262 hardware-mapped games** across **78 jurisdictions**, **100 museum dossiers**, **193 geolocated civic monuments**, and **343 Wikimedia Commons metadata pointers**).
 
 ---
 
@@ -210,18 +210,18 @@ Across **358,918 draws with verified `jackpot_winners` in `45` jurisdictions**, 
 
 ---
 
-## 6. Planetary Hardware-vs.-Randomness Census (`262` Mapped Games Globally Across `78` Jurisdictions; `256` Matched Tested Games in This Build)
+## 6. Planetary Hardware-vs.-Randomness Census (`262` Mapped Games Globally Across `78` Jurisdictions; `255` Matched Tested Games in This Build)
 
-Our global hardware registry (`draw_hardware_and_rng`) covers **`262` games across `78` jurisdictions** (`78` overlapping with this build's `120` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`437` of `776` tested regimes** across **`256` games** and **`75` jurisdictions** (1,922,057 primary draws):
-- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`11.27%` nominal $p<0.05$, `n=213`) vs. Gravity-Pick (`7.48%`, `n=107`, two-sided Fisher $p = 0.3288$) and vs. Era-Resolved Digital/Quantum RNG (`8.2%`, `n=61`, two-sided Fisher $p = 0.6388$). Neither difference is statistically significant at $\alpha=0.05$, and regimes within the same game are not independent.
+Our global hardware registry (`draw_hardware_and_rng`) covers **`262` games across `78` jurisdictions** (`78` overlapping with this build's `120` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`453` of `828` tested regimes** across **`255` games** and **`74` jurisdictions** (1,976,023 primary draws):
+- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`11.11%` nominal $p<0.05$, `n=225`) vs. Gravity-Pick (`7.27%`, `n=110`, two-sided Fisher $p = 0.3311$) and vs. Era-Resolved Digital/Quantum RNG (`6.45%`, `n=62`, two-sided Fisher $p = 0.3479$). Neither difference is statistically significant at $\alpha=0.05$, and regimes within the same game are not independent.
 - **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **five** (`cn_dlt` (archived 500.com 962/962), `lt_jega`, `de_spiel_77`, `ua_keno`, `ca_ontario_daily_keno`) have full-window archived dual-source verification, **`ca_quebec_banco`** has a **partial sampled-window** official verification (**`2,923 / 7,305`** draws across 8 sampled years inside `1994–2013` [`1994, 1995, 2000, 2005, 2008, 2010, 2012, 2013`] plus `730` post-window draws in `2015` and `2018` = `3,653 / 3,653` archived matches), and **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).
 
 | draw_mechanism_type         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   pct_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|------------------:|---------------:|
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |             25    |              0 |
-| hybrid_physical_to_rng      |          57 |        28 |        339757 |                1.099  |             19.3  |              4 |
-| wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |             16.67 |              0 |
-| pneumatic_air_mix           |         213 |       128 |       1025720 |                1.0212 |             11.27 |              6 |
-| digital_rng                 |          48 |        39 |        265250 |                0.9736 |             10.42 |              1 |
-| gravity_pick_drum           |         107 |        54 |        166168 |                0.9917 |              7.48 |              1 |
+| hybrid_physical_to_rng      |          57 |        28 |        346220 |                1.0791 |             19.3  |              4 |
+| wooden_boxwood_brass_drum   |           6 |         3 |           727 |                1.2545 |             16.67 |              0 |
+| pneumatic_air_mix           |         225 |       128 |       1043240 |                1.0414 |             11.11 |              6 |
+| digital_rng                 |          49 |        39 |        292643 |                0.9578 |              8.16 |              1 |
+| gravity_pick_drum           |         110 |        53 |        168380 |                0.9905 |              7.27 |              1 |
 | hardware_quantum_rng        |           2 |         2 |         16060 |                1.0704 |              0    |              0 |

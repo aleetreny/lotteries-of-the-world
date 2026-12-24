@@ -1,4 +1,4 @@
-# Lottery Atlas v1.0 — Four Hardened Cross-National Empirical Studies
+# Lotteries of the World v2.0 — Four Hardened Cross-National Empirical Studies
 
 Every table, sensitivity test, and regression below was computed reproducibly from `lottery_atlas.duckdb` following full pre-Zenodo audit remediation (zero non-disjoint bet menus, zero invented start dates, zero double-taxed Brazil RTP, strict `(game_id, regime_id)` unification excluding positive-only winner-reporting eras, and exact absorbed-leverage HC3 + game-clustered inference).
 
@@ -70,23 +70,23 @@ Prize-concentration coefficients computed across **92 eligible single-ticket gam
 
 ## Study 2 — Multi-Decade Matrix Lottery Odds Evolution (1960–2026 & Fixed 1990 Cohort)
 
-Across **507 dated matrix rule regimes** spanning **286 matrix games** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes), exactly **110 multi-regime games** (accounting for **331 dated regimes**) underwent documented rule reforms:
-- **Expanded harder (odds raised):** 79 games
-- **Reduced easier (redesign / lower odds):** 16 games *(note: Argentina `ar_loto_plus` 0.04× reflects a top-prize event redefinition from matching 6/42 + 2/10 Jackpot balls to matching 6/46 while the extra ball became a multiplier)*
-- **Unchanged jackpot odds across reforms:** 15 games
+Across **540 dated matrix rule regimes** spanning **298 matrix games** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes), exactly **119 multi-regime games** (accounting for **361 dated regimes**) underwent documented rule reforms:
+- **Expanded harder (odds raised):** 83 games
+- **Reduced easier (redesign / lower odds):** 19 games *(note: Argentina `ar_loto_plus` 0.04× reflects a top-prize event redefinition from matching 6/42 + 2/10 Jackpot balls to matching 6/46 while the extra ball became a multiplier)*
+- **Unchanged jackpot odds across reforms:** 17 games
 
 ### Fixed 1990 Matrix Cohort Trajectory (Isolating Within-Game Escalation From Entry Composition)
 
 |   year |   cohort_1990_n_active |   median_odds |    p75_odds |   mean_log10_odds |   pct_over_20m_odds |
 |-------:|-----------------------:|--------------:|------------:|------------------:|--------------------:|
-|   1990 |                     56 |   8.24637e+06 | 1.39838e+07 |             6.882 |                14.3 |
-|   1995 |                     56 |   8.85725e+06 | 1.39838e+07 |             6.925 |                14.3 |
-|   2000 |                     56 |   1.00522e+07 | 1.39838e+07 |             6.953 |                17.9 |
-|   2005 |                     56 |   1.39838e+07 | 1.53809e+07 |             6.998 |                19.6 |
-|   2010 |                     56 |   1.39838e+07 | 1.61853e+07 |             7.028 |                21.4 |
-|   2015 |                     56 |   1.39838e+07 | 2.10083e+07 |             7.081 |                26.8 |
-|   2020 |                     56 |   1.39838e+07 | 2.10083e+07 |             7.074 |                26.8 |
-|   2026 |                     56 |   1.39838e+07 | 1.87499e+07 |             7.039 |                23.2 |
+|   1990 |                     60 |   8.14506e+06 | 1.39838e+07 |             6.86  |                15   |
+|   1995 |                     58 |   8.14506e+06 | 1.39838e+07 |             6.882 |                13.8 |
+|   2000 |                     58 |   8.24637e+06 | 1.39838e+07 |             6.91  |                17.2 |
+|   2005 |                     58 |   1.37164e+07 | 1.39838e+07 |             6.966 |                19   |
+|   2010 |                     58 |   1.39838e+07 | 1.53809e+07 |             6.995 |                20.7 |
+|   2015 |                     58 |   1.39838e+07 | 2.00361e+07 |             7.046 |                25.9 |
+|   2020 |                     58 |   1.39838e+07 | 2.00361e+07 |             7.046 |                25.9 |
+|   2026 |                     58 |   1.39838e+07 | 1.8051e+07  |             7.012 |                22.4 |
 
 ### All Active Dated Matrix Lotteries by Checkpoint (1960–2026)
 
@@ -94,14 +94,14 @@ Across **507 dated matrix rule regimes** spanning **286 matrix games** (strictly
 |-------:|------------------------:|--------------:|------------:|------------:|------------:|--------------------:|---------------------:|
 |   1960 |                       7 |   1.39838e+07 | 2.89665e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
 |   1970 |                      11 |   1.39838e+07 | 4.39493e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
-|   1980 |                      22 |   1.21396e+07 | 1.39838e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
-|   1990 |                      56 |   8.24637e+06 | 1.39838e+07 | 3.48882e+07 | 2.3606e+08  |                 1.8 |                  1.8 |
-|   2000 |                     118 |   8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 5.9 |                  2.5 |
-|   2005 |                     156 |   8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 5.1 |                  3.2 |
-|   2010 |                     195 |   8.14506e+06 | 1.68059e+07 | 4.39493e+07 | 6.22615e+08 |                 4.6 |                  2.6 |
-|   2015 |                     229 |   8.14506e+06 | 2.03585e+07 | 4.39493e+07 | 6.22615e+08 |                 6.1 |                  3.1 |
-|   2020 |                     254 |   8.14506e+06 | 2.03585e+07 | 4.39493e+07 | 6.22615e+08 |                 6.7 |                  3.5 |
-|   2026 |                     278 |   6.72452e+06 | 2.00669e+07 | 4.39493e+07 | 6.22615e+08 |                 6.8 |                  4.3 |
+|   1980 |                      23 |   1.02955e+07 | 1.39838e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
+|   1990 |                      60 |   8.14506e+06 | 1.39838e+07 | 2.76394e+07 | 2.3606e+08  |                 1.7 |                  1.7 |
+|   2000 |                     126 |   8.14506e+06 | 1.39838e+07 | 4.26828e+07 | 6.22615e+08 |                 5.6 |                  2.4 |
+|   2005 |                     160 |   8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 5   |                  3.1 |
+|   2010 |                     201 |   8.14506e+06 | 1.53809e+07 | 4.39493e+07 | 6.22615e+08 |                 4.5 |                  2.5 |
+|   2015 |                     231 |   8.14506e+06 | 2.03585e+07 | 4.39493e+07 | 6.22615e+08 |                 6.1 |                  3   |
+|   2020 |                     258 |   8.14506e+06 | 2.03585e+07 | 4.39493e+07 | 6.22615e+08 |                 6.6 |                  3.5 |
+|   2026 |                     282 |   6.41049e+06 | 1.91611e+07 | 4.39493e+07 | 6.22615e+08 |                 6.7 |                  4.3 |
 
 ### Top 15 Steepest Matrix Escalations
 
@@ -111,14 +111,14 @@ Across **507 dated matrix rule regimes** spanning **286 matrix games** (strictly
 | ar_quini_6         | AR     | Argentina                     | Americas | Quini 6                                            |           4 |         1988 |                 2000 | 6/30             | 6/46            |         593775 |       9366819 |            15.775 |              1.198 | expanded_harder |
 | nz_lotto_powerball | NZ     | New Zealand                   | Oceania  | Lotto NZ & Powerball                               |           4 |         1987 |                 2026 | 6/40             | 6/40+1/14       |        3838380 |      53737320 |            14     |              1.146 | expanded_harder |
 | us_ma_megabucks    | US     | United States                 | Americas | Massachusetts Megabucks                            |           5 |         1982 |                 2023 | 6/30             | 6/44            |         593775 |       7059052 |            11.888 |              1.075 | expanded_harder |
-| pe_la_tinka        | PE     | Peru                          | Americas | La Tinka                                           |           6 |         1994 |                 2026 | 6/36             | 6/53            |        1947792 |      22957480 |            11.786 |              1.071 | expanded_harder |
+| pe_la_tinka        | PE     | Peru                          | Americas | La Tinka                                           |           9 |         1994 |                 2026 | 6/36             | 6/53            |        1947792 |      22957480 |            11.786 |              1.071 | expanded_harder |
 | de_lotto_6aus49    | DE     | Germany                       | Europe   | German Lotto 6aus49                                |           2 |         1955 |                 1991 | 6/49             | 6/49+1/10       |       13983816 |     139838160 |            10     |              1     | expanded_harder |
 | es_la_primitiva    | ES     | Spain                         | Europe   | La Primitiva                                       |           3 |         1985 |                 2012 | 6/49             | 6/49+2/49       |       13983816 |     139838160 |            10     |              1     | expanded_harder |
 | mx_melate          | MX     | Mexico                        | Americas | Melate                                             |           5 |         1984 |                 2007 | 6/39             | 6/56            |        3262623 |      32468436 |             9.952 |              0.998 | expanded_harder |
 | ch_swiss_lotto     | CH     | Switzerland                   | Europe   | Swiss Lotto                                        |           4 |         1970 |                 2013 | 6/40             | 6/42+1/6        |        3838380 |      31474716 |             8.2   |              0.914 | expanded_harder |
 | au_oz_lotto        | AU     | Australia                     | Oceania  | Oz Lotto                                           |           3 |         1994 |                 2022 | 6/45             | 7/47            |        8145060 |      62891499 |             7.721 |              0.888 | expanded_harder |
 | hk_mark_six        | HK     | Hong Kong SAR, China          | Asia     | Hong Kong Mark Six                                 |           6 |         1976 |                 2002 | 6/36             | 6/49            |        1947792 |      13983816 |             7.179 |              0.856 | expanded_harder |
-| us_fl_fantasy_5    | US     | United States                 | Americas | Florida Fantasy 5                                  |           2 |         1995 |                 2001 | 5/26             | 5/36            |          65780 |        376992 |             5.731 |              0.758 | expanded_harder |
+| is_lotto           | IS     | Iceland                       | Europe   | Iceland Lottó (Íslensk Getspá)                     |           5 |         1986 |                 2025 | 5/32             | 5/45            |         201376 |       1221759 |             6.067 |              0.783 | expanded_harder |
 | us_mega_millions   | US     | United States                 | Americas | Mega Millions                                      |           7 |         1996 |                 2025 | 5/50+1/25        | 5/70+1/24       |       52969000 |     290472336 |             5.484 |              0.739 | expanded_harder |
 | us_powerball       | US     | United States                 | Americas | Powerball                                          |           7 |         1992 |                 2015 | 5/45+1/45        | 5/69+1/26       |       54979155 |     292201338 |             5.315 |              0.725 | expanded_harder |
 | eu_vikinglotto     | INTL   | Supranational / Multi-Country | Global   | Vikinglotto                                        |           4 |         1993 |                 2021 | 6/48             | 6/48+1/5        |       12271512 |      61357560 |             5     |              0.699 | expanded_harder |

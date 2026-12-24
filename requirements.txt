@@ -1,4 +1,4 @@
-# Pinned Python 3.12 runtime dependencies for Lottery Atlas v1.0.0
+# Pinned Python 3.12 runtime dependencies for Lotteries of the World v2.0.0
 # Tested with Python 3.12.14 on macOS (arm64)
 anyio==4.16.0
 beautifulsoup4==4.15.0

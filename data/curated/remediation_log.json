@@ -1,7 +1,7 @@
 {
   "mode": "local_full",
   "remediated_sources_manifest": {
-    "entries_reclassified": 1163,
+    "entries_reclassified": 1375,
     "sha256_tier_conflicts_resolved": 3
   },
   "countries_added_jg_aggregate": true,
@@ -25,8 +25,8 @@
     "br_caixa_2024_gross_rtp_audited_pdf": true
   },
   "remediated_draws": {
-    "initial_rows": 3215382,
-    "final_rows": 3209274,
+    "initial_rows": 3623774,
+    "final_rows": 3617666,
     "za_daily_lotto_plus_phantom_deleted": 204,
     "us_ga_cash_4_night_phantom_deleted": 5885,
     "us_lotto_america_tue_phantom_deleted": 1,
@@ -55,22 +55,22 @@
     "selective_positive_only_era_rows_flagged": 561,
     "ar_loto_plus_truncated_bonus_cleared": 252,
     "sorted_drawn_order_cleared": 3522,
-    "shared_secondary_draws_flagged": 15824
+    "shared_secondary_draws_flagged": 37099
   },
   "remediated_games_and_regimes": {
     "added_gb_premium_bonds": true,
     "regimes_split": 15,
     "new_regimes_created": 16,
-    "invented_1995_dates_nulled": 84
+    "invented_1995_dates_nulled": 82
   },
   "zenodo_core_filter": {
-    "input_draws_before_core_postcheck": 3209274,
+    "input_draws_before_core_postcheck": 3617666,
     "zenodo_core_draws": 681054,
     "canada_hf_restricted_rows_dropped": 7222,
     "zenodo_core_games": 118,
     "zenodo_core_jurisdictions": 17,
     "excluded_source_ids_catalogued": 761,
-    "excluded_source_ids_with_draws_in_input": 478
+    "excluded_source_ids_with_draws_in_input": 417
   },
   "remediated_timeline": {
     "operator_fks_resolved": 0,
@@ -110,8 +110,8 @@
     "eu_eurojackpot_2017_tickets_fixed_to_2": 1,
     "jackpot_records_reconciliation_breakdown": {
       "matched": 129,
-      "draw_present_winner_count_unreported": 34,
-      "draw_not_in_build": 19,
+      "draw_present_winner_count_unreported": 39,
+      "draw_not_in_build": 14,
       "scope_or_tier_difference": 10
     }
   },

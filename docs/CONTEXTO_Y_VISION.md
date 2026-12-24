@@ -24,5 +24,5 @@ La pregunta inicial era si hacía falta un mapa o una metáfora mejor. La respue
 
 ## 3. Estado
 
-- **Fase 1, datos:** recolección, trazabilidad, unificación en DuckDB/Parquet/CSV y análisis. Versión 1.0.0 publicada en Zenodo (DOI 10.5281/zenodo.25602276).
+- **Fase 1, datos:** recolección, trazabilidad, unificación en DuckDB/Parquet/CSV y análisis. Versión 1.0.0 en Zenodo (DOI 10.5281/zenodo.25602276) y versión 2.0.0, con los sorteos de la web y las fuentes de condiciones dudosas citadas y aparte (DOI 10.5281/zenodo.25611722).
 - **Fase 2, web:** publicada en https://aleetreny.github.io/lotteries-of-the-world/ con GitHub Pages. En el móvil funciona como una aplicación.

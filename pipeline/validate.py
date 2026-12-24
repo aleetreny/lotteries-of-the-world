@@ -1,4 +1,4 @@
-"""Fail-loud comprehensive integrity, provenance, and Zenodo-readiness validator for Lottery Atlas v1.0.
+"""Fail-loud comprehensive integrity, provenance, and Zenodo-readiness validator for Lotteries of the World v2.0.
 
 Zero silent exemptions: checks PKs, EVERY FK across all 24 tables, regime bounds, duplicate-session
 anomalies, implausible zero-winner runs, disk-vs-manifest bijection (when `data/raw` is present),
@@ -228,7 +228,7 @@ def run_validation(
     n_dup_main_balls = con.execute("""
         SELECT COUNT(*) FROM draws d JOIN games g USING (game_id)
         WHERE g.mechanic_family NOT IN ('digits_draw', 'passive_raffle_ticket')
-          AND d.game_id NOT IN ('mx_gana_gato')
+          AND d.game_id NOT IN ('mx_gana_gato', 'us_in_daily_millions')  -- Daily Millions: tres colores, el mismo número puede salir en dos
           AND d.main_numbers <> ''
           AND try_cast(d.main_numbers AS INT[]) IS NOT NULL
           AND len(list_distinct(try_cast(d.main_numbers AS INT[]))) <> len(try_cast(d.main_numbers AS INT[]))
@@ -707,7 +707,7 @@ def run_validation(
 
         if mode_label == "local_full":
             for root, dirs, fs in os.walk(DATA_RAW):
-                # Scope raw manifest bijection to Lottery Atlas collector directories (agent_*) and top-level data/raw/ files,
+                # Scope raw manifest bijection to Lotteries of the World collector directories (agent_*) and top-level data/raw/ files,
                 # ignoring unrelated sibling workspace subprojects outside the collector namespace.
                 if Path(root) == DATA_RAW:
                     dirs[:] = [d for d in dirs if d.startswith("agent_")]
@@ -760,7 +760,7 @@ def run_validation(
         out_path = report_path or (REPO_ROOT / "research" / "DATA_COMPLETENESS_AUDIT.md")
         status_str = "PASS (0 hard failures)" if not failures else f"FAIL ({len(failures)} hard failures)"
         lines = [
-            f"# Lottery Atlas v1.0 — Data Completeness, Integrity & Zenodo Readiness Audit (`{mode_label}`)",
+            f"# Lotteries of the World v2.0 — Data Completeness, Integrity & Zenodo Readiness Audit (`{mode_label}`)",
             "",
             f"**Validation Gate Status:** **`{status_str}`**",
             "",
@@ -821,7 +821,7 @@ def run_validation(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fail-loud integrity validator for Lottery Atlas.")
+    parser = argparse.ArgumentParser(description="Fail-loud integrity validator for Lotteries of the World.")
     parser.add_argument("--db", type=Path, default=DATA_DB / "lottery_atlas.duckdb")
     parser.add_argument("--mode", choices=["local_full", "zenodo_core"], default="local_full")
     parser.add_argument("--skip-raw-check", action="store_true")
