@@ -44,7 +44,7 @@ Hecho por [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481), Unive
 ## Los datos, según dónde los mires
 
 - **Zenodo** guarda la versión para citar y reutilizar: la base completa con los 681.054 sorteos de 118 juegos que se pueden redistribuir sin reservas.
-- **La web** enseña cuentas hechas con los 3.033.346 sorteos y lista 1.686.886 uno a uno. Los demás vienen de fuentes que prohíben volver a publicar sus resultados: esos juegos muestran sus estadísticas y un enlace a la fuente.
+- **La web** enseña cuentas hechas con los 3.033.346 sorteos y lista 1.932.659 uno a uno. Los demás vienen de fuentes que prohíben volver a publicar sus resultados: esos juegos muestran sus estadísticas y un enlace a la fuente.
 - **[`data/curated/`](data/curated)** tiene las tablas en CSV, sin los sorteos uno a uno.
 
 Las tablas, las comprobaciones y los límites están en la [guía de los datos](docs/DATASET.md), el [libro de códigos](docs/CODEBOOK.md) y la [ficha de los datos](docs/DATACARD.md), en inglés.
