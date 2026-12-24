@@ -3,14 +3,22 @@
 This repository contains two distinct categories of material released under
 complementary open licenses:
 
-1. **Software and Pipeline Code** (all files under `pipeline/`, including data
-   collectors, transformation scripts, validators, statistical analysis code, and
-   documentation generators): licensed under the **MIT License** (below).
-2. **Curated Dataset, Schema, Codebook, and Original Analytical Documentation**
-   (files under `data/curated/`, `data/db/`, `docs/`, and `research/` in the
-   Zenodo Core v1.0.0 release): licensed under **Creative Commons Attribution
-   4.0 International (CC BY 4.0)** (below), subject to third-party source
-   attributions documented in `docs/THIRD_PARTY_NOTICES.md`.
+1. **Software and Pipeline Code** (all Python scripts `*.py` under `pipeline/`,
+   including data collectors, transformation scripts, validators, statistical
+   analysis code, and documentation generators, plus `requirements.txt`):
+   licensed under the **MIT License** (below).
+2. **Original Curated Dataset Compilation, Staged Inputs, Audit Metadata,
+   Schema, Codebook, and Analytical Documentation** (files under
+   `data/curated/`, `data/staged/`, `data/db/`, `docs/`, `research/`,
+   `pipeline/collectors/agent_w5_rights_and_official_supplements/*.json`,
+   `README.md`, `CITATION.cff`, and `.zenodo.json` in the Zenodo Core v1.0.0
+   release): our original compilation, relational schema, derived analytics,
+   and authored prose are licensed under **Creative Commons Attribution 4.0
+   International (CC BY 4.0)** (below), subject to third-party source
+   attributions and upstream license/public-facts notices documented in
+   `docs/THIRD_PARTY_NOTICES.md`. We do not assert copyright over or sublicense
+   underlying official winning-number facts (`public_facts_only`) or third-party
+   upstream open-licensed works.
 
 Raw third-party archives (`data/raw/`) and restricted/unverified third-party
 draw mirrors are **excluded** from the CC BY 4.0 Zenodo Core deposit and listed

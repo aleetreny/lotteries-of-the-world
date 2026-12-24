@@ -38,6 +38,7 @@ from pipeline.transform.remediation import (
     CANADA_HF_RESTRICTED_DATE_END,
     CANADA_HF_RESTRICTED_DATE_START,
     CANADA_HF_RESTRICTED_GAMES,
+    CANADA_HF_RESTRICTED_UPSTREAM_FEEDS,
     UNIFIED_COUNTRY_SCOPE,
     classify_sources_for_zenodo_core,
     filter_for_zenodo_core,
@@ -741,11 +742,25 @@ def build_draws(
             df.loc[df[col].str.lower().isin({"nan", "none", "null"}), col] = ""
 
         # R01 + R02 + C02 CRITICAL GUARD: In zenodo_core mode, physically drop ALL non-Core source_ids,
-        # the 76 Canadian HF LotteryExtreme/LotteryGuru rows, AND the 4,607 MegaDice lottonumbers rows BEFORE any coalescing!
+        # the 76 Canadian HF LotteryExtreme/LotteryGuru rows, the 4,607 MegaDice lottonumbers rows,
+        # AND the 2,539 ca_ontario_49/ca_lottario upstream_feed=lottonumbers rows BEFORE any coalescing!
         if mode == "zenodo_core":
             if allowed_draw_sids is not None:
                 df = df[df["source_id"].isin(allowed_draw_sids)]
             if not df.empty:
+                def _is_bad_uf(el: Any) -> bool:
+                    s = str(el or "").strip()
+                    if not s or "upstream_feed" not in s:
+                        return False
+                    try:
+                        obj = json.loads(s)
+                        if isinstance(obj, dict):
+                            uf = str(obj.get("upstream_feed") or "").strip().lower()
+                            return any(bad in uf for bad in CANADA_HF_RESTRICTED_UPSTREAM_FEEDS)
+                    except Exception:
+                        pass
+                    return False
+
                 m_ca_bad = (
                     (
                         df["game_id"].isin(CANADA_HF_RESTRICTED_GAMES)
@@ -756,6 +771,7 @@ def build_draws(
                         (df["game_id"] == CANADA_HF_MEGADICE_GAME)
                         & (df["draw_date"] <= CANADA_HF_MEGADICE_LOTTONUMBERS_MAX_DATE)
                     )
+                    | df["extra_label"].map(_is_bad_uf)
                 )
                 if m_ca_bad.any():
                     ca_hf_dropped += int(m_ca_bad.sum())
@@ -1406,6 +1422,36 @@ def build_all(mode: str = "local_full", out_dir: Path | None = None, staged_root
             })
     if prov_rows:
         pd.DataFrame(prov_rows).to_csv(curated_dir / "provenance_granularity_index.csv", index=False)
+
+    # Emit verifiable field-level donor evidence ledger (X01: reproducible byte-for-byte in clean-room rebuild!)
+    sup_ev_rows: list[dict[str, Any]] = []
+    if not draws.empty and "supplemental_source_ids" in draws.columns:
+        sub_sup = draws[draws["supplemental_source_ids"].fillna("").astype(str).str.strip() != ""]
+        for _, dr in sub_sup.iterrows():
+            try:
+                dmap = json.loads(str(dr["supplemental_source_ids"]))
+            except Exception:
+                continue
+            if isinstance(dmap, dict):
+                for col_k in sorted(dmap.keys()):
+                    val_k = dr.get(col_k, "")
+                    sup_ev_rows.append({
+                        "draw_id": str(dr["draw_id"]),
+                        "game_id": str(dr["game_id"]),
+                        "draw_date": str(dr["draw_date"]),
+                        "primary_source_id": str(dr["source_id"]),
+                        "field_name": str(col_k),
+                        "donor_source_id": str(dmap[col_k]),
+                        "donated_value": "" if pd.isna(val_k) else str(val_k),
+                        "jackpot_currency": str(dr.get("jackpot_currency") or ""),
+                    })
+    sup_ev_df = pd.DataFrame(
+        sup_ev_rows,
+        columns=["draw_id", "game_id", "draw_date", "primary_source_id", "field_name", "donor_source_id", "donated_value", "jackpot_currency"],
+    )
+    if not sup_ev_df.empty:
+        sup_ev_df = sup_ev_df.sort_values(["draw_id", "field_name"]).reset_index(drop=True)
+    sup_ev_df.to_csv(curated_dir / "supplemental_donor_evidence.csv", index=False)
 
     # Save audit remediation log & Zenodo exclusion ledger
     log_path = curated_dir / "remediation_log.json"

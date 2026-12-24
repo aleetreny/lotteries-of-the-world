@@ -306,7 +306,7 @@ def build_new_hardware_rows() -> list[dict[str, Any]]:
             "Calibrated balls (1989-2016) -> N/A Digital RNG (Feb 2016+)", None, None, 2016,
             "Deloitte, GLI & Régie des alcools, des courses et des jeux (RACJ)",
             "closed_audit_draw_published_online",
-            "WAVE-4 DUAL-VERIFIED ANOMALY (3,653/3,653 exact directly vs official loteries.lotoquebec.com): Physical boulier era 1994-2013 (n=7,305) exhibited persistent mid-range excess (31-40 +5.6σ, 41-50 +4.7σ; #65 -5.0σ; p=2.00e-11; split-half r=+0.573). Normalized in 2014-2016Feb (p=0.654) and remained textbook uniform (p=0.377) after Loto-Québec retired physical bouliers permanently for certified RNG in February 2016.",
+            "WAVE-4 SAMPLED DUAL-VERIFIED ANOMALY (2,923/7,305 in-window 1994-2013 across 8 sampled years + 730 in 2015/2018 = 3,653/3,653 exact vs official loteries.lotoquebec.com): Physical boulier era 1994-2013 (n=7,305) exhibited persistent mid-range excess (31-40 +5.6σ, 41-50 +4.7σ; #65 -5.0σ; p=2.00e-11; split-half r=+0.573). Normalized in 2014-2016Feb (p=0.654) and remained textbook uniform (p=0.377) after Loto-Québec retired physical bouliers permanently for certified RNG in February 2016.",
             "https://loteries.lotoquebec.com/|https://www.tvanouvelles.ca/",
         ),
         row(

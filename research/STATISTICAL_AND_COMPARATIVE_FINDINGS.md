@@ -15,7 +15,7 @@ Every game (including passive-raffle ending digits `terminaciones`) is strictly 
 - **Main BH-FDR ($q < 0.05$):** **13/760** (`ca_ontario_daily_keno_r01`, `lt_jega_r01`, `lv_keno_r01`, `ci_loto_bonheur_5_90_r01`, `cn_dlt_r01`, `ua_keno_r01`, `ca_quebec_banco_r01`, `au_super_66_r01`, `us_az_fantasy_5_r01`, `br_lotofacil_r01`, `nl_lotto_r02`, `tw_4_star_r01`, `de_spiel_77_r01`).
 - **Independent bonus-ball drums tested:** **113** regimes → **5** nominal $p < 0.05$, **0/113 rejecting after BH-FDR ($q < 0.05$)** (following quarantine of the truncated Argentina `w3a_ar_loto_plus` regex field).
 - **Sum-of-balls hypergeometric mean test:** **72/733** nominal $p < 0.05$, **3/733 surviving BH-FDR ($q < 0.05$)** (disclosed in full below).
-- **Temporal independence (Lag-1 repeat test on transformed arrays):** **26/577** nominal $p < 0.05$ (4.5%), **0/577 surviving BH-FDR ($q < 0.05$)**.
+- **Temporal independence (Lag-1 repeat test on transformed arrays):** **25/567** nominal $p < 0.05$ (4.4%), **0/567 surviving BH-FDR ($q < 0.05$)**.
 
 ### Top 18 Lowest Main-Uniformity $p$-Values
 
@@ -215,8 +215,8 @@ Umbrella aggregate entities are excluded (`is_aggregate_entity = FALSE`), Gross 
 |:----------------------|--------------:|
 | tax_free              |            82 |
 | flat_withholding      |            46 |
-| threshold_withholding |            41 |
 | not_applicable        |            41 |
+| threshold_withholding |            41 |
 | progressive_income    |             9 |
 | mixed                 |             4 |
 

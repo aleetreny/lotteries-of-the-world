@@ -283,6 +283,23 @@ def run_validation(
     if n_same_pool_overlap > 0:
         failures.append(f"Same-pool bonus overlaps main numbers: {n_same_pool_overlap}")
 
+    # M08: Homogeneous multi-ball bonus drum without-replacement uniqueness guard (e.g. EuroMillions 2/12, EuroJackpot 2/12;
+    #      excludes the 6 documented heterogeneous two-drum games whose bonus_numbers concatenate 2 independent drums:
+    #      Spanish complementario+reintegro [es_la_primitiva, es_bonoloto, es_el_gordo_primitiva], es_lototurf [horse+reintegro],
+    #      it_superenalotto [Jolly+SuperStar separate 1-90 drums], and do_leidsa_loto_mas [Loto Mas + Super Mas separate drums])
+    n_dup_bonus = con.execute("""
+        SELECT COUNT(*) FROM draws d JOIN game_rule_regimes r USING (game_id, regime_id)
+        WHERE r.bonus_pick_m >= 2
+          AND d.game_id NOT IN (
+              'es_la_primitiva', 'es_bonoloto', 'es_el_gordo_primitiva',
+              'es_lototurf', 'it_superenalotto', 'do_leidsa_loto_mas'
+          )
+          AND d.bonus_numbers <> '' AND d.bonus_numbers <> '[]'
+          AND len(list_distinct(try_cast(d.bonus_numbers AS INT[]))) <> len(try_cast(d.bonus_numbers AS INT[]))
+    """).fetchone()[0]
+    if n_dup_bonus > 0:
+        failures.append(f"Duplicate bonus balls in homogeneous multi-ball bonus drum: {n_dup_bonus}")
+
     # 4. Phantom draw & calendar guards (C1 / C02 / C17 / R05)
     n_za_dlp_post = con.execute("SELECT COUNT(*) FROM draws WHERE game_id='za_daily_lotto_plus' AND draw_date >= '2026-06-01'").fetchone()[0]
     if n_za_dlp_post > 0:
@@ -365,7 +382,7 @@ def run_validation(
         "e6b557c47cd0f24afff08a4f675bf9cd08494a7e865e315f36ca384a2bd37573",
     }
     _WINNER_AGE_PII_RE = re.compile(
-        r"\b\d{1,2}[- ]year[- ]old\s+(?:rural|farmer|winner|player|man|woman|bought|won|ticket)",
+        r"\b(?:[1-9]|[1-9]\d)[- ]year[- ]old\b(?!\s+(?:lottery|lotto|tradition|history|institution|game|ban|monopoly|edict|record|draw|system|law|charter|agency|operator|archive|building|hospital|university|ticket|series|prize|fund|run|streak|drought|cap|machine|drum|wheel|edition|celebration|anniversary|concession|act|statute|company|brand|club|organization|foundation|raffle|sweepstake|heritage))",
         re.I,
     )
 
@@ -389,14 +406,20 @@ def run_validation(
     n_priv_names = _count_pii_rows(con.execute("SELECT winner_location, notes FROM jackpot_records").fetchall())
     n_priv_dossier = _count_pii_rows(con.execute("SELECT case_id, title, headline_stat, narrative_summary FROM famous_cases_dossier").fetchall())
     n_priv_tl = _count_pii_rows(con.execute("SELECT event_id, title, description FROM historical_timeline").fetchall())
-    if n_priv_names + n_priv_dossier + n_priv_tl > 0:
-        failures.append(f"Private individual winner names/ages still present (jackpot_records={n_priv_names}, dossier={n_priv_dossier}, timeline={n_priv_tl})")
+    n_priv_unc = _count_pii_rows(con.execute("SELECT unclaimed_id, jurisdiction_name, notes FROM unclaimed_prizes_and_payout_rules").fetchall())
+    n_priv_cult = _count_pii_rows(con.execute("SELECT tradition_id, tradition_name, numerology_or_ritual_details, participation_notes FROM cultural_traditions_catalog").fetchall())
+    if n_priv_names + n_priv_dossier + n_priv_tl + n_priv_unc + n_priv_cult > 0:
+        failures.append(
+            f"Private individual winner names/ages still present "
+            f"(jackpot_records={n_priv_names}, dossier={n_priv_dossier}, timeline={n_priv_tl}, unclaimed={n_priv_unc}, cultural={n_priv_cult})"
+        )
 
-    # M07: Validate every field-level donor in draws.supplemental_source_ids exists in sources_manifest (and is Core-eligible in zenodo_core!)
+    # M07 + X01: Strict field-level donor & currency validation for draws.supplemental_source_ids!
+    import csv as _csv_mod
     import json as _json
-    _manifest_core_map = {
-        r[0]: bool(r[1])
-        for r in con.execute("SELECT source_id, zenodo_core_included FROM sources_manifest").fetchall()
+    _manifest_meta = {
+        r[0]: (bool(r[1]), str(r[2] or ""))
+        for r in con.execute("SELECT source_id, zenodo_core_included, zenodo_core_disposition FROM sources_manifest").fetchall()
     }
     n_bad_sup_donors = 0
     for (sup_txt,) in con.execute("SELECT DISTINCT supplemental_source_ids FROM draws WHERE supplemental_source_ids IS NOT NULL AND supplemental_source_ids <> ''").fetchall():
@@ -409,10 +432,83 @@ def run_validation(
             n_bad_sup_donors += 1
             continue
         for _col_k, donor_sid in dmap.items():
-            if donor_sid not in _manifest_core_map or (mode_label == "zenodo_core" and not _manifest_core_map[donor_sid]):
+            if donor_sid not in _manifest_meta:
                 n_bad_sup_donors += 1
+                continue
+            inc_flag, disp_str = _manifest_meta[donor_sid]
+            if mode_label == "zenodo_core":
+                # Donor MUST be an actual draw-bearing Core-eligible source (rejects pointer_only_reference like worldbank_countries!)
+                if not inc_flag or disp_str != "included_in_zenodo_core_draws":
+                    n_bad_sup_donors += 1
     if n_bad_sup_donors > 0:
-        failures.append(f"Invalid or non-Core donor source_ids in draws.supplemental_source_ids: {n_bad_sup_donors}")
+        failures.append(f"Invalid, non-Core, or non-draw donor source_ids in draws.supplemental_source_ids: {n_bad_sup_donors}")
+
+    # X01: Validate draws.jackpot_currency matches canonical game currency (allowing documented historical currency transitions:
+    #      Eurozone 1999-2002 cash changeover, Slovakia SKK->EUR 2009-01-01, Bulgaria BGN->EUR 2026-01-01, Mexico MXP->MXN 1993-01-01)
+    _pre_euro = ("FIM", "DEM", "ESP", "FRF", "ITL", "PTE", "ATS", "BEF", "NLG", "IEP", "GRD", "LUF")
+    _pre_euro_sql = ", ".join(f"'{c}'" for c in _pre_euro)
+    n_bad_jp_curr = con.execute(f"""
+        SELECT COUNT(*) FROM draws d JOIN games g USING (game_id)
+        WHERE d.jackpot_currency <> '' AND g.ticket_price_currency <> ''
+          AND d.jackpot_currency <> g.ticket_price_currency
+          AND NOT (g.ticket_price_currency = 'EUR' AND d.draw_date < '2002-03-01' AND d.jackpot_currency IN ({_pre_euro_sql}))
+          AND NOT (g.ticket_price_currency = 'EUR' AND d.draw_date < '2009-01-01' AND d.jackpot_currency = 'SKK')
+          AND NOT (g.ticket_price_currency = 'BGN' AND d.draw_date >= '2026-01-01' AND d.jackpot_currency = 'EUR')
+          AND NOT (g.ticket_price_currency = 'MXN' AND d.draw_date < '1993-01-01' AND d.jackpot_currency = 'MXP')
+    """).fetchone()[0]
+    if n_bad_jp_curr > 0:
+        failures.append(f"draws.jackpot_currency disagrees with canonical game currency: {n_bad_jp_curr}")
+
+    # X01: Cross-check draws.supplemental_source_ids against canonical donor evidence ledger & Core staged draws.parquet when present
+    if mode_label == "zenodo_core":
+        ev_csv_p = db_path.parent.parent / "curated" / "supplemental_donor_evidence.csv"
+        if not ev_csv_p.exists():
+            ev_csv_p = REPO_ROOT / "data" / "curated" / "supplemental_donor_evidence.csv"
+        if ev_csv_p.exists():
+            ev_by_did: dict[str, list[dict[str, str]]] = {}
+            with ev_csv_p.open("r", encoding="utf-8", newline="") as _efh:
+                for _er in _csv_mod.DictReader(_efh):
+                    ev_by_did.setdefault(_er["draw_id"], []).append(_er)
+            if ev_by_did:
+                did_list = sorted(ev_by_did.keys())
+                db_ev_rows = con.execute(
+                    "SELECT draw_id, source_id, jackpot_local, jackpot_currency, supplemental_source_ids FROM draws WHERE draw_id IN (SELECT UNNEST(?))",
+                    [did_list],
+                ).fetchall()
+                db_ev_map = {r[0]: r for r in db_ev_rows}
+                n_ev_mismatch = 0
+                for did_k, expected_items in ev_by_did.items():
+                    if did_k not in db_ev_map:
+                        n_ev_mismatch += 1
+                        continue
+                    _, db_sid, db_jpl, db_jpc, db_sup = db_ev_map[did_k]
+                    try:
+                        sup_obj = _json.loads(db_sup) if db_sup else {}
+                    except Exception:
+                        n_ev_mismatch += 1
+                        continue
+                    for item in expected_items:
+                        fk = item["field_name"]
+                        if db_sid != item["primary_source_id"] or sup_obj.get(fk) != item["donor_source_id"]:
+                            n_ev_mismatch += 1
+                        elif fk == "jackpot_currency" and str(db_jpc or "") != item["donated_value"]:
+                            n_ev_mismatch += 1
+                        elif fk == "jackpot_local" and (db_jpl is None or abs(float(db_jpl) - float(item["donated_value"])) > 1e-4):
+                            n_ev_mismatch += 1
+                if n_ev_mismatch > 0:
+                    failures.append(f"draws.supplemental_source_ids diverges from supplemental_donor_evidence.csv: {n_ev_mismatch}")
+        staged_core_pq = db_path.parent.parent / "staged" / "zenodo_core_draws" / "draws.parquet"
+        if not staged_core_pq.exists():
+            staged_core_pq = REPO_ROOT / "data" / "staged" / "zenodo_core_draws" / "draws.parquet"
+        if staged_core_pq.exists():
+            n_sup_drift = con.execute(f"""
+                SELECT COUNT(*) FROM read_parquet('{staged_core_pq.as_posix()}') s
+                LEFT JOIN draws d USING (draw_id)
+                WHERE COALESCE(s.supplemental_source_ids, '') <> ''
+                  AND (d.draw_id IS NULL OR COALESCE(d.supplemental_source_ids, '') <> COALESCE(s.supplemental_source_ids, ''))
+            """).fetchone()[0]
+            if n_sup_drift > 0:
+                failures.append(f"draws.supplemental_source_ids diverges from shipped Core staged draws.parquet: {n_sup_drift}")
 
     # 10. Zenodo Core legal compliance check when validating zenodo_core mode (R01-R04, C01-C03, M08)!
     if mode_label == "zenodo_core":
@@ -469,18 +565,25 @@ def run_validation(
                OR m.url LIKE '%api.lotterywest.wa.gov.au%'
                OR m.url LIKE '%statics.win2day.at%'
                OR m.url LIKE '%baloto.com%'
+               OR m.url LIKE '%westlotto.de%'
+               OR m.url LIKE '%lottojordan.com%'
+               OR m.url LIKE '%brightstarlottery.it%'
+               OR m.url LIKE '%wordpresswebapi.azurewebsites.net%'
                OR m.url LIKE '%datos.gov.co%'
                OR m.zenodo_tier IN ('needs_review', 'open_odbl', 'open_cc_by_sa')
         """).fetchone()[0]
         if n_bad_core_draws > 0:
             failures.append(f"Restricted/excluded draws leaked into zenodo_core: {n_bad_core_draws}")
 
-        # R02 + C02: Zero Canada HF LotteryExtreme/LotteryGuru (76) OR MegaDice lottonumbers (4,607) rows in zenodo_core
+        # R02 + C02: Zero Canada HF LotteryExtreme/LotteryGuru (76), MegaDice lottonumbers (4,607),
+        #            OR Ontario 49 / Lottario upstream_feed=lottonumbers (2,539) rows in zenodo_core
         n_ca_hf_bad = con.execute("""
             SELECT COUNT(*) FROM draws
             WHERE (game_id IN ('ca_western_extra','ca_western_pick_2','ca_western_pick_3','ca_western_pick_4')
                    AND draw_date BETWEEN '2026-11-30' AND '2026-12-18')
                OR (game_id = 'ca_ontario_megadice' AND draw_date <= '2026-07-03')
+               OR lower(COALESCE(json_extract_string(try_cast(extra_label AS JSON), '$.upstream_feed'), ''))
+                  IN ('lottonumbers', 'lotteryextreme', 'lotteryguru', 'allusalottery')
         """).fetchone()[0]
         if n_ca_hf_bad > 0:
             failures.append(f"Canada HF third-party-mirror rows (LotteryExtreme/LotteryGuru/lottonumbers) leaked into zenodo_core: {n_ca_hf_bad}")
@@ -602,7 +705,11 @@ def run_validation(
             failures.append(f"Registered raw files failing SHA-256 check: {sha_mismatch}")
 
         if mode_label == "local_full":
-            for root, _, fs in os.walk(DATA_RAW):
+            for root, dirs, fs in os.walk(DATA_RAW):
+                # Scope raw manifest bijection to Lottery Atlas collector directories (agent_*) and top-level data/raw/ files,
+                # ignoring unrelated sibling workspace subprojects outside the collector namespace.
+                if Path(root) == DATA_RAW:
+                    dirs[:] = [d for d in dirs if d.startswith("agent_")]
                 for fn in fs:
                     if fn == ".DS_Store":
                         continue

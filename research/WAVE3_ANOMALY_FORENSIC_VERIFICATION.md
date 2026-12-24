@@ -114,7 +114,7 @@ Comparing LONACI's five `Digital`-named slots (`json_extract_string(extra_label,
 | **Control 1a-legacy (Wave-3 script, excl. 1,602 date+game overlaps)** | 7,511 | WIN (5/90) | — | **$0.760$** | — | — |
 | **Control 1b: LONACI Classic Physical (All `2020–2026`)** | 9,113 | WIN (5/90) | 92.62 | **$0.375$** | **8.91%** | $+0.15$ |
 | **Control 2: LONACI Digital Inaugural Year (`2022`)** | 764 | WIN (5/90) / ALL-10 | 79.8 (WIN) | **$0.747$ (WIN) / $0.378$ (ALL-10)** | **8.61%** | $-0.85$ |
-| **Control 3: Ghana NLA 5/90 Physical (9 games)** (`2015–2026`) | 5,457 | WIN (5/90) | 96.87 | **$0.267$** | **8.80%** | $-0.50$ |
+| **Control 3: Ghana NLA 5/90 Physical (9 games)** (`2015–2026`; historical pre-M05 full count `5,457` → $p=0.2666$; canonical primary-only `5,449` after isolating 8 duplicate-draw-number pairs → $p=0.2828$) | 5,449 *(5,457 hist.)* | WIN (5/90) | 96.87 *(hist.)* | **$0.283$** *($0.267$ hist.)* | **8.80%** | $-0.50$ |
 | **LONACI Digital (`Jan 2023 – Dec 22, 2026`) — WIN only** | 5,412 | WIN (5/90) | **342.80** | **$1.84 \times 10^{-31}$** | 10.49% | — |
 | **LONACI Digital (`Jan 2023 – Dec 22, 2026`) — MACH only** | 5,412 | MACH (5/90) | **223.27** | **$1.60 \times 10^{-13}$** | 10.01% | — |
 | **LONACI Digital (`Jan 2023 – Dec 22, 2026`) — ALL-10 Combined** | 5,412 | WIN + MACH (10/90) | **469.97** | **$3.76 \times 10^{-53}$** | **10.25%** | **$+11.75$** *(indep. $+11.12$)* |

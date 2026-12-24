@@ -149,9 +149,10 @@ def main() -> None:
     if saved_excl_bytes is not None:
         (core_curated / "build_origin_excluded_draw_sources.csv").write_bytes(saved_excl_bytes)
 
-    # 3. Copy clean code (`pipeline/`), top-level metadata (`LICENSE`, `CITATION.cff`, `.zenodo.json`, `requirements.txt`),
+    # 3. Copy clean code (`pipeline/`), top-level metadata (`LICENSE`, `CITATION.cff`, `.zenodo.json`, `requirements.txt`;
+    #    omit internal AI-agent protocol `AGENTS.md` which references local Phase-2 `web/` not shipped in Zenodo Core!),
     #    docs (`docs/DATA_SCHEMA.md`), and cleaned literature + forensic markdown reports (excluding internal `AUDIT_*.md`!)
-    for fname in ["LICENSE", "CITATION.cff", ".zenodo.json", "requirements.txt", "AGENTS.md"]:
+    for fname in ["LICENSE", "CITATION.cff", ".zenodo.json", "requirements.txt"]:
         if (REPO_ROOT / fname).exists():
             shutil.copy2(REPO_ROOT / fname, PKG_DIR / fname)
 

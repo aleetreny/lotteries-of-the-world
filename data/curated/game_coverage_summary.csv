@@ -217,7 +217,7 @@ ua_loto_maxima,UA,Ukraine,Ukraine Loto Maxima (5/45),matrix_draw,mechanical_air_
 us_or_win_for_life,US,United States,Oregon Win for Life,annuity_matrix,digital_rng,2000,4,77,0,0,1353275,55.0,4045,4045.0,655.0,2001-02-19,2026-12-21,1
 us_co_lotto,US,United States,Colorado Lotto+,matrix_draw,mechanical_air_mix,1989,6,40,0,0,3838380,50.0,4037,4037.0,2706.0,1989-01-28,2026-12-21,2
 gb_thunderball,GB,United Kingdom,UK National Lottery Thunderball,matrix_plus_bonus,mechanical_air_mix,1999,5,39,1,14,8060598,52.0,4029,4029.0,1664.0,1999-06-12,2026-12-19,2
-ie_lotto,IE,Ireland,Irish Lotto,matrix_plus_bonus,mechanical_air_mix,1988,6,45,1,45,8145060,54.0,3942,3942.0,1467.0,1988-04-16,2026-12-21,6
+ie_lotto,IE,Ireland,Irish Lotto,matrix_plus_bonus,mechanical_air_mix,1988,6,45,1,45,8145060,52.15,3942,3942.0,1467.0,1988-04-16,2026-12-21,6
 us_mt_big_sky_bonus,US,United States,Montana Big Sky Bonus,matrix_plus_bonus,digital_rng,2016,4,31,1,16,503440,50.0,3913,3913.0,0.0,2016-04-03,2026-12-21,2
 us_ms_cash_3,US,United States,Mississippi Cash 3,digits_draw,digital_rng,2020,3,10,0,0,1000,50.0,3907,3907.0,0.0,2020-09-01,2026-12-21,1
 us_powerball,US,United States,Powerball,matrix_plus_bonus,mechanical_air_mix,1992,5,69,1,26,292201338,50.0,3897,3897.0,3897.0,1992-04-22,2026-12-21,7

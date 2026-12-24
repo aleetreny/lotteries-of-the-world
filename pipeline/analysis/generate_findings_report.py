@@ -271,13 +271,23 @@ def generate_report(
         "",
         sum_fdr_df.to_markdown(index=False) if not sum_fdr_df.empty else "_No sum-of-balls BH-FDR rejections in this build._",
         "",
-        "*(Note: single-source sum-of-balls rejections such as `it_lotto_ruote_r01` [1939–2005 historical manual-urn era] and `fi_lotto_r03` [1980–1986] require independent historical corroboration before physical interpretation.)*",
+        (
+            "*(Note: single-source sum-of-balls rejections such as `it_lotto_ruote_r01` [1939–2005 historical manual-urn era] and `fi_lotto_r03` [1980–1986] require independent historical corroboration before physical interpretation.)*"
+            if (not sum_fdr_df.empty and "it_lotto_ruote_r01" in set(sum_fdr_df["regime_id"]))
+            else "*(Note: single-source sum-of-balls rejections such as `fi_lotto_r03` [1980–1986] require independent historical corroboration before physical interpretation.)*"
+        ),
         "",
         "---",
         "",
         "## 2. Standout Empirical & Historical Cases",
         "",
     ] + dlt_section_lines
+
+    if not dlt_section_lines and eg_draws_all.empty and wheels_df.empty:
+        lines += [
+            "*(Note: The three historical multi-decade case-study archives—China `cn_dlt`, Spain `es_el_gordo_navidad`, and Italy `it_lotto_ruote`—originate from held-out local-only or prior-written-consent sources excluded from the Zenodo Core distribution under the rights audit [`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`]. Within Zenodo Core, the highest-signal verified empirical anomalies are Canada's `ca_ontario_daily_keno` and `ca_quebec_banco`, tabulated in Section 1 above and documented with full dual-source/sampled-window forensics in [`research/WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).)*",
+            "",
+        ]
 
     if not eg_draws_all.empty:
         tix = [str(x).strip() for x in eg_draws_all["ticket_number_str"] if str(x).strip().isdigit()]

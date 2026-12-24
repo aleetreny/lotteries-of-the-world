@@ -43,10 +43,10 @@ Prize-concentration coefficients computed across **92 eligible single-ticket gam
 | NZ     | nz_lotto_powerball    | Lotto NZ & Powerball | matrix_plus_bonus | exact_full_pool         |        53737320 |                 0.3911 |        0.8658 |           0.99948 |
 | US     | us_powerball          | Powerball            | matrix_plus_bonus | exact_full_pool         |       292201338 |                 4.0214 |        0.8383 |           0.9935  |
 | UY     | uy_5_de_oro           | 5 de Oro             | matrix_plus_bonus | exact_full_pool         |         1712304 |                 7.7472 |        0.83   |           0.98683 |
-| IE     | ie_lotto              | Irish Lotto          | matrix_plus_bonus | partial_rescaled_approx |         8145060 |                 3.937  |        0.8299 |           0.9933  |
 | CO     | co_baloto             | Baloto               | matrix_plus_bonus | exact_full_pool         |        15401568 |                 6.9533 |        0.8297 |           0.98816 |
 | HK     | hk_mark_six           | Hong Kong Mark Six   | matrix_plus_bonus | partial_rescaled_approx |        13983816 |                 1.8638 |        0.8292 |           0.99682 |
 | CA     | ca_lotto_649          | Lotto 6/49           | matrix_plus_bonus | exact_full_pool         |         5000000 |                15.1016 |        0.825  |           0.97357 |
+| RO     | ro_loto_6_49          | Romania Loto 6/49    | matrix_draw       | exact_full_pool         |        13983816 |                 1.8638 |        0.8139 |           0.99653 |
 
 ### By Evidence Tier & Mechanic Family (Median Gini & Hit Rate)
 

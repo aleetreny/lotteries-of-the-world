@@ -54,11 +54,11 @@
 
 | tier               |   n_sources |   core_included |    total_records |
 |:-------------------|------------:|----------------:|-----------------:|
-| needs_review       |         772 |               0 |      3.01646e+06 |
-| public_facts_only  |         601 |             564 | 588197           |
+| needs_review       |         787 |               0 |      3.12234e+06 |
+| public_facts_only  |         586 |             549 | 482319           |
 | open_cc_by_sa      |         225 |             222 |  66772           |
-| open_cc            |         194 |             194 | 223512           |
-| open_public_domain |         146 |             146 | 163958           |
+| open_cc            |         204 |             204 | 329299           |
+| open_public_domain |         136 |             136 |  58171           |
 | open_odbl          |           1 |               0 |    250           |
 
 ## 4. Top 50 Historical Draw Archives

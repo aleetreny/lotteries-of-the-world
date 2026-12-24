@@ -49,21 +49,30 @@ def _parse_draw_num_sort_key(val: Any) -> tuple[int, int, str]:
 
 
 _SESSION_MINUTES: dict[str, int] = {
-    "morning": 540, "am": 540, "early": 540, "early_bird": 540, "early bird": 540,
+    "early_bird": 495, "early bird": 495, "early": 495,
+    "morning": 540, "morning_buzz": 540, "morning buzz": 540, "am": 540,
     "breakfast": 540, "coffee": 540, "r": 540, "am_draw": 540, "1": 540,
-    "midday": 780, "day": 780, "noon": 780, "matinee": 780, "lunch": 780, "d": 780,
+    "brunch": 675,
+    "midday": 780, "day": 780, "noon": 780, "lunch": 780, "lunch_rush": 780, "lunch rush": 780, "midi": 780, "d": 780, "dia": 840,
+    "matinee": 855,
     "afternoon": 960, "drive": 960, "mid-afternoon": 960, "rush": 960,
-    "evening": 1140, "eve": 1140, "prime": 1140, "v": 1140, "pm": 1140,
-    "night": 1350, "late": 1350, "late_night": 1350, "late night": 1350, "after_hours": 1350, "midnight": 1410,
+    "clock_out": 1020, "clock out": 1020,
+    "supper_time": 1095, "suppertime": 1095, "supper": 1095,
+    "evening": 1140, "eve": 1140, "v": 1140, "pm": 1140,
+    "prime": 1200, "primetime": 1200, "prime_time": 1200, "prime time": 1200, "soir": 1200,
+    "noche": 1260,
+    "night": 1350, "late": 1350, "late_night": 1350, "late night": 1350, "after_hours": 1350,
+    "night_owl": 1395, "night owl": 1395,
+    "midnight": 1439,
 }
 
 
 def _parse_clock_minutes(s: str) -> int | None:
-    """Parse clock strings like '01:00 PM', '7:50pm', '10pm', '14:30' into minutes since midnight (0..1439)."""
+    """Parse clock strings like '01:00 PM', '7:50pm', '10pm', '14:30', '13:00:00' into minutes since midnight (0..1439)."""
     txt = str(s or "").strip().lower()
     if not txt:
         return None
-    m12 = re.match(r"^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$", txt)
+    m12 = re.match(r"^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(am|pm)$", txt)
     if m12:
         hr = int(m12.group(1))
         mn = int(m12.group(2) or 0)
@@ -73,7 +82,7 @@ def _parse_clock_minutes(s: str) -> int | None:
         if ap == "pm":
             hr += 12
         return hr * 60 + mn
-    m24 = re.match(r"^(\d{1,2}):(\d{2})$", txt)
+    m24 = re.match(r"^(\d{1,2}):(\d{2})(?::\d{2})?$", txt)
     if m24:
         return int(m24.group(1)) * 60 + int(m24.group(2))
     return None
@@ -101,20 +110,30 @@ def _extract_intraday_minutes(extra_label: Any) -> int | None:
                 return cm
             if sess in _SESSION_MINUTES:
                 return _SESSION_MINUTES[sess]
-            for kw, mins in (("morning", 540), ("midday", 780), ("noon", 780), ("day", 780), ("afternoon", 960), ("evening", 1140), ("night", 1350)):
+            for kw, mins in (
+                ("early_bird", 495), ("morning_buzz", 540), ("brunch", 675), ("lunch_rush", 780),
+                ("matinee", 855), ("clock_out", 1020), ("supper_time", 1095), ("suppertime", 1095),
+                ("primetime", 1200), ("prime_time", 1200), ("night_owl", 1395), ("midnight", 1439),
+                ("morning", 540), ("midday", 780), ("noon", 780), ("midi", 780), ("day", 780),
+                ("afternoon", 960), ("evening", 1140), ("soir", 1200), ("noche", 1260), ("night", 1350),
+            ):
                 if kw in sess:
                     return mins
     return None
 
 
 def _extract_wheel(extra_label: Any) -> str:
+    """Extract independent parallel sub-series key (regional wheel or independent simultaneous drum such as HU Skandináv mechanical/manual)."""
     txt = str(extra_label or "").strip()
     if not txt:
         return ""
     try:
         obj = json.loads(txt)
-        if isinstance(obj, dict) and obj.get("wheel"):
-            return str(obj["wheel"])
+        if isinstance(obj, dict):
+            if obj.get("wheel"):
+                return str(obj["wheel"])
+            if obj.get("draw_type"):
+                return str(obj["draw_type"])
     except Exception:
         pass
     return ""
@@ -290,9 +309,10 @@ def analyze_matrix_regime(
     pct_draws_with_consec = float(100.0 * np.mean(adj_counts > 0))
 
     # 4. Lag-1 ball repeat across consecutive chronological draws using TRANSFORMED arrays (C06 + M04!)
-    #    Strict chronological ordering: wheel -> draw_date -> parsed intraday time/session -> numeric draw_number.
-    #    Exclude unresolvable same-day ties (identical date, no numeric draw_number, identical/missing intraday time)
-    #    rather than inventing an alphabetical draw_id order!
+    #    Strict chronological ordering: independent sub-series (wheel/draw_type) -> draw_date -> intraday time/session -> numeric draw_number.
+    #    If ANY draw_date inside a sub-series contains >1 draw whose within-day order is NOT fully resolved
+    #    (neither distinct parsed intraday minutes nor distinct numeric draw_numbers for every row on that date),
+    #    exclude BOTH intra-day pairs AND cross-day transitions touching that ambiguous date so ZERO pairs ever rely on draw_id!
     sub_in = sub_df.loc[in_idx].copy()
     sub_in["_wheel"] = sub_in["extra_label"].map(_extract_wheel)
     sub_in["_dn_key"] = sub_in["draw_number"].map(_parse_draw_num_sort_key)
@@ -303,14 +323,20 @@ def analyze_matrix_regime(
     sub_in = sub_in.sort_values(["_wheel", "draw_date", "_intra_sort", "_dn_num", "draw_id"])
     repeats_list: list[int] = []
     for _wh, wgrp in sub_in.groupby("_wheel", sort=False):
-        rows_meta = list(zip(wgrp.index, wgrp["draw_date"], wgrp["_has_dn"], wgrp["_dn_num"], wgrp["_intra_min"]))
-        for (idx_a, dt_a, hdn_a, dn_a, im_a), (idx_b, dt_b, hdn_b, dn_b, im_b) in zip(rows_meta, rows_meta[1:]):
-            # Skip unresolvable same-day tie where neither intraday time nor numeric draw_number orders the pair
-            if dt_a == dt_b:
-                time_ordered = (pd.notna(im_a) and pd.notna(im_b) and im_a != im_b)
-                dn_ordered = (hdn_a and hdn_b and dn_a != dn_b)
-                if not (time_ordered or dn_ordered):
-                    continue
+        # Identify every date inside this sub-series whose intra-day ordering is ambiguous
+        ambiguous_dates: set[str] = set()
+        for dt_v, dgrp in wgrp.groupby("draw_date", sort=False):
+            if len(dgrp) <= 1:
+                continue
+            ims = dgrp["_intra_min"]
+            all_time_resolved = ims.notna().all() and (ims.nunique() == len(dgrp))
+            all_dn_resolved = dgrp["_has_dn"].all() and (dgrp["_dn_num"].nunique() == len(dgrp))
+            if not (all_time_resolved or all_dn_resolved):
+                ambiguous_dates.add(str(dt_v))
+        rows_meta = list(zip(wgrp.index, wgrp["draw_date"].astype(str)))
+        for (idx_a, dt_a), (idx_b, dt_b) in zip(rows_meta, rows_meta[1:]):
+            if dt_a in ambiguous_dates or dt_b in ambiguous_dates:
+                continue
             repeats_list.append(len(set(transformed_by_idx[idx_a]) & set(transformed_by_idx[idx_b])))
     repeats = np.array(repeats_list, dtype=float)
     obs_lag1_mean = float(np.mean(repeats)) if len(repeats) > 0 else np.nan

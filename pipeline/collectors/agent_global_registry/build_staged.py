@@ -572,14 +572,16 @@ def main() -> None:
         if p.exists():
             p.unlink()
 
-    # 1. Load FX, World Bank, and Country Universe
+    # 1. Load FX, World Bank, and Open Country Universe (UN M49 + World Bank CC BY 4.0 + ISO 4217 XML; zero mledoze dependency!)
     annual_fx, wb_fx_latest, er_latest = load_fx_tables()
     wb_gdp = parse_worldbank_indicator("worldbank_gdp.json")
     wb_gdp_pc = parse_worldbank_indicator("worldbank_gdp_per_capita.json")
     wb_pop = parse_worldbank_indicator("worldbank_population.json")
-    wb_countries = json.loads((RAW_DIR / "worldbank_countries.json").read_text())[1]
-    wb_real_iso2 = {c["iso2Code"] for c in wb_countries if c["region"]["id"] != "NA"}
-    mc_all = json.loads((RAW_DIR / "mledoze_countries_all.json").read_text())
+    open_tax_path = REPO_ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/open_taxonomy_and_fx.json"
+    open_tax_rows = [
+        r for r in (json.loads(open_tax_path.read_text(encoding="utf-8")).get("taxonomy_replacement") or {}).get("countries_mapping", [])
+        if str(r.get("iso2") or "").upper() != "INTL"
+    ]
 
     # Parse WLA, EL, Wikidata, US Census, EL PDFs
     el_members = parse_el_members()
@@ -588,16 +590,15 @@ def main() -> None:
     el_pdf_financials = parse_el_sector_pdfs()
     us_census_financials, us_lottery_states = parse_us_census_lotteries()
 
-    # Build country name -> iso2 lookup from mledoze
+    # Build country name -> iso2 lookup directly from UN M49 + World Bank open taxonomy
     name_to_iso2: dict[str, str] = dict(COUNTRY_NAME_TO_ISO2_OVERRIDES)
-    mc_by_iso2: dict[str, dict[str, Any]] = {}
-    for c in mc_all:
-        iso2 = c["cca2"].upper()
-        mc_by_iso2[iso2] = c
+    for c in open_tax_rows:
+        iso2 = str(c["iso2"]).upper()
         for nm in [
-            c["name"]["common"],
-            c["name"]["official"],
-            c.get("translations", {}).get("spa", {}).get("common", ""),
+            c.get("country_name_en_wb"),
+            c.get("country_name_en_un_m49"),
+            c.get("country_name_es_wb"),
+            c.get("country_name_es_un_m49"),
         ]:
             if nm:
                 name_to_iso2.setdefault(norm_key(nm), iso2)
@@ -619,26 +620,18 @@ def main() -> None:
     wla_iso2s = {resolve_iso2(m["country"], m["name"]) for m in wla_members}
     el_iso2s = {resolve_iso2(m["country"], m["name"]) for m in el_members}
 
-    # 2. Build countries.csv (~224 rows: all independent + all WB economies + TW/GG/JE/AX/CK/NU + INTL)
-    extra_keep = {"TW", "GG", "JE", "AX", "CK", "NU"} | wla_iso2s | el_iso2s | (set(COUNTRY_LOTTERY_PROFILES) - {"INTL"})
-    selected_mc = [
-        c for c in mc_all
-        if c.get("independent") or c["cca2"].upper() in wb_real_iso2 or c["cca2"].upper() in extra_keep
-    ]
-    selected_mc.sort(key=lambda x: x["cca2"])
+    # 2. Build countries.csv (223 sovereign/territories from UN M49 + WB + ISO 4217 XML + INTL)
+    open_tax_rows.sort(key=lambda x: str(x["iso2"]))
 
     country_rows: list[dict[str, Any]] = []
-    # Add INTL first or last? Sort alphabetically with INTL clearly present
-    for c in selected_mc:
-        iso2 = c["cca2"].upper()
-        iso3 = c.get("cca3", "").upper()
-        name_en = c["name"]["common"]
-        name_es = c.get("translations", {}).get("spa", {}).get("common") or name_en
-        region = c.get("region") or ""
-        subregion = c.get("subregion") or ""
-        currs = list((c.get("currencies") or {}).keys())
-        # Prefer an ISO 4217 currency present in official FX feeds when a jurisdiction lists a local pegged coin first (e.g. CK: CKD/NZD)
-        curr_code = next((cc for cc in currs if cc in er_latest or (cc, 2025) in annual_fx or (cc, 2024) in annual_fx), currs[0] if currs else "")
+    for c in open_tax_rows:
+        iso2 = str(c["iso2"]).upper()
+        iso3 = str(c.get("iso3") or "").upper()
+        name_en = c.get("country_name_en_wb") or c.get("country_name_en_un_m49") or iso2
+        name_es = c.get("country_name_es_wb") or c.get("country_name_es_un_m49") or name_en
+        region = c.get("region_un_m49") or ""
+        subregion = c.get("subregion_un_m49") or ""
+        curr_code = str(c.get("iso4217_currency_code") or "").upper()
 
         # Macro data from World Bank
         gdp_val, gdp_yr = wb_gdp.get(iso2, (None, None))

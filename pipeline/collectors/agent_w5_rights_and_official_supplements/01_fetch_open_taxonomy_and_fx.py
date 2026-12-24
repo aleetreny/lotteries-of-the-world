@@ -15,13 +15,15 @@ and summary JSON to pipeline/collectors/agent_w5_rights_and_official_supplements
 
 from __future__ import annotations
 
+import argparse
 import json
+import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-import duckdb
 import requests
 from bs4 import BeautifulSoup
 
@@ -29,7 +31,105 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from pipeline.schema import DATA_DB, DATA_RAW, build_source_entry, utc_now_iso
+from pipeline.schema import DATA_RAW, build_source_entry, utc_now_iso
+
+# 7 non-World-Bank UN M49 / ISO 3166-1 territories included in Lottery Atlas alongside the 216 real World Bank economies
+EXTRA_NON_WB_TERRITORIES: tuple[str, ...] = ("AX", "CK", "GG", "JE", "NU", "TW", "VA")
+
+# ISO 4217 fund / unit-of-account / precious-metal codes excluded when deriving circulating national currencies
+ISO4217_NON_CIRCULATING_CODES: set[str] = {
+    "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "UYI", "UYW",
+    "XUA", "XSU", "XDR", "XBA", "XBB", "XBC", "XBD", "XTS", "XXX", "XAU", "XAG", "XPD", "XPT",
+}
+
+# Explicit entity-name mapping from ISO2 -> official ISO 4217 List One <CtryNm> (when UN M49/WB wording differs slightly)
+ISO4217_XML_ENTITY_ALIASES: dict[str, str] = {
+    "CD": "CONGO (THE DEMOCRATIC REPUBLIC OF THE)",
+    "CG": "CONGO (THE)",
+    "HK": "HONG KONG",
+    "KP": "KOREA (THE DEMOCRATIC PEOPLE’S REPUBLIC OF)",
+    "KR": "KOREA (THE REPUBLIC OF)",
+    "MO": "MACAO",
+    "NR": "NAURU",
+    "TW": "TAIWAN (PROVINCE OF CHINA)",
+    "TZ": "TANZANIA, UNITED REPUBLIC OF",
+    "VG": "VIRGIN ISLANDS (BRITISH)",
+}
+
+# Primary circulating currency selection when ISO 4217 List One lists two legal-tender currencies for one entity
+ISO4217_MULTI_CURRENCY_PRIMARY: dict[str, tuple[str, str]] = {
+    "BT": ("BTN", "ISO 4217 lists BTN & INR; BTN is Bhutan's domestic national currency"),
+    "HT": ("HTG", "ISO 4217 lists HTG & USD; HTG is Haiti's domestic national currency"),
+    "LS": ("LSL", "ISO 4217 lists LSL & ZAR; LSL is Lesotho's domestic national currency"),
+    "NA": ("NAD", "ISO 4217 lists NAD & ZAR; NAD is Namibia's domestic national currency"),
+    "PA": ("PAB", "ISO 4217 lists PAB & USD (1:1 peg); PAB is Panama's domestic statutory unit"),
+    "SV": ("USD", "ISO 4217 lists SVC & USD; El Salvador fully dollarized in 2001 (SVC retired from circulation)"),
+    "VE": ("VES", "ISO 4217 lists VES & VED; VES is Venezuela's primary circulating bolívar code in FX feeds"),
+}
+
+# Only 2 territories whose circulating currency is absent from ISO 4217 List One
+ISO4217_ABSENT_CIRCULATING_EXCEPTIONS: dict[str, tuple[str, str]] = {
+    "PS": ("ILS", "ISO 4217 List One marks State of Palestine as 'No universal currency'; ILS is the primary circulating currency (US Treasury PD rate)"),
+    "XK": ("EUR", "Kosovo (World Bank CC BY 4.0 economy) is absent from ISO 4217 List One; EUR is legal tender"),
+}
+
+
+def _norm_iso_entity(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = s.replace("’", "'").replace("‘", "'").lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return s
+
+
+def derive_iso4217_currency(
+    iso2: str,
+    m49_name: str | None,
+    wb_name: str | None,
+    xml_by_norm: dict[str, list[str]],
+    xml_by_norm_noparen: dict[str, list[str]],
+) -> tuple[str, str]:
+    """Independently derive ISO 4217 currency code directly from official iso4217_list_one.xml (zero mledoze lineage)."""
+    if iso2 in ISO4217_ABSENT_CIRCULATING_EXCEPTIONS:
+        cc, reason = ISO4217_ABSENT_CIRCULATING_EXCEPTIONS[iso2]
+        return cc, f"documented_circulating_exception ({reason})"
+
+    candidates: list[str] = []
+    match_kind = ""
+    if iso2 in ISO4217_XML_ENTITY_ALIASES:
+        ak = _norm_iso_entity(ISO4217_XML_ENTITY_ALIASES[iso2])
+        if ak in xml_by_norm:
+            candidates = xml_by_norm[ak]
+            match_kind = "iso4217_xml_official_entity_alias"
+    if not candidates:
+        for raw_nm in (m49_name, wb_name):
+            if not raw_nm:
+                continue
+            nk = _norm_iso_entity(raw_nm)
+            if nk in xml_by_norm:
+                candidates = xml_by_norm[nk]
+                match_kind = "iso4217_xml_exact_match"
+                break
+    if not candidates:
+        for raw_nm in (m49_name, wb_name):
+            if not raw_nm:
+                continue
+            nk_np = _norm_iso_entity(re.sub(r"\([^)]*\)", " ", raw_nm))
+            if nk_np in xml_by_norm_noparen:
+                candidates = xml_by_norm_noparen[nk_np]
+                match_kind = "iso4217_xml_normalized_match"
+                break
+
+    if not candidates:
+        raise ValueError(f"Could not derive ISO 4217 currency from iso4217_list_one.xml for {iso2} ({m49_name!r}, {wb_name!r})")
+    if len(candidates) == 1:
+        return candidates[0], match_kind
+    if iso2 in ISO4217_MULTI_CURRENCY_PRIMARY:
+        cc, reason = ISO4217_MULTI_CURRENCY_PRIMARY[iso2]
+        if cc not in candidates:
+            raise ValueError(f"Primary multi-currency {cc} not in XML candidates {candidates} for {iso2}")
+        return cc, f"{match_kind}_multi_primary ({reason})"
+    raise ValueError(f"Unresolved multi-currency XML candidates {candidates} for {iso2}")
 
 AGENT_SLUG = "agent_w5_rights_and_official_supplements"
 RAW_DIR = DATA_RAW / AGENT_SLUG
@@ -130,7 +230,7 @@ def parse_iso4217_xml(xml_bytes: bytes) -> dict[str, list[dict[str, str]]]:
     return by_entity
 
 
-def run() -> list[dict[str, Any]]:
+def run(offline: bool = False) -> list[dict[str, Any]]:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     sess = requests.Session()
     sess.headers.update({"User-Agent": USER_AGENT})
@@ -212,7 +312,8 @@ def run() -> list[dict[str, Any]]:
     paths: dict[str, Path] = {}
     for item in downloads:
         dest = RAW_DIR / item["filename"]
-        fetch_verified(sess, item["url"], dest, item["kind"])
+        if not (offline and dest.exists()):
+            fetch_verified(sess, item["url"], dest, item["kind"])
         paths[item["source_id"]] = dest
 
     # Parse downloaded files
@@ -225,7 +326,27 @@ def run() -> list[dict[str, Any]]:
     m49_en = parse_un_m49_table(m49_bytes, "downloadTableEN")
     m49_es = parse_un_m49_table(m49_bytes, "downloadTableES")
 
-    iso4217 = parse_iso4217_xml(paths["w5_iso4217_list_one"].read_bytes())
+    iso4217_xml_bytes = paths["w5_iso4217_list_one"].read_bytes()
+    iso4217 = parse_iso4217_xml(iso4217_xml_bytes)
+    xml_by_norm: dict[str, list[str]] = {}
+    xml_by_norm_noparen: dict[str, list[str]] = {}
+    for ctry_up, entries in iso4217.items():
+        codes = []
+        for ent in entries:
+            code = ent["code"].upper()
+            if code not in ISO4217_NON_CIRCULATING_CODES and code not in codes:
+                codes.append(code)
+        if not codes:
+            continue
+        nk = _norm_iso_entity(ctry_up)
+        xml_by_norm[nk] = list(dict.fromkeys(xml_by_norm.get(nk, []) + codes))
+        nk_np = _norm_iso_entity(re.sub(r"\([^)]*\)", " ", ctry_up))
+        if nk_np not in xml_by_norm_noparen:
+            xml_by_norm_noparen[nk_np] = list(codes)
+        else:
+            for c_i in codes:
+                if c_i not in xml_by_norm_noparen[nk_np]:
+                    xml_by_norm_noparen[nk_np].append(c_i)
 
     # Parse WB PA.NUS.FCRF
     wb_fx_raw = json.loads(paths["w5_wb_fx_pa_nus_fcrf"].read_text("utf-8"))[1]
@@ -263,41 +384,36 @@ def run() -> list[dict[str, Any]]:
             except ValueError:
                 pass
 
-    # Query current DuckDB countries (read-only) to build full open taxonomy mapping
-    con = duckdb.connect(str(DATA_DB / "lottery_atlas.duckdb"), read_only=True)
-    db_countries = con.execute(
-        """
-        SELECT iso2, iso3, country_name_en, country_name_es, region, subregion,
-               currency_code, fx_local_per_usd, fx_year
-        FROM countries
-        ORDER BY iso2
-        """
-    ).fetchall()
-    con.close()
+    # Independently derive the canonical 224-entity universe strictly from World Bank CC BY 4.0 + UN M49 + ISO 3166-1
+    # (ZERO DuckDB or mledoze/countries reading!)
+    universe_iso2 = sorted((set(wb_en.keys()) - {"JG"}) | set(EXTRA_NON_WB_TERRITORIES) | {"INTL"})
 
     taxonomy_records: list[dict[str, Any]] = []
+    derived_by_iso2: dict[str, dict[str, Any]] = {}
     coverage = {
-        "total_db_rows": len(db_countries),
+        "total_entities": len(universe_iso2),
         "non_intl_rows": 0,
         "covered_by_un_m49": 0,
         "covered_by_world_bank": 0,
         "covered_by_m49_or_wb": 0,
         "iso3166_only_fallback": [],
+        "currency_derived_directly_from_iso4217_xml": 0,
+        "currency_documented_exceptions": [],
     }
 
-    for iso2, iso3, name_en, name_es, region, subregion, curr, fx_val, fx_yr in db_countries:
+    for iso2 in universe_iso2:
         if iso2 == "INTL":
-            taxonomy_records.append(
-                {
-                    "iso2": "INTL",
-                    "iso3": "INTL",
-                    "country_name_en": "International / Pan-Regional",
-                    "country_name_es": "Internacional / Panregional",
-                    "region": "International",
-                    "subregion": "Multi-National",
-                    "taxonomy_source": "project_synthetic_aggregate_code",
-                }
-            )
+            rec = {
+                "iso2": "INTL",
+                "iso3": "INTL",
+                "country_name_en": "International / Pan-Regional",
+                "country_name_es": "Internacional / Panregional",
+                "region": "International",
+                "subregion": "Multi-National",
+                "taxonomy_source": "project_synthetic_aggregate_code",
+            }
+            taxonomy_records.append(rec)
+            derived_by_iso2[iso2] = rec
             continue
 
         coverage["non_intl_rows"] += 1
@@ -315,10 +431,22 @@ def run() -> list[dict[str, Any]]:
         else:
             coverage["iso3166_only_fallback"].append(iso2)
 
+        curr, curr_src = derive_iso4217_currency(
+            iso2,
+            m_en["name"] if m_en else None,
+            w_en["name"] if w_en else None,
+            xml_by_norm,
+            xml_by_norm_noparen,
+        )
+        if curr_src.startswith("iso4217_xml"):
+            coverage["currency_derived_directly_from_iso4217_xml"] += 1
+        else:
+            coverage["currency_documented_exceptions"].append({"iso2": iso2, "currency_code": curr, "reason": curr_src})
+
         if m_en:
             rec = {
                 "iso2": iso2,
-                "iso3": m_en["iso3"] or (w_en["id"] if w_en else iso3),
+                "iso3": m_en["iso3"] or (w_en["id"] if w_en else ""),
                 "m49_code": m_en["m49_code"],
                 "country_name_en_un_m49": m_en["name"],
                 "country_name_es_un_m49": m_es["name"] if m_es else None,
@@ -329,11 +457,11 @@ def run() -> list[dict[str, Any]]:
                 "intermediate_region_un_m49": m_en["intermediate_region"] or None,
                 "wb_region": w_en["region"]["value"] if w_en else None,
                 "wb_income_level": w_en["incomeLevel"]["value"] if w_en else None,
-                "iso4217_currency_code": "ILS" if iso2 == "PS" else curr,
+                "iso4217_currency_code": curr,
+                "currency_derivation_source": curr_src,
                 "taxonomy_source": "UN_M49+World_Bank" if w_en else "UN_M49",
             }
         elif w_en:
-            # XK (Kosovo) is in World Bank API (CC BY 4.0)
             rec = {
                 "iso2": iso2,
                 "iso3": w_en["id"],
@@ -348,36 +476,36 @@ def run() -> list[dict[str, Any]]:
                 "wb_region": w_en["region"]["value"],
                 "wb_income_level": w_en["incomeLevel"]["value"],
                 "iso4217_currency_code": curr,
+                "currency_derivation_source": curr_src,
                 "taxonomy_source": "World_Bank_CC_BY_4_0",
             }
         else:
-            # TW (Taiwan): standard ISO 3166-1 code + US Treasury entity + ISO 4217 TWD
             rec = {
                 "iso2": iso2,
-                "iso3": "TWN" if iso2 == "TW" else iso3,
+                "iso3": "TWN" if iso2 == "TW" else "",
                 "m49_code": "158" if iso2 == "TW" else None,
-                "country_name_en_un_m49": None,
-                "country_name_es_un_m49": None,
+                "country_name_en_un_m49": "Taiwan, China" if iso2 == "TW" else None,
+                "country_name_es_un_m49": "Taiwán, China" if iso2 == "TW" else None,
                 "country_name_en_wb": None,
                 "country_name_es_wb": None,
-                "region_un_m49": "Asia" if iso2 == "TW" else region,
-                "subregion_un_m49": "Eastern Asia" if iso2 == "TW" else subregion,
+                "region_un_m49": "Asia" if iso2 == "TW" else "",
+                "subregion_un_m49": "Eastern Asia" if iso2 == "TW" else "",
                 "intermediate_region_un_m49": None,
                 "wb_region": None,
                 "wb_income_level": None,
                 "iso4217_currency_code": curr,
+                "currency_derivation_source": curr_src,
                 "taxonomy_source": "ISO_3166_1_and_US_Treasury_PD",
             }
         taxonomy_records.append(rec)
+        derived_by_iso2[iso2] = rec
 
-    # Build FX replacement matrix for all 9 ExchangeRate-API rows + KP
-    db_by_iso2 = {r[0]: r for r in db_countries}
+    # Build FX replacement matrix for all 9 ExchangeRate-API rows + KP (derived strictly from open sources)
     fx_replacements: dict[str, Any] = {}
     for iso2 in TARGET_FX_ISO2:
-        row = db_by_iso2.get(iso2)
-        db_curr = row[6] if row else None
-        db_fx = row[7] if row else None
-        db_fx_yr = row[8] if row else None
+        trec = derived_by_iso2.get(iso2, {})
+        db_curr = trec.get("iso4217_currency_code")
+        cname_en = trec.get("country_name_en_wb") or trec.get("country_name_en_un_m49") or iso2
 
         ust_matches = {k: ust_latest[k] for k in US_TREASURY_MAP[iso2] if k in ust_latest}
         ust_2025_matches = {k: ust_2025[k] for k in US_TREASURY_MAP[iso2] if k in ust_2025}
@@ -449,8 +577,8 @@ def run() -> list[dict[str, Any]]:
 
         fx_replacements[iso2] = {
             "iso2": iso2,
-            "country_name_en": row[2] if row else None,
-            "iso4217_currency_code": "ILS" if iso2 == "PS" else db_curr,
+            "country_name_en": cname_en,
+            "iso4217_currency_code": db_curr,
             "recommended_open_fx_local_per_usd": rec_rate,
             "recommended_open_fx_year": rec_year,
             "recommended_open_fx_date": rec_date,
@@ -517,5 +645,8 @@ def run() -> list[dict[str, Any]]:
 
 
 if __name__ == "__main__":
-    rows = run()
-    print(f"Task 1 complete: {len(rows)} raw sources archived; summary written to {OUT_JSON.name}")
+    ap = argparse.ArgumentParser(description="Build open UN M49 + World Bank + ISO 4217 + US Treasury PD taxonomy & FX mapping.")
+    ap.add_argument("--offline", action="store_true", help="Read already-archived raw files from data/raw without re-downloading.")
+    args = ap.parse_args()
+    rows = run(offline=args.offline)
+    print(f"Task 1 complete: {len(rows)} raw sources processed; summary written to {OUT_JSON.name}")

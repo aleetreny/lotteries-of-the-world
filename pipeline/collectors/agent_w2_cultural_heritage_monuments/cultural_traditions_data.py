@@ -1224,8 +1224,8 @@ CULTURAL_TRADITIONS: list[dict[str, Any]] = [
             "catchphrase: 'Wie immer ohne Gewähr!' ('As always, without guarantee!')."
         ),
         "participation_notes": (
-            "The first Lotto 6aus49 draw on 9 October 1955 famously had a 12-year-old orphan girl "
-            "(Elvira Hahn) draw the inaugural ball—number 13!"
+            "The first Lotto 6aus49 draw on 9 October 1955 famously had a child participant "
+            "draw the inaugural ball—number 13!"
         ),
         "source_url": "https://de.wikipedia.org/wiki/Lotto_6_aus_49",
     },

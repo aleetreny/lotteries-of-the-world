@@ -190,6 +190,10 @@ ZENODO_CORE_EXCLUDED_HOSTS: set[str] = {
     "api.lotterywest.wa.gov.au",
     "statics.win2day.at",
     "www.baloto.com",
+    "www.westlotto.de",
+    "lottojordan.com",
+    "www.brightstarlottery.it",
+    "wordpresswebapi.azurewebsites.net",
     "www.datos.gov.co",  # Socrata CC_40_BY_SA ShareAlike incompatible with strict CC BY 4.0 Core draws
 }
 
@@ -235,6 +239,10 @@ ZENODO_CORE_EXCLUDED_OFFICIAL_TOS_HOSTS: set[str] = {
     "api.lotterywest.wa.gov.au",
     "statics.win2day.at",
     "www.baloto.com",
+    "www.westlotto.de",
+    "lottojordan.com",
+    "www.brightstarlottery.it",
+    "wordpresswebapi.azurewebsites.net",
 }
 
 # Option 1 (R02) + C02: ALL code-only MIT/ISC GitHub repos AND LottoLens PH (unofficial lottopcso.com upstream) excluded from Zenodo Core
@@ -252,6 +260,7 @@ ZENODO_CORE_EXCLUDED_GH_REPOS: tuple[str, ...] = (
 # Option 1 (R02) + C02: Exact HuggingFace lottizen/canada-lottery-draw-history rows citing third-party mirrors upstream:
 #   - 76 Western Pick/Extra rows citing LotteryExtreme / LotteryGuru / AllUSALottery (2026-11-30..2026-12-18)
 #   - 4,607 ca_ontario_megadice rows citing source=lottonumbers (2013-11-20..2026-07-03; official olg-feed starts 2026-07-04)
+#   - 1,692 ca_ontario_49 & 847 ca_lottario rows (2,539 total) citing upstream_feed=lottonumbers in extra_label
 CANADA_HF_RESTRICTED_GAMES: set[str] = {
     "ca_western_extra",
     "ca_western_pick_2",
@@ -262,6 +271,12 @@ CANADA_HF_RESTRICTED_DATE_START = "2026-11-30"
 CANADA_HF_RESTRICTED_DATE_END = "2026-12-18"
 CANADA_HF_MEGADICE_GAME = "ca_ontario_megadice"
 CANADA_HF_MEGADICE_LOTTONUMBERS_MAX_DATE = "2026-07-03"
+CANADA_HF_RESTRICTED_UPSTREAM_FEEDS: set[str] = {
+    "lottonumbers",
+    "lotteryextreme",
+    "lotteryguru",
+    "allusalottery",
+}
 
 # C04: Exact 11 wrong-date Philippines rows from agent_apac_draws_ph_pcso_lottolens verified ±1 day off against official PCSO pages
 PH_LOTTOLENS_VERIFIED_WRONG_DATES: set[tuple[str, str]] = {
@@ -284,12 +299,13 @@ VERIFIED_REAL_1995_REGIMES: set[str] = {
     "pr_pega_4_r01",
 }
 
-# Verified CC BY 4.0 / CC0 / Official-Primary hosts allowed in strict Zenodo Core draws (exact 25 active hosts post-2026-12-24 49-host audit)
+# Verified CC BY 4.0 / CC0 / Open NY / Official-Primary hosts retained in Zenodo Core draws
+# (21 active hosts: 3 open-license/open-data + 18 official agencies with no explicit written-consent prohibition found on checked public pages)
 ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS: set[str] = {
-    "data.ny.gov",
+    "data.ny.gov",       # Open NY — New York State Open Data Terms of Use (unrestricted open reuse)
     "www.mbnet.com.pl",  # Audited CC0 1.0 data grant (https://www.mbnet.com.pl/bazy-losowan)
-    "huggingface.co",    # Explicitly verified CC BY 4.0 datasets (12/12 via HF API; 76 Western + 4,607 MegaDice mirror rows stripped)
-    # 8 verified non-restrictive US official state lottery agencies
+    "huggingface.co",    # Explicitly verified CC BY 4.0 datasets (12/12 via HF API; all 7,222 third-party mirror/lottonumbers rows stripped)
+    # 8 official US state lottery agencies (no explicit ban on historical winning-number sequences found on checked pages)
     "www.palottery.pa.gov",
     "www.palottery.state.pa.us",
     "www.delottery.com",
@@ -303,16 +319,12 @@ ZENODO_CORE_ALLOWED_OFFICIAL_HOSTS: set[str] = {
     "www.mainelottery.com",
     "prod.game-data.gambytservices.com",
     "www.wyolotto.com",
-    # 14 verified non-restrictive international official agencies
-    "www.brightstarlottery.it",
+    # 10 official international lottery agencies (no explicit written-consent prohibition found on checked pages)
     "www.veikkaus.fi",
     "bet.szerencsejatek.hu",
-    "wordpresswebapi.azurewebsites.net",  # Official PR Dept. of Treasury
-    "www.westlotto.de",
     "api.norsk-tipping.no",
     "loto.mk",
     "www.dhlottery.co.kr",
-    "lottojordan.com",
     "lutrijars.com",
     "www.jogossantacasa.pt",
     "loterianacional.com.ni",
@@ -668,7 +680,12 @@ def remediate_games_and_regimes(
         "za_lotto_plus_2": {"current_main_pool_n": 52, "jackpot_odds_denominator": 20_358_520},
         "za_powerball": {"current_bonus_pool_b": 16, "jackpot_odds_denominator": 33_900_160},
         "za_powerball_plus": {"current_bonus_pool_b": 16, "jackpot_odds_denominator": 33_900_160},
-        "ie_lotto": {"current_main_pool_n": 45, "current_bonus_pool_b": 45, "jackpot_odds_denominator": 8_145_060},
+        "ie_lotto": {
+            "current_main_pool_n": 45,
+            "current_bonus_pool_b": 45,
+            "jackpot_odds_denominator": 8_145_060,
+            "nominal_rtp_pct": 52.15,
+        },
         "us_az_the_pick": {"current_main_pool_n": 40, "jackpot_odds_denominator": 3_838_380},
         "jm_svl_lotto": {"current_main_pool_n": 38, "jackpot_odds_denominator": 2_760_681},
         "uz_super_lotto": {"current_bonus_pool_b": 20, "bonus_from_same_pool": False},
@@ -1440,10 +1457,15 @@ def remediate_sources_manifest(df: pd.DataFrame, log: dict[str, Any]) -> pd.Data
             n_reclass += 1
             continue
 
-        # 1b. Explicitly audited CC0 host (www.mbnet.com.pl — verified live on /bazy-losowan)
+        # 1b. Explicitly audited CC0 & Open NY hosts
         if host in {"www.mbnet.com.pl", "mbnet.com.pl"}:
             df.at[idx, "license_or_terms"] = "CC0 1.0 Public Domain Dedication (verified on https://www.mbnet.com.pl/bazy-losowan)"
             df.at[idx, "zenodo_tier"] = "open_public_domain"
+            n_reclass += 1
+            continue
+        if host == "data.ny.gov":
+            df.at[idx, "license_or_terms"] = "Open NY — New York State Open Data Terms of Use (unrestricted open reuse; https://data.ny.gov/download/77gx-ii52/application/pdf — not formal public domain)"
+            df.at[idx, "zenodo_tier"] = "open_cc"
             n_reclass += 1
             continue
 
@@ -1664,27 +1686,31 @@ def remediate_prize_tiers_and_records(
     pt = prize_tiers_df.copy()
     jr = jackpot_records_df.copy()
 
-    # 1. Update ie_lotto prize_tiers from legacy 6/47 to current 6/45 (effective 2026-09-05, ie_lotto_r06, R14 + M03 exact combinatorics!)
-    #    Exact 6/45 hypergeometric odds: comb(45,6) / (comb(6,m) * comb(1,b) * comb(38,6-m-b))
+    # 1. Update ie_lotto prize_tiers to current 6/45 official Premier Lotteries Ireland Rules Issue 10 (Sep 2026, §5(3) pp. 11–12):
+    #    Total expected Prize Fund = 52.15% of Gross Revenue; all 8 tiers normalized on the SAME denominator (% of total Prize Fund):
+    #      t01..t08 sum = 48.09 + 5.30 + 3.22 + 0.81 + 4.97 + 3.31 + 7.94 + 5.96 = 79.60% of total Prize Fund;
+    #      separate Reserve Prize Fund (§5(3)(d)) = 20.40% of total Prize Fund (23.69% of Pari-mutuel Prize Fund) -> 79.60 + 20.40 = 100.00%.
     ie_645_updates = {
-        "ie_lotto_t01": (8_145_060.0, "6 main numbers from 1-45 (effective 2026-09-05, ie_lotto_r06)"),
-        "ie_lotto_t02": (1_357_510.0, "5 main + Bonus Ball (same 1-45 drum, ie_lotto_r06)"),
-        "ie_lotto_t03": (35_723.95, "5 main numbers from 1-45 (ie_lotto_r06)"),
-        "ie_lotto_t04": (14_289.58, "4 main + Bonus Ball from 1-45 (ie_lotto_r06)"),
-        "ie_lotto_t05": (772.41, "4 main numbers from 1-45 (ie_lotto_r06)"),
-        "ie_lotto_t06": (579.31, "3 main + Bonus Ball from 1-45 (ie_lotto_r06)"),
-        "ie_lotto_t07": (48.275605, "3 main numbers from 1-45 (exact C(45,6)/(C(6,3)*C(38,3)), ie_lotto_r06)"),
-        "ie_lotto_t08": (64.367473, "2 main + Bonus Ball from 1-45 (exact C(45,6)/(C(6,2)*C(38,3)), ie_lotto_r06)"),
+        "ie_lotto_t01": (8_145_060.0, 48.09, "6 main numbers from 1-45 (effective 2026-09-05, ie_lotto_r06)", "No less than 55.85% of Pari-mutuel Prize Fund = expected 48.09% of total Prize Fund; €2M min, €16M cap (Will Be Won rolldown after 5 draws at cap, Issue 10 §5(5))."),
+        "ie_lotto_t02": (1_357_510.0, 5.30, "5 main + Bonus Ball (same 1-45 drum, ie_lotto_r06)", "No less than 6.16% of Pari-mutuel Prize Fund = expected 5.30% of total Prize Fund (Issue 10 §5(3)(c))."),
+        "ie_lotto_t03": (35_723.95, 3.22, "5 main numbers from 1-45 (ie_lotto_r06)", "No less than 3.74% of Pari-mutuel Prize Fund = expected 3.22% of total Prize Fund (Issue 10 §5(3)(c))."),
+        "ie_lotto_t04": (14_289.58, 0.81, "4 main + Bonus Ball from 1-45 (ie_lotto_r06)", "No less than 0.94% of Pari-mutuel Prize Fund = expected 0.81% of total Prize Fund (Issue 10 §5(3)(c))."),
+        "ie_lotto_t05": (772.41, 4.97, "4 main numbers from 1-45 (ie_lotto_r06)", "No less than 5.77% of Pari-mutuel Prize Fund = expected 4.97% of total Prize Fund (Issue 10 §5(3)(c))."),
+        "ie_lotto_t06": (579.31, 3.31, "3 main + Bonus Ball from 1-45 (ie_lotto_r06)", "No less than 3.84% of Pari-mutuel Prize Fund = expected 3.31% of total Prize Fund (Issue 10 §5(3)(c))."),
+        "ie_lotto_t07": (48.275605, 7.94, "3 main numbers from 1-45 (exact C(45,6)/(C(6,3)*C(38,3)), ie_lotto_r06)", "Fixed €4.00 prize; expected 7.94% of total Prize Fund (Issue 10 §5(3)(c))."),
+        "ie_lotto_t08": (64.367473, 5.96, "2 main + Bonus Ball from 1-45 (exact C(45,6)/(C(6,2)*C(38,3)), ie_lotto_r06)", "Fixed €4.00 prize; expected 5.96% of total Prize Fund (Issue 10 §5(3)(c))."),
     }
     ie_updated = 0
-    for tid, (odds_val, mrule) in ie_645_updates.items():
+    for tid, (odds_val, share_pct, mrule, rule_note) in ie_645_updates.items():
         m = pt["tier_id"] == tid
         if m.any():
             pt.loc[m, "odds_denominator"] = odds_val
+            pt.loc[m, "pool_share_pct"] = share_pct
             pt.loc[m, "match_rule"] = mrule
-            for i_pt in pt[m].index:
-                cur_n = str(pt.at[i_pt, "notes"] or "")
-                pt.at[i_pt, "notes"] = cur_n.replace("official 6/47 rules", "official 6/45 rules (effective 2026-09-05, ie_lotto_r06; exact hypergeometric odds, overall hit rate ~1 in 25.4)")
+            pt.loc[m, "notes"] = (
+                f"[basis: pct_of_total_prize_fund; statutory_rtp=52.15%; direct_tiers_sum=79.60%; separate_reserve_fund=20.40%] "
+                f"Premier Lotteries Ireland official 6/45 Rules Issue 10 (Sep 2026, §5(3) pp. 11–12; tax-free). {rule_note}"
+            )
             ie_updated += 1
 
     # Add explicit event-scope notes on prize_tiers where Tier 1 represents a distinct add-on/raffle/sub-bet event vs main matrix (R14)
@@ -1856,7 +1882,20 @@ def filter_for_zenodo_core(
         })
 
     # Safety-net check: exclude any draw row whose source_id is not in allowed_draw_sids, OR in the 76 Canada HF restricted rows,
-    # OR in the 4,607 ca_ontario_megadice lottonumbers rows (C02!)
+    # OR in the 4,607 ca_ontario_megadice lottonumbers rows, OR any extra_label upstream_feed in CANADA_HF_RESTRICTED_UPSTREAM_FEEDS (C02!)
+    def _has_restricted_upstream_feed(el: Any) -> bool:
+        s = str(el or "").strip()
+        if not s or "upstream_feed" not in s:
+            return False
+        try:
+            obj = json.loads(s)
+            if isinstance(obj, dict):
+                uf = str(obj.get("upstream_feed") or "").strip().lower()
+                return any(bad in uf for bad in CANADA_HF_RESTRICTED_UPSTREAM_FEEDS)
+        except Exception:
+            pass
+        return False
+
     mask_ca_bad = (
         (
             draws_df["game_id"].isin(CANADA_HF_RESTRICTED_GAMES)
@@ -1867,6 +1906,7 @@ def filter_for_zenodo_core(
             (draws_df["game_id"] == CANADA_HF_MEGADICE_GAME)
             & (draws_df["draw_date"] <= CANADA_HF_MEGADICE_LOTTONUMBERS_MAX_DATE)
         )
+        | draws_df["extra_label"].map(_has_restricted_upstream_feed)
     )
     core_draws = draws_df[draws_df["source_id"].isin(allowed_draw_sids) & (~mask_ca_bad)].copy().reset_index(drop=True)
     if excluded_rows:

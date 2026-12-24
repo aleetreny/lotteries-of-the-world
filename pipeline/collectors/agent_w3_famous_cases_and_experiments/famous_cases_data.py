@@ -295,18 +295,18 @@ FAMOUS_CASES: list[dict[str, Any]] = [
         "exact_date": "2005-02-01",
         "case_category": "syndicate_and_math_arbitrage",
         "forensic_class": "Class C: Legal Mathematical / Design Arbitrage",
-        "title": "MIT Students & Jerry and Marge Selbee Harvest $26M+ From Cash WinFall Rolldowns",
+        "title": "MIT & Michigan Syndicates Harvest $26M+ From Cash WinFall Rolldowns",
         "headline_stat": "+15% to +25% positive EV on capped rolldown draws ($26M+ combined gross wins)",
         "financial_impact_usd": 26000000.0,
         "narrative_summary": (
             "When Massachusetts replaced Mass Millions with Cash WinFall (6/46) in 2004, it introduced a 'rolldown' "
             "rule: whenever the jackpot reached $2 million without a Match-6 winner, the excess pool cascaded down "
             "to Match-5, Match-4, and Match-3 winners, multiplying lower-tier payouts up to 10× and pushing a $2 "
-            "ticket's expected value to ~$2.30–$5.50. Independently, MIT senior James Harvey (Random Strategies LLC), "
-            "retired Michigan convenience-store owners Jerry & Marge Selbee (GS Investment Strategies—who had first "
-            "cracked Michigan's similar Winfall game), and biomedical researcher Ying Zhang's syndicate legally "
-            "wagered $100k–$600k per rolldown draw. Between 2005 and 2012, the groups netted ~$8M+ each before a "
-            "2011 Boston Globe investigation and Inspector General audit led Massachusetts to retire the game."
+            "ticket's expected value to ~$2.30–$5.50. Independently, MIT student syndicate Random Strategies LLC, "
+            "a retired Michigan syndicate (GS Investment Strategies—which had first cracked Michigan's similar "
+            "Winfall game), and a biomedical-research syndicate legally wagered $100k–$600k per rolldown draw. "
+            "Between 2005 and 2012, the groups netted ~$8M+ each before a 2011 Boston Globe investigation and "
+            "Inspector General audit led Massachusetts to retire the game."
         ),
         "statistical_or_economic_lesson": (
             "The gold-standard modern textbook case of pari-mutuel rolldown arbitrage (chronicled in Jordan Ellenberg's "

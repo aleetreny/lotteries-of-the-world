@@ -854,7 +854,7 @@ def build_unclaimed_rows(
         180,
         "100% transferred to California Public Education Fund.",
         "Advertised $63.0M 30-year annuity or lump-sum cash option (exempt from CA state tax).",
-        "Sold at 7-Eleven in Chatsworth, CA. Expired 2016-02-04 after 180 days; claimant Brandy Milliner sued after submitting an allegedly damaged ticket that failed California Lottery validation.",
+        "Sold at 7-Eleven in Chatsworth, CA. Expired 2016-02-04 after 180 days; an individual claimant sued after submitting an allegedly damaged ticket that failed California Lottery validation.",
         "w46_us_ca_63m_cbs",
     )
     add_row(

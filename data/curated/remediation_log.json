@@ -1,7 +1,7 @@
 {
   "mode": "local_full",
   "remediated_sources_manifest": {
-    "entries_reclassified": 1044,
+    "entries_reclassified": 1069,
     "sha256_tier_conflicts_resolved": 3
   },
   "countries_added_jg_aggregate": true,
@@ -65,12 +65,12 @@
   },
   "zenodo_core_filter": {
     "input_draws_before_core_postcheck": 3049139,
-    "zenodo_core_draws": 789420,
-    "canada_hf_restricted_rows_dropped": 4683,
-    "zenodo_core_games": 129,
-    "zenodo_core_jurisdictions": 21,
-    "excluded_source_ids_catalogued": 747,
-    "excluded_source_ids_with_draws_in_input": 664
+    "zenodo_core_draws": 681054,
+    "canada_hf_restricted_rows_dropped": 7222,
+    "zenodo_core_games": 118,
+    "zenodo_core_jurisdictions": 17,
+    "excluded_source_ids_catalogued": 761,
+    "excluded_source_ids_with_draws_in_input": 678
   },
   "remediated_timeline": {
     "operator_fks_resolved": 0,

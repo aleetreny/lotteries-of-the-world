@@ -1999,8 +1999,8 @@ TIMELINE_EVENTS: list[dict[str, Any]] = [
     ),
     ev(
         2005, "US", "massachusetts_cash_winfall_rolldown_exploitation", "scandal_anomaly",
-        "MIT & Selbee Syndicates Exploit Positive-EV Massachusetts Cash WinFall Rolldowns",
-        "Running from February 2005 to January 2012, Massachusetts' Cash WinFall rolls down its capped $2M jackpot into lower tiers when unwon. MIT student syndicate Random Strategies and retired couple Jerry & Marge Selbee exploit +15% to +25% positive-EV rolldown weeks, legally winning millions before the state ends the game.",
+        "MIT & Michigan Syndicates Exploit Positive-EV Massachusetts Cash WinFall Rolldowns",
+        "Running from February 2005 to January 2012, Massachusetts' Cash WinFall rolls down its capped $2M jackpot into lower tiers when unwon. MIT student syndicate Random Strategies LLC and a retired Michigan syndicate (GS Investment Strategies) exploit +15% to +25% positive-EV rolldown weeks, legally winning millions before the state ends the game.",
         5,
         "https://en.wikipedia.org/wiki/Cash_WinFall",
         "Massachusetts Office of the Inspector General Report (July 2012); Ellenberg (2014).",

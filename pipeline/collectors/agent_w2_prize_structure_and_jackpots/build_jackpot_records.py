@@ -155,7 +155,7 @@ def build_records() -> pd.DataFrame:
         ("PT", "2014-10-24", 190_000_000, "EUR", 240_700_000, 1, 20.0, "Castelo Branco, Portugal", "€190M cap win; 20% Portuguese stamp duty above €5,000."),
         ("ES", "2017-10-06", 190_000_000, "EUR", 223_000_000, 1, 20.0, "Las Palmas, Canary Islands, Spain", "€190M cap win; 20% Spanish tax above €2,500 (2017 threshold)."),
         ("GB", "2019-10-08", 190_000_000, "EUR", 208_200_000, 1, 0.0, "United Kingdom (anonymous)", "£170.2M GBP lump sum; 100% tax-free."),
-        ("BE", "2016-10-11", 168_085_323, "EUR", 185_800_000, 1, 0.0, "Schaerbeek, Brussels, Belgium", "All-time Belgian lottery record (street cleaner in Brussels); 100% tax-free."),
+        ("BE", "2016-10-11", 168_085_323, "EUR", 185_800_000, 1, 0.0, "Brussels-Capital Region, Belgium", "All-time Belgian lottery record (anonymous single ticket in Brussels-Capital Region); 100% tax-free."),
         ("BE", "2025-12-09", 142_433_804, "EUR", 160_900_000, 1, 0.0, "Belgium", "Major late-2025 Belgian EuroMillions win; 100% tax-free."),
     ]
     for iso, dt, amt, ccy, usd, nt, tax, loc, note in em_records:

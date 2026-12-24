@@ -805,7 +805,7 @@ def main() -> None:
         "3. **Latvia `lv_keno` (`2011–2016`) — `SINGLE_SOURCE_ARCHIVE_PENDING_FULL_REPLAY`:** Single mirror archive; full archived second-source replay pending.",
         "4. **Ivory Coast LONACI `ci_loto_bonheur_5_90` Digital (`2023–2026`) — `SINGLE_OFFICIAL_API_NEEDS_INVESTIGATION`:** Direct official `lotobonheur.ci` JSON API; cause undetermined without independent RNG audit.",
         "5. **Australia Lotterywest `au_super_66` (`1990–2004`) — `SINGLE_OFFICIAL_API_HISTORICAL`:** Direct official Lotterywest CSV API; archived full-window second-source verification for `1990–2004` pending.",
-        "6. **Wave-4 Dual-Source Verified Signals:** `ca_ontario_daily_keno`, `de_spiel_77`, `ca_quebec_banco`, and `ua_keno` — exact denominators and verification logs archived in [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).",
+        "6. **Wave-4 Verified Signals:** `ca_ontario_daily_keno`, `de_spiel_77`, and `ua_keno` (full-window dual-source verification), plus `ca_quebec_banco` (partial sampled-window official check: `2,923 / 7,305` draws in 8 sampled years inside `1994–2013` + `730` in `2015`/`2018` = `3,653 / 3,653` archived matches) — exact denominators and verification logs archived in [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md).",
         "",
         "---",
         "",
