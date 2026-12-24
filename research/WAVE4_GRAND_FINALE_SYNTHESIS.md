@@ -1,6 +1,6 @@
 # Lottery Atlas — Econometric, Governance, Unclaimed Economy & Hardware Synthesis
 
-Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables**, **3,049,139 draw records** [`3,033,346` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **343,909 draws with verified `jackpot_winners`** across **44 jurisdictions**, **760 regime-segmented statistical tests** [`13` main BH-FDR rejections], **92 clean disjoint Lottery Gini games**, **82 sovereign nations + 45 US states** in state fiscal capture, **225 game profitability lines**, **262 hardware-mapped games** across **78 jurisdictions**, **100 museum dossiers**, **193 geolocated civic monuments**, and **343 Wikimedia Commons metadata pointers**).
+Computed reproducibly from `lottery_atlas.duckdb` (**24 canonical source tables**, **3,132,849 draw records** [`3,117,073` primary non-duplicate draws] across **573 games** and **120 jurisdictions**, **355,165 draws with verified `jackpot_winners`** across **44 jurisdictions**, **766 regime-segmented statistical tests** [`13` main BH-FDR rejections], **92 clean disjoint Lottery Gini games**, **82 sovereign nations + 45 US states** in state fiscal capture, **225 game profitability lines**, **262 hardware-mapped games** across **78 jurisdictions**, **100 museum dossiers**, **193 geolocated civic monuments**, and **343 Wikimedia Commons metadata pointers**).
 
 ---
 
@@ -181,21 +181,21 @@ Our `lottery_regulation_and_governance` table covers **152 jurisdictions** (**10
 
 ---
 
-## 5. Cross-Cultural Conscious Selection (`75` Games, `75` Regimes, `37` Jurisdictions) & Exploratory Quick-Pick Check
+## 5. Cross-Cultural Conscious Selection (`76` Games, `76` Regimes, `37` Jurisdictions) & Exploratory Quick-Pick Check
 
-Across **343,909 draws with verified `jackpot_winners` in `44` jurisdictions**, Study 3's unified single-regime sample covers **75 games (75 game-regimes) across 37 jurisdictions** (see [`NOVEL_EMPIRICAL_STUDIES.md`](NOVEL_EMPIRICAL_STUDIES.md) for zero-inclusive `log(1+w)` and game-clustered SEs):
+Across **355,165 draws with verified `jackpot_winners` in `44` jurisdictions**, Study 3's unified single-regime sample covers **76 games (76 game-regimes) across 37 jurisdictions** (see [`NOVEL_EMPIRICAL_STUDIES.md`](NOVEL_EMPIRICAL_STUDIES.md) for zero-inclusive `log(1+w)` and game-clustered SEs):
 
 | cultural_sphere   |   n_games |   n_countries |   n_all_draws_fe |   n_winning_draws_fe |   beta_cal_all_log1p |   p_cal_all_hc3 |   p_cal_all_cluster |   beta_cal_any_win |   beta_cal_pos_logw |   pos_mult_0_to_100pct |   p_cal_pos_hc3 |   p_cal_pos_cluster |   beta_digit8_pos |   p_digit8_hc3 |   beta_digit4_pos |   p_digit4_hc3 |   beta_consec_pos |
 |:------------------|----------:|--------------:|-----------------:|---------------------:|---------------------:|----------------:|--------------------:|-------------------:|--------------------:|-----------------------:|----------------:|--------------------:|------------------:|---------------:|------------------:|---------------:|------------------:|
-| Anglo-Pacific     |        19 |             4 |            46246 |                12461 |               0.2141 |    1.19943e-118 |         0.000901898 |             0.1795 |              0.3709 |                   1.45 |     5.20426e-51 |         0.000487367 |           -0.0206 |       0.571006 |           -0.079  |       0.021309 |           -0.0328 |
-| Latin America     |         8 |             5 |            23391 |                 4487 |               0.1901 |    1.22858e-50  |         0.0311742   |             0.1567 |              0.3672 |                   1.44 |     5.90973e-19 |         0.00124277  |           -0.0344 |       0.580516 |           -0.0098 |       0.868532 |           -0.0187 |
-| Europe            |        32 |            19 |            71667 |                21418 |               0.1797 |    2.52781e-104 |         0.00393952  |             0.1239 |              0.326  |                   1.39 |     1.74383e-52 |         0.0279112   |            0.0147 |       0.632548 |            0.0216 |       0.460121 |           -0.06   |
-| East & SE Asia    |        11 |             7 |            16298 |                 7958 |               0.2374 |    3.04003e-24  |         0.0181971   |             0.1519 |              0.2957 |                   1.34 |     3.55241e-11 |         0.051585    |            0.0814 |       0.197745 |           -0.1084 |       0.064207 |            0.0181 |
-| South Africa (ZA) |         4 |             1 |             5113 |                 3118 |               0.1689 |    4.67821e-05  |         0.0782015   |             0.1137 |              0.1613 |                   1.18 |     0.0147532   |         0.232276    |           -0.0357 |       0.686447 |            0.0285 |       0.740263 |           -0.0767 |
-| Israel (IL)       |         1 |             1 |              384 |                  141 |               0.4193 |    0.00251422   |                     |             0.4487 |              0.1351 |                   1.14 |     0.478872    |                     |           -0.022  |       0.940872 |           -0.1    |       0.714926 |            0.0478 |
+| Anglo-Pacific     |        20 |             4 |            49627 |                12552 |               0.1976 |    6.81263e-117 |          0.00122582 |             0.1657 |              0.3687 |                   1.45 |     6.11342e-51 |         0.000440406 |           -0.0212 |       0.556985 |           -0.0786 |      0.0214428 |           -0.0326 |
+| Latin America     |         8 |             5 |            23391 |                 4487 |               0.1901 |    1.22858e-50  |          0.0311742  |             0.1567 |              0.3672 |                   1.44 |     5.90973e-19 |         0.00124277  |           -0.0344 |       0.580516 |           -0.0098 |      0.868532  |           -0.0187 |
+| Europe            |        32 |            19 |            71669 |                21418 |               0.1797 |    2.44563e-104 |          0.00393953 |             0.1239 |              0.326  |                   1.39 |     1.74383e-52 |         0.0279112   |            0.0147 |       0.632548 |            0.0216 |      0.460121  |           -0.06   |
+| East & SE Asia    |        11 |             7 |            16301 |                 7958 |               0.2375 |    2.97304e-24  |          0.0181801  |             0.1519 |              0.2957 |                   1.34 |     3.55241e-11 |         0.051585    |            0.0814 |       0.197745 |           -0.1084 |      0.064207  |            0.0181 |
+| South Africa (ZA) |         4 |             1 |             5113 |                 3118 |               0.1689 |    4.67821e-05  |          0.0782015  |             0.1137 |              0.1613 |                   1.18 |     0.0147532   |         0.232276    |           -0.0357 |       0.686447 |            0.0285 |      0.740263  |           -0.0767 |
+| Israel (IL)       |         1 |             1 |              384 |                  141 |               0.4193 |    0.00251422   |                     |             0.4487 |              0.1351 |                   1.14 |     0.478872    |                     |           -0.022  |       0.940872 |           -0.1    |      0.714926  |            0.0478 |
 
 ### Exploratory Cross-National Check: Manual-Pick Share vs. Median Calendar Slope (`n = 8` Overlapping Countries of `9` with Quick-Pick Data)
-- Pearson $r = 0.515$ ($p = 0.1913$), Spearman $\rho = 0.415$ ($p = 0.3069$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*
+- Pearson $r = 0.535$ ($p = 0.1721$), Spearman $\rho = 0.561$ ($p = 0.1479$). *(Exploratory only given small $n$, heterogeneous survey years, and estimated game slopes.)*
 
 | iso2   | country_name_en   |   quick_pick_share_pct |   manual_pick_share_pct |   n_games |   n_regimes |   total_winning_draws |   median_cal_ratio |   median_ols_beta_cal |   median_spearman_rho |
 |:-------|:------------------|-----------------------:|------------------------:|----------:|------------:|----------------------:|-------------------:|----------------------:|----------------------:|
@@ -206,22 +206,22 @@ Across **343,909 draws with verified `jackpot_winners` in `44` jurisdictions**, 
 | CA     | Canada            |                   56.5 |                    43.5 |         2 |           2 |                  1215 |               1.68 |                 0.213 |                 0.069 |
 | NZ     | New Zealand       |                   61   |                    39   |         1 |           1 |                   145 |               1.45 |                 0.271 |                 0.032 |
 | KR     | South Korea       |                   67   |                    29   |         1 |           1 |                  1165 |               1.14 |                 0.018 |                 0.015 |
-| US     | United States     |                   75   |                    25   |        12 |          12 |                  8144 |               2    |                 0.107 |                 0.062 |
+| US     | United States     |                   75   |                    25   |        13 |          13 |                  8235 |               1.8  |                 0.076 |                 0.056 |
 
 ---
 
 ## 6. Planetary Hardware-vs.-Randomness Census (`262` Mapped Games Globally Across `78` Jurisdictions; `255` Matched Tested Games in This Build)
 
-Our global hardware registry (`draw_hardware_and_rng`) covers **`262` games across `78` jurisdictions** (`78` overlapping with this build's `120` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`429` of `760` tested regimes** across **`255` games** and **`74` jurisdictions** (1,838,718 primary draws):
-- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`11.59%` nominal $p<0.05$, `n=207`) vs. Gravity-Pick (`8.49%`, `n=106`, two-sided Fisher $p = 0.4430$) and vs. Era-Resolved Digital/Quantum RNG (`8.33%`, `n=60`, two-sided Fisher $p = 0.6384$). Neither difference is statistically significant at $\alpha=0.05$, and regimes within the same game are not independent.
+Our global hardware registry (`draw_hardware_and_rng`) covers **`262` games across `78` jurisdictions** (`78` overlapping with this build's `120` draw jurisdictions). Joining it to `draw_statistics` in this build matches **`432` of `766` tested regimes** across **`255` games** and **`74` jurisdictions** (1,910,121 primary draws):
+- **Consistent Era-Resolved Comparator:** Pneumatic Air-Mix (`11.43%` nominal $p<0.05$, `n=210`) vs. Gravity-Pick (`7.55%`, `n=106`, two-sided Fisher $p = 0.3278$) and vs. Era-Resolved Digital/Quantum RNG (`8.33%`, `n=60`, two-sided Fisher $p = 0.6385$). Neither difference is statistically significant at $\alpha=0.05$, and regimes within the same game are not independent.
 - **Verification Tier Discipline:** Among the nine historical planetary anomalies dissected in [`WAVE3_ANOMALY_FORENSIC_VERIFICATION.md`](WAVE3_ANOMALY_FORENSIC_VERIFICATION.md) and [`WAVE4_NEW_ANOMALIES_FORENSICS.md`](WAVE4_NEW_ANOMALIES_FORENSICS.md), **five** (`cn_dlt` (archived 500.com 962/962), `lt_jega`, `de_spiel_77`, `ua_keno`, `ca_ontario_daily_keno`) have full-window archived dual-source verification, **`ca_quebec_banco`** has a **partial sampled-window** official verification (**`2,923 / 7,305`** draws across 8 sampled years inside `1994–2013` [`1994, 1995, 2000, 2005, 2008, 2010, 2012, 2013`] plus `730` post-window draws in `2015` and `2018` = `3,653 / 3,653` archived matches), and **`au_super_66`** (official Lotterywest CSV), **`ci_loto_bonheur_5_90`** (official LONACI API), and **`lv_keno`** (single mirror archive) remain **single-source** pending archived full-window second-source files. At most **seven of the nine** occurred during physical-machine eras (`ca_ontario_daily_keno` and `ci_loto_bonheur_5_90` Digital occurred in digital/RNG-documented environments).
 
 | draw_mechanism_type         |   n_regimes |   n_games |   total_draws |   median_reduced_chi2 |   pct_nominal_p05 |   n_fdr_reject |
 |:----------------------------|------------:|----------:|--------------:|----------------------:|------------------:|---------------:|
 | manual_blind_urn_historical |           4 |         2 |        108753 |                1.066  |             25    |              0 |
+| hybrid_physical_to_rng      |          57 |        28 |        338540 |                1.099  |             17.54 |              4 |
 | wooden_boxwood_brass_drum   |           6 |         3 |           349 |                1.4156 |             16.67 |              0 |
-| hybrid_physical_to_rng      |          57 |        28 |        276496 |                1.0372 |             15.79 |              5 |
-| pneumatic_air_mix           |         207 |       128 |       1010126 |                1.0132 |             11.59 |              6 |
-| digital_rng                 |          47 |        39 |        264891 |                0.9772 |             10.64 |              1 |
-| gravity_pick_drum           |         106 |        53 |        162047 |                0.9905 |              8.49 |              1 |
-| hardware_quantum_rng        |           2 |         2 |         16056 |                1.065  |              0    |              0 |
+| pneumatic_air_mix           |         210 |       128 |       1018266 |                1.0129 |             11.43 |              6 |
+| digital_rng                 |          47 |        39 |        264969 |                0.9699 |             10.64 |              1 |
+| gravity_pick_drum           |         106 |        53 |        163184 |                0.9946 |              7.55 |              1 |
+| hardware_quantum_rng        |           2 |         2 |         16060 |                1.0704 |              0    |              0 |

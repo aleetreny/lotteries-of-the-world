@@ -159,7 +159,7 @@ de_lotto_6aus49_r01,de_lotto_6aus49,1955-10-09,1991-11-30,6,49,1,49,0,0,False,,,
 de_lotto_6aus49_r02,de_lotto_6aus49,1991-12-07,,6,49,1,49,1,10,False,0,9,,139838160,1.2,EUR,"Superzahl (0-9 separate drum) introduced 7 Dec 1991 for jackpot tier (1-in-139,838,160).",https://github.com/daowa89/lottery-archive
 de_plus_5_r01,de_plus_5,2004-02-02,,5,10,0,9,0,0,False,,,100000,100000,0.75,EUR,Continuous daily German plus 5 (00000-99999) since 2004-02-02.,https://www.lotto-bayern.de/static/gamebroker_2/de/download_files/archiv_keno.zip
 de_spiel_77_r01,de_spiel_77,1975-01-04,,7,10,0,9,0,0,False,,,10000000,10000000,2.5,EUR,Continuous German Spiel 77 (0000000-9999999) since 1975-01-04 (DM -> EUR in 2002).,https://www.westlotto.de/westlotto-medien/zahlen-fakten/gewinnzahlendownload/spiel77.zip
-de_super_6_r01,de_super_6,1991-09-07,,6,10,0,9,0,0,False,,,1000000,1000000,1.25,EUR,Continuous German SUPER 6 (000000-999999) since 1991-09-07 (DM -> EUR in 2002).,https://www.westlotto.de/westlotto-medien/zahlen-fakten/gewinnzahlendownload/super6.zip
+de_super_6_r01,de_super_6,1991-09-04,,6,10,0,9,0,0,False,,,1000000,1000000,1.25,EUR,Continuous German SUPER 6 (000000-999999) since 1991-09-07 (DM -> EUR in 2002).,https://www.westlotto.de/westlotto-medien/zahlen-fakten/gewinnzahlendownload/super6.zip
 dk_lotto_r01,dk_lotto,1989-10-07,,7,36,1,36,1,36,True,1,36,,8347680,7.0,DKK,Danish Saturday 7/36 + 1 tillægstal (same drum; archived 2012-2026).,https://www.lotteryextreme.com/denmark/lotto-results
 dm_play_4_r01,dm_play_4,,,4,22,1,22,0,0,False,,,,7315,,XCD,Daily 4/22 matrix draw operated by Dominica National Lottery.,https://www.magayo.com/lotto/dominica/play-4-results/
 dm_powerball_r01,dm_powerball,,,4,30,1,30,1,5,False,1,5,,137025,,XCD,4/30 + 1/5 Powerball draw operated by Dominica National Lottery.,https://www.magayo.com/lotto/dominica/powerball-results/
@@ -326,10 +326,13 @@ lb_loto_libanais_r01,lb_loto_libanais,2002-09-12,,6,42,1,42,1,42,True,1,42,,5245
 lc_double_daily_grand_r01,lc_double_daily_grand,,,4,22,1,22,0,0,False,,,,7315,,XCD,Daily 4/22 lottery operated by Saint Lucia National Lottery.,https://www.magayo.com/lotto/saint-lucia/double-daily-grand-results/
 lc_power_play_r01,lc_power_play,,,4,30,1,30,1,5,False,1,5,,137025,,XCD,4/30 + 1/5 draw operated by Saint Lucia National Lottery.,https://www.magayo.com/lotto/saint-lucia/power-play-results/
 lc_super_6_r01,lc_super_6,,,6,28,1,28,0,0,False,,,,376740,,XCD,Windward Islands 6/28 flagship lottery operated by Saint Lucia National Lottery.,https://www.magayo.com/lotto/saint-lucia/super-6-results/
-lk_ada_kotipathi_r01,lk_ada_kotipathi,,,4,76,1,76,0,0,False,,,,1282975,,LKR,Daily 4/76 + English letter flagship lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-ada-kotipathi/lk-ada-kotipathi-results-history
+lk_ada_kotipathi_r00,lk_ada_kotipathi,2021-04-01,2023-07-03,4,77,1,77,0,0,False,,,,1353275,,LKR,Matrix read from the draws themselves: 77 is the highest number in every draw of the period.,
+lk_ada_kotipathi_r01,lk_ada_kotipathi,2023-07-04,,4,76,1,76,0,0,False,,,,1282975,,LKR,Daily 4/76 + English letter flagship lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-ada-kotipathi/lk-ada-kotipathi-results-history
 lk_development_fortune_r01,lk_development_fortune,,,3,70,1,70,1,9,False,1,9,,492660,,LKR,3/70 + 1/9 bonus lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-development-fortune/lk-development-fortune-results-history
-lk_jayoda_r01,lk_jayoda,,,4,68,1,68,0,0,False,,,,814385,,LKR,Daily 4/68 lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-jayoda/lk-jayoda-results-history
-lk_super_ball_r01,lk_super_ball,,,4,80,1,80,0,0,False,,,,1581580,,LKR,Daily 4/80 lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-super-ball/lk-super-ball-results-history
+lk_jayoda_r00,lk_jayoda,2021-04-05,2023-06-26,4,70,1,70,0,0,False,,,,916895,,LKR,Matrix read from the draws themselves: 70 is the highest number in every draw of the period.,
+lk_jayoda_r01,lk_jayoda,2023-06-27,,4,68,1,68,0,0,False,,,,814385,,LKR,Daily 4/68 lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-jayoda/lk-jayoda-results-history
+lk_super_ball_r00,lk_super_ball,2021-04-01,2025-02-20,4,77,1,77,0,0,False,,,,1353275,,LKR,Matrix read from the draws themselves: 77 is the highest number in every draw of the period.,
+lk_super_ball_r01,lk_super_ball,2025-02-21,,4,80,1,80,0,0,False,,,,1581580,,LKR,Daily 4/80 lottery operated by Development Lotteries Board (DLB) Sri Lanka.,https://lotteryguru.com/sri-lanka-lottery-results/lk-super-ball/lk-super-ball-results-history
 lt_jega_r01,lt_jega,1996-09-25,,6,30,1,30,1,30,True,1,30,,593775,1.0,EUR,Single unchanged 6/30 + 1 papildomas skaičius matrix since Draw #1 on 25 Sep 1996 (LTL -> EUR in 2015).,https://www.lotteryextreme.com/lithuania/jega-results
 lt_keno_r01,lt_keno,2000-01-01,,20,60,1,60,0,0,False,,,,408074,0.5,EUR,"20/60 Keno 10-of-10 exact odds C(60,10)/C(20,10) = 408,073.5 (rounded 408,074).",https://www.lotteryextreme.com/lithuania/keno-results
 lu_high_5_r01,lu_high_5,2018-01-01,,5,32,1,32,0,0,False,,,,201376,1.0,EUR,Continuous daily 5/32 Luxembourg High 5 draw with exact 5/5 winner counts.,https://www.lotteryextreme.com/luxembourg/high5/results
@@ -500,7 +503,10 @@ tw_win_win_r01,tw_win_win,2018-04-23,,12,24,1,24,0,0,False,,,,1352078,50.0,TWD,C
 ua_keno_r01,ua_keno,2001-04-11,,20,80,1,80,0,0,False,,,,8911711,20.0,UAH,Continuous daily Ukraine UNL Keno 20/80 since Draw #1 (2001-04-11).,https://www.lotteryextreme.com/ukraine/keno-results
 ua_loto_maxima_r01,ua_loto_maxima,2004-01-01,,5,45,1,45,0,0,False,,,,1221759,20.0,UAH,5/45 matrix.,https://unl.ua
 ua_loto_triyka_r01,ua_loto_triyka,2004-06-01,,3,10,0,9,0,0,False,,,1000,1000,5.0,UAH,Continuous daily Ukraine UNL Loto Triyka (000-999) since Draw #1 (2004-06-01).,https://www.lotteryextreme.com/ukraine/lottotriyka-results
-ua_super_loto_r01,ua_super_loto,2001-04-01,,6,52,1,52,0,0,False,,,,20358520,20.0,UAH,6/52 matrix.,https://unl.ua
+ua_super_loto_r00a,ua_super_loto,2001-04-01,2003-12-30,6,45,1,45,0,0,False,,,,8145060,,UAH,Matrix read from the draws themselves: 45 is the highest number in every draw of the period.,
+ua_super_loto_r00b,ua_super_loto,2003-12-31,2005-12-23,6,49,1,49,0,0,False,,,,13983816,,UAH,Matrix read from the draws themselves: 49 is the highest number in every draw of the period.,
+ua_super_loto_r00c,ua_super_loto,2005-12-24,2008-11-05,6,54,1,54,0,0,False,,,,25827165,,UAH,Matrix read from the draws themselves: 54 is the highest number in every draw of the period.,
+ua_super_loto_r01,ua_super_loto,2008-11-06,,6,52,1,52,0,0,False,,,,20358520,20.0,UAH,6/52 matrix.,https://unl.ua
 ug_lotto_r01,ug_lotto,,,6,52,1,52,1,52,True,1,52,,20358520,,UGX,Flagship 6/52 + 1 bonus national lottery operated under NLGRB / ITHUBA Uganda.,https://lotteryguru.com/uganda-lottery-results/ug-lotto/ug-lotto-results-history
 ug_powerball_r01,ug_powerball,,,5,50,1,50,1,20,False,1,20,,42375200,,UGX,5/50 + 1/20 PowerBall game operated under Uganda National Lottery.,https://lotteryguru.com/uganda-lottery-results/ug-powerball/ug-powerball-results-history
 us_2by2_r01,us_2by2,2002-06-03,,2,26,1,26,2,26,False,1,26,,105625,1.0,USD,"Unbroken 2/26 Red (main) + 2/26 independent White (bonus) dual-pool matrix (1 in 105,625 top prize).",https://www.lotterycorner.com/nd/2by2
@@ -512,7 +518,7 @@ us_az_fantasy_5_r01,us_az_fantasy_5,1991-10-04,2008-04-22,5,35,1,35,0,0,False,,,
 us_az_fantasy_5_r02,us_az_fantasy_5,2008-04-23,2011-03-02,5,39,1,39,0,0,False,,,,575757,1.0,USD,Expanded pool 35->39 (5/39; first >35 ball empirically 2008-04-24).,https://www.lotterycorner.com/az/fantasy-5
 us_az_fantasy_5_r03,us_az_fantasy_5,2011-03-03,,5,41,1,41,0,0,False,,,,749398,1.0,USD,Expanded pool 39->41 (5/41; first >39 ball empirically 2011-03-04).,https://www.lotterycorner.com/az/fantasy-5
 us_az_pick_3_r01,us_az_pick_3,1998-05-04,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/az/pick-3-evening
-us_az_pick_4_r01,us_az_pick_4,2026-08-27,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/az/pick-4-evening
+us_az_pick_4_r01,us_az_pick_4,2026-06-14,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/az/pick-4-evening
 us_az_the_pick_r01,us_az_the_pick,1984-10-13,1986-10-15,6,36,1,36,0,0,False,,,,1947792,1.0,USD,Inaugural Arizona Lotto 6/36 regime (1984-1986).,https://www.lotterycorner.com/az/the-pick
 us_az_the_pick_r02,us_az_the_pick,1986-10-18,1989-07-12,6,39,1,39,0,0,False,,,,3262623,1.0,USD,Expanded pool 36->39 (6/39; empirically verified first >36 ball 1986-10-18).,https://www.lotterycorner.com/az/the-pick
 us_az_the_pick_r03,us_az_the_pick,1989-07-15,1999-11-10,6,42,1,42,0,0,False,,,,5245786,1.0,USD,Expanded pool 39->42 (6/42; first >39 ball 1989-07-15; last >41 ball 1999-11-06).,https://www.lotterycorner.com/az/the-pick
@@ -561,7 +567,7 @@ us_ga_fantasy_5_r02,us_ga_fantasy_5,2000-10-31,2015-10-03,5,39,1,39,0,0,False,,,
 us_ga_fantasy_5_r03,us_ga_fantasy_5,2015-10-04,,5,42,1,42,0,0,False,,,,850668,1.0,USD,"Expanded to 5/42 on Oct 4, 2015.",https://www.galottery.com
 us_ga_georgia_five_r01,us_ga_georgia_five,2010-08-01,,5,10,0,9,0,0,False,,,100000,100000,1.0,USD,Unbroken 5-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ga/georgia-five-evening
 us_ga_jumbo_bucks_lotto_r01,us_ga_jumbo_bucks_lotto,2015-02-23,2024-11-14,6,47,1,47,0,0,False,,,,10737573,1.0,USD,Single 6/47 regime from launch 2015-02-23 through retirement 2024-11-14.,https://www.lotterycorner.com/ga/jumbo-bucks-lotto
-us_hot_lotto_r01,us_hot_lotto,2005-01-01,2013-05-11,5,39,1,39,1,19,False,1,19,,10939383,1.0,USD,"MUSL Hot Lotto 5/39 + 1/19 Hot Ball regime (encompasses Dec 29, 2010 Eddie Tipton rigged drawing).",https://www.lotterycorner.com/ok/hot-lotto
+us_hot_lotto_r01,us_hot_lotto,2004-06-16,2013-05-11,5,39,1,39,1,19,False,1,19,,10939383,1.0,USD,"MUSL Hot Lotto 5/39 + 1/19 Hot Ball regime (encompasses Dec 29, 2010 Eddie Tipton rigged drawing).",https://www.lotterycorner.com/ok/hot-lotto
 us_hot_lotto_r02,us_hot_lotto,2013-05-12,2017-10-28,5,47,1,47,1,19,False,1,19,,29144841,1.0,USD,"MUSL Hot Lotto expanded to 5/47 + 1/19 Hot Ball effective May 12, 2013 through retirement Oct 28, 2017.",https://www.lotterycorner.com/ok/hot-lotto
 us_ia_pick_3_r01,us_ia_pick_3,1998-07-13,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ia/pick-3-evening
 us_ia_pick_4_r01,us_ia_pick_4,2003-09-21,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ia/pick-4-evening
@@ -569,7 +575,7 @@ us_id_5_star_draw_r01,us_id_5_star_draw,2019-10-01,2025-04-04,5,45,1,45,0,0,Fals
 us_id_idaho_cash_r01,us_id_idaho_cash,2017-03-08,,5,45,1,45,0,0,False,,,,1221759,1.0,USD,Unbroken 5/45 matrix since launch (daily draws from 2021).,https://www.lotterycorner.com/id/idaho-cash
 us_id_pick_3_r01,us_id_pick_3,2001-01-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/id/pick-3-night
 us_id_pick_4_r01,us_id_pick_4,2021-01-10,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/id/pick-4-night
-us_id_weekly_grand_r01,us_id_weekly_grand,2011-08-20,2024-06-21,5,32,1,32,0,0,False,,,,201376,2.0,USD,"5/32 annuity draw ($1,000/wk for 1 year) until retirement June 21, 2024.",https://www.lotterycorner.com/id/weekly-grand
+us_id_weekly_grand_r01,us_id_weekly_grand,2011-08-20,2024-06-22,5,32,1,32,0,0,False,,,,201376,2.0,USD,"5/32 annuity draw ($1,000/wk for 1 year) until retirement June 21, 2024.",https://www.lotterycorner.com/id/weekly-grand
 us_il_lotto_r01,us_il_lotto,1983-02-19,1984-05-12,6,40,1,40,0,0,False,,,,3838380,1.0,USD,Inaugural Illinois Lotto 6/40.,https://www.illinoislottery.com
 us_il_lotto_r02,us_il_lotto,1984-05-19,1988-05-04,6,44,1,44,0,0,False,,,,7059052,1.0,USD,Expanded to 6/44 (emp first >40 on 1984-05-19; last 6/44 draw 1988-05-04).,https://www.illinoislottery.com
 us_il_lotto_r03,us_il_lotto,1988-05-07,1998-01-14,6,54,1,54,0,0,False,,,,25827165,1.0,USD,Expanded to 6/54 (emp first >44 on 1988-05-07; last >52 on 1998-01-03).,https://www.illinoislottery.com
@@ -631,8 +637,8 @@ us_mega_millions_r04,us_mega_millions,2005-06-24,2013-10-18,5,56,1,56,1,46,False
 us_mega_millions_r05,us_mega_millions,2013-10-22,2017-10-27,5,75,1,75,1,15,False,1,15,,258890850,1.0,USD,"Major overhaul to 5/75 + 1/15 ($1 play); starting jackpot $15M, match-5 $1M.",https://www.megamillions.com
 us_mega_millions_r06,us_mega_millions,2017-10-31,2025-04-04,5,70,1,70,1,25,False,1,25,,302575350,2.0,USD,"Ticket price doubled $1->$2; matrix 5/70 + 1/25 (1 in 302,575,350); sales began Oct 28, first draw Oct 31, 2017.",https://www.megamillions.com
 us_mega_millions_r07,us_mega_millions,2025-04-08,,5,70,1,70,1,24,False,1,24,,290472336,5.0,USD,"2025 revamp (first draw Apr 8, 2025): Mega Ball narrowed 25->24 (1 in 290,472,336), ticket price $5 with built-in 2x-10x multiplier, $50M starting jackpot.",https://www.megamillions.com
-us_mi_daily_3_r01,us_mi_daily_3,1984-09-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mi/daily-3-evening
-us_mi_daily_4_r01,us_mi_daily_4,1984-09-01,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mi/daily-4-evening
+us_mi_daily_3_r01,us_mi_daily_3,1977-06-06,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mi/daily-3-evening
+us_mi_daily_4_r01,us_mi_daily_4,1981-10-05,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mi/daily-4-evening
 us_mi_fantasy_5_r01,us_mi_fantasy_5,2004-09-12,,5,39,1,39,0,0,False,,,,575757,1.0,USD,"Unchanged 5/39 primary draw since Sept 12, 2004.",https://www.michiganlottery.com
 us_mi_keno_r01,us_mi_keno,2001-01-01,,22,80,1,80,0,0,False,,,,2546203,1.0,USD,Unbroken 22/80 daily Michigan Keno! draw.,https://www.lotterycorner.com/mi/keno
 us_mi_lotto_47_r01,us_mi_lotto_47,2005-05-18,,6,47,1,47,0,0,False,,,,10737573,1.0,USD,"Unchanged 6/47 primary draw since May 18, 2005.",https://www.michiganlottery.com
@@ -642,9 +648,9 @@ us_mn_northstar_cash_r01,us_mn_northstar_cash,2003-10-07,2025-01-07,5,31,1,31,0,
 us_mn_northstar_cash_r02,us_mn_northstar_cash,2025-01-08,,5,34,1,34,0,0,False,,,,278256,1.0,USD,"Rebranded North 5 and expanded pool 31->34 (5/34) effective Jan 8, 2025 (first >31 ball 2025-01-09).",https://www.lotterycorner.com/mn/north-5
 us_mn_pick_3_r01,us_mn_pick_3,1990-08-14,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Continuous daily 3-digit draw since 1990-08-14.,https://www.lotterycorner.com/mn/pick-3
 us_mo_lotto_r01,us_mo_lotto,1998-01-03,2025-10-18,6,44,1,44,0,0,False,,,,7059052,1.0,USD,"Continuous 6/44 matrix (archived 1998-2025 through retirement Oct 18, 2025).",https://www.lotterycorner.com/mo/lotto
-us_mo_pick_3_r01,us_mo_pick_3,1998-07-04,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mo/pick-3-evening
+us_mo_pick_3_r01,us_mo_pick_3,1998-07-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mo/pick-3-evening
 us_mo_pick_4_r01,us_mo_pick_4,1998-11-09,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/mo/pick-4-evening
-us_mo_show_me_cash_r01,us_mo_show_me_cash,2008-09-08,,5,39,1,39,0,0,False,,,,575757,1.0,USD,Continuous daily 5/39 matrix since launch 2008-09-08.,https://www.lotterycorner.com/mo/show-me-cash
+us_mo_show_me_cash_r01,us_mo_show_me_cash,2008-09-01,,5,39,1,39,0,0,False,,,,575757,1.0,USD,Continuous daily 5/39 matrix since launch 2008-09-08.,https://www.lotterycorner.com/mo/show-me-cash
 us_ms_cash_3_r01,us_ms_cash_3,2020-09-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ms/cash-3-evening
 us_ms_cash_4_r01,us_ms_cash_4,2022-01-10,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ms/cash-4-evening
 us_ms_cash_pop_r01,us_ms_cash_pop,2022-11-20,,1,15,1,15,0,0,False,,,,15,1.0,USD,2x daily 1/15 RNG draw.,https://www.lotterycorner.com/ms/cash-pop-midday
@@ -660,7 +666,7 @@ us_nc_cash_pop_r01,us_nc_cash_pop,2024-11-17,,1,15,1,15,0,0,False,,,,15,1.0,USD,
 us_nc_pick_3_r01,us_nc_pick_3,2006-01-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,"North Carolina Pick 3 (000-999), Day & Evening.",https://www.nclottery.com
 us_nc_pick_4_r01,us_nc_pick_4,2009-01-01,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,"North Carolina Pick 4 (0000-9999), Day & Evening.",https://www.nclottery.com
 us_ne_pick_3_r01,us_ne_pick_3,2005-05-23,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ne/pick-3
-us_ne_pick_4_r01,us_ne_pick_4,2026-08-27,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ne/pick-4
+us_ne_pick_4_r01,us_ne_pick_4,2025-09-21,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ne/pick-4
 us_ne_pick_5_r01,us_ne_pick_5,2001-01-01,2001-09-22,5,35,1,35,0,0,False,,,,324632,1.0,USD,Original Nebraska Pick 5 (5/35) through 2001-09-22.,https://www.lotterycorner.com/ne/pick-5
 us_ne_pick_5_r01b,us_ne_pick_5,2001-09-24,2023-08-12,5,38,1,38,0,0,False,,,,501942,1.0,USD,Nebraska Pick 5 expanded 5/35 -> 5/38 on 2001-09-24.,https://www.lotterycorner.com/ne/pick-5
 us_ne_pick_5_r02,us_ne_pick_5,2023-08-13,,5,40,1,40,0,0,False,,,,658008,1.0,USD,"Matrix expanded from 5/38 to 5/40 effective Aug 13, 2023.",https://www.lotterycorner.com/ne/pick-5
@@ -694,7 +700,8 @@ us_oh_pick_5_r01,us_oh_pick_5,2012-08-12,,5,10,0,9,0,0,False,,,100000,100000,1.0
 us_oh_rolling_cash_5_r01,us_oh_rolling_cash_5,2004-10-04,,5,39,1,39,0,0,False,,,,575757,1.0,USD,"Unchanged 5/39 matrix since Oct 4, 2004.",https://www.ohiolottery.com
 us_ok_cash_5_r01,us_ok_cash_5,2006-09-05,,5,36,1,36,0,0,False,,,,376992,1.0,USD,Unbroken 5/36 Oklahoma Cash 5 matrix since launch.,https://www.lotterycorner.com/ok/cash-5
 us_ok_pick_3_r01,us_ok_pick_3,2005-11-10,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/ok/pick-3
-us_or_megabucks_r01,us_or_megabucks,1998-07-04,2001-06-04,6,44,1,44,0,0,False,,,,7059052,1.0,USD,Pre-expansion Oregon Megabucks 6/44 regime (archived 1998-2001).,https://www.lotterycorner.com/or/mega-bucks
+us_or_megabucks_r00,us_or_megabucks,1989-11-01,1990-01-05,6,42,1,42,0,0,False,,,,5245786,,USD,Matrix read from the draws themselves: 42 is the highest number in every draw of the period.,
+us_or_megabucks_r01,us_or_megabucks,1990-01-06,2001-06-04,6,44,1,44,0,0,False,,,,7059052,1.0,USD,Pre-expansion Oregon Megabucks 6/44 regime (archived 1998-2001).,https://www.lotterycorner.com/or/mega-bucks
 us_or_megabucks_r02,us_or_megabucks,2001-06-06,,6,48,1,48,0,0,False,,,,12271512,1.0,USD,"Expanded pool 44->48 (6/48) effective June 6, 2001 (empirically verified first >44 ball 2001-06-06).",https://www.lotterycorner.com/or/mega-bucks
 us_or_pick_4_r01,us_or_pick_4,2000-04-24,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/or/pick-4-7pm
 us_or_win_for_life_r01,us_or_win_for_life,2001-02-19,,4,77,1,77,0,0,False,,,,1353275,2.0,USD,Continuous 4/77 annuity draw matrix (archived 2001-present).,https://www.lotterycorner.com/or/win-for-life
@@ -723,7 +730,7 @@ us_sc_pick_4_r01,us_sc_pick_4,2003-01-27,,4,10,0,9,0,0,False,,,10000,10000,1.0,U
 us_sd_dakota_cash_r01,us_sd_dakota_cash,1998-07-04,,5,35,1,35,0,0,False,,,,324632,1.0,USD,Unbroken Wed/Sat 5/35 Dakota Cash matrix.,https://www.lotterycorner.com/sd/dakota-cash
 us_tn_cash_3_r01,us_tn_cash_3,2004-03-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/tn/cash-3-evening
 us_tn_cash_4_r01,us_tn_cash_4,2005-04-18,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/tn/cash-4-evening
-us_tn_daily_tennessee_jackpot_r01,us_tn_daily_tennessee_jackpot,2023-01-18,,5,38,1,38,0,0,False,,,,501942,1.0,USD,Unbroken daily 5/38 matrix since launch.,https://www.lotterycorner.com/tn/daily-tennessee-jackpot
+us_tn_daily_tennessee_jackpot_r01,us_tn_daily_tennessee_jackpot,2023-01-01,,5,38,1,38,0,0,False,,,,501942,1.0,USD,Unbroken daily 5/38 matrix since launch.,https://www.lotterycorner.com/tn/daily-tennessee-jackpot
 us_tn_tennessee_cash_r01,us_tn_tennessee_cash,2010-10-04,,5,35,1,35,1,5,False,1,5,,1623160,1.0,USD,Unbroken Mon/Wed/Fri 5/35 + 1/5 Cash Ball matrix.,https://www.lotterycorner.com/tn/tennessee-cash
 us_tristate_gimme_5_r01,us_tristate_gimme_5,2013-05-15,,5,39,1,39,0,0,False,,,,575757,1.0,USD,Unbroken 5/39 matrix since launch (Mon-Fri from Aug 2020).,https://www.lotterycorner.com/vt/gimme-5
 us_tristate_megabucks_r01,us_tristate_megabucks,2009-07-29,,5,41,1,41,1,6,False,1,6,,4496388,2.0,USD,Megabucks Plus 5/41 + 1/6 separate Megaball matrix (expanded Mon/Wed/Sat in 2024).,https://www.lotterycorner.com/nh/tri-state-megabucks-plus
@@ -762,10 +769,10 @@ us_wi_pick_3_r01,us_wi_pick_3,1992-09-21,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD
 us_wi_pick_4_r01,us_wi_pick_4,1997-09-15,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/wi/pick-4-evening
 us_wi_supercash_r01,us_wi_supercash,1991-02-04,2005-10-22,6,36,1,36,0,0,False,,,,1947792,1.0,USD,Original Wisconsin SuperCash! 6/36 matrix (1991-2005).,https://www.lotterycorner.com/wi/super-cash
 us_wi_supercash_r02,us_wi_supercash,2005-10-23,,6,39,1,39,0,0,False,,,,3262623,1.0,USD,"Expanded pool 36->39 (6/39) effective Oct 23, 2005 (empirically verified first >36 ball 2005-10-24).",https://www.lotterycorner.com/wi/super-cash
-us_wv_cash_25_r01,us_wv_cash_25,2001-01-01,,6,25,1,25,0,0,False,,,,177100,1.0,USD,Unbroken Mon/Tue/Thu/Fri 6/25 matrix.,https://www.lotterycorner.com/wv/cash-25
-us_wv_daily_3_r01,us_wv_daily_3,2001-01-01,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/wv/daily-3
-us_wv_daily_4_r01,us_wv_daily_4,2001-01-01,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/wv/daily-4
-us_wy_cowboy_draw_r01,us_wy_cowboy_draw,2015-04-16,,5,45,1,45,0,0,False,,,,1221759,5.0,USD,Unbroken Mon/Thu 5/45 matrix since launch ($5 = 2 plays).,https://www.lotterycorner.com/wy/cowboy-draw
+us_wv_cash_25_r01,us_wv_cash_25,2000-01-03,,6,25,1,25,0,0,False,,,,177100,1.0,USD,Unbroken Mon/Tue/Thu/Fri 6/25 matrix.,https://www.lotterycorner.com/wv/cash-25
+us_wv_daily_3_r01,us_wv_daily_3,1987-03-20,,3,10,0,9,0,0,False,,,1000,1000,1.0,USD,Unbroken 3-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/wv/daily-3
+us_wv_daily_4_r01,us_wv_daily_4,1987-03-20,,4,10,0,9,0,0,False,,,10000,10000,1.0,USD,Unbroken 4-digit (0-9 with replacement) numbers regime.,https://www.lotterycorner.com/wv/daily-4
+us_wy_cowboy_draw_r01,us_wy_cowboy_draw,2015-03-23,,5,45,1,45,0,0,False,,,,1221759,5.0,USD,Unbroken Mon/Thu 5/45 matrix since launch ($5 = 2 plays).,https://www.lotterycorner.com/wy/cowboy-draw
 uy_5_de_oro_r01,uy_5_de_oro,1990-09-09,1997-12-31,5,36,1,36,1,36,True,1,36,,376992,,UYU,"Original Decree 635/989 5/36 matrix (first draw September 9, 1990).",https://www.loteria.gub.uy/
 uy_5_de_oro_r02,uy_5_de_oro,1998-01-01,2006-12-31,5,44,1,44,1,44,True,1,44,,1086008,,UYU,Intermediate 5/44 matrix prior to expansion to 48 balls (approximate boundary years).,https://www.loteria.gub.uy/
 uy_5_de_oro_r03,uy_5_de_oro,2007-01-01,,5,48,1,48,1,48,True,1,48,,1712304,50.0,UYU,"Current 5/48 + Bolilla Extra (same drum, verified 0 overlaps across 308 draws 2016–2026).",https://www.loteria.gub.uy/

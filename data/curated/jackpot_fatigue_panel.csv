@@ -29,13 +29,15 @@ pt_totoloto,PT,Portugal,Europe,Portuguese Totoloto,4,1985,2011,6/45,5/49+1/13,81
 us_ca_superlotto_plus,US,United States,Americas,California SuperLotto Plus,4,1986,2000,6/49,5/47+1/27,13983816,41416353,2.962,0.472,expanded_harder
 us_mt_montana_cash,US,United States,Americas,Montana Cash,2,1998,2014,5/37,5/45,435897,1221759,2.803,0.448,expanded_harder
 sg_toto,SG,Singapore,Asia,Singapore Pools TOTO,3,1988,2014,6/42,6/49,5245786,13983816,2.666,0.426,expanded_harder
-us_hot_lotto,US,United States,Americas,Hot Lotto (Retired — MUSL),2,2005,2013,5/39+1/19,5/47+1/19,10939383,29144841,2.664,0.426,expanded_harder
+us_hot_lotto,US,United States,Americas,Hot Lotto (Retired — MUSL),2,2004,2013,5/39+1/19,5/47+1/19,10939383,29144841,2.664,0.426,expanded_harder
 us_ga_fantasy_5,US,United States,Americas,Georgia Fantasy 5,3,1994,2015,5/35,5/42,324632,850668,2.62,0.418,expanded_harder
 us_nm_roadrunner_cash,US,United States,Americas,New Mexico Roadrunner Cash,3,1998,2009,5/31,5/37,169911,435897,2.565,0.409,expanded_harder
+ua_super_loto,UA,Ukraine,Europe,Ukraine Super Loto (6/52),4,2001,2008,6/45,6/52,8145060,20358520,2.499,0.398,expanded_harder
 au_powerball,AU,Australia,Oceania,Powerball Australia,3,1996,2018,5/45+1/45,7/35+1/20,54979155,134490400,2.446,0.388,expanded_harder
 is_lotto,IS,Iceland,Europe,Iceland Lottó (Íslensk Getspá),4,1986,2025,5/38,5/45,501942,1221759,2.434,0.386,expanded_harder
 us_nj_cash_5,US,United States,Americas,Jersey Cash 5,4,1992,2020,5/38,5/45,501942,1221759,2.434,0.386,expanded_harder
 eu_eurojackpot,INTL,Supranational / Multi-Country,Global,Eurojackpot,3,2012,2022,5/50+2/8,5/50+2/12,59325280,139838160,2.357,0.372,expanded_harder
+us_or_megabucks,US,United States,Americas,Oregon's Game Megabucks,3,1989,2001,6/42,6/48,5245786,12271512,2.339,0.369,expanded_harder
 cl_polla_loto,CL,Chile,Americas,Loto (Polla Chilena),3,1990,2011,6/36,6/41,1947792,4496388,2.308,0.363,expanded_harder
 us_az_fantasy_5,US,United States,Americas,Arizona Fantasy 5,3,1991,2011,5/35,5/41,324632,749398,2.308,0.363,expanded_harder
 es_el_gordo_primitiva,ES,Spain,Europe,El Gordo de la Primitiva,2,1993,2005,6/49+2/49,5/54+1/10,13983816,31625100,2.262,0.354,expanded_harder
@@ -51,7 +53,6 @@ tr_super_loto,TR,Turkiye,Asia,Turkey Süper Loto,2,2007,2020,6/54,6/60,25827165,
 co_baloto,CO,Colombia,Americas,Baloto,2,2001,2017,6/45,5/43+1/16,8145060,15401568,1.891,0.277,expanded_harder
 mx_chispazo,MX,Mexico,Americas,Chispazo,2,1999,2005,5/25,5/28,53130,98280,1.85,0.267,expanded_harder
 eu_euromillions,INTL,Supranational / Multi-Country,Global,EuroMillions,3,2004,2016,5/50+2/9,5/50+2/12,76275360,139838160,1.833,0.263,expanded_harder
-us_or_megabucks,US,United States,Americas,Oregon's Game Megabucks,2,1998,2001,6/44,6/48,7059052,12271512,1.738,0.24,expanded_harder
 us_sc_palmetto_cash_5,US,United States,Americas,South Carolina Palmetto Cash 5,2,2005,2024,5/38,5/42,501942,850668,1.695,0.229,expanded_harder
 us_wi_supercash,US,United States,Americas,Wisconsin SuperCash!,2,1991,2005,6/36,6/39,1947792,3262623,1.675,0.224,expanded_harder
 us_nc_cash_5,US,United States,Americas,Carolina Cash 5,3,2006,2018,5/39,5/43,575757,962598,1.672,0.223,expanded_harder
@@ -73,6 +74,7 @@ cl_kino,CL,Chile,Americas,Kino (Loteria de Concepcion),2,1990,2006,15/25,14/25,3
 fr_loto,FR,France,Europe,FDJ Loto,2,1976,2008,6/49,5/49+1/10,13983816,19068840,1.364,0.135,expanded_harder
 fr_super_loto,FR,France,Europe,FDJ Super Loto & Grand Loto,2,1996,2009,6/49,5/49+1/10,13983816,19068840,1.364,0.135,expanded_harder
 us_ky_cash_ball,US,United States,Americas,Kentucky Cash Ball 225,2,2001,2017,4/33,4/35,40920,52360,1.28,0.107,expanded_harder
+lk_super_ball,LK,Sri Lanka,Asia,Sri Lanka DLB Super Ball (4/80),2,2021,2025,4/77,4/80,1353275,1581580,1.169,0.068,expanded_harder
 ca_western_max,CA,Canada,Americas,Western Max,2,2013,2019,7/49,7/50,85900584,99884400,1.163,0.066,expanded_harder
 au_weekday_windfall,AU,Australia,Oceania,Weekday Windfall (formerly Monday & Wednesday Lotto),2,2006,2024,6/45,6/45,8145060,8145060,1.0,0.0,unchanged_odds
 ca_lotto_649,CA,Canada,Americas,Lotto 6/49,4,1982,2022,6/49,6/49,13983816,13983816,1.0,0.0,unchanged_odds
@@ -90,6 +92,8 @@ se_lotto,SE,Sweden,Europe,Swedish Lotto 7/35,4,1980,1999,7/35,7/35,6724520,67245
 sk_loto,SK,Slovak Republic,Europe,Slovakia TIPOS LOTO 6/49,2,1957,1977,6/49,6/49,13983816,13983816,1.0,0.0,unchanged_odds
 za_lotto_plus_2,ZA,South Africa,Africa,South Africa Lotto Plus 2,3,2017,2026,6/52,6/52,20358520,20358520,1.0,0.0,unchanged_odds
 au_set_for_life,AU,Australia,Oceania,Set for Life (Australia),2,2015,2020,8/37,7/44,38608020,38320568,0.993,-0.003,rolled_back_easier
+lk_ada_kotipathi,LK,Sri Lanka,Asia,Sri Lanka DLB Ada Kotipathi (4/76),2,2021,2023,4/77,4/76,1353275,1282975,0.948,-0.023,rolled_back_easier
+lk_jayoda,LK,Sri Lanka,Asia,Sri Lanka DLB Jayoda (4/68),2,2021,2023,4/70,4/68,916895,814385,0.888,-0.051,rolled_back_easier
 tt_nlcb_lotto_plus,TT,Trinidad and Tobago,Americas,NLCB Lotto Plus,2,2001,2012,5/36+1/10,5/35+1/10,3769920,3246320,0.861,-0.065,rolled_back_easier
 us_in_hoosier_lotto,US,United States,Americas,Indiana Hoosier Lotto,2,1994,2016,6/48,6/46,12271512,9366819,0.763,-0.117,rolled_back_easier
 sk_euromiliony,SK,Slovak Republic,Europe,Slovakia TIPOS Euromiliony,2,2004,2013,7/35+1/5,7/33+1/6,33622600,25632288,0.762,-0.118,rolled_back_easier

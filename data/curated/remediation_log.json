@@ -1,7 +1,7 @@
 {
   "mode": "local_full",
   "remediated_sources_manifest": {
-    "entries_reclassified": 1069,
+    "entries_reclassified": 1147,
     "sha256_tier_conflicts_resolved": 3
   },
   "countries_added_jg_aggregate": true,
@@ -25,8 +25,8 @@
     "br_caixa_2024_gross_rtp_audited_pdf": true
   },
   "remediated_draws": {
-    "initial_rows": 3055247,
-    "final_rows": 3049139,
+    "initial_rows": 3138957,
+    "final_rows": 3132849,
     "za_daily_lotto_plus_phantom_deleted": 204,
     "us_ga_cash_4_night_phantom_deleted": 5885,
     "us_lotto_america_tue_phantom_deleted": 1,
@@ -34,7 +34,7 @@
     "za_lotto_plus_2_dup_deleted": 1,
     "ph_cross_source_dups_deleted": 11,
     "hu_joker_digits_parsed": 1668,
-    "digits_draw_positional_order_restored": 216857,
+    "digits_draw_positional_order_restored": 201131,
     "gh_unresolved_duplicate_pairs_isolated": 8,
     "eu_eurojackpot_veikkaus_winners_reloaded": 0,
     "br_dupla_sena_s2_winners_reloaded": 1507,
@@ -54,23 +54,23 @@
     },
     "selective_positive_only_era_rows_flagged": 561,
     "ar_loto_plus_truncated_bonus_cleared": 252,
-    "sorted_drawn_order_cleared": 3485,
-    "shared_secondary_draws_flagged": 15785
+    "sorted_drawn_order_cleared": 3522,
+    "shared_secondary_draws_flagged": 15768
   },
   "remediated_games_and_regimes": {
     "added_gb_premium_bonds": true,
     "regimes_split": 15,
     "new_regimes_created": 16,
-    "invented_1995_dates_nulled": 87
+    "invented_1995_dates_nulled": 84
   },
   "zenodo_core_filter": {
-    "input_draws_before_core_postcheck": 3049139,
+    "input_draws_before_core_postcheck": 3132849,
     "zenodo_core_draws": 681054,
     "canada_hf_restricted_rows_dropped": 7222,
     "zenodo_core_games": 118,
     "zenodo_core_jurisdictions": 17,
     "excluded_source_ids_catalogued": 761,
-    "excluded_source_ids_with_draws_in_input": 678
+    "excluded_source_ids_with_draws_in_input": 527
   },
   "remediated_timeline": {
     "operator_fks_resolved": 0,

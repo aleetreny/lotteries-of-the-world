@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import itertools
 import json
 import math
 import re
@@ -236,6 +237,9 @@ def _load_staged(table_name: str, staged_root: Path = DATA_STAGED) -> list[tuple
         return found
     for agent_dir in sorted(staged_root.iterdir()):
         if not agent_dir.is_dir():
+            continue
+        # Los colectores agent_w6_* entran ya elegidos y depurados por agent_w6_official_recovery/build_staged.py
+        if agent_dir.name.startswith("agent_w6_") and agent_dir.name != "agent_w6_official_recovery":
             continue
         pq = agent_dir / f"{table_name}.parquet"
         cs = agent_dir / f"{table_name}.csv"
@@ -579,6 +583,7 @@ def build_games(staged_root: Path) -> pd.DataFrame:
         dfs,
         pk_cols=["game_id"],
         priority_agents=[
+            "agent_w6_official_recovery",
             "agent_w5_us_official_west_midwest",
             "agent_w5_us_official_east_south",
             "agent_africa_mena_draws",
@@ -627,6 +632,7 @@ def build_game_rule_regimes(games_df: pd.DataFrame | None, staged_root: Path) ->
         dfs,
         pk_cols=["regime_id"],
         priority_agents=[
+            "agent_w6_official_recovery",
             "agent_w5_us_official_west_midwest",
             "agent_w5_us_official_east_south",
             "agent_africa_mena_draws",
@@ -713,6 +719,8 @@ def build_draws(
         cls = audited_cls.get(sid, "")
         if sid == "agent_w2_europe_draws_expansion_veikkaus_eurojackpot_api":
             src_priority[sid] = 45
+        elif str(r.get("agent_slug") or "") == "agent_w6_official_recovery":
+            src_priority[sid] = 60
         elif str(r.get("agent_slug") or "").startswith("agent_w5_") and cls != "EXCLUDE_RESTRICTED_OR_UNVERIFIED":
             src_priority[sid] = 40
         elif cls == "CORE_ELIGIBLE_OFFICIAL":
@@ -788,7 +796,8 @@ def build_draws(
         df = df[has_outcome]
         if df.empty:
             continue
-        agent_boost = 25 if agent_name.startswith("agent_w5_us_official_") else 0
+        # Los de agent_w6_official_recovery ya vienen comparados con la fila que sustituyen: siempre ganan
+        agent_boost = 25 if agent_name.startswith("agent_w5_us_official_") else 200 if agent_name == "agent_w6_official_recovery" else 0
         df["_richness"] = (
             df["source_id"].map(lambda s: src_priority.get(s, 0)).astype(int)
             + agent_boost
@@ -815,8 +824,10 @@ def build_draws(
         non_dups = all_draws[~dup_mask].drop(columns=["_richness"])
         dups = all_draws[dup_mask].sort_values(["draw_id", "_richness", "source_id"], ascending=[True, False, True])
         coalesced_rows = []
-        for _did, grp in dups.groupby("draw_id", sort=False):
-            base = grp.iloc[0].to_dict()
+        # dups ya está ordenado por draw_id: los grupos son consecutivos (con diccionarios tarda segundos en vez de media hora)
+        for _did, _g in itertools.groupby(dups.to_dict("records"), key=lambda x: x["draw_id"]):
+            grp = list(_g)
+            base = dict(grp[0])
             donor_map: dict[str, str] = {}
             if base.get("supplemental_source_ids"):
                 try:
@@ -824,7 +835,7 @@ def build_draws(
                 except Exception:
                     donor_map = {}
             for idx_row in range(1, len(grp)):
-                nxt = grp.iloc[idx_row]
+                nxt = grp[idx_row]
                 # Require exact game, date & outcome match before backfilling metadata from secondary row (R01 + M07!)
                 if nxt["game_id"] != base["game_id"] or nxt["draw_date"] != base["draw_date"]:
                     continue

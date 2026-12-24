@@ -70,23 +70,23 @@ Prize-concentration coefficients computed across **92 eligible single-ticket gam
 
 ## Study 2 — Multi-Decade Matrix Lottery Odds Evolution (1960–2026 & Fixed 1990 Cohort)
 
-Across **494 dated matrix rule regimes** spanning **283 matrix games** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes), exactly **104 multi-regime games** (accounting for **315 dated regimes**) underwent documented rule reforms:
-- **Expanded harder (odds raised):** 75 games
-- **Reduced easier (redesign / lower odds):** 14 games *(note: Argentina `ar_loto_plus` 0.04× reflects a top-prize event redefinition from matching 6/42 + 2/10 Jackpot balls to matching 6/46 while the extra ball became a multiplier)*
+Across **504 dated matrix rule regimes** spanning **286 matrix games** (strictly excluding passive raffles, hybrids such as `no_extra`, and undated regimes), exactly **108 multi-regime games** (accounting for **326 dated regimes**) underwent documented rule reforms:
+- **Expanded harder (odds raised):** 77 games
+- **Reduced easier (redesign / lower odds):** 16 games *(note: Argentina `ar_loto_plus` 0.04× reflects a top-prize event redefinition from matching 6/42 + 2/10 Jackpot balls to matching 6/46 while the extra ball became a multiplier)*
 - **Unchanged jackpot odds across reforms:** 15 games
 
 ### Fixed 1990 Matrix Cohort Trajectory (Isolating Within-Game Escalation From Entry Composition)
 
 |   year |   cohort_1990_n_active |   median_odds |    p75_odds |   mean_log10_odds |   pct_over_20m_odds |
 |-------:|-----------------------:|--------------:|------------:|------------------:|--------------------:|
-|   1990 |                     54 |   8.85725e+06 | 1.39838e+07 |             6.913 |                14.8 |
-|   1995 |                     54 |   1.16753e+07 | 1.39838e+07 |             6.957 |                14.8 |
-|   2000 |                     54 |   1.23607e+07 | 1.39838e+07 |             6.987 |                18.5 |
-|   2005 |                     54 |   1.39838e+07 | 1.53809e+07 |             7.028 |                20.4 |
-|   2010 |                     54 |   1.39838e+07 | 1.77939e+07 |             7.063 |                22.2 |
-|   2015 |                     54 |   1.39838e+07 | 2.23077e+07 |             7.115 |                27.8 |
-|   2020 |                     54 |   1.39838e+07 | 2.23077e+07 |             7.107 |                27.8 |
-|   2026 |                     54 |   1.39838e+07 | 1.89625e+07 |             7.071 |                24.1 |
+|   1990 |                     55 |   8.34768e+06 | 1.39838e+07 |             6.912 |                14.5 |
+|   1995 |                     55 |   9.36682e+06 | 1.39838e+07 |             6.955 |                14.5 |
+|   2000 |                     55 |   1.07376e+07 | 1.39838e+07 |             6.984 |                18.2 |
+|   2005 |                     55 |   1.39838e+07 | 1.53809e+07 |             7.029 |                20   |
+|   2010 |                     55 |   1.39838e+07 | 1.69896e+07 |             7.064 |                21.8 |
+|   2015 |                     55 |   1.39838e+07 | 2.1658e+07  |             7.114 |                27.3 |
+|   2020 |                     55 |   1.39838e+07 | 2.1658e+07  |             7.107 |                27.3 |
+|   2026 |                     55 |   1.39838e+07 | 1.88562e+07 |             7.072 |                23.6 |
 
 ### All Active Dated Matrix Lotteries by Checkpoint (1960–2026)
 
@@ -95,13 +95,13 @@ Across **494 dated matrix rule regimes** spanning **283 matrix games** (strictly
 |   1960 |                       7 |   1.39838e+07 | 2.89665e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
 |   1970 |                      11 |   1.39838e+07 | 4.39493e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
 |   1980 |                      22 |   1.21396e+07 | 1.39838e+07 | 4.39493e+07 | 4.39493e+07 |                 0   |                  0   |
-|   1990 |                      54 |   8.85725e+06 | 1.39838e+07 | 3.85126e+07 | 2.3606e+08  |                 1.9 |                  1.9 |
-|   2000 |                     116 |   8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 6   |                  2.6 |
+|   1990 |                      55 |   8.34768e+06 | 1.39838e+07 | 3.67004e+07 | 2.3606e+08  |                 1.8 |                  1.8 |
+|   2000 |                     117 |   8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 6   |                  2.6 |
 |   2005 |                     156 |   8.14506e+06 | 1.39838e+07 | 4.39493e+07 | 6.22615e+08 |                 5.1 |                  3.2 |
 |   2010 |                     195 |   8.14506e+06 | 1.68059e+07 | 4.39493e+07 | 6.22615e+08 |                 4.6 |                  2.6 |
 |   2015 |                     228 |   8.14506e+06 | 2.06253e+07 | 4.39493e+07 | 6.22615e+08 |                 6.1 |                  3.1 |
 |   2020 |                     254 |   8.14506e+06 | 2.03585e+07 | 4.39493e+07 | 6.22615e+08 |                 6.7 |                  3.5 |
-|   2026 |                     275 |   7.05905e+06 | 2.03585e+07 | 4.39493e+07 | 6.22615e+08 |                 6.9 |                  4.4 |
+|   2026 |                     278 |   6.72452e+06 | 2.00669e+07 | 4.39493e+07 | 6.22615e+08 |                 6.8 |                  4.3 |
 
 ### Top 15 Steepest Matrix Escalations
 
@@ -127,16 +127,16 @@ Across **494 dated matrix rule regimes** spanning **283 matrix games** (strictly
 
 ## Study 3 — Cross-Cultural "Conscious Selection" & Winner Crowding (Strict Unified Single-Regime Sample)
 
-Starting from `214,628` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excluding placeholder zeros and selective positive-only reporting eras `us_nj_pick_6 < 2015-03-09` and `pl_lotto < 2014-02-01`), both the per-game table and pooled fixed-effects models share the **exact same unified `(game_id, regime_id)` sample**: **75 single-regime games** totaling **`163,100` all-draw observations** (`163,099` after absorbing singleton `(game_id, regime_id, draw_year)` cells) and **`49,596` positive-winner draws** (`49,583` after singleton removal; each regime has `>= 100` draws & `>= 25` winning draws; strict calendar domain `1 <= x <= 31`). We estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\ln(1 + \text{winners})$** and **positive-only $\ln(\text{winners} \mid w \ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values (`—` denotes undefined cluster SE when a sphere contains only 1 game). *(Caution: spheres with `< 5` eligible games lack statistical power for cluster-level cultural generalization; single-country spheres are labeled explicitly.)*
+Starting from `217,859` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excluding placeholder zeros and selective positive-only reporting eras `us_nj_pick_6 < 2015-03-09` and `pl_lotto < 2014-02-01`), both the per-game table and pooled fixed-effects models share the **exact same unified `(game_id, regime_id)` sample**: **76 single-regime games** totaling **`166,486` all-draw observations** (`166,485` after absorbing singleton `(game_id, regime_id, draw_year)` cells) and **`49,687` positive-winner draws** (`49,674` after singleton removal; each regime has `>= 100` draws & `>= 25` winning draws; strict calendar domain `1 <= x <= 31`). We estimate within-`(game_id, regime_id, draw_year)` fixed-effects models for BOTH **zero-inclusive $\ln(1 + \text{winners})$** and **positive-only $\ln(\text{winners} \mid w \ge 1)$**, reporting exact full-dummy absorbed-leverage HC3 AND game-clustered p-values (`—` denotes undefined cluster SE when a sphere contains only 1 game). *(Caution: spheres with `< 5` eligible games lack statistical power for cluster-level cultural generalization; single-country spheres are labeled explicitly.)*
 
 ### Pooled Within-FE Results by Cultural Region / Country
 
 | cultural_sphere   |   n_games |   n_countries |   n_all_draws_fe |   n_winning_draws_fe |   beta_cal_all_log1p |   p_cal_all_hc3 | p_cal_all_cluster   |   beta_cal_pos_logw |   pos_mult_0_to_100pct |   p_cal_pos_hc3 | p_cal_pos_cluster   |
 |:------------------|----------:|--------------:|-----------------:|---------------------:|---------------------:|----------------:|:--------------------|--------------------:|-----------------------:|----------------:|:--------------------|
-| Anglo-Pacific     |        19 |             4 |            46246 |                12461 |               0.2141 |       1.2e-118  | 0.0009              |              0.3709 |                   1.45 |        5.2e-51  | 0.0005              |
+| Anglo-Pacific     |        20 |             4 |            49627 |                12552 |               0.1976 |       6.81e-117 | 0.0012              |              0.3687 |                   1.45 |        6.11e-51 | 0.0004              |
 | Latin America     |         8 |             5 |            23391 |                 4487 |               0.1901 |       1.23e-50  | 0.0312              |              0.3672 |                   1.44 |        5.91e-19 | 0.0012              |
-| Europe            |        32 |            19 |            71667 |                21418 |               0.1797 |       2.53e-104 | 0.0039              |              0.326  |                   1.39 |        1.74e-52 | 0.0279              |
-| East & SE Asia    |        11 |             7 |            16298 |                 7958 |               0.2374 |       3.04e-24  | 0.0182              |              0.2957 |                   1.34 |        3.55e-11 | 0.0516              |
+| Europe            |        32 |            19 |            71669 |                21418 |               0.1797 |       2.45e-104 | 0.0039              |              0.326  |                   1.39 |        1.74e-52 | 0.0279              |
+| East & SE Asia    |        11 |             7 |            16301 |                 7958 |               0.2375 |       2.97e-24  | 0.0182              |              0.2957 |                   1.34 |        3.55e-11 | 0.0516              |
 | South Africa (ZA) |         4 |             1 |             5113 |                 3118 |               0.1689 |       4.68e-05  | 0.0782              |              0.1613 |                   1.18 |        0.0148   | 0.2323              |
 | Israel (IL)       |         1 |             1 |              384 |                  141 |               0.4193 |       0.0025    | —                   |              0.1351 |                   1.14 |        0.4789   | —                   |
 
@@ -147,15 +147,15 @@ Starting from `214,628` primary matrix draws (`N >= 35`, `5 <= k <= 7`, excludin
 | iso2   | cultural_sphere   | game_id             | regime_id               |   main_pool_n |   n_draws |   n_winning_draws |   calendar_sharing_ratio |   spearman_rho_cal_all | ols_beta_frac_cal_cond   |
 |:-------|:------------------|:--------------------|:------------------------|--------------:|----------:|------------------:|-------------------------:|-----------------------:|:-------------------------|
 | AU     | Anglo-Pacific     | au_saturday_lotto   | au_saturday_lotto_r02   |            45 |      1466 |              1456 |                     1.81 |                 0.2494 | 0.881                    |
-| PH     | East & SE Asia    | ph_lotto_642        | ph_lotto_642_r01        |            42 |       459 |                66 |                    12.79 |                 0.23   | 0.139                    |
+| PH     | East & SE Asia    | ph_lotto_642        | ph_lotto_642_r01        |            42 |       460 |                66 |                    12.79 |                 0.2302 | 0.139                    |
 | GB     | Europe            | gb_lotto            | gb_lotto_r01            |            49 |      2065 |              1591 |                     2.29 |                 0.2242 | 0.779                    |
 | IL     | Israel (IL)       | il_lotto            | il_lotto_r06            |            45 |       384 |               141 |                     2.95 |                 0.2167 | 0.168                    |
 | FR     | Europe            | fr_loto             | fr_loto_r01             |            49 |      4858 |              3911 |                     3.48 |                 0.2116 | 0.989                    |
-| PH     | East & SE Asia    | ph_mega_lotto_645   | ph_mega_lotto_645_r01   |            45 |       462 |                55 |                     6.86 |                 0.2079 | 0.316                    |
+| PH     | East & SE Asia    | ph_mega_lotto_645   | ph_mega_lotto_645_r01   |            45 |       463 |                55 |                     6.86 |                 0.2078 | 0.316                    |
 | AR     | Latin America     | ar_quini_6          | ar_quini_6_r04          |            46 |      2470 |               304 |                     8.54 |                 0.207  | 0.299                    |
 | US     | Anglo-Pacific     | us_ma_megabucks     | us_ma_megabucks_r03     |            42 |      1887 |               227 |                     6.96 |                 0.1926 | 0.506                    |
 | AU     | Anglo-Pacific     | au_weekday_windfall | au_weekday_windfall_r01 |            45 |      1884 |              1062 |                     2.64 |                 0.1853 | 0.519                    |
-| PH     | East & SE Asia    | ph_super_lotto_649  | ph_super_lotto_649_r01  |            49 |       461 |                31 |                    12.33 |                 0.1801 | —                        |
+| PH     | East & SE Asia    | ph_super_lotto_649  | ph_super_lotto_649_r01  |            49 |       462 |                31 |                    12.4  |                 0.1801 | —                        |
 | SG     | East & SE Asia    | sg_toto             | sg_toto_r02             |            45 |      1796 |              1134 |                     2.81 |                 0.1793 | 0.635                    |
 | US     | Anglo-Pacific     | us_ma_mass_cash     | us_ma_mass_cash_r01     |            35 |      5864 |              3006 |                     1.8  |                 0.1574 | 0.62                     |
 | JP     | East & SE Asia    | jp_loto_6           | jp_loto_6_r01           |            43 |      2165 |              1546 |                     2.06 |                 0.1551 | 0.549                    |

@@ -16,7 +16,7 @@ Todas las loterías nacionales del mundo: sus juegos, su historia, sus costumbre
 | --- | --- |
 | **223** países y territorios | quién organiza la lotería, desde cuándo y dónde está prohibida |
 | **583** juegos | reglas, probabilidades, precios y cómo han cambiado |
-| **3.033.346** sorteos contados | de 1812 a hoy, en busca de números con suerte (no los hay) |
+| **3.117.073** sorteos contados | de 1812 a hoy, en busca de números con suerte (no los hay) |
 | **460** momentos de la historia | de la China de los Han al presente |
 | **190** costumbres | libros de sueños, niños que cantan, números malditos |
 | **100** casos famosos | trampas, casualidades y gente que hizo bien las cuentas |
@@ -44,7 +44,7 @@ Hecho por [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481), Unive
 ## Los datos, según dónde los mires
 
 - **Zenodo** guarda la versión para citar y reutilizar: la base completa con los 681.054 sorteos de 118 juegos que se pueden redistribuir sin reservas.
-- **La web** enseña cuentas hechas con los 3.033.346 sorteos y lista 1.932.659 uno a uno. Los demás vienen de fuentes que prohíben volver a publicar sus resultados: esos juegos muestran sus estadísticas y un enlace a la fuente.
+- **La web** enseña cuentas hechas con los 3.117.073 sorteos y lista 2.997.193 uno a uno. Los demás vienen de fuentes que prohíben volver a publicar sus resultados: esos juegos muestran sus estadísticas y un enlace a la fuente.
 - **[`data/curated/`](data/curated)** tiene las tablas en CSV, sin los sorteos uno a uno.
 
 Las tablas, las comprobaciones y los límites están en la [guía de los datos](docs/DATASET.md), el [libro de códigos](docs/CODEBOOK.md) y la [ficha de los datos](docs/DATACARD.md), en inglés.

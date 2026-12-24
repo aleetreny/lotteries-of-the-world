@@ -12,6 +12,7 @@ from names import show
 from texts import FIELDS, key, tidy
 from regulators import regulator
 from places import place
+from draw_rights import banned_sources, host_of
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "web" / "data"
@@ -227,24 +228,25 @@ for c in countries:
 (OUT / "d").mkdir()
 # Fuentes que prohíben por escrito republicar sus resultados: su lista de sorteos no sale en la web publicada
 # (sí las cuentas hechas con ella). Con --full se exporta todo, solo para uso local.
-AUDIT = json.load(open(ROOT / "pipeline/collectors/agent_w5_rights_and_official_supplements/draw_host_rights_audit.json", encoding="utf-8"))["source_ids"]
-UNCLEAR = {"raw.githubusercontent.com", "docs.google.com", "www.datos.gov.co", "es.wikipedia.org", "www.africanlottery.net", "www.loterija.si", "www.lotteryextreme.com",
-    "www.texaslottery.com", "api.michiganlottery.com", "www.njlottery.com", "api-solutions.ohiolottery.com", "www.walottery.com", "www.coloradolottery.com", "wordpresswebapi.azurewebsites.net",
-    "www.idaholottery.com", "www.ctlottery.org", "lottery.sd.gov", "www.brightstarlottery.it", "resultadosloteriascol.com",
-    # revisión de diciembre de 2026: México está en su catálogo de datos abiertos; en las demás no hay una prohibición clara sobre los números
-    "www.loterianacional.gob.mx", "www.valottery.com", "dclottery.com", "api.lotterywest.wa.gov.au", "www.mslottery.com", "www.powerball.com", "statics.win2day.at", "www.baloto.com"}   # condiciones vagas o sin aclarar para los resultados: se publican y se citan
-BANNED = set() if "--full" in sys.argv else {s["source_id"] for s in AUDIT if s["audited_classification"].startswith("EXCL")
-    and s["host"] not in UNCLEAR and (not s.get("sub_reference") or s["sub_reference"].startswith("explicitly_prohibited"))}
+BANNED = set() if "--full" in sys.argv else banned_sources()
 held = Counter(); newest = {}
 def nums(s):
     return "" if not s else s.strip("[]").replace(",", " ").replace('"', "")
 total = 0; peak = defaultdict(dict)      # bote más alto de cada año, por moneda
 for g in games:
     if not g.get("n_draws"): continue
-    cur = con.execute("""select draw_date, main_numbers, bonus_numbers, ticket_number_str, extra_label, jackpot_local, jackpot_currency, jackpot_winners, total_prize_pool_local, main_numbers_drawn_order, source_id
+    cur = con.execute("""select draw_date, main_numbers, bonus_numbers, ticket_number_str, extra_label, jackpot_local, jackpot_currency, jackpot_winners, total_prize_pool_local, main_numbers_drawn_order, source_id, supplemental_source_ids
         from draws where game_id=? and is_primary_record order by draw_date desc, draw_id""", [g["game_id"]])
     with open(OUT / "d" / f"{g['game_id']}.tsv", "w", encoding="utf-8") as f:
-        for dt, m, b, t, x, j, jc, w, pool, order, src in cur.fetchall():
+        for dt, m, b, t, x, j, jc, w, pool, order, src, sup in cur.fetchall():
+            if sup:      # un dato suelto (el bote, los acertantes) que viene de una fuente que lo prohíbe tampoco se publica
+                no = {k for k, s in json.loads(sup).items() if s in BANNED}
+                if "bonus_numbers" in no: b = None
+                if "ticket_number_str" in no: t = None
+                if "jackpot_local" in no or "jackpot_currency" in no: j = jc = None
+                if "jackpot_winners" in no: w = None
+                if "total_prize_pool_local" in no: pool = None
+                if "main_numbers_drawn_order" in no: order = None
             lab = ""
             if x:
                 try:
@@ -276,7 +278,7 @@ ops = {o["operator_id"]: o for o in T["operators"]}
 sources = {r["source_id"]: r for r in rows("select source_id,title,url,license_or_terms,accessed_at from sources_manifest")}
 gsrc = defaultdict(list)
 for g, s, n in con.execute("select game_id, source_id, count(*) from draws where is_primary_record group by 1,2 order by 3 desc").fetchall():
-    if s in sources: gsrc[g].append({**sources[s], "n": n})
+    if s in sources: gsrc[g].append({**sources[s], "n": n, "host": host_of(sources[s].get("url")).removeprefix("www."), **({"held": 1} if s in BANNED else {})})
 for g in games:
     i = g["game_id"]; d = {"game": g, "operator": ops.get(g.get("operator_id"))}
     for t, m in bg.items():
