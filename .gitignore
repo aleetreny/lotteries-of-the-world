@@ -33,3 +33,6 @@ data/curated/draws.csv.gz
 
 # Local agent tooling
 .serena/
+
+# Internal review notes on version 1 (kept on disk)
+research/AUDIT_*.md

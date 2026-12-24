@@ -1,7 +1,7 @@
 """Deterministic, auditable pre-Zenodo curation & remediation layer for Lotteries of the World v2.0.
 
 Applies every verified correction from the dual blind pre-Zenodo audits
-(AUDIT_ASTRA_PRE_ZENODO.md & AUDIT_CLAUDE_OPUS_PRE_ZENODO.md) reproducibly
+reproducibly
 during `build_database.py` so both `local_full` and `zenodo_core` builds are
 100% consistent, zero-orphan, and fully documented in `remediation_log.json`.
 """
