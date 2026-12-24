@@ -3,14 +3,14 @@ import { W, load, t, cname, esc, num, year, w, fit } from './lib.js';
 import { pool, find } from './search.js';
 const TAU = Math.PI * 2;
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tall = () => matchMedia('(max-width:760px),(max-aspect-ratio:11/10)').matches;
+const tall = () => matchMedia('(max-width:760px),(max-aspect-ratio:11/10)').matches && !matchMedia('(max-height:500px) and (orientation:landscape)').matches;
 let last = null; // recuerda el país si vuelves a la portada
 
 export function verdict(c) {
   if (c.id === 'INTL') return '';
   if (c.status === 'prohibited') return t('Aquí la lotería está prohibida.', 'Lotteries are prohibited here.');
   if (c.status === 'historical_only') return c.first ? t(`Hubo lotería desde ${year(c.first)}. Hoy no hay ninguna propia.`, `There were lotteries from ${year(c.first)}. Today it has none of its own.`) : t('Hubo lotería en el pasado. Hoy no hay ninguna propia.', 'There were lotteries in the past. Today it has none of its own.');
-  const s = c.first < (c.modern ?? 1e9) ? t(`Se juega desde ${c.first < 0 ? 'el ' : ''}${year(c.first)}.`, `Played since ${year(c.first)}.`) : c.modern ? t(`Lotería nacional desde ${c.modern}.`, `National lottery since ${c.modern}.`) : `${w(c.status)}.`;
+  const s = c.first < (c.modern ?? 1e9) ? t(`Se juega desde ${c.first < 0 ? 'el ' : ''}${year(c.first)}.`.replace('..', '.'), `Played since ${year(c.first)}.`) : c.modern && c.status !== 'yes' ? t(`Se juega desde ${c.modern}.`, `Played since ${c.modern}.`) : c.modern ? t(`Lotería nacional desde ${c.modern}.`, `National lottery since ${c.modern}.`) : `${w(c.status)}.`;
   const g = c.games ? ' ' + (c.draws ? t(`${num(c.games)} ${c.games > 1 ? 'juegos' : 'juego'} y ${num(c.draws)} sorteos en el archivo.`, `${num(c.games)} ${c.games > 1 ? 'games' : 'game'} and ${num(c.draws)} draws on file.`) : t(`${num(c.games)} ${c.games > 1 ? 'juegos' : 'juego'} en el archivo.`, `${num(c.games)} ${c.games > 1 ? 'games' : 'game'} on file.`)) : '';
   return s + g;
 }
@@ -23,7 +23,7 @@ export function landing() {
   <div class="wheel" tabindex="0" role="group" aria-label="${t('Rueda de países. Flechas para pasar de uno a otro, espacio para girar, intro para abrir.', 'Wheel of countries. Arrow keys to step, space to spin, enter to open.')}"><canvas aria-hidden="true"></canvas><canvas class="blur" aria-hidden="true"></canvas><i class="lit" hidden style="--w:${(360 / N).toFixed(3)}deg"></i></div>
   <svg class="slogan" viewBox="-600 -600 1200 1200" aria-hidden="true"><path id="arc" d="M-565.7 -84.5A572 572 0 0 1 -195.6 -537.5" fill="none"/><text><textPath href="#arc" textLength="${t(362, 330)}">${t('TIENTA TU SUERTE', 'TRY YOUR LUCK')}</textPath></text></svg>
   <div class="picked" hidden><span></span></div>
-  <img class="fortuna" src="art/fortuna.webp" alt="${t('La diosa Fortuna de perfil, con los ojos vendados y el pelo rojo al viento', 'The goddess Fortuna in profile, blindfolded, red hair in the wind')}" draggable="false">
+  <img class="fortuna" src="art/fortuna.webp" srcset="art/fortuna-sm.webp 1080w, art/fortuna.webp 2400w" sizes="(max-width:760px) 360px, 80vw" fetchpriority="high" alt="${t('La diosa Fortuna de perfil, con los ojos vendados y el pelo rojo al viento', 'The goddess Fortuna in profile, blindfolded, red hair in the wind')}" draggable="false">
   <svg class="pointer" viewBox="0 0 60 40" aria-hidden="true"><path d="M0 4 60 20 0 36Z"/></svg>
   <div class="mist"></div>
   <section class="play">
@@ -37,8 +37,8 @@ export function landing() {
   function mount(root) {
     const $ = s => root.querySelector(s), poster = $('.poster'), cvs = $('canvas'), wheel = $('.wheel'), picked = $('.picked'), h1 = $('h1'), say = $('.say'), open = $('.open'), spin = $('.spin'), ptr = $('.pointer');
     const blur = $('.blur'), lit = $('.lit'), lady = $('.fortuna'), tag = picked.firstChild;
-    let ang = 0, raf = 0, dead = false, seen = 0, mode = still() ? 'rest' : 'idle', run = null, drag = null, tick = 0, v = 0, flick = 0, fv = 0, lean = 0, shown = -1, wt = 0;
-    const ringImg = new Image(); ringImg.src = 'art/ring.webp';
+    let ang = 0, raf = 0, dead = false, seen = 0, mode = still() ? 'rest' : 'idle', run = null, drag = null, tick = 0, v = 0, flick = 0, fv = 0, lean = 0, shown = -1, wt = 0, calm = 0, box = null;
+    const ringImg = new Image(); ringImg.src = matchMedia('(max-width:760px)').matches ? 'art/ring-sm.webp' : 'art/ring.webp';
     function paint() {
       const css = wheel.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), S = Math.min(2400, Math.round(css * dpr)); if (!S) return;
       cvs.width = cvs.height = S; const g = cvs.getContext('2d'), R = S / 2, r0 = R * .70; g.translate(R, R);
@@ -72,13 +72,14 @@ export function landing() {
       const s = Math.sign(u) || 1; u = Math.min(.03, Math.abs(u)); if (u < .00035 || still()) { const i = spoke(ang), o = wrap(ang - rest(i)); if (still()) return settle(i); run = { i, back: o, t: 0 }; mode = 'back'; return wake(); }
       const i = spoke(ang + s * coast(u)); let D = s * (rest(i) - ang); D = ((D % TAU) + TAU) % TAU; const full = coast(u); D += TAU * Math.max(0, Math.round((full - D) / TAU)); launch(i, D, s, null, 0); }
 
+    let was = {}; const st = (el, k, v) => { if (was[k] !== v) { was[k] = v; el.style[k[0] === 'o' ? 'opacity' : k[0] === 'd' ? 'visibility' : 'transform'] = v; } };   // solo se toca lo que cambia
     function put() {
-      const tr = `rotate(${ang}rad)`; cvs.style.transform = tr; blur.style.transform = tr; blur.style.opacity = Math.max(0, Math.min(1, (Math.abs(v) - .0035) / .008)).toFixed(3);
-      ptr.style.transform = `translate(-62%,-50%) rotate(${(flick + Math.sin(seen * .11) * Math.min(2.6, Math.abs(v) * 420) * (mode === 'idle' ? 0 : 1)).toFixed(2)}deg)`; lady.style.transform = `rotate(${lean.toFixed(3)}deg)`;
+      const tr = `rotate(${ang}rad)`; const o = Math.max(0, Math.min(1, (Math.abs(v) - .0035) / .008)); st(cvs, 'tc', tr); if (o) st(blur, 'tb', tr); st(blur, 'o', o.toFixed(3)); st(blur, 'd', o ? 'visible' : 'hidden');
+      st(ptr, 'tp', `translate(-62%,-50%) rotate(${(flick + Math.sin(seen * .11) * Math.min(2.6, Math.abs(v) * 420) * (mode === 'idle' ? 0 : 1)).toFixed(2)}deg)`); st(lady, 'tl', `rotate(${lean.toFixed(2)}deg)`);
     }
     function frame(now) {
       raf = 0; if (dead) return; const dt = Math.min(48, Math.max(1, now - seen)), was = ang; seen = now;
-      if (mode === 'idle') ang += dt * .000022;
+      if (mode === 'idle') { calm += dt; ang += dt * .000022 * Math.max(0, Math.min(1, (30000 - calm) / 4000)); }   // si nadie la toca en medio minuto, se para sola
       else if (mode === 'run') {
         const r = run; r.t += dt; let x; if (r.t < r.ms) { const k = r.t / r.ms * 100, j = Math.floor(k); x = r.u * r.ms * (r.push[j] + (r.push[Math.min(100, j + 1)] - r.push[j]) * (k - j)); }
         else { const t2 = r.t - r.ms, T = lasts(r.u); x = (r.push ? r.u * r.ms * r.push[100] : 0) + at(r.u, Math.min(t2, T)); if (t2 >= T) { mode = 'back'; run = { i: r.i, back: r.sg * r.over, t: 0 }; } }
@@ -91,7 +92,7 @@ export function landing() {
       for (let k = 0; k < 4; k++) { const h = dt / 4; fv += (-flick * .0042 - fv * .055) * h; flick += fv * h * .55; } flick = Math.max(-19, Math.min(19, flick));
       lean += (Math.max(-.8, Math.min(.8, v * 46)) - lean) * (1 - Math.exp(-dt / 260));
       if (mode === 'drag' || ((mode === 'run' || mode === 'back') && Math.abs(v) < .00062)) { tagOn(true); label(tick); } else if (mode === 'run') tagOn(false);
-      put(); if (mode !== 'rest' || Math.abs(flick) > .05 || Math.abs(lean) > .01) wake();
+      put(); if ((mode !== 'rest' && !(mode === 'idle' && calm > 30000)) || Math.abs(flick) > .05 || Math.abs(lean) > .01) wake();
     }
     const wake = () => { if (!raf && !dead) { const t0 = performance.now(); if (t0 - seen > 60) seen = t0 - 16; raf = requestAnimationFrame(frame); } };
     const refit = fit(h1, () => tall() ? Math.max(104, innerWidth * .15) : Math.min(innerHeight * .25, 230), 2, tall);
@@ -104,10 +105,10 @@ export function landing() {
     spin.onclick = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); go(Math.floor(r[0] / 2 ** 32 * N), 4); };
 
     // Con la mano: agarrar en cualquier momento (también en marcha), lanzar, o tocar un país.
-    const polar = e => { const r = wheel.getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2; return [Math.atan2(y, x), Math.hypot(x, y) / (r.width / 2)]; };
+    const polar = e => { const r = drag && box || wheel.getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2; return [Math.atan2(y, x), Math.hypot(x, y) / (r.width / 2)]; };
     const over = e => { const [a, r] = polar(e); return r > .68 && r < 1 ? ((Math.round((a - ang) / step) % N) + N) % N : -1; };
     const glow = i => { lit.hidden = i < 0; if (i >= 0) lit.style.transform = `rotate(${ang + i * step}rad)`; };
-    wheel.onpointerdown = e => { if (e.button) return; e.preventDefault(); wheel.focus({ preventScroll: true }); glow(-1); const [a] = polar(e); drag = { a, tm: performance.now(), moved: 0, was: mode }; mode = 'drag'; v = 0; run = null; wheel.setPointerCapture(e.pointerId); poster.classList.add('held'); wake(); };
+    wheel.onpointerdown = e => { if (e.button) return; e.preventDefault(); wheel.focus({ preventScroll: true }); glow(-1); box = wheel.getBoundingClientRect(); const [a] = polar(e); drag = { a, tm: performance.now(), moved: 0, was: mode }; mode = 'drag'; v = 0; run = null; wheel.setPointerCapture(e.pointerId); poster.classList.add('held'); wake(); };
     wheel.onpointermove = e => {
       if (!drag) { if (e.pointerType === 'mouse') glow(mode === 'run' || mode === 'back' ? -1 : over(e)); return; }
       const [a] = polar(e), d = wrap(a - drag.a), now = performance.now(), dt = Math.max(1, now - drag.tm); drag.a = a; drag.tm = now; drag.moved += Math.abs(d); ang += d; const k = 1 - Math.exp(-dt / 45); v += (d / dt - v) * k; if (drag.moved > .02) { poster.classList.add('spinning'); poster.classList.remove('won'); } wake(); };
@@ -130,9 +131,9 @@ export function landing() {
     const off = e => { if (!e.target.closest('.find')) close(); }; document.addEventListener('pointerdown', off);
 
     const size = () => { paint(); put(); refit(); }; let tm; const onsize = () => { clearTimeout(tm); tm = setTimeout(size, 120); };
-    addEventListener('resize', onsize); ringImg.onload = size; document.fonts.load('600 12px Jost').then(() => !dead && size()); size();
+    addEventListener('resize', onsize); size(); Promise.all([ringImg.decode().catch(() => { }), document.fonts.load('600 12px Jost').catch(() => { })]).then(() => !dead && size());
     ang = Math.PI; if (last) settle(list.findIndex(c => c.id === last), true); else wake();
-    return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(wt); removeEventListener('resize', onsize); document.removeEventListener('pointerdown', off); };
+    return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(wt); clearTimeout(tm); removeEventListener('resize', onsize); document.removeEventListener('pointerdown', off); };
   }
   return { html, mount, title: '' };
 }

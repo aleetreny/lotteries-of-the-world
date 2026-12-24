@@ -7,5 +7,7 @@ const b=await chromium.launch({channel:'chrome'});const p=await b.newPage();p.on
 await p.goto(`http://localhost:${srv.address().port}/tools/art.html`);
 const r=await p.evaluate(()=>go());
 for(const [k,v] of Object.entries(r)){const t=`/tmp/${k}.png`;fs.writeFileSync(t,Buffer.from(v,'base64'));execFileSync('cwebp',['-quiet','-q','82','-alpha_q','90',t,'-o',`${root}/art/${k}.webp`]);console.log(k,fs.statSync(`${root}/art/${k}.webp`).size)}
+// versiones pequeñas para el teléfono
+for(const [k,w,q] of [['fortuna',1080,80],['ring',900,80],['mist',900,80],['backdrop',1100,76]])execFileSync('cwebp',['-quiet','-q',String(q),'-alpha_q','88','-resize',String(w),'0',`/tmp/${k}.png`,'-o',`${root}/art/${k}-sm.webp`]);
 await p.setViewportSize({width:2400,height:1990});await p.screenshot({path:'/tmp/f.jpg',type:'jpeg',quality:70});
 await b.close();srv.close();

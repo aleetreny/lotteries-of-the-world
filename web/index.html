@@ -20,9 +20,32 @@
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="art/fortuna.webp" as="image">
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Pide ya lo que hará falta (los datos en el idioma del visitante y, en la portada, la Fortuna a su tamaño)
+(function(){var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+var l=s==='en'||s==='es'?s:(navigator.language||'es').indexOf('es')===0?'es':'en';
+function p(h,a,x){var k=document.createElement('link');k.rel='preload';k.as=a;for(var i in x)k.setAttribute(i,x[i]);if(h)k.href=h;document.head.appendChild(k)}
+window.early={l:l,w:fetch('data/'+l+'/world.json')};early.w.catch(function(){});
+if(!location.hash||location.hash==='#/')p('','image',{imagesrcset:'art/fortuna-sm.webp 1080w, art/fortuna.webp 2400w',imagesizes:'(max-width:760px) 360px, 80vw',fetchpriority:'high'})})();
+</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/charts.js">
+<link rel="modulepreload" href="js/cite.js">
+<link rel="modulepreload" href="js/country.js">
+<link rel="modulepreload" href="js/customs.js">
+<link rel="modulepreload" href="js/figures.js">
+<link rel="modulepreload" href="js/game.js">
+<link rel="modulepreload" href="js/icons.js">
+<link rel="modulepreload" href="js/landing.js">
+<link rel="modulepreload" href="js/lib.js">
+<link rel="modulepreload" href="js/map.js">
+<link rel="modulepreload" href="js/rooms.js">
+<link rel="modulepreload" href="js/search.js">
+<link rel="modulepreload" href="js/verdicts.js">
+<link rel="modulepreload" href="js/words.js">
 </head>
 <body>
 <a class="skip" href="#app">Saltar al contenido</a>

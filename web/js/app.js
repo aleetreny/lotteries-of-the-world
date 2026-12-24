@@ -31,7 +31,7 @@ export function enter() { // al llegar a una página
 }
 export const scrollBack = () => scrollTo(0, pos.get(key) || 0);
 addEventListener('scroll', () => { if (key && !sheet) pos.set(key, scrollY); root.classList.toggle('scrolled', scrollY > 96); }, { passive: true });
-export const goBack = a => { if (history.state?.sheet || depth > 1) history.back(); else location.hash = `#/${{ pais: 'paises', juego: 'juegos' }[a] ?? 'mas'}`; };
+export const goBack = a => { if (history.state?.sheet || depth > 1) history.back(); else if (['paises', 'juegos', 'buscar', 'mas'].includes(a)) location.hash = '#/'; else location.hash = `#/${{ pais: 'paises', juego: 'juegos' }[a] ?? 'mas'}`; };
 
 /* ---------- capítulos como pantallas ---------- */
 const PIC = { juegos: 'billete', historia: 'libro', dinero: 'monedas', premio: 'corona', normas: 'balanza', costumbres: 'campana', casos: 'antifaz', botes: 'medalla', obra: 'puente', solidarias: 'corazon', 'sin-cobrar': 'maletin', jugadores: 'peña', estados: 'pueblo', imagenes: 'grabado', pais: 'globo', como: 'billete', probabilidad: 'dados', numeros: 'tabu', sorteos: 'fiesta', reglas: 'cartel', precio: 'puesto', bombo: '*pneumatic_air_mix' };
@@ -120,4 +120,4 @@ export const moreView = () => ({
   html: `<main class="page more-page"><header class="cover slim"><h1>${t('Más', 'More')}</h1><p>${t('Todo lo que guarda el archivo.', 'Everything in the archive.')}</p></header><div class="paper"><ul class="tiles">${rooms().filter(r => TILE[r.path]).map(r => `<li><a href="#/${r.path}">${sketch(TILE[r.path])}<b>${esc(r.title)}</b><span>${esc(r.d)}</span></a></li>`).join('')}</ul><button type="button" class="langs" data-lang>${lang === 'es' ? 'Read this in English' : 'Leer en español'}</button></div></main>`
 });
 let tm = 0; export function toast(s) { const el = document.getElementById('toast'); el.textContent = s; el.hidden = false; clearTimeout(tm); tm = setTimeout(() => el.hidden = true, 2200); }
-export async function share() { const d = { title: document.title, url: location.href }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); toast(t('Enlace copiado', 'Link copied')); } } catch { } }
+export async function share() { const d = { title: document.title, url: location.href }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); toast(t('Enlace copiado', 'Link copied')); } } catch (e) { if (e?.name !== 'AbortError') toast(t('No se ha podido copiar el enlace', 'The link could not be copied')); } }

@@ -2,10 +2,14 @@
 export const lang = (() => { const s = localStorage.getItem('lang'); return s === 'en' || s === 'es' ? s : (navigator.language || 'es').startsWith('es') ? 'es' : 'en'; })();
 export const t = (es, en) => lang === 'es' ? es : en;
 const loc = lang === 'es' ? 'es-ES' : 'en-GB';
-const nf = d => new Intl.NumberFormat(loc, { maximumFractionDigits: d, useGrouping: 'always' });
+const memo = f => { const m = {}; return k => m[k] ||= f(k); };   // crear un formato cuesta mucho más que usarlo
+const nf = memo(d => new Intl.NumberFormat(loc, { maximumFractionDigits: +d, useGrouping: 'always' }));
 export const num = (v, d = 0) => v == null ? '' : nf(d).format(v);
-const cents = v => new Intl.NumberFormat(loc, { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' }).format(Math.round(v * 100) / 100);
+const cf = memo(d => new Intl.NumberFormat(loc, { minimumFractionDigits: +d, maximumFractionDigits: 2, useGrouping: 'always' })), df = memo(k => new Intl.DateTimeFormat(loc, { ...(k === 'd' && { day: 'numeric' }), month: 'long', year: 'numeric', timeZone: 'UTC' }));
+const cents = v => cf(v % 1 ? 2 : 0).format(Math.round(v * 100) / 100);
 export const pct = (v, d = 1) => v == null ? '' : `${num(v, d)}${lang === 'es' ? ' ' : ''}%`;
+export const mins = v => { const n = num(v, v < 10 ? 1 : 0); return n === '1' ? t('1 minuto', '1 minute') : t(`${n} minutos`, `${n} minutes`); };
+export const ndraws = n => t(`${num(n)} ${n === 1 ? 'sorteo' : 'sorteos'}`, `${num(n)} ${n === 1 ? 'draw' : 'draws'}`);
 export function usd(v) {
   if (v == null) return '';
   const a = Math.abs(v);
@@ -25,8 +29,8 @@ export const local = (v, cur, exact) => {
 };
 export const year = y => y == null ? '' : y < 0 ? `${-y} ${t('a. C.', 'BC')}` : String(y);
 export function date(s) {
-  if (!s) return ''; const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (!m) { const k = /^(\d{4})-(\d\d)$/.exec(s); return k ? new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+k[1], k[2] - 1, 1)) : String(s); }
-  return new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+m[1], m[2] - 1, +m[3]));
+  if (!s) return ''; const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (!m) { const k = /^(\d{4})-(\d\d)$/.exec(s); return k ? df('m').format(Date.UTC(+k[1], k[2] - 1, 1)) : String(s); }
+  return df('d').format(Date.UTC(+m[1], m[2] - 1, +m[3]));
 }
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -47,7 +51,8 @@ export const foldRows = h => { let n = 0; return h.replace(/<li( class="mini")?>
 
 const cache = new Map();
 export function load(path) {
-  if (!cache.has(path)) cache.set(path, fetch(`data/${path.endsWith('.json') ? lang + '/' : ''}${path}`).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return path.endsWith('.json') ? r.json() : r.text(); }).catch(e => { cache.delete(path); throw e; }));
+  if (path.endsWith('.tsv')) for (const k of cache.keys()) if (k.endsWith('.tsv') && k !== path) cache.delete(k);   // los sorteos pesan: solo se guardan los del último juego
+  if (!cache.has(path)) cache.set(path, (path === 'world.json' && window.early?.l === lang ? early.w : fetch(`data/${path.endsWith('.json') ? lang + '/' : ''}${path}`)).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return path.endsWith('.json') ? r.json() : r.text(); }).catch(e => { cache.delete(path); throw e; }));
   return cache.get(path);
 }
 export let W = null, C = {}, G = {};
@@ -61,14 +66,20 @@ export const note = (s, h = t('Cómo se ha calculado', 'How this was worked out'
 export const clink = iso => C[iso] ? `<a href="#/pais/${iso}">${esc(cname(iso))}</a>` : '';
 export const glink = id => G[id] ? `<a href="#/juego/${id}">${esc(gname(id))}</a>` : '';
 
-export function sources(...urls) {
+// La primera dirección limpia de un campo que puede traer varias, o un comentario detrás.
+export const urls = s => (String(s || '').match(/https?:\/\/(?:(?![;,]\s*https?:)[^\s|])+/g) || []).map(u => { u = u.replace(/[;,.]+$/, ''); return u.includes('(') ? u : u.replace(/\)+$/, ''); });
+export const url = s => urls(s)[0] || '';
+// Al alargar una lista, el foco pasa a la primera fila nueva (también con el teclado).
+export const land = el => { if (!el) return; const f = el.matches('a,button,summary') ? el : el.querySelector('a[href],summary,button') || el; if (f === el && !el.matches('a,button,summary')) el.tabIndex = -1; f.focus({ preventScroll: true }); };
+export function sources(...list) {
   const seen = new Map();
-  urls.flat().filter(Boolean).join('|').split('|').map(s => s.trim()).filter(s => /^https?:/.test(s)).forEach(u => { try { const h = new URL(u).hostname.replace(/^www\d?\./, ''); if (!seen.has(h)) seen.set(h, u); } catch { } });
+  urls(list.flat().filter(Boolean).join(' ')).forEach(u => { try { const h = new URL(u).hostname.replace(/^www\d?\./, ''); if (!seen.has(h)) seen.set(h, u); } catch { } });
   if (!seen.size) return '';
   return `<p class="src">${t('Fuente', 'Source')}: ${[...seen].slice(0, 8).map(([h, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`).join(', ')}</p>`;
 }
 
 const D = { // vocabulario controlado del archivo: [es, en]
+  public_finance_regressivity: ['Quién la paga', 'Who pays for it'], demand_jackpot_design: ['Botes y demanda', 'Jackpots and demand'], history_sociology_culture: ['Historia y cultura', 'History and culture'], behavioral_number_selection: ['Cómo elegimos números', 'How we pick numbers'], statistical_randomness_forensics: ['Pruebas del azar', 'Testing for chance'], combinatorics_syndicates_arbitrage: ['Matemáticas y peñas', 'Maths and syndicates'], special_events: ['en ocasiones especiales', 'on special occasions'], periodic_raffle: ['de vez en cuando', 'from time to time'],
   yes: ['Lotería nacional', 'National lottery'], prohibited: ['Lotería prohibida', 'Lotteries prohibited'], historical_only: ['Solo en el pasado', 'Only in the past'], subnational_only: ['Loterías regionales', 'Regional lotteries only'], regional_supranational: ['Lotería compartida', 'Shared with other countries'],
   matrix_draw: ['Lotería de bolas', 'Ball lottery'], matrix_plus_bonus: ['Bolas con número extra', 'Balls plus bonus number'], digits_draw: ['Cifras', 'Digits game'], keno_style: ['Keno', 'Keno'], annuity_matrix: ['Premio en renta', 'Prize for life'], passive_raffle_ticket: ['Billete numerado', 'Numbered ticket'], hybrid: ['Mixto', 'Hybrid'], regional_wheels: ['Ruedas regionales', 'Regional wheels'], prize_linked_savings_benchmark: ['Ahorro con premio', 'Prize-linked savings'],
   origin_foundation: ['Orígenes', 'Origins'], multi_daily: ['varias veces al día', 'several times a day'], multiple_daily: ['varias veces al día', 'several times a day'], five_times_daily: ['5 veces al día', '5 times a day'], four_times_daily: ['4 veces al día', '4 times a day'], six_times_weekly: ['6 veces por semana', '6 times a week'], five_times_weekly: ['5 veces por semana', '5 times a week'], bimonthly: ['2 veces al mes', 'twice a month'],

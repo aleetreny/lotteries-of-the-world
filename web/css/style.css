@@ -151,6 +151,7 @@ dialog{border:0;padding:0;color:var(--paper)}dialog::backdrop{background:#0b2470
 
 /* Del cartel a la ficha: el cielo se encoge hasta ser la cabecera, el nombre viaja a su sitio y la rueda sale de escena */
 .sky,.cover:before{view-transition-name:sky}.wheel{view-transition-name:wheel}.fortuna{view-transition-name:lady}.mist{view-transition-name:mist}.slogan{view-transition-name:slogan}.picked{view-transition-name:tag}.pointer{view-transition-name:pointer}
+::view-transition{pointer-events:none}   
 ::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.6,0,.12,1)}
 ::view-transition-old(root){animation-duration:.2s}::view-transition-new(root){animation-duration:.4s;animation-delay:.16s}
 ::view-transition-old(sky),::view-transition-new(sky){height:100%;width:100%;object-fit:cover;object-position:80% 30%}
@@ -196,7 +197,7 @@ td.n+td:not(.n),th.n+th:not(.n){padding-left:56px}.bars .vl small{color:var(--so
 .story .body .facts{margin:16px 0 6px}.story .body .facts dd{font-size:21px}.story .body h3{font-size:19px;margin:18px 0 0}.story .body .split{margin:14px 0 6px}.story .body .split .bar{height:40px}
 .weigh{max-width:640px;margin:10px 0 24px}.weigh svg{width:100%;height:auto;display:block}.weigh .axis{stroke:var(--char);stroke-width:2}.weigh circle{fill:var(--red)}.weigh text{font:500 17px var(--text);fill:var(--soft)}.weigh figcaption{font-size:18px;margin-top:8px}
 .note .lede{margin-top:14px;font-size:18px}.note>.scroll{margin-top:12px}
-@media(max-width:760px){.lede{font-size:18px}.weigh text{font-size:21px}}
+@media(max-width:760px){.lede{font-size:18px}.weigh text{font-size:22px}}
 
 /* botes en el móvil: cada premio es un bloque, con su etiqueta a la izquierda */
 @media(max-width:760px){:is(#botes,.cash) thead{display:none}:is(#botes,.cash) :is(table,tbody,tr,td){display:block}:is(#botes,.cash) tr{border-bottom:1px solid var(--rule);padding:14px 0;font-size:17px}:is(#botes,.cash) td{border:0;padding:0}:is(#botes,.cash) td:first-child{color:var(--blue);font-weight:600}:is(#botes,.cash) td.n{display:flex;justify-content:space-between;gap:16px;padding:3px 0 0;white-space:normal}:is(#botes,.cash) td.n::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none}:is(#botes,.cash) td:empty{display:none}}

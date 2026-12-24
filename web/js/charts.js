@@ -9,13 +9,14 @@ export function line(points, { fmt = num, label = '', step = false } = {}) {
   // un precio no sube poco a poco: se mantiene y salta
   if (step) { segs.length = 0; segs.push(points.flatMap((p, i) => i ? [{ x: p.x, y: points[i - 1].y }, p] : [p])); }
   const hi = points.reduce((a, b) => b.y > a.y ? b : a), end = points.at(-1); const bw = (Wd - L - R) / (x1 - x0 + 1);
-  const anchor = p => X(p.x) > Wd - 90 ? 'end' : X(p.x) < 90 ? 'start' : 'middle';
+  // la cifra más alta, centrada en su punto sin salirse; la última, solo si cabe sin pisarla
+  const wide = s => s.length * (Wd < 600 ? 11.5 : 8.5), top = fmt(hi.y), fin = fmt(end.y), cx = Math.max(L + wide(top) / 2, Math.min(Wd - R - wide(top) / 2, X(hi.x))), clear = Wd - R - wide(fin) - (cx + wide(top) / 2) > 14 || Math.abs(Y(hi.y) - Y(end.y)) > 30;
   return `<figure class="chart"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(label)}. ${points[0].x}: ${esc(fmt(points[0].y))}; ${end.x}: ${esc(fmt(end.y))}">
   <line x1="0" x2="${Wd}" y1="${H - B}" y2="${H - B}" class="axis"/>
   ${segs.map(s => s.length > 1 ? `<path class="area" d="M${s.map(p => `${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('L')}L${X(s.at(-1).x).toFixed(1)} ${H - B}L${X(s[0].x).toFixed(1)} ${H - B}Z"/><path class="ln" d="M${s.map(p => `${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('L')}"/>` : '').join('')}
   ${segs.filter((s, i) => i && segs[i - 1]).map((s, i) => { const a = segs[i].at(-1), b = s[0]; return `<path class="gap" d="M${X(a.x)} ${Y(a.y)}L${X(b.x)} ${Y(b.y)}"/>`; }).join('')}
   ${points.map(p => `<g class="pt" data-tip="${esc(`${p.x}: ${fmt(p.y)}${p.l ? ` (${p.l})` : ''}`)}"><rect x="${X(p.x) - Math.max(bw, 8) / 2}" y="0" width="${Math.max(bw, 8)}" height="${H - B}" fill="transparent"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/></g>`).join('')}
-  <text x="${X(hi.x)}" y="${Y(hi.y) - 11}" text-anchor="${anchor(hi)}" class="val">${esc(fmt(hi.y))}</text>${end !== hi && fmt(end.y) !== fmt(hi.y) && Math.abs(X(end.x) - X(hi.x)) > 130 ? `<text x="${X(end.x)}" y="${Y(end.y) - 11}" text-anchor="end" class="val">${esc(fmt(end.y))}</text>` : ''}
+  <text x="${cx}" y="${Y(hi.y) - 11}" text-anchor="middle" class="val">${esc(top)}</text>${end !== hi && fin !== top && clear && X(end.x) - X(hi.x) > 60 ? `<text x="${X(end.x)}" y="${Y(end.y) - 11}" text-anchor="end" class="val">${esc(fmt(end.y))}</text>` : ''}
   <text x="${L}" y="${H - 6}">${x0}</text><text x="${Wd - R}" y="${H - 6}" text-anchor="end">${x1}</text></svg><figcaption>${esc(label)}</figcaption></figure>`;
 }
 

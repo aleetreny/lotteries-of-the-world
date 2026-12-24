@@ -64,9 +64,9 @@ export function people(p, caption, kind = 'man') {
 // Línea de tiempo: cada punto es un hecho; si coinciden se apilan.
 export function timeline(ev) {
   const e = ev.filter(x => x.y != null).sort((a, b) => a.y - b.y); if (e.length < 4) return ''; const W0 = innerWidth < 760 ? 560 : 1200, y1 = 2026, old = e[0].y < 1400, y0 = old ? 1400 : Math.floor(e[0].y / 50) * 50, X = y => 10 + (Math.max(y0, y) - y0) / (y1 - y0) * (W0 - 20), stack = {}, r = 7;
-  const pts = e.map(x => { const c = Math.round(X(x.y) / 15), k = stack[c] = (stack[c] || 0) + 1; return { ...x, cx: Math.max(r + 1, Math.min(W0 - r - 1, c * 15)), k }; }), top = Math.max(...Object.values(stack)), H = Math.min(top, 14) * 16 + 34, step = y1 - y0 > 400 ? 100 : y1 - y0 > 180 ? 50 : 25;
+  const pts = e.map(x => { const c = Math.round(X(x.y) / 15), k = stack[c] = (stack[c] || 0) + 1; return { ...x, cx: Math.max(r + 1, Math.min(W0 - r - 1, c * 15)), k }; }), top = Math.max(...Object.values(stack)), H = Math.min(top, 20) * 16 + 34, step = y1 - y0 > 400 ? 100 : y1 - y0 > 180 ? 50 : 25;
   let ax = ''; for (let y = y0; y <= y1; y += step) ax += `<path d="M${N(X(y))} ${H - 24}v6"/><text x="${N(X(y))}" y="${H - 3}" text-anchor="${y === y0 ? 'start' : 'middle'}">${y === y0 && old ? t('antes', 'before') : y}</text>`;
-  return `<figure class="time"><svg viewBox="0 0 ${W0} ${H}" role="img" aria-label="${esc(t(`Línea del tiempo de ${year(e[0].y)} a ${year(e.at(-1).y)}`, `Timeline from ${year(e[0].y)} to ${year(e.at(-1).y)}`))}"><path class="axis" d="M0 ${H - 24}H${W0}"/>${ax}${pts.filter(p => p.k <= 14).map(p => `<circle cx="${p.cx}" cy="${H - 24 - (p.k - .5) * 16}" r="${r}" data-tip="${esc(`${year(p.y)}: ${p.s}`)}"${p.i != null ? ` data-ev="${p.i}"` : ''}/>`).join('')}</svg></figure>`;
+  return `<figure class="time"><svg viewBox="0 0 ${W0} ${H}" role="img" aria-label="${esc(t(`Línea del tiempo de ${year(e[0].y)} a ${year(e.at(-1).y)}`, `Timeline from ${year(e[0].y)} to ${year(e.at(-1).y)}`))}"><path class="axis" d="M0 ${H - 24}H${W0}"/>${ax}${pts.filter(p => p.k <= 20).map(p => `<circle cx="${p.cx}" cy="${H - 24 - (p.k - .5) * 16}" r="${r}" data-tip="${esc(`${year(p.y)}: ${p.s}`)}"${p.i != null ? ` data-ev="${p.i}"` : ''}/>`).join('')}</svg></figure>`;
 }
 // Cuántos hechos por época; al tocar una barra se filtra la lista.
 export function eras(ys) {
@@ -75,7 +75,8 @@ export function eras(ys) {
 }
 
 // ---------- enjambre de juegos por dificultad
-export function swarm(list) {
+let hive = ''; export const swarm = list => hive ||= comb(list);   // colocar 600 bolas cuesta: se hace una vez
+function comb(list) {
   const W0 = 1200, X = n => 24 + (Math.log10(n) - 1.6) / (8.9 - 1.6) * (W0 - 48), r = 6, d = r * 2 + 1.6, put = [], taken = new Set(), g = list.filter(x => x.jackpot_odds_denominator > 30).sort((a, b) => a.jackpot_odds_denominator - b.jackpot_odds_denominator);
   // panal: cada bola ocupa el hueco libre más cercano a su sitio, así las pilas altas se ensanchan un poco
   const cell = []; for (let y = -9; y <= 9; y++) for (let x = -5; x <= 5; x++) cell.push([x, y]);

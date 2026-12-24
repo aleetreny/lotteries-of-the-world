@@ -80,11 +80,13 @@ SIMPLE = {"es": [
     (r"\b[Ss]orteo( diario)? mutuo\b", r"Sorteo\1"), (r"\bLotto mutuo\b", "Lotto"), (r"(Lotería nacional) mutua\b", r"\1"), (r"\bpremios mutuos\b", "los premios se reparten entre quienes aciertan"),
     (r"\bfondos mutuos\b", "fondos de premios"), (r"\bloterías mutuas\b", "loterías en las que se reparte el premio"), (r"\breparto mutuo\b", "reparto"), (r"\bcuota fija\b", "premio fijo"),
     (r"\bhomófono de\b", "palabra que suena como"), (r"\btransnacional\b", "internacional"), (r"\b[Aa]uditorías forenses\b", "revisiones"), (r"\b[Aa]uditoría forense\b", "revisión"),
-    (r"(?<![(—] )(?<![(])\bde MUSL\b(?! \()", "de la asociación MUSL"), (r"(?<=, )(?=MUSL\b [a-zñ])", "la asociación "), (r"(?:^|(?<=\. ))MUSL\b(?= [a-zñ])", "La asociación MUSL")],
+    (r"(?<![(—] )(?<![(])\bde MUSL\b(?! \()", "de la asociación MUSL"), (r"(?<=, )(?=MUSL\b [a-zñ])", "la asociación "), (r"(?:^|(?<=\. ))MUSL\b(?= [a-zñ])", "La asociación MUSL"), (r"\bdentro de gr_national_2024\b", "dentro de las cuentas de Grecia")],
   "en": [
     (r"\s*\((?:[^()]*; )?(?:empirically[^()]*|[^()]*(?:first|last) >\d+ ball[^()]*)\)", ""), (r"\bempirically (verified|confirmed|observed|documented)\b", r"\1"), (r",? verified empirically", ""), (r"\bempirically\b", "in practice"), (r"\bempirical (stud|analys)", r"\1"),
     (r"\b(?:format|rule) regimes?\b", "rule versions"), (r"(?<!tax )(?<!legal )(?<!regulatory )(?<!statutory )(?<!free )\b[Rr]egime\b(?! of)", "format"), (r"(?<!tax )(?<!legal )(?<!regulatory )(?<!free )\b[Rr]egimes\b", "formats"),
-    (r"\b[Cc]ryptographic (RNG|random)", r"\1"), (r"\s*\((?:S-J-PRD-S2S-TD1 / )?RNG1/RNG2/RNG3\)", ""), (r"\bfixed-odds\b", "fixed-prize"), (r"\bhomophone (?:of|for)\b", "word that sounds like"), (r"\btransnational\b", "international"), (r"\bformats format\b", "formats")]}
+    (r"\b[Cc]ryptographic (RNG|random)", r"\1"), (r"\s*\((?:S-J-PRD-S2S-TD1 / )?RNG1/RNG2/RNG3\)", ""), (r"\bfixed-odds\b", "fixed-prize"), (r"\bhomophone (?:of|for)\b", "word that sounds like"), (r"\btransnational\b", "international"), (r"\bformats format\b", "formats"),
+    # nombres internos de columnas y tablas
+    (r"[;,]? ?(?:tagged |preserved |stored |recorded )?in (?:extra_label|bonus_numbers|main_numbers)\b", ""), (r"\bbonus_numbers tracks ", ""), (r"\bwithin gr_national_2024\b", "within Greece's figures"), (r"; reconciled with tw_nta_2024\.pdf and operator_financials", "")]}
 class Tx(str): es = None          # texto en inglés que lleva consigo su traducción
 def tx(s):
     s = tidy(s)
@@ -118,6 +120,7 @@ def translate(rs, table):
             if f in r:
                 v = tx(r.pop(f))
                 if v: r[f] = v
+        if table == "prize_tiers" and not r.get("match_rule") and r.get("tier_name"): r["match_rule"] = tx(r["tier_name"])   # la regla era solo una nota interna
     return rs
 
 shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir(parents=True)
@@ -156,7 +159,7 @@ for g in games:
     if re.search(r"[^\u0000-\u024f\u1e00-\u1eff\u2000-\u206f]", o): g["script"] = o        # nombre en su alfabeto
 # aciertos de cada premio, para dibujarlos: hit = [bolas, extras]
 for p in T["prize_tiers"]:
-    r = p.get("match_rule", ""); m = re.match(r"^(?:Match )?(\d+)(?: of \d+| main| numbers|$)", r)
+    r = p.get("match_rule", ""); m = re.match(r"^(?:Match )?(\d+)(?: of \d+| main| numbers| \+ Bonus$| \(Jackpot\)$|$)", r)
     if m and " OR " not in r and "digit" not in r:
         b = r.split("+", 1)[1] if "+" in r else ""; d = re.search(r"\d+", re.sub(r"\([^)]*\)", "", b)); p["hit"] = [int(m[1]), 0 if not b else int(d[0]) if d and int(d[0]) < 4 else 1]
 
@@ -166,7 +169,7 @@ DATES = json.loads((ROOT / "web/tools/media_dates.json").read_text(encoding="utf
 for m in T["archival_media_manifest"]:
     i = m["media_id"]; f = media_dir / "full" / f"{i}.webp"
     th = (m.pop("thumb_url", None) or m.get("image_url", "")).split("?")[0]
-    if i == "media_at_1876_friedlaender_nach_der_lotterieziehung": m["description"] = m["description"].replace("1876 painting", "painting")   # Commons lo fecha en 1859
+    if i == "media_at_1876_friedlaender_nach_der_lotterieziehung": m["description"] = tx(m["description"].replace("1876 painting", "painting"))   # Commons lo fecha en 1859
     m.pop("image_url", None); y = str(m.pop("year_created", "") or "")
     if i in DATES: m["when"] = y if DATES[i] == "=" else DATES[i]
     elif y: m["photo"] = y
@@ -277,7 +280,7 @@ share = {r["game_id"]: r for r in cur("lottery_gini_index.csv")}; dates = {r["ga
 ops = {o["operator_id"]: o for o in T["operators"]}
 sources = {r["source_id"]: r for r in rows("select source_id,title,url,license_or_terms,accessed_at from sources_manifest")}
 gsrc = defaultdict(list)
-for g, s, n in con.execute("select game_id, source_id, count(*) from draws where is_primary_record group by 1,2 order by 3 desc").fetchall():
+for g, s, n in con.execute("select game_id, source_id, count(*) from draws where is_primary_record group by 1,2 order by 3 desc, 2").fetchall():
     if s in sources: gsrc[g].append({**sources[s], "n": n, "host": host_of(sources[s].get("url")).removeprefix("www."), **({"held": 1} if s in BANNED else {})})
 for g in games:
     i = g["game_id"]; d = {"game": g, "operator": ops.get(g.get("operator_id"))}
