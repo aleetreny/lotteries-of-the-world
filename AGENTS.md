@@ -1,6 +1,6 @@
-# AGENTS.md — Protocolo Maestro para Agentes (`lottery-atlas`)
+# AGENTS.md — Protocolo Maestro para Agentes (`lotteries-of-the-world`)
 
-Este repositorio aloja **Lottery Atlas**, el repositorio global de datos históricos, culturales, económicos y de sorteos históricos de loterías nacionales del mundo, preparado para publicación científica abierta en **Zenodo** y posterior despliegue como atlas editorial estático.
+Este repositorio aloja **Loterías del mundo**, el repositorio global de datos históricos, culturales, económicos y de sorteos históricos de loterías nacionales del mundo, preparado para publicación científica abierta en **Zenodo** y con una web estática que lo explora entero (`web/`).
 
 ## Reglas de Oro (Innegociables)
 
@@ -13,4 +13,5 @@ Este repositorio aloja **Lottery Atlas**, el repositorio global de datos histór
    - `data/staged/<agent_slug>/` (tablas normalizadas siguiendo `pipeline/schema.py`)
    Ningún agente modifica carpetas de otros agentes ni la base DuckDB central durante la fase de recolección.
 5. **Zenodo:** Nunca ejecutar `zenodo-mac publish` sin revisión completa de integridad, auditoría de licencias y autorización explícita del usuario.
-6. **Alcance Fase 1:** Solo recolección masiva, normalización, base de datos DuckDB/Parquet/CSV, análisis estadístico/económico y documentación. No construir frontend (`web/`) todavía.
+6. **La web (`web/`) ya existe y está en desarrollo** (Fase 2, desde diciembre de 2026). Lee `web/README.md` antes de tocarla. Solo lee la base de datos: `web/tools/export_data.py` genera sus datos y nada en `web/` modifica DuckDB, `data/` ni el paquete de Zenodo. Los errores de datos se corrigen en el `pipeline/`; en la web solo se corrigen nombres visibles, traducciones y fechas de imágenes. Los commits van sin línea `Co-Authored-By`. Se publica sola en GitHub Pages con cada cambio de `web/` en `main`. Las listas de sorteos de las fuentes que prohíben republicarlas no se exportan: no uses `--full` en lo que vaya a git. El README técnico es `docs/DATASET.md`; el de la raíz se escribe a mano. Su estética (cartel de lotería de los años treinta) está aprobada: se amplía, no se cambia.
+7. **Nombre:** el proyecto se llama «Loterías del mundo» / «Lotteries of the World». La palabra «Atlas» no se usa en nada nuevo; solo queda en el depósito de Zenodo v1.0.0, en los documentos que lo describen y en nombres de archivo internos.

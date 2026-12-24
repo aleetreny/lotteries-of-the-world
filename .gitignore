@@ -30,3 +30,6 @@ _local/
 data/curated/*.parquet
 data/curated/draws.csv
 data/curated/draws.csv.gz
+
+# Local agent tooling
+.serena/

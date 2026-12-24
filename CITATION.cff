@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use Lottery Atlas or its datasets, please cite it using the Zenodo DOI below."
+message: "If you use this dataset or website, please cite it using the Zenodo DOI below."
 title: "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)"
 type: dataset
 version: "1.0.0"
 date-released: "2026-12-24"
 doi: "10.5281/zenodo.25602276"
 url: "https://zenodo.org/records/25602276"
-repository-code: "https://github.com/aleetreny/lottery-atlas"
+repository-code: "https://github.com/aleetreny/lotteries-of-the-world"
 license: CC-BY-4.0
 identifiers:
   - type: doi

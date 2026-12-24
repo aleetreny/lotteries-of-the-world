@@ -1,6 +1,6 @@
-# Lottery Atlas — Dual Licensing Notice
+# Lotteries of the World — Licensing Notice
 
-This repository contains two distinct categories of material released under
+This repository contains three distinct categories of material released under
 complementary open licenses:
 
 1. **Software and Pipeline Code** (all Python scripts `*.py` under `pipeline/`,
@@ -19,6 +19,17 @@ complementary open licenses:
    `docs/THIRD_PARTY_NOTICES.md`. We do not assert copyright over or sublicense
    underlying official winning-number facts (`public_facts_only`) or third-party
    upstream open-licensed works.
+
+3. **Website** (`web/`): its code (`web/js`, `web/css`, `web/tools`,
+   `web/index.html`) is under the **MIT License**; its texts, translations and
+   original illustrations are under **CC BY 4.0**. Not covered by either:
+   the photographs and scans in `web/media/`, which keep the author and licence
+   shown beside each one on the site and in
+   `data/curated/archival_media_manifest.csv`; the League Spartan and Jost
+   typefaces (SIL Open Font License 1.1); and the winning numbers in
+   `web/data/`, which are facts credited to their sources on each game's page
+   and over which we claim and grant no rights. Draws from Wikipedia and
+   datos.gov.co remain under CC BY-SA 4.0.
 
 Raw third-party archives (`data/raw/`) and restricted/unverified third-party
 draw mirrors are **excluded** from the CC BY 4.0 Zenodo Core deposit and listed

@@ -1,0 +1,5 @@
+# Piezas de trabajo de la traducción; se regeneran con tools/
+__pycache__/
+tools/i18n/work/
+tools/i18n/order.json
+tools/i18n/src.json

@@ -6,7 +6,7 @@ Generates directly from a validated DuckDB database:
 - docs/THIRD_PARTY_NOTICES.md   (CC BY 4.0 / CC0 / MIT / ISC / US Federal PD upstream attributions)
 - docs/EXCLUSIONS_AND_LICENSE_AUDIT.md (full excluded mirror ledger & local reproduction guide)
 - docs/DATA_SCHEMA.md           (updated live table inventory & ingestion vs curated contract)
-- README.md                     (live v1.0.0 counts, dual local_full / zenodo_core instructions)
+- docs/DATASET.md, or README.md in the Zenodo package (live v1.0.0 counts, dual local_full / zenodo_core instructions)
 
 Usage:
     PYTHONPATH=. .venv/bin/python pipeline/build_release_docs.py \
@@ -687,8 +687,14 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 - **Code (`pipeline/*.py`):** [MIT License](LICENSE)
 - **Original Curated Compilation, Staged Inputs, Audit Metadata, Schema & Documentation (`data/curated/`, `data/staged/`, `data/db/`, `docs/`, `research/`):** [CC BY 4.0](LICENSE) — preserve upstream attributions in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Historical winning-number sequences from official lottery agencies are included as `public_facts_only`.
 """
-    (out_root / "README.md").write_text(readme, encoding="utf-8")
-    print(f"Wrote {out_root / 'README.md'}")
+    # The repository front page (README.md) is written by hand; there the technical README lives in docs/DATASET.md.
+    # The Zenodo package still gets it as its README.md.
+    readme_p = out_root / "README.md"
+    if mode == "local_full":
+        readme_p = out_root / "docs" / "DATASET.md"
+        readme = readme.replace("](docs/", "](").replace("](research/", "](../research/").replace("](LICENSE)", "](../LICENSE)").replace("](CITATION.cff)", "](../CITATION.cff)")
+    readme_p.write_text(readme, encoding="utf-8")
+    print(f"Wrote {readme_p}")
 
     # Also update docs/DATA_SCHEMA.md header/summary note so it matches live column counts & exact contracts (R20!)
     schema_p = out_root / "docs" / "DATA_SCHEMA.md"
