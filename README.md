@@ -4,6 +4,8 @@
 
 By [Alejandro Treny Ortega](https://orcid.org/0009-0006-5270-0481) (University College London).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25602276.svg)](https://doi.org/10.5281/zenodo.25602276) [![License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
+
 > **Release Status (Local Full Research Build v1.0.0 (Full Archive + Zenodo Core Packaging Ready)):** **0 foreign-key violations across all 42 audited FK edges** spanning **24 canonical tables**, **0 unassigned regimes**, **0 out-of-range main or bonus balls**, **0 known phantom draws passing automated calendar guards**, **0 placeholder-zero winner windows**, **0 SHA-256 tier conflicts**, and **fail-loud automated validation (`pipeline/validate.py`, exit code 0)**. Original compilation, schema, curated tables & documentation are released under **CC BY 4.0**; pipeline & analytical code under **MIT** (see [`LICENSE`](LICENSE), [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md), and [`docs/EXCLUSIONS_AND_LICENSE_AUDIT.md`](docs/EXCLUSIONS_AND_LICENSE_AUDIT.md)).
 
 ## Database Snapshot (`data/db/lottery_atlas.duckdb` — 127.2 MB, 24 Canonical Tables + 3 Derived Statistical Tables + 5 SQL Views)
@@ -78,7 +80,31 @@ PYTHONPATH=. python pipeline/validate.py --mode local_full
 
 > **Reproducibility Note (Numeric Equivalence vs. Byte Identity):** All 27 database tables reproduce identically row-for-row from the shipped `data/staged/` files (with consistent empty-string `""` normalization for text columns across DuckDB, Parquet, and CSV); BLAS/LAPACK floating-point OLS regressions (`conscious_selection_by_sphere.csv`) reproduce to IEEE-754 machine precision (`< 1e-13`) across platforms. Creation-time local-to-Core filtering provenance and exclusion counts are preserved in `data/curated/build_origin_audit_log.json` and `data/curated/build_origin_excluded_draw_sources.csv`, separate from clean-room rebuild diagnostics in `data/curated/remediation_log.json` and `data/curated/zenodo_core_excluded_draw_sources.csv`.
 
+## How to Cite
+
+Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) (supported natively by GitHub's *Cite this repository* button and Zenodo).
+
+- **Version 1.0.0 DOI:** [10.5281/zenodo.25602276](https://doi.org/10.5281/zenodo.25602276)
+- **Concept DOI (all versions):** [10.5281/zenodo.25602275](https://doi.org/10.5281/zenodo.25602275)
+
+**APA 7th:**
+> Treny Ortega, A. (2026). *Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25602276
+
+**BibTeX:**
+```bibtex
+@dataset{treny_ortega_2026_lottery_atlas_v1,
+  author       = {Treny Ortega, Alejandro},
+  title        = {{Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25602276},
+  url          = {https://doi.org/10.5281/zenodo.25602276}
+}
+```
+
 ## Licence & Attribution
 
-- **Code (`pipeline/`):** [MIT License](LICENSE)
-- **Original Curated Compilation, Schema & Documentation (`data/curated/`, `data/db/`, `docs/`, `research/`):** [CC BY 4.0](LICENSE) — preserve upstream attributions in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Historical winning-number sequences from official lottery agencies are included as `public_facts_only`.
+- **Code (`pipeline/*.py`):** [MIT License](LICENSE)
+- **Original Curated Compilation, Staged Inputs, Audit Metadata, Schema & Documentation (`data/curated/`, `data/staged/`, `data/db/`, `docs/`, `research/`):** [CC BY 4.0](LICENSE) — preserve upstream attributions in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Historical winning-number sequences from official lottery agencies are included as `public_facts_only`.

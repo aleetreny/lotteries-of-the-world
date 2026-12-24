@@ -2,8 +2,9 @@
   "title": "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)",
   "upload_type": "dataset",
   "version": "1.0.0",
-  "publication_date": "2026-12-22",
-  "description": "<p>Global comparative relational database of national lotteries worldwide (Zenodo Core v1.0.0): country legal status and winner taxation across 225 catalog entries (UN M49 + World Bank CC BY 4.0 + ISO 4217 XML + US Treasury PD FX), national operators and multi-year financial flows, decomposed state fiscal capture (82 national/territorial jurisdictions [80 sovereign states plus Hong Kong SAR and Puerto Rico] + 45 US states), game-by-game profitability, draw hardware/RNG registry, regulation and winner anonymity census (152 jurisdictions), unclaimed prizes, charity and postcode lotteries, 54-year macro-shock panel, historical timeline and cultural traditions, and harmonized historical winning-number draw archives from 21 audited hosts (3 explicit open-license/open-data hosts: 12 CC BY 4.0 Hugging Face datasets, Open NY data.ny.gov, CC0 1.0 mbnet.com.pl; plus 18 official lottery agencies distributed as uncopyrightable historical winning-number facts where no explicit prohibition was found on checked public pages, with per-host caveats documented in THIRD_PARTY_NOTICES.md and draw_host_rights_audit.json) alongside regime-aware statistical diagnostics. Original compilation, schema, staged/curated tables, audit JSON metadata, and documentation are released under CC BY 4.0 (without sublicensing third-party agency terms); Python pipeline and analytical code under MIT. All commercial mirrors, 35 GitHub draw repos, CC BY-SA draw tables, 7,222 Canadian mirror rows, and 37 official agencies carrying explicit copying/scraping/written-consent restrictions are excluded from Zenodo Core and documented with local reproduction recipes.</p>",
+  "publication_date": "2026-12-24",
+  "prereserve_doi": true,
+  "description": "<p><strong>Lottery Atlas (Zenodo Core v1.0.0)</strong> is an open, fully reproducible global relational database of national lotteries spanning <strong>225 catalogued countries and territories</strong> (UN M49 + World Bank CC BY 4.0 taxonomy, ISO 4217 XML currencies, and U.S. Treasury Public Domain FX), combining institutional, fiscal, cultural, governance, and draw-level empirical data across <strong>24 canonical tables, 3 derived statistical tables, and 5 SQL views</strong> distributed in DuckDB, Parquet, and CSV formats.</p><h3>Key Contents</h3><ul><li><strong>Historical Draw Archives &amp; Randomness Diagnostics:</strong> <strong>681,054</strong> primary historical draw records across <strong>118 games</strong> and <strong>17 jurisdictions</strong> (<code>1957-01-27</code> to <code>2026-12-22</code>; <strong>98,717</strong> draws with audited jackpot winner counts), sourced from <strong>21 audited hosts</strong> (3 explicit open-license/open-data hosts: 12 CC BY 4.0 Hugging Face datasets, Open NY <code>data.ny.gov</code>, and CC0 1.0 <code>mbnet.com.pl</code>; plus 18 official lottery agencies distributed as uncopyrightable <code>public_facts_only</code> historical winning-number sequences where no explicit prohibition was located on checked public pages, with per-host dated caveats documented in <code>THIRD_PARTY_NOTICES.md</code> and <code>draw_host_rights_audit.json</code>), paired with <strong>160</strong> rule-regime-segmented Benjamini–Hochberg FDR statistical uniformity, sum, bonus, and lag-1 independence tests.</li><li><strong>Global Economics &amp; State Fiscal Capture:</strong> <strong>276</strong> national, subnational, and supranational operators; <strong>1,146</strong> audited operator-year financial records (strictly separating Gross Sales, IFRS GGR, and Surplus bases); decomposed state fiscal capture across <strong>82 national/territorial jurisdictions</strong> (80 sovereign states plus Hong Kong SAR and Puerto Rico) and <strong>45 US states</strong>; <strong>225</strong> game-by-game profitability rows; <strong>707</strong> statutory prize tiers across 107 games; <strong>336</strong> ticket price affordability milestones (1812–2026); and a 54-year longitudinal macro-shock panel (<strong>594</strong> country-years, 1973–2026).</li><li><strong>Governance, Hardware, Culture &amp; Living Museum:</strong> <strong>152</strong> jurisdiction governance and winner-anonymity profiles; <strong>262</strong> draw hardware/RNG records; <strong>78</strong> participation, digital-share, and Suits regressivity records; <strong>72</strong> unclaimed-prize rules and records; <strong>40</strong> charity/postcode lottery records; <strong>460</strong> historical milestones (205 BCE–2028); <strong>193</strong> lottery-funded civic monuments; <strong>190</strong> cultural traditions; <strong>192</strong> jackpot records; <strong>100</strong> curated famous cases (with private individual winners anonymized); <strong>343</strong> Wikimedia Commons open-license metadata pointers (zero bundled image bytes); and an API-verified scholarly bibliography of <strong>296</strong> works (1954–2026).</li></ul><h3>Reproducibility &amp; Licensing</h3><p>The archive (<code>lottery-atlas-zenodo-core-v1.0.0.tar.gz</code>) is 100% self-contained and clean-room reproducible from its shipped <code>data/staged/</code> inputs via 7 documented commands (verified on Python 3.12 with 27/27 exact multiset table parity, 0 foreign-key violations across 42 audited FK edges, and fail-loud validation). Original compilation, schema, staged/curated tables, audit JSON metadata, and authored documentation are licensed under <strong>CC BY 4.0</strong> (without asserting copyright over or sublicensing third-party agency terms); Python pipeline and analytical code are licensed under <strong>MIT</strong>. All commercial mirrors, 35 GitHub draw repositories, CC BY-SA draw tables, 7,222 Canadian mirror rows, and 37 official agencies carrying explicit copying/scraping/prior-written-consent restrictions are excluded from Zenodo Core and documented with local reproduction recipes in <code>docs/EXCLUSIONS_AND_LICENSE_AUDIT.md</code>.</p>",
   "creators": [
     {
       "name": "Treny Ortega, Alejandro",
@@ -15,13 +16,23 @@
   "access_right": "open",
   "keywords": [
     "national lotteries",
-    "historical draws",
+    "historical lottery draws",
     "return to player",
     "public finance",
     "state fiscal capture",
-    "probability",
+    "gambling economics",
     "statistical uniformity",
-    "comparative economics"
+    "comparative economics",
+    "open dataset",
+    "DuckDB"
   ],
-  "language": "eng"
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/aleetreny/lottery-atlas",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Dual-licensed release: original database compilation, schema, staged/curated tables, audit JSON metadata, and documentation under CC BY 4.0 (subject to third-party notices in docs/THIRD_PARTY_NOTICES.md; historical official winning-number sequences included as public_facts_only); Python pipeline and analytical code under MIT License. Always read CSV tables in pandas with keep_default_na=False (Namibia iso2='NA')."
 }

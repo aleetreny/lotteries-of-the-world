@@ -1,11 +1,20 @@
 cff-version: 1.2.0
-message: "If you use Lottery Atlas or its datasets, please cite it as below."
-title: "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core)"
+message: "If you use Lottery Atlas or its datasets, please cite it using the Zenodo DOI below."
+title: "Lottery Atlas — Global Historical, Economic, Governance and Draw-Distribution Database of National Lotteries (Zenodo Core v1.0.0)"
 type: dataset
 version: "1.0.0"
-date-released: "2026-12-22"
+date-released: "2026-12-24"
+doi: "10.5281/zenodo.25602276"
+url: "https://zenodo.org/records/25602276"
 repository-code: "https://github.com/aleetreny/lottery-atlas"
 license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25602276"
+    description: "Version 1.0.0 DOI (Zenodo Core v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25602275"
+    description: "Concept DOI (always resolves to the latest version on Zenodo)"
 authors:
   - family-names: "Treny Ortega"
     given-names: "Alejandro"
@@ -28,7 +37,8 @@ abstract: >-
   game-by-game profitability, draw hardware registries, regulation and winner
   anonymity rules, unclaimed prizes, charity/postcode lotteries, longitudinal
   macro-shock panels, statutory prize tiers, and audited open-license and
-  official public-facts historical winning-number draw archives with
+  official public-facts historical winning-number draw archives (681,054 draws
+  across 118 games and 17 jurisdictions from 21 audited hosts) with
   regime-aware statistical distribution diagnostics. Original dataset
   compilation, staged/curated tables, audit metadata, and documentation are
   licensed under CC BY 4.0 (subject to third-party notices); Python pipeline

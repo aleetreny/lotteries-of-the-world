@@ -70,7 +70,7 @@ def copy_clean_core_staged(core_db: Path, allowed_draw_sids: set[str], dest_stag
     stats = {"files_copied": 0, "draw_files_replaced": 0, "core_staged_draws": 0}
 
     for agent_dir in sorted(DATA_STAGED.iterdir()):
-        if not agent_dir.is_dir():
+        if not agent_dir.is_dir() or not agent_dir.name.startswith("agent_"):
             continue
         out_agent = dest_staged / agent_dir.name
         copied_any = False
@@ -156,10 +156,30 @@ def main() -> None:
         if (REPO_ROOT / fname).exists():
             shutil.copy2(REPO_ROOT / fname, PKG_DIR / fname)
 
+    def _ignore_pipeline(src: str, names: list[str]) -> set[str]:
+        p = Path(src).resolve()
+        ignored = {n for n in names if n in {"__pycache__", ".DS_Store"} or n.endswith(".pyc")}
+        if p == (REPO_ROOT / "pipeline").resolve():
+            # Allow only canonical top-level Lottery Atlas pipeline dirs & Python modules
+            for n in names:
+                if (p / n).is_dir() and n not in {"analysis", "collectors", "transform"}:
+                    ignored.add(n)
+        elif p == (REPO_ROOT / "pipeline" / "analysis").resolve():
+            # Exclude sibling-project subdirectories (e.g. choice_and_sharing/) from Zenodo Core v1.0.0
+            for n in names:
+                if (p / n).is_dir():
+                    ignored.add(n)
+        elif p == (REPO_ROOT / "pipeline" / "collectors").resolve():
+            # Allow only canonical agent_* collector packages (exclude paper_choice/, review_*, etc.)
+            for n in names:
+                if (p / n).is_dir() and not n.startswith("agent_"):
+                    ignored.add(n)
+        return ignored
+
     shutil.copytree(
         REPO_ROOT / "pipeline",
         PKG_DIR / "pipeline",
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+        ignore=_ignore_pipeline,
     )
     (PKG_DIR / "docs").mkdir(parents=True, exist_ok=True)
     if (REPO_ROOT / "docs" / "DATA_SCHEMA.md").exists():
